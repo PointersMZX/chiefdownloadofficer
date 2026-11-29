@@ -1,4 +1,4 @@
-﻿; Mister Download Manager's installer in Belarusian: tools/installer/languages.py
+﻿; Chief Download Officer's installer in Belarusian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -291,8 +291,8 @@ ShutdownBlockReasonUninstallingApp=Выдаленне %1.
 
 [CustomMessages]
 TaskBrowser=Наладзіць інтэграцыю з &браўзерам (Chrome, Edge, Brave, Firefox)
-TaskTorrents=Адкрываць файлы .&torrent і магнітныя спасылкі з дапамогай Mister Download Manager
-TaskStartup=Запускаць Mister Download Manager пры запуску &Windows
+TaskTorrents=Адкрываць файлы .&torrent і магнітныя спасылкі з дапамогай Chief Download Officer
+TaskStartup=Запускаць Chief Download Officer пры запуску &Windows
 TaskGroupOther=Іншае:
-Launch=Запусціць Mister Download Manager
+Launch=Запусціць Chief Download Officer
 KeepData=Выдаліць таксама спіс загрузак і налады?%n%nВашы загружаныя файлы не будуць закрануты ў любым выпадку.

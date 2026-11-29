@@ -1530,7 +1530,7 @@ mod tests {
         assert!(!notice.link.is_empty());
         assert!(
             notice.url.starts_with("https://github.com/PointersMZX/chiefdownloadofficer/")
-                && notice.url.ends_with("/help/video.html#javascript-runtime"),
+                && notice.url.ends_with("/blob/main/docs/video.md#javascript-runtime"),
             "{}",
             notice.url
         );

@@ -6012,7 +6012,7 @@ fn reg_string(key: &str, name: &str) -> Option<String> {
     )
 }
 
-/// The language the installer's wizard ran in (tools/installer/mdm.iss writes it on every
+/// The language the installer's wizard ran in (tools/installer/cdo.iss writes it on every
 /// install), taken once: read, then deleted. A languages.tsv code (`pt-br`); Inno's language
 /// names have `_` for `-`.
 pub fn take_install_language() -> Option<String> {
@@ -6030,7 +6030,7 @@ pub fn take_install_language() -> Option<String> {
 }
 
 /// What the installer's task "Open .torrent files and magnet links with Mister Download
-/// Manager" was (tools/installer/mdm.iss writes `1` or `0` on every install): None when no
+/// Manager" was (tools/installer/cdo.iss writes `1` or `0` on every install): None when no
 /// installer wrote it. Only read: the app settles Torrent settings' switch from it once
 /// (`Settings::settle_torrent_handler`, #1058), and an upgrade's value is never asked again.
 pub fn install_torrents() -> Option<bool> {
@@ -6064,7 +6064,7 @@ mod torrent_handler_tests {
     #[test]
     fn an_open_command_names_its_program() {
         let exe = r"C:\Program Files\Chief Download Officer\chiefdownloadofficer.exe";
-        let ours = r#""c:\program files\mister download manager\ChiefDownloadOfficer.exe" "%1""#;
+        let ours = r#""c:\program files\chief download officer\chiefdownloadofficer.exe" "%1""#;
         assert!(super::runs_program(ours, exe));
         let other = r#""C:\Program Files\qBittorrent\qbittorrent.exe" "%1""#;
         assert!(!super::runs_program(other, exe));
@@ -6399,7 +6399,7 @@ pub fn play_sound(file: &str) {
 
 /// The name MDM is listed under in Windows' Default apps: its value in RegisteredApplications,
 /// the same as its Capabilities' ApplicationName (Microsoft: "ApplicationName must always match
-/// the name that is registered under RegisteredApplications"). tools/installer/mdm.iss writes
+/// the name that is registered under RegisteredApplications"). tools/installer/cdo.iss writes
 /// the same.
 pub const REGISTERED_NAME: &str = "Chief Download Officer";
 /// MDM's Capabilities (Default apps' list of what it can open), under HKCU or HKLM.
@@ -6552,7 +6552,7 @@ pub fn set_torrent_handlers(on: bool) {
     }
 }
 
-/// Does everyone's registration (an all-users install, tools/installer/mdm.iss's HKLM) list this
+/// Does everyone's registration (an all-users install, tools/installer/cdo.iss's HKLM) list this
 /// program with Default apps? Its magnet ProgID's command starts `exe`.
 fn registered_for_everyone(exe: &str) -> bool {
     use windows_sys::Win32::System::Registry::HKEY_LOCAL_MACHINE;
@@ -6688,11 +6688,11 @@ mod default_apps_tests {
     fn the_settings_page_names_the_registration() {
         assert_eq!(
             default_apps_uri(false),
-            "ms-settings:defaultapps?registeredAppUser=Mister%20Download%20Manager"
+            "ms-settings:defaultapps?registeredAppUser=Chief%20Download%20Officer"
         );
         assert_eq!(
             default_apps_uri(true),
-            "ms-settings:defaultapps?registeredAppMachine=Mister%20Download%20Manager"
+            "ms-settings:defaultapps?registeredAppMachine=Chief%20Download%20Officer"
         );
     }
 
@@ -6937,7 +6937,7 @@ mod startup_tests {
         assert_eq!(
             cmd,
             format!("\"{EXE}\" /startup"),
-            "as tools/installer/mdm.iss writes it too"
+            "as tools/installer/cdo.iss writes it too"
         );
         let args = cdo_ipc::parse_args(&["/startup".to_owned()]).unwrap();
         assert!(args.startup);
@@ -6953,7 +6953,7 @@ mod startup_tests {
         assert!(startup_outdated(&format!("\"{EXE}\""), exe));
         // Written by hand: unquoted, in another case, with other slashes.
         assert!(startup_outdated(
-            r"c:\program files\mister download manager\MISTERDOWNLOADMANAGER.EXE",
+            r"c:\program files\chief download officer\CHIEFDOWNLOADOFFICER.EXE",
             exe
         ));
         assert!(startup_outdated(
@@ -6975,7 +6975,7 @@ mod startup_tests {
     /// The installer's "Start when Windows starts" writes the entry Options writes.
     #[test]
     fn the_installer_writes_the_same_entry() {
-        let iss = include_str!("../../../tools/installer/mdm.iss");
+        let iss = include_str!("../../../tools/installer/cdo.iss");
         assert!(iss.contains(
             r#"ValueName: "ChiefDownloadOfficer"; ValueData: """{app}\{#AppExe}"" /startup""#
         ));

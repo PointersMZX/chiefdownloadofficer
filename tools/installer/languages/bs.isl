@@ -1,4 +1,4 @@
-﻿; Mister Download Manager's installer in Bosnian: tools/installer/languages.py
+﻿; Chief Download Officer's installer in Bosnian: tools/installer/languages.py
 ; (machine-translated; a native speaker may correct any line).
 
 [LangOptions]
@@ -291,8 +291,8 @@ ShutdownBlockReasonUninstallingApp=Deinstaliranje %1.
 
 [CustomMessages]
 TaskBrowser=Postavi integraciju &preglednika (Chrome, Edge, Brave, Firefox)
-TaskTorrents=Otvorite .&torrent datoteke i magnet veze pomoću Mister Download Manager
-TaskStartup=Pokrenite Mister Download Manager kada se pokrene &Windows
+TaskTorrents=Otvorite .&torrent datoteke i magnet veze pomoću Chief Download Officer
+TaskStartup=Pokrenite Chief Download Officer kada se pokrene &Windows
 TaskGroupOther=Ostalo:
-Launch=Pokrenite Mister Download Manager
+Launch=Pokrenite Chief Download Officer
 KeepData=Izbrisati i listu preuzimanja i postavke?%n%nPreuzete datoteke se ne diraju u svakom slučaju.

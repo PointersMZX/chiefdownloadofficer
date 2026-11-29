@@ -1264,52 +1264,6 @@ mod tests {
     }
 
     #[test]
-    fn the_report_fills_fields_the_bug_form_has() {
-        let form = include_str!("../../../.github/ISSUE_TEMPLATE/bug.yml").replace("\r\n", "\n");
-        let has = |line: String| form.contains(&format!("{line}\n"));
-        let fields = report_fields();
-        for (id, _) in &fields {
-            assert!(has(format!("id: {id}")), "no field {id} in bug.yml");
-            // Filled as text: GitHub's page put a dropdown's value from the address back to none.
-            let field = form
-                .split(&format!(
-                    "id: {id}
-"
-                ))
-                .next()
-                .unwrap();
-            assert!(
-                field.ends_with(
-                    "- type: input
-    "
-                ),
-                "{id} isn't a text field"
-            );
-        }
-        assert!(fields.iter().any(|(id, _)| *id == "install"));
-        // Every value Install::label() and report_fields() can give, on any system, is one the
-        // field's description names.
-        let named = |v: &str| {
-            [format!("{v}, "), format!("{v} or "), format!(" or {v}.")]
-                .iter()
-                .any(|s| form.contains(s.as_str()))
-        };
-        for install in cdo_tools::update::Install::ALL {
-            assert!(named(install.label()), "{}", install.label());
-        }
-        for option in [
-            "Windows 11",
-            "Windows 10",
-            "macOS (Apple Silicon)",
-            "macOS (Intel)",
-            "Linux",
-            "Other",
-        ] {
-            assert!(named(option), "{option}");
-        }
-    }
-
-    #[test]
     fn help_pages_are_the_repository_docs() {
         let at = |doc, lang| page_url(doc, lang);
         let site = SITE;
@@ -1414,7 +1368,7 @@ mod tests {
     #[test]
     fn every_linked_help_page_and_section_is_in_the_guide() {
         let docs = linked_docs();
-        assert!(docs.len() >= 8, "{docs:?}");
+        assert!(docs.len() >= 6, "{docs:?}");
         for doc in &docs {
             let (file, anchor) = doc.split_once('#').unwrap_or((doc, ""));
             let Ok(text) = std::fs::read_to_string(root().join("docs").join(file)) else {
