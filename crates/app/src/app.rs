@@ -2343,8 +2343,6 @@ impl App {
             add_url: None,
             about: None,
             updates: None,
-            shortcuts: None,
-            tell_friend: None,
             lang_picker: None,
             setup: None,
             setup_weighed: false,

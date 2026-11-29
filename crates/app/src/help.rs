@@ -796,6 +796,50 @@ fn link_texts(line: &str) -> String {
 // ---------------------------------------------------------------------------------------------
 // About
 
+/// A block of a help window for a screen reader: painted text is invisible to one on its own,
+/// and a reader reads what has the focus, so each block becomes a focusable label of its own —
+/// as the static text of a native dialog is (#1190).
+fn spoken_line(
+    ui: &egui::Ui,
+    rect: egui::Rect,
+    id: impl std::hash::Hash + std::fmt::Debug,
+    text: &str,
+) -> egui::Response {
+    let resp = ui.interact(
+        rect,
+        egui::Id::unique(id),
+        egui::Sense::focusable_noninteractive(),
+    );
+    winui::expose(&resp, egui::Role::Label, text, true, None);
+    // The first block of a window takes the focus when nothing else has it, so a reader hears
+    // what the window says as soon as it opens (later blocks leave the focus alone).
+    if resp.ctx.memory(|m| m.focused()).is_none() {
+        resp.request_focus();
+    }
+    resp
+}
+
+/// A long text shown in a scrolling box, for a screen reader: a read-only text it can walk line
+/// by line, rather than one very long name read out in a single breath.
+fn spoken_text(
+    ui: &egui::Ui,
+    rect: egui::Rect,
+    id: impl std::hash::Hash + std::fmt::Debug,
+    text: &str,
+) -> egui::Response {
+    let resp = ui.interact(
+        rect,
+        egui::Id::unique(id),
+        egui::Sense::focusable_noninteractive(),
+    );
+    winui::expose(&resp, egui::Role::MultilineTextInput, "", true, None);
+    resp.ctx.accesskit_node_builder(resp.id, |n| {
+        n.set_value(text);
+        n.set_read_only();
+    });
+    resp
+}
+
 pub struct About;
 
 impl About {
