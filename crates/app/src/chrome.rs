@@ -168,13 +168,16 @@ pub fn paint_image(ui: &Ui, painter: &egui::Painter, src: egui::ImageSource<'sta
 /// Top-level menus: label, item rect x and width, text x (measured, "Ta" kerned by the font):
 /// the standard Win32 bar (text at item.x + 7, width = text + 14; light-main.md), in both modes
 /// (user decision 2026-11-01: dark mode only changes colours, never sizes or places; IDM's dark
-/// bar was wider).
-const MENUS: [(&str, f32, f32, f32); 5] = [
+/// bar was wider). CDO (v0.9.0): the upstream Help menu is gone; Updates and About stand to
+/// the right of View, each a menu of one item (the bar's own measurements, CDO's estimates
+/// until the site's screenshots re-measure them).
+const MENUS: [(&str, f32, f32, f32); 6] = [
     ("&Tasks", 0.0, 42.0, 7.0),
     ("&File", 42.0, 32.0, 49.0),
     ("&Downloads", 74.0, 73.0, 81.0),
     ("&View", 147.0, 39.0, 154.0),
-    ("&Help", 186.0, 39.0, 193.0),
+    ("&Updates", 186.0, 58.0, 193.0),
+    ("&About", 244.0, 46.0, 251.0),
 ];
 
 /// The menu bar in the interface language: English keeps IDM's measured rects at the theme's
@@ -777,7 +780,7 @@ struct MenuKeys;
 
 impl egui::Plugin for MenuKeys {
     fn debug_name(&self) -> &'static str {
-        "mdm-menu-keys"
+        "cdo-menu-keys"
     }
 
     fn input_hook(&mut self, ctx: &egui::Context, input: &mut egui::RawInput) {
@@ -1525,7 +1528,7 @@ pub fn show_popup(ctx: &egui::Context, vid: egui::ViewportId) {
 /// work area too (it was taken in pixels, which differ at a display or interface scale other
 /// than 100 %, #262).
 fn place_menu(ctx: &egui::Context, at: Pos2, size: egui::Vec2, parent: Option<Rect>) -> Pos2 {
-    // An off-screen test copy (MDM_OFFSCREEN) keeps its menus beside its window, off the
+    // An off-screen test copy (CDO_OFFSCREEN) keeps its menus beside its window, off the
     // screens too (scale::work_area has none there): the nearest monitor's work area brought
     // them onto the screen, over the user's work.
     if let Some(area) = crate::scale::work_area(ctx, at) {
@@ -1570,7 +1573,7 @@ fn bar_shares_window() -> bool {
     {
         !crate::unix::on_wayland()
     }
-    // Windows and macOS: one window per menu, as before. Native Wayland (MDM_WAYLAND=1) too: a
+    // Windows and macOS: one window per menu, as before. Native Wayland (CDO_WAYLAND=1) too: a
     // program can't move its windows there (winit 0.30 has no popup windows on Wayland), so a
     // shared window would stay where the first menu opened.
     #[cfg(not(target_os = "linux"))]
@@ -1675,7 +1678,7 @@ fn popup_level<C: Clone>(
         // Where the submenu is, for its menu's next pass (`heading_into`, #579).
         ctx.data_mut(|d| d.insert_temp(sub_key.with("sub-rect"), screen));
     }
-    let title = format!("misterdownloadmanager menu {depth}"); // not translated: an id
+    let title = format!("chiefdownloadofficer menu {depth}"); // not translated: an id
     let builder = popup_viewport(&title)
         .with_active(false)
         .with_position(screen.min)

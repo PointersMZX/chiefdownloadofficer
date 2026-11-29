@@ -1226,7 +1226,7 @@ mod tests {
     /// reach (a drive unplugged): looked at on the disk's thread, never the window's.
     #[test]
     fn the_disk_is_looked_at_beside_the_window() {
-        let dir = std::env::temp_dir().join(format!("mdm-preview-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cdo-preview-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("photo.jpg");
         std::fs::write(&file, b"12345").unwrap();

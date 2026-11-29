@@ -1,10 +1,10 @@
 # What the macOS runner's scripts share (sourced by showcase.sh, verify.sh, dmg-check.sh): an
-# MDM of its own (its own data folder, MDM_DATA_DIR, and download folder), the lab server, the
+# MDM of its own (its own data folder, CDO_DATA_DIR, and download folder), the lab server, the
 # windows of MDM's process found by id (mactool), screenshots by window (screencapture -l), and
 # quitting MDM as a person does (/exit), timed. macOS's bash is 3.2 and has no `timeout`: perl's
 # alarm stands in.
 #
-# The caller sets MDM_EXE (the program inside the app: <app>/Contents/MacOS/misterdownloadmanager)
+# The caller sets CDO_EXE (the program inside the app: <app>/Contents/MacOS/chiefdownloadofficer)
 # and WORK (an empty folder of its own); OUT is where pictures and logs go.
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -53,7 +53,7 @@ lab_stop() {
 # says), every category's folder under the run's own, nothing reaching out (no update check; the
 # torrent engine neither listens nor uses the DHT, UPnP or local discovery), no first-start offers.
 # [list] is more of the list's file, JSON members beside "settings" ("columns": the list's columns).
-mdm_settings() { # <data dir> <downloads dir> <light|dark|follow> [extra settings] [list]
+cdo_settings() { # <data dir> <downloads dir> <light|dark|follow> [extra settings] [list]
   mkdir -p "$1" "$2"
   python3 - "$1" "$2" "$3" "${4:-}" "${5:-}" <<'PY'
 import json, sys
@@ -73,13 +73,13 @@ json.dump(d, open(f"{data}/downloads.json", "w"))
 PY
 }
 
-# ---- MDM itself. mdm_start sets PID and MAIN (the main window's id); the command line
-# (`mdm /show options`) goes to the running copy through its data folder's channel.
-mdm() { MDM_DATA_DIR="$DATA" to 30 "$MDM_EXE" "$@" >/dev/null 2>&1; }
+# ---- MDM itself. cdo_start sets PID and MAIN (the main window's id); the command line
+# (`cdo /show options`) goes to the running copy through its data folder's channel.
+cdo() { CDO_DATA_DIR="$DATA" to 30 "$CDO_EXE" "$@" >/dev/null 2>&1; }
 mine() { mt windows "$PID" | awk -F'\t' '$3 == 0 && $7 > 60 {print $1}'; }
-mdm_start() { # [log file]
-  local logf=${1:-$WORK/mdm.log}
-  MDM_DATA_DIR="$DATA" "$MDM_EXE" >"$logf" 2>&1 &
+cdo_start() { # [log file]
+  local logf=${1:-$WORK/cdo.log}
+  CDO_DATA_DIR="$DATA" "$CDO_EXE" >"$logf" 2>&1 &
   PID=$!
   MAIN=""
   local i
@@ -142,10 +142,10 @@ escape() { mt activate "$PID" >/dev/null; sleep 0.3; mt key 53; sleep 0.8; }
 
 # ---- Quitting as a person does (/exit, Tasks → Exit: a signal reads as a crash to its monitor),
 # timed; one that doesn't quit in 30 s is recorded (#1651) and then stopped. Sets EXIT_SECONDS.
-mdm_exit() {
+cdo_exit() {
   local t0 i code
   t0=$(perl -MTime::HiRes=time -e 'printf "%.0f", time*1000')
-  mdm /exit
+  cdo /exit
   for i in $(seq 300); do kill -0 "$PID" 2>/dev/null || break; sleep 0.1; done
   EXIT_SECONDS=$(perl -MTime::HiRes=time -e "printf '%.1f', (time*1000 - $t0)/1000")
   if kill -0 "$PID" 2>/dev/null; then
@@ -174,7 +174,7 @@ appearance() {
 # Mac), else the runner's own display at <w>x<h> (one pixel a point). Sets SW, SH (points), SCALE.
 display_setup() { # <w> <h>
   local w=$1 h=$2
-  if [ -z "${MDM_NO_VDISPLAY:-}" ] && clang -fobjc-arc -framework Foundation -framework CoreGraphics \
+  if [ -z "${CDO_NO_VDISPLAY:-}" ] && clang -fobjc-arc -framework Foundation -framework CoreGraphics \
        -o "$WORK/vdisplay" "$here/vdisplay.m" 2>"$WORK/vdisplay-build.txt"; then
     "$WORK/vdisplay" "$w" "$h" >"$WORK/vdisplay.txt" 2>&1 &
     VDISPLAY_PID=$!
@@ -209,10 +209,10 @@ main_display() {
 }
 display_restore() { [ -n "${VDISPLAY_PID:-}" ] && kill "$VDISPLAY_PID" 2>/dev/null; VDISPLAY_PID=""; }
 
-# A wallpaper of macOS's own instead of the runner's black: $MDM_WALLPAPER, else the first of the
+# A wallpaper of macOS's own instead of the runner's black: $CDO_WALLPAPER, else the first of the
 # system's pictures named after a macOS version, newest first.
 wallpaper() {
-  local pic="${MDM_WALLPAPER:-}" name
+  local pic="${CDO_WALLPAPER:-}" name
   if [ -z "$pic" ]; then
     for name in Tahoe Sequoia Sonoma Ventura Monterey; do
       pic=$(ls -d "/System/Library/Desktop Pictures/$name"*.heic 2>/dev/null | head -1)

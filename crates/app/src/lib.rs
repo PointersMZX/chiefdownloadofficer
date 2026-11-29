@@ -1,4 +1,4 @@
-//! Mister Download Manager's app as a library: `main.rs` is the desktop program that runs it.
+//! Chief Download Officer's app as a library: `main.rs` is the desktop program that runs it.
 
 mod app;
 mod archtest;
@@ -121,7 +121,7 @@ mod zippreview;
 /// `StartupWMClass=` names it (tools/installer/build-linux.sh, in the AppImage and the packages),
 /// so a window pinned to the taskbar or the dock is the launcher's, whatever name an AppImage
 /// manager gave the entry (#940). Also the entry's own name and the program's.
-pub const APP_ID: &str = "misterdownloadmanager";
+pub const APP_ID: &str = "chiefdownloadofficer";
 
 /// A new window's builder: every window of ours starts from it, so each carries [`APP_ID`]
 /// (eframe gives the main window its app name, a dialog nothing). Without it a dialog had no
@@ -133,7 +133,7 @@ pub fn window_builder() -> egui::ViewportBuilder {
 }
 
 /// The main window's title (dialogs find their owner by it).
-pub const MAIN_TITLE: &str = concat!("Mister Download Manager ", env!("CARGO_PKG_VERSION"));
+pub const MAIN_TITLE: &str = concat!("Chief Download Officer ", env!("CARGO_PKG_VERSION"));
 
 /// The app icon (art/, made with ChatGPT; sizes by tools/icon/build_icon.py), for windows that
 /// show one as IDM's do: the 256 px size, which the system scales down for the title bar, the
@@ -156,19 +156,19 @@ pub fn app_icon() -> std::sync::Arc<egui::IconData> {
 pub fn app_picture() -> std::sync::Arc<egui::IconData> {
     static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
     ICON.get_or_init(|| {
-        let png = include_bytes!("../assets/icons/app/mdm-256.png");
+        let png = include_bytes!("../assets/icons/app/cdo-256.png");
         std::sync::Arc::new(eframe::icon_data::from_png_bytes(png).unwrap_or_default())
     })
     .clone()
 }
 
-/// MDM_OFFSCREEN=1, for screenshots and checks (tools/lab/docs-shots.ps1): every window opens
+/// CDO_OFFSCREEN=1, for screenshots and checks (tools/lab/docs-shots.ps1): every window opens
 /// far off the screens, never takes the focus and has no taskbar button, and there is no tray
 /// icon and no sound, so nothing shows while it runs. The windows still draw, and PrintWindow
 /// captures them.
 pub fn offscreen() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("MDM_OFFSCREEN").is_some_and(|v| v == "1"))
+    *ON.get_or_init(|| std::env::var_os("CDO_OFFSCREEN").is_some_and(|v| v == "1"))
 }
 
 /// The clipboard's text, if any. Never read in an off-screen run ([`offscreen`]): its windows
@@ -176,12 +176,12 @@ pub fn offscreen() -> bool {
 /// address came from it, and was fetched). It may wait for the clipboard's owner for ever:
 /// never called on the window's thread, only by `clipboard`'s reader (#418, #661).
 pub fn clipboard_text() -> clipboard::Read {
-    // Off-screen test copies: MDM_TEST_CLIPBOARD=<file> is what they find in the clipboard
+    // Off-screen test copies: CDO_TEST_CLIPBOARD=<file> is what they find in the clipboard
     // (#709's checks of Add batch download from clipboard), read when they ask, as the
     // clipboard would be; the person's own clipboard is never read. No file: an empty
     // clipboard; a file that can't be read (a check holds it open, #1157's): one that can't be.
     if offscreen()
-        && let Some(file) = std::env::var_os("MDM_TEST_CLIPBOARD")
+        && let Some(file) = std::env::var_os("CDO_TEST_CLIPBOARD")
     {
         return match std::fs::read_to_string(file) {
             Ok(text) => clipboard::Read::Text(text),
@@ -229,10 +229,10 @@ fn system_clipboard_text() -> clipboard::Read {
 /// A number that changes whenever the clipboard does, so the watch for copied links
 /// (clipboard.rs) reads it only then: Windows' sequence number. None where the system keeps none
 /// a program can ask for without opening the clipboard (Linux, macOS): read at each look.
-/// Off-screen test copies: when their `MDM_TEST_CLIPBOARD` file last changed (or never).
+/// Off-screen test copies: when their `CDO_TEST_CLIPBOARD` file last changed (or never).
 pub fn clipboard_changes() -> Option<u64> {
     if offscreen() {
-        let changed = std::env::var_os("MDM_TEST_CLIPBOARD")
+        let changed = std::env::var_os("CDO_TEST_CLIPBOARD")
             .and_then(|f| std::fs::metadata(f).ok()?.modified().ok())
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
             .map_or(0, |d| d.as_nanos() as u64);
@@ -309,12 +309,12 @@ fn write_clipboard(off: bool, text: String) -> Option<String> {
     }
 }
 
-/// Where [`offscreen`] puts the main window: far off the screens, or at `MDM_OFFSCREEN_AT=x,y`.
+/// Where [`offscreen`] puts the main window: far off the screens, or at `CDO_OFFSCREEN_AT=x,y`.
 /// That is for a machine whose screen nobody watches (the docs screenshots on GitHub's runner,
 /// .github/workflows/docs-shots.yml): there the software OpenGL (Mesa's llvmpipe) presents
 /// through GDI, which draws nothing off the screens.
 pub fn offscreen_at() -> [f32; 2] {
-    std::env::var("MDM_OFFSCREEN_AT")
+    std::env::var("CDO_OFFSCREEN_AT")
         .ok()
         .and_then(|v| {
             let (x, y) = v.split_once(',')?;
@@ -338,11 +338,11 @@ pub fn quiet(builder: egui::ViewportBuilder) -> egui::ViewportBuilder {
 pub enum Start {
     /// In front, as a start by the user does.
     Shown,
-    /// Started with the session (the startup entry's [`mdm_ipc::STARTUP`]): hidden, downloads,
+    /// Started with the session (the startup entry's [`cdo_ipc::STARTUP`]): hidden, downloads,
     /// queues and the Scheduler running. It stays in the notification area once MDM's icon is
     /// there, or shows minimized if none comes (app.rs `at_login`, decided there alone).
     Session,
-    /// Started hidden by the browser host or a background caller ([`mdm_ipc::FROM_HOST`], #1333):
+    /// Started hidden by the browser host or a background caller ([`cdo_ipc::FROM_HOST`], #1333):
     /// the main window is hidden, without marking an OS session login.
     Hidden,
     /// Started with the session where a window can't be hidden (Wayland): minimized.
@@ -380,19 +380,19 @@ pub fn main() -> std::process::ExitCode {
     renderer::mark_start();
     // PAC's myIpAddress from the routing table, not a UDP socket (a firewall prompt, #35).
     #[cfg(windows)]
-    mdm_engine::net::set_source_lookup(win32::source_address);
+    cdo_engine::net::set_source_lookup(win32::source_address);
     // Whether paths may pass Windows' MAX_PATH (#1102): names are fitted to it while they may
     // not. Linux and macOS have no such switch, only their own fixed limits (naming::Limits).
     #[cfg(windows)]
-    mdm_engine::naming::set_long_paths(win32::long_paths_enabled());
-    // misterdownloadmanager-cli's commands (crates/cli): its launcher starts this program for
+    cdo_engine::naming::set_long_paths(win32::long_paths_enabled());
+    // chiefdownloadofficer-cli's commands (crates/cli): its launcher starts this program for
     // them. Nothing of the app's runs: no window, instance, crash monitor or crash log.
-    if let Some(cli) = mdm_cli::launched(std::env::args_os().collect()) {
+    if let Some(cli) = cdo_cli::launched(std::env::args_os().collect()) {
         // The default browser's User-Agent (#668): a command's download starts at once, so it
         // waits for it a moment (Windows reads it from the registry; Linux and macOS may ask the
         // browser its version). Only `get` and `resume` download with it: the others don't wait.
         let found = defaultbrowser::start();
-        if mdm_cli::downloads(&cli.args) {
+        if cdo_cli::downloads(&cli.args) {
             defaultbrowser::wait(&found, std::time::Duration::from_secs(3));
         }
         // A windowed program has no console: the launcher's, unless the output goes to a file
@@ -401,7 +401,7 @@ pub fn main() -> std::process::ExitCode {
         win32::cli_console(cli.launcher);
         // Downloads go through the debrid accounts of Options → Accounts (#44), and Options'
         // proxy, DNS and network adapter (#1556).
-        return mdm_cli::main_with(cli.args, Some(&debrid::CliAccounts), settings::cli_net());
+        return cdo_cli::main_with(cli.args, Some(&debrid::CliAccounts), settings::cli_net());
     }
     // The Windows uninstaller, when the user chose to remove the data too: MDM's sign-ins leave
     // the system's keychain with it (#44).
@@ -425,7 +425,7 @@ pub fn main() -> std::process::ExitCode {
         }
     };
     // The log's last lines, still on their way to the file (its own thread, #513).
-    mdm_crash::logs::flush(LOG_AT_THE_END);
+    cdo_crash::logs::flush(LOG_AT_THE_END);
     code
 }
 
@@ -436,14 +436,14 @@ fn app() -> eframe::Result {
     // MDM's crash monitor (crash.rs started it): the report window when the app crashes or
     // freezes; it never becomes MDM's instance.
     let all: Vec<String> = std::env::args().collect();
-    if let Some(m) = mdm_crash::MonitorArgs::parse(&all) {
+    if let Some(m) = cdo_crash::MonitorArgs::parse(&all) {
         return crashui::monitor_main(m);
     }
 
-    // A windowed app has no console: record panics in %APPDATA%\misterdownloadmanager\crash.log.
+    // A windowed app has no console: record panics in %APPDATA%\chiefdownloadofficer\crash.log.
     let default_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
-        if let Some(dir) = mdm_ipc::data_dir() {
+        if let Some(dir) = cdo_ipc::data_dir() {
             let _ = std::fs::create_dir_all(&dir);
             let bt = std::backtrace::Backtrace::force_capture();
             let _ = std::fs::write(dir.join("crash.log"), format!("{info}\n\n{bt}"));
@@ -453,7 +453,7 @@ fn app() -> eframe::Result {
 
     // IDM-style command line; hand it to a running instance if there is one.
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let cmd = mdm_ipc::parse_args(&args);
+    let cmd = cdo_ipc::parse_args(&args);
     // Started by an update (update.rs): the old copy may still be closing; this one waits for
     // it rather than handing it anything.
     let after_update = args.iter().any(|a| a.eq_ignore_ascii_case(update::UPDATED));
@@ -461,13 +461,13 @@ fn app() -> eframe::Result {
     // by the user, passes its right to the foreground on (as the browser's native host does), so
     // Windows lets it come forward with no trick (#1645).
     #[cfg(windows)]
-    if !after_update && let Some(pid) = mdm_ipc::app_pid() {
+    if !after_update && let Some(pid) = cdo_ipc::app_pid() {
         win32::allow_foreground(pid);
     }
     // Every attempt to hand the command over carries one id: the running app takes it once,
     // however many attempts reach it (#1651: an attempt whose answer came late was sent again, and
     // the app got a `/d` twice).
-    let handover = mdm_ipc::Handover::new(cmd.clone().unwrap_or_default());
+    let handover = cdo_ipc::Handover::new(cmd.clone().unwrap_or_default());
     let exit = cmd.as_ref().is_some_and(|c| c.exit);
     if !after_update && handover.send().is_ok() {
         return Ok(());
@@ -480,14 +480,14 @@ fn app() -> eframe::Result {
     let lock = if after_update {
         update::lock_after_update()
     } else {
-        mdm_ipc::instance_lock()
+        cdo_ipc::instance_lock()
     };
     let Some(_instance) = lock else {
         let wait = std::time::Duration::from_secs(10);
         let _ = if exit {
             // Until it has it, or has quit (the instance lock free again: an earlier attempt
             // reached it, its answer didn't come back).
-            handover.send_while(wait, || mdm_ipc::instance_lock().is_none())
+            handover.send_while(wait, || cdo_ipc::instance_lock().is_none())
         } else {
             handover.send_waiting(wait)
         };
@@ -516,7 +516,7 @@ fn app() -> eframe::Result {
     // app still works; it just can't receive commands.
     let (tx, commands) = std::sync::mpsc::channel();
     if let Some(cmd) = cmd {
-        let _ = tx.send(mdm_ipc::Incoming { cmd, reply: None });
+        let _ = tx.send(cdo_ipc::Incoming { cmd, reply: None });
     }
     let window: std::sync::Arc<std::sync::OnceLock<egui::Context>> = Default::default();
     let wake = window.clone();
@@ -536,25 +536,25 @@ fn app() -> eframe::Result {
     #[cfg(target_os = "macos")]
     unix::open_events::start(tx.clone(), wake.clone());
     // The remote control (#141) sends its commands down the same channel.
-    let sink = mdm_ipc::Sink::new(tx.clone(), wake.clone());
-    let _ = mdm_ipc::serve(tx, move || wake());
+    let sink = cdo_ipc::Sink::new(tx.clone(), wake.clone());
+    let _ = cdo_ipc::serve(tx, move || wake());
 
     // Downloads run on a Tokio runtime; the UI thread only reads snapshots.
     let rt = tokio::runtime::Runtime::new().expect("tokio runtime");
     let handle = rt.handle().clone();
     // The list and settings, read before the window opens: it comes back where it was left.
     let loaded = store::load();
-    // View → Interface size (#262), or MDM_ZOOM=2 (everything drawn twice as large: sharp 2×
+    // View → Interface size (#262), or CDO_ZOOM=2 (everything drawn twice as large: sharp 2×
     // screenshots, the windows' sizing at high display scaling). The window is made before the
     // zoom applies: its sizes are given zoomed here.
     let z = scale::startup(loaded.settings.interface_size);
     // The log (release builds too) and the crash monitor. The interface's font and text size come
     // after it: a saved file that can't be read warns from the `ui-font` thread, and that line
     // must reach a logger that exists (#1489).
-    if let Some(data) = mdm_ipc::data_dir() {
-        mdm_crash::logs::init(&data, mdm_crash::logs::APP);
+    if let Some(data) = cdo_ipc::data_dir() {
+        cdo_crash::logs::init(&data, cdo_crash::logs::APP);
         tracing::info!(
-            "Mister Download Manager {} ({}) starting",
+            "Chief Download Officer {} ({}) starting",
             help::VERSION,
             help::COMMIT
         );
@@ -575,7 +575,7 @@ fn app() -> eframe::Result {
     // The default browser, looked for once on a thread of its own (logged): its User-Agent is
     // the one links added by hand go with (#668).
     defaultbrowser::start();
-    if let Some(data) = mdm_ipc::data_dir() {
+    if let Some(data) = cdo_ipc::data_dir() {
         crash::start(
             &data,
             crash::session(
@@ -713,7 +713,7 @@ fn app() -> eframe::Result {
                     Some(app) => drop(save_for_session_end(&app, unix::SessionEnd::DisplayLost)),
                     None => crash::clean_exit(),
                 }
-                mdm_crash::logs::flush(LOG_AT_THE_END);
+                cdo_crash::logs::flush(LOG_AT_THE_END);
                 true
             });
         }
@@ -735,7 +735,7 @@ impl eframe::App for Shared {
         #[cfg(target_os = "linux")]
         if let Some(why) = unix::session_ending() {
             drop(save_for_session_end(&self.0, why));
-            mdm_crash::logs::flush(LOG_AT_THE_END);
+            cdo_crash::logs::flush(LOG_AT_THE_END);
             unix::exit_now(0);
         }
         eframe::App::logic(&mut *self.0.borrow_mut(), ctx, frame);
@@ -790,7 +790,7 @@ fn end_session(app: &std::rc::Weak<std::cell::RefCell<app::App>>, why: win32::Se
     {
         app.take_down_tray();
     }
-    mdm_crash::logs::flush(LOG_AT_THE_END);
+    cdo_crash::logs::flush(LOG_AT_THE_END);
     std::process::exit(0);
 }
 

@@ -38,7 +38,7 @@ const check = (ok, what) => {
 
 // One Chromium in `lang`: the DevTools protocol over a pipe, the extension loaded.
 async function open(lang) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "mdm-ext-remote-"));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "cdo-ext-remote-"));
   // Downloads allowed (headless Chromium refuses them by default), into the profile.
   fs.mkdirSync(path.join(profile, "Default"), { recursive: true });
   fs.writeFileSync(

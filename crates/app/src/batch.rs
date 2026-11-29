@@ -143,7 +143,7 @@ impl Batch {
         let urls: Vec<url::Url> = parts
             .iter()
             .filter_map(|p| crate::model::parse_address(&format!("{head}{p}{tail}")).ok())
-            .filter(mdm_engine::supported)
+            .filter(cdo_engine::supported)
             .collect();
         if urls.is_empty() {
             // i18n: why Batch download's OK is greyed
@@ -360,7 +360,7 @@ impl Batch {
 
         // Preview: first, second and last file.
         let name = |i: Option<&url::Url>| {
-            i.map(|u| mdm_engine::naming::file_name(None, u))
+            i.map(|u| cdo_engine::naming::file_name(None, u))
                 .unwrap_or_default()
         };
         let rows = [

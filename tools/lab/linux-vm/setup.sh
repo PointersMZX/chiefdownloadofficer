@@ -20,10 +20,10 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-repo_url=https://github.com/anefzaoui/misterdownloadmanager.git
-checkout="$HOME/mdm"
-# sudo_ takes the password from MDM_SUDO_PASSWORD when set (through stdin, so never pipe into it).
-sudo_() { if [ -n "${MDM_SUDO_PASSWORD:-}" ]; then echo "$MDM_SUDO_PASSWORD" | sudo -S -p '' "$@"; else sudo "$@"; fi; }
+repo_url=https://github.com/PointersMZX/chiefdownloadofficer.git
+checkout="$HOME/cdo"
+# sudo_ takes the password from CDO_SUDO_PASSWORD when set (through stdin, so never pipe into it).
+sudo_() { if [ -n "${CDO_SUDO_PASSWORD:-}" ]; then echo "$CDO_SUDO_PASSWORD" | sudo -S -p '' "$@"; else sudo "$@"; fi; }
 export DEBIAN_FRONTEND=noninteractive
 
 # --- The desktop: GNOME on Xorg (VirtualBox's display stays on the splash under Wayland), signed

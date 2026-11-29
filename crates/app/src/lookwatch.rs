@@ -387,7 +387,7 @@ mod tests {
     /// `wal` writes them; a folder that didn't change isn't listed again.
     #[test]
     fn the_files_reader_sees_a_theme_added() {
-        let dir = std::env::temp_dir().join(format!("mdm-lookwatch-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cdo-lookwatch-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let themes = dir.join("themes");
         std::fs::create_dir_all(&themes).unwrap();

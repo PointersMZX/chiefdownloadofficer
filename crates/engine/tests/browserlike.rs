@@ -7,9 +7,9 @@
 use std::net::{IpAddr, Ipv4Addr};
 use std::time::{Duration, Instant};
 
-use mdm_engine::download::State;
-use mdm_engine::{Destination, Download, Options, Request};
-use mdm_labserver::{Config, Faults, LabServer, LogEntry, content};
+use cdo_engine::download::State;
+use cdo_engine::{Destination, Download, Options, Request};
+use cdo_labserver::{Config, Faults, LabServer, LogEntry, content};
 use reqwest::header::{COOKIE, HeaderMap, REFERER, USER_AGENT};
 
 const SETTLE: Duration = Duration::from_secs(20);
@@ -184,11 +184,11 @@ async fn a_stopped_download_resumes_through_the_same_connection() {
         assert!(Instant::now() < deadline, "the download never started");
     };
     dl.cancel();
-    assert!(matches!(dl.wait().await, Err(mdm_engine::Error::Cancelled)));
+    assert!(matches!(dl.wait().await, Err(cdo_engine::Error::Cancelled)));
     s.set_faults(Faults::parse("browser_only=1&rate=4M").unwrap());
     tokio::time::timeout(SETTLE, s.settled()).await.unwrap();
-    let state = mdm_engine::state::state_path(&file);
-    let saved = mdm_engine::state::ResumeState::load(&state).unwrap();
+    let state = cdo_engine::state::state_path(&file);
+    let saved = cdo_engine::state::ResumeState::load(&state).unwrap();
     assert!(saved.browser_like, "the state says how it got through");
     s.clear_log();
     let out = Download::resume(state.clone(), handed_over(), opts())
@@ -245,7 +245,7 @@ async fn the_speed_limit_holds() {
 #[tokio::test]
 async fn a_look_gets_past_the_bot_check_too() {
     let s = server("browser_only=1").await;
-    let info = mdm_engine::probe(
+    let info = cdo_engine::probe(
         s.url("/gen/2M/look.apk?seed=1").parse().unwrap(),
         Default::default(),
         &opts(),
@@ -264,7 +264,7 @@ async fn through_the_browser_like_connection_the_server_is_told() {
     let s = server("browser_only=1&rate=1M").await;
     let url: url::Url = s.url("/gen/2M/where.apk?seed=954").parse().unwrap();
     let localhost = Some(IpAddr::V4(Ipv4Addr::LOCALHOST));
-    let info = mdm_engine::probe(url.clone(), Default::default(), &opts())
+    let info = cdo_engine::probe(url.clone(), Default::default(), &opts())
         .await
         .expect("the look gets through");
     let server = info.server.expect("the look told the server");
@@ -321,7 +321,7 @@ async fn stop_ends_it() {
     let stopped = tokio::time::timeout(Duration::from_secs(5), dl.wait())
         .await
         .expect("stop is prompt");
-    assert!(matches!(stopped, Err(mdm_engine::Error::Cancelled)));
+    assert!(matches!(stopped, Err(cdo_engine::Error::Cancelled)));
 }
 
 /// Over HTTPS the lab's bot check looks at the TLS handshake itself, as real ones do: a plain
@@ -385,7 +385,7 @@ async fn over_https_the_handshake_itself_is_what_gets_through() {
 async fn a_look_and_its_download_ask_once_more_in_all() {
     let s = server("browser_only=1").await;
     let url: url::Url = s.url("/gen/1M/kept.apk?seed=5").parse().unwrap();
-    let (info, kept) = mdm_engine::probe_kept(url.clone(), handed_over(), &opts())
+    let (info, kept) = cdo_engine::probe_kept(url.clone(), handed_over(), &opts())
         .await
         .expect("the look gets through");
     assert_eq!(info.size, Some(1 << 20));
@@ -441,7 +441,7 @@ async fn it_goes_through_the_proxy() {
             dest: Destination::Dir(dir.path().to_owned()),
         },
         Options {
-            proxy: mdm_engine::Proxy::Manual {
+            proxy: cdo_engine::Proxy::Manual {
                 url: s.url(""),
                 login: None,
                 http: true,
@@ -479,7 +479,7 @@ async fn a_second_refusal_stays_the_bot_check() {
     .wait()
     .await
     .unwrap_err();
-    assert!(matches!(err, mdm_engine::Error::BotCheck), "{err:?}");
+    assert!(matches!(err, cdo_engine::Error::BotCheck), "{err:?}");
     let log = settled_log(&s).await;
     assert_eq!(log.len(), 2, "{log:?}");
 }
@@ -503,7 +503,7 @@ async fn a_challenge_to_run_in_a_browser_stays_the_bot_check() {
     .wait()
     .await
     .unwrap_err();
-    assert!(matches!(err, mdm_engine::Error::BotCheck), "{err:?}");
+    assert!(matches!(err, cdo_engine::Error::BotCheck), "{err:?}");
     let log = settled_log(&s).await;
     assert!(log.len() >= 2, "asked once more at least: {log:?}");
     assert!(
@@ -511,7 +511,7 @@ async fn a_challenge_to_run_in_a_browser_stays_the_bot_check() {
         "{log:?}"
     );
     let mut passed = HeaderMap::new();
-    passed.insert(COOKIE, "mdm_lab_clearance=1".parse().unwrap());
+    passed.insert(COOKIE, "cdo_lab_clearance=1".parse().unwrap());
     let out = Download::start(
         Request {
             url: s.url("/gen/64K/js.bin?seed=1494").parse().unwrap(),
@@ -555,7 +555,7 @@ async fn a_412_to_a_request_without_preconditions_is_asked_once_more_too() {
 }
 
 /// A download to its end, with its event log's lines.
-async fn to_the_end(dl: Download) -> (Result<mdm_engine::Outcome, mdm_engine::Error>, Vec<String>) {
+async fn to_the_end(dl: Download) -> (Result<cdo_engine::Outcome, cdo_engine::Error>, Vec<String>) {
     let deadline = Instant::now() + Duration::from_secs(60);
     let events = loop {
         let snap = dl.snapshot();
@@ -818,7 +818,7 @@ async fn the_browser_like_connection_asks_the_other_family_after_a_403() {
     })
     .await
     .expect("a lab server on 127.0.0.1 and ::1 (this machine needs an IPv6 loopback address)");
-    let host = "signed-behind-a-check.mdm.test";
+    let host = "signed-behind-a-check.cdo.test";
     let url = format!("http://{host}:{}/gen/1M/f.bin?seed=1660", s.addr().port());
     let dir = tempfile::tempdir().unwrap();
     let dl = Download::start(
@@ -872,7 +872,7 @@ async fn a_site_rule_asks_the_browser_way_from_the_first_request() {
         ..opts()
     };
     let url: url::Url = s.url("/gen/3M/rule.bin?seed=1778").parse().unwrap();
-    let (info, kept) = mdm_engine::download::probe_kept(url.clone(), HeaderMap::new(), &opts)
+    let (info, kept) = cdo_engine::download::probe_kept(url.clone(), HeaderMap::new(), &opts)
         .await
         .expect("the look gets through");
     assert_eq!(info.size, Some(3 << 20));

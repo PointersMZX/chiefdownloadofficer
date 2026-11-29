@@ -41,7 +41,7 @@
 //! Windows without a graphics card's driver (#476: Windows Server, a virtual machine, Remote
 //! Desktop): WARP draws, and costs many times the processor Mesa's software OpenGL (llvmpipe)
 //! does for the same windows. MDM offers to download llvmpipe then (never by itself:
-//! `mdm_tools::mesa`, the offer in `softgl.rs`); once it is in the data folder, it draws before WARP
+//! `cdo_tools::mesa`, the offer in `softgl.rs`); once it is in the data folder, it draws before WARP
 //! ([`Attempt::Llvmpipe`]: Mesa's `opengl32.dll` loaded in place of Windows' own, win32.rs
 //! `load_mesa`), wherever Windows' own OpenGL hasn't started first in that start (it can't be
 //! replaced once loaded). Its starts are watched like the others, and its failure is remembered
@@ -51,20 +51,20 @@
 //! their way out is Vulkan or Metal, chosen in View → Draw with.
 //!
 //! Testing overrides, in this order: `/renderer <name>` on the command line, then
-//! `MDM_RENDERER=<name>`. Names: `opengl` (`gl`); `llvmpipe` (`mesa`, Windows, once it is
+//! `CDO_RENDERER=<name>`. Names: `opengl` (`gl`); `llvmpipe` (`mesa`, Windows, once it is
 //! downloaded: then WARP, then OpenGL); `direct3d` (`d3d`) on Windows, `vulkan` (`vk`)
 //! on Linux, `metal` on macOS, or `gpu` for whichever this system has; `warp` (Windows),
 //! `vulkan-software` (`lavapipe`, Linux) or `software`: the system's API drawn by a software
 //! renderer (Microsoft's WARP, Mesa's lavapipe), as on a computer without a graphics driver.
-//! Another system's name is ignored. Off-screen test copies also take `MDM_TEST_GL_VERSION=2.1`:
-//! the version OpenGL says it is, as an old card's driver does; `MDM_TEST_NO_HARDWARE=1` (no
+//! Another system's name is ignored. Off-screen test copies also take `CDO_TEST_GL_VERSION=2.1`:
+//! the version OpenGL says it is, as an old card's driver does; `CDO_TEST_NO_HARDWARE=1` (no
 //! card's driver; debug builds only, `after-loss`: none in a start just after a lost card, as
-//! while its driver resets: [`reset_testing`]), `MDM_TEST_NO_SOFTWARE=1` (no software renderer
+//! while its driver resets: [`reset_testing`]), `CDO_TEST_NO_SOFTWARE=1` (no software renderer
 //! either),
-//! `MDM_TEST_NO_FIRST_FRAME=opengl` (only OpenGL's first frame never comes; `llvmpipe`: only
+//! `CDO_TEST_NO_FIRST_FRAME=opengl` (only OpenGL's first frame never comes; `llvmpipe`: only
 //! Mesa's llvmpipe's; `direct3d`, `vulkan`, `metal`: only that API's, on any adapter) and
-//! `MDM_TEST_GL_STALL=1` (the window stalls once while OpenGL draws, as in a driver's present);
-//! debug builds only, `MDM_TEST_GL_CRASH=1` (MDM crashes once while OpenGL draws, as inside its
+//! `CDO_TEST_GL_STALL=1` (the window stalls once while OpenGL draws, as in a driver's present);
+//! debug builds only, `CDO_TEST_GL_CRASH=1` (MDM crashes once while OpenGL draws, as inside its
 //! driver: [`gl_crash_testing`]).
 
 use std::path::PathBuf;
@@ -162,7 +162,7 @@ pub enum Adapters {
     Software,
     /// A card first, else a software renderer: the last way to open the windows at all.
     Any,
-    /// None at all: the API fails to start (`MDM_RENDERER=gpu-none`, or `direct3d-none`…, in
+    /// None at all: the API fails to start (`CDO_RENDERER=gpu-none`, or `direct3d-none`…, in
     /// off-screen test copies, to check the way back to OpenGL).
     Nothing,
 }
@@ -317,7 +317,7 @@ pub enum Because {
     Chosen,
     /// Nothing chosen (or another system's API): this system's default.
     Default,
-    /// `/renderer` or `MDM_RENDERER`.
+    /// `/renderer` or `CDO_RENDERER`.
     Override,
     /// The system's API is the choice, but it failed here before on the card: OpenGL until it is
     /// chosen again.
@@ -341,7 +341,7 @@ impl Because {
         match self {
             Because::Chosen => "chosen in View → Draw with".into(),
             Because::Default => "the default here".into(),
-            Because::Override => "the testing override (/renderer, MDM_RENDERER)".into(),
+            Because::Override => "the testing override (/renderer, CDO_RENDERER)".into(),
             Because::OpenGlUnfit => format!("OpenGL can't draw MDM here: {}", said(Way::OpenGl)),
             Because::FailedBefore => format!("{api} failed here before: {}", said(Way::Card)),
         }
@@ -497,7 +497,7 @@ fn watchable(attempts: &[Attempt], a: Attempt, known: Known) -> bool {
 }
 
 /// The testing override: `/renderer <name>` (or `--renderer`) among the arguments, else
-/// `MDM_RENDERER`.
+/// `CDO_RENDERER`.
 pub fn overridden(args: &[String]) -> Option<String> {
     args.iter()
         .position(|a| {
@@ -505,7 +505,7 @@ pub fn overridden(args: &[String]) -> Option<String> {
                 .eq_ignore_ascii_case("renderer")
         })
         .and_then(|i| args.get(i + 1).cloned())
-        .or_else(|| std::env::var("MDM_RENDERER").ok())
+        .or_else(|| std::env::var("CDO_RENDERER").ok())
         .filter(|s| !s.trim().is_empty())
 }
 
@@ -558,9 +558,9 @@ impl Way {
         match self {
             Way::Card => file(STARTING).zip(file(FAILED)),
             Way::Software => file(SOFTWARE_STARTING).zip(file(SOFTWARE_FAILED)),
-            Way::OpenGl => mdm_ipc::data_dir().map(|d| (d.join(GL_STARTING), d.join(GL_FAILED))),
+            Way::OpenGl => cdo_ipc::data_dir().map(|d| (d.join(GL_STARTING), d.join(GL_FAILED))),
             Way::Llvmpipe => {
-                mdm_ipc::data_dir().map(|d| (d.join(LLVMPIPE_STARTING), d.join(LLVMPIPE_FAILED)))
+                cdo_ipc::data_dir().map(|d| (d.join(LLVMPIPE_STARTING), d.join(LLVMPIPE_FAILED)))
             }
         }
     }
@@ -716,29 +716,29 @@ pub fn llvmpipe_failed() -> Option<Why> {
     LLVMPIPE_FAILED_WHY.lock().ok().and_then(|f| *f)
 }
 
-/// Mesa's `opengl32.dll` in the data folder, once downloaded (`mdm_tools::mesa`, #476): None
+/// Mesa's `opengl32.dll` in the data folder, once downloaded (`cdo_tools::mesa`, #476): None
 /// elsewhere than Windows, and before.
 pub fn mesa_dll() -> Option<PathBuf> {
     if !LLVMPIPE_HERE {
         return None;
     }
-    mdm_tools::tools_dir()
-        .and_then(|d| mdm_tools::mesa::installed(&d))
+    cdo_tools::tools_dir()
+        .and_then(|d| cdo_tools::mesa::installed(&d))
         .map(|i| i.exe)
 }
 
 /// The installed Mesa's version, for its failure's "drivers" (another Mesa installed tries it
 /// again, as a driver update does a card's way).
 fn mesa_version() -> Option<String> {
-    let dir = mdm_tools::tools_dir()?;
-    mdm_tools::mesa::installed(&dir).map(|i| format!("Mesa {}", i.version))
+    let dir = cdo_tools::tools_dir()?;
+    cdo_tools::mesa::installed(&dir).map(|i| format!("Mesa {}", i.version))
 }
 
 /// The system's API's file `name` in the data folder (`direct3d-failed.txt`,
 /// `vulkan-starting`…). None where there is no such API.
 fn file(name: &str) -> Option<PathBuf> {
     let key = GPU?.key();
-    mdm_ipc::data_dir().map(|d| d.join(format!("{key}-{name}")))
+    cdo_ipc::data_dir().map(|d| d.join(format!("{key}-{name}")))
 }
 
 /// Is this way passed over this start? It failed here before, and isn't tried again yet
@@ -1398,8 +1398,8 @@ pub fn forget_llvmpipe_failure() {
 /// OpenGL (`opengl32.dll`, whose `wglSwapBuffers` shows a frame) or a card maker's OpenGL driver
 /// (Intel's `ig*icd*.dll`, NVIDIA's `nvoglv*.dll`, AMD's `atio6axx.dll` / `atioglxx.dll`). Its
 /// module's name, if so. Below the program's code, `opengl32.dll` is in every OpenGL window's
-/// message handling: a freeze in MDM's own code isn't one. `testing` (`MDM_TEST_GL_STALL` or
-/// `MDM_TEST_GL_CRASH` in a test copy, its name): the program's own code counts, its stall or
+/// message handling: a freeze in MDM's own code isn't one. `testing` (`CDO_TEST_GL_STALL` or
+/// `CDO_TEST_GL_CRASH` in a test copy, its name): the program's own code counts, its stall or
 /// crash standing for a driver's, and the test's name for the driver's.
 pub fn gl_driver_frame<'a>(
     modules: impl IntoIterator<Item = Option<&'a str>>,
@@ -1489,12 +1489,12 @@ fn gl_way(llvmpipe: bool) -> (Way, &'static str) {
     }
 }
 
-/// `MDM_TEST_GL_STALL=1` (off-screen test copies): once, a few seconds after the first frame
+/// `CDO_TEST_GL_STALL=1` (off-screen test copies): once, a few seconds after the first frame
 /// drawn with OpenGL, the window stalls past the freeze watchdog's limit, as in a driver's
 /// present (#847's freezes), and the crash report's window takes it for one.
 fn stall_test() {
     static DONE: AtomicBool = AtomicBool::new(false);
-    if !testing("MDM_TEST_GL_STALL")
+    if !testing("CDO_TEST_GL_STALL")
         || ACTIVE.get() != Some(&Api::OpenGl)
         || !DRAWN.load(Ordering::Relaxed)
         || since_start() < 5000
@@ -1506,12 +1506,12 @@ fn stall_test() {
     std::thread::sleep(std::time::Duration::from_secs(12));
 }
 
-/// `MDM_TEST_GL_CRASH=1` in an off-screen test copy of a debug build: MDM crashes once while
+/// `CDO_TEST_GL_CRASH=1` in an off-screen test copy of a debug build: MDM crashes once while
 /// OpenGL draws ([`crash_test`]), and the crash report's window takes that crash for one inside
 /// OpenGL's driver ([`gl_crash_frame`], #1659). Never in a release build, whatever the
 /// environment says.
 pub fn gl_crash_testing() -> bool {
-    cfg!(debug_assertions) && testing("MDM_TEST_GL_CRASH")
+    cfg!(debug_assertions) && testing("CDO_TEST_GL_CRASH")
 }
 
 /// [`gl_crash_testing`]: a few seconds after the first frame drawn with OpenGL, MDM crashes with
@@ -1534,7 +1534,7 @@ fn crash_test() {
     crate::win32::crash_now();
 }
 
-/// The version OpenGL says it is; `MDM_TEST_GL_VERSION=2.1` in off-screen test copies, as an old
+/// The version OpenGL says it is; `CDO_TEST_GL_VERSION=2.1` in off-screen test copies, as an old
 /// card's driver says.
 fn gl_version(gl: &eframe::glow::Context) -> GlVersion {
     use eframe::glow::HasContext as _;
@@ -1544,7 +1544,7 @@ fn gl_version(gl: &eframe::glow::Context) -> GlVersion {
         minor: v.minor,
         embedded: v.is_embedded,
     };
-    let test = std::env::var("MDM_TEST_GL_VERSION")
+    let test = std::env::var("CDO_TEST_GL_VERSION")
         .ok()
         .filter(|_| crate::offscreen())
         .and_then(|t| {
@@ -1595,10 +1595,10 @@ fn testing(name: &str) -> bool {
     crate::offscreen() && std::env::var_os(name).is_some_and(|v| v == "1")
 }
 
-/// MDM_TEST_SLOW_START=<ms> (off-screen test copies): making the app takes that much longer, as
+/// CDO_TEST_SLOW_START=<ms> (off-screen test copies): making the app takes that much longer, as
 /// on a slow computer just after it starts (#280, the first frame's clock).
 pub fn test_slow_start() {
-    let ms = std::env::var("MDM_TEST_SLOW_START")
+    let ms = std::env::var("CDO_TEST_SLOW_START")
         .ok()
         .and_then(|v| v.trim().parse::<u64>().ok())
         .filter(|_| crate::offscreen());
@@ -1761,7 +1761,7 @@ fn losses() -> [Option<u64>; 2] {
     };
     [
         read(file(GPU_LOST)),
-        read(mdm_ipc::data_dir().map(|d| d.join(GL_LOST))),
+        read(cdo_ipc::data_dir().map(|d| d.join(GL_LOST))),
     ]
 }
 
@@ -1782,14 +1782,14 @@ fn after_loss(why: Why, at: u64, losses: &[Option<u64>]) -> bool {
             .any(|&t| t <= at && at - t < LOST_AGAIN_WITHIN.as_secs())
 }
 
-/// `MDM_TEST_NO_HARDWARE=after-loss` in an off-screen test copy of a debug build: no card's
+/// `CDO_TEST_NO_HARDWARE=after-loss` in an off-screen test copy of a debug build: no card's
 /// driver in a start just after a lost card (`/show renderer-lost`), as while its driver resets
 /// (#1974); the starts after drawing on the card again.
 #[cfg(gpu)]
 fn reset_testing() -> bool {
     cfg!(debug_assertions)
         && crate::offscreen()
-        && std::env::var_os("MDM_TEST_NO_HARDWARE").is_some_and(|v| v == "after-loss")
+        && std::env::var_os("CDO_TEST_NO_HARDWARE").is_some_and(|v| v == "after-loss")
         && after_loss(Why::NoAdapter, unix_now(), &losses())
 }
 
@@ -1820,7 +1820,7 @@ fn gl_paint_failed(main: bool, error: &str, in_a_row: u32, failing_for: std::tim
         failing_for.as_secs()
     );
     let now = unix_now();
-    let file = mdm_ipc::data_dir().map(|d| d.join(GL_LOST));
+    let file = cdo_ipc::data_dir().map(|d| d.join(GL_LOST));
     let last = file
         .as_ref()
         .and_then(|f| std::fs::read_to_string(f).ok())
@@ -1864,7 +1864,7 @@ fn start_again(why: &str) {
         std::process::Command::new(exe)
             .arg(crate::update::UPDATED)
             // An override would bring the same failure back.
-            .env_remove("MDM_RENDERER")
+            .env_remove("CDO_RENDERER")
             .spawn()
             .ok()
     });
@@ -1954,9 +1954,9 @@ pub fn frame_done(ctx: &egui::Context) {
     if DRAWN.load(Ordering::Relaxed) || ctx.cumulative_frame_nr() == 0 {
         return;
     }
-    // MDM_TEST_NO_FIRST_FRAME=1 (off-screen test copies): a first frame that never comes (the
+    // CDO_TEST_NO_FIRST_FRAME=1 (off-screen test copies): a first frame that never comes (the
     // watchdog's check); `opengl`, `direct3d`, `vulkan`, `metal`: only when that API draws.
-    let never = std::env::var("MDM_TEST_NO_FIRST_FRAME")
+    let never = std::env::var("CDO_TEST_NO_FIRST_FRAME")
         .ok()
         .filter(|_| crate::offscreen());
     let drawing = |n: &str| match n.trim() {
@@ -2256,10 +2256,10 @@ fn configure(opts: &mut eframe::NativeOptions, attempt: Attempt) {
         Attempt::Llvmpipe => opts.renderer = eframe::Renderer::Glow,
         Attempt::OpenGl => {
             opts.renderer = eframe::Renderer::Glow;
-            // MDM_TEST_NO_OPENGL=1 (off-screen test copies): a pixel format no OpenGL has, as on
+            // CDO_TEST_NO_OPENGL=1 (off-screen test copies): a pixel format no OpenGL has, as on
             // a computer whose only OpenGL is Windows' own 1.1 (Remote Desktop, a VM). A power of
             // two of samples: glutin asserts it in debug builds (255 panicked there).
-            if testing("MDM_TEST_NO_OPENGL") {
+            if testing("CDO_TEST_NO_OPENGL") {
                 opts.multisampling = 128;
                 opts.depth_buffer = 255;
                 opts.stencil_buffer = 255;
@@ -2546,8 +2546,8 @@ mod gpu {
             memory_hints: wgpu::MemoryHints::MemoryUsage,
             ..Default::default()
         });
-        // A software renderer as a card (MDM_TEST_SOFTWARE_CARD=1) is said in the log.
-        if testing("MDM_TEST_SOFTWARE_CARD") {
+        // A software renderer as a card (CDO_TEST_SOFTWARE_CARD=1) is said in the log.
+        if testing("CDO_TEST_SOFTWARE_CARD") {
             tracing::info!("testing: a software renderer counts as a graphics card");
         }
         WgpuConfiguration {
@@ -2599,15 +2599,15 @@ fn choose(
     integrated_first: bool,
 ) -> Option<usize> {
     use eframe::wgpu::DeviceType;
-    // MDM_TEST_NO_HARDWARE=1 (off-screen test copies): no graphics card's driver, only a
-    // software renderer, as over Remote Desktop. MDM_TEST_SOFTWARE_CARD=1: the other way, a
+    // CDO_TEST_NO_HARDWARE=1 (off-screen test copies): no graphics card's driver, only a
+    // software renderer, as over Remote Desktop. CDO_TEST_SOFTWARE_CARD=1: the other way, a
     // software renderer taken for a card (lavapipe in the lab's virtual machines, which have no
-    // graphics card, to check what a card's start does). MDM_TEST_NO_SOFTWARE=1: no software
+    // graphics card, to check what a card's start does). CDO_TEST_NO_SOFTWARE=1: no software
     // renderer either (WARP failing, #847: the way on to OpenGL). `after-loss`: no card just
     // after a lost one ([`reset_testing`], #1974).
-    let no_card = testing("MDM_TEST_NO_HARDWARE") || reset_testing();
-    let soft_card = testing("MDM_TEST_SOFTWARE_CARD");
-    let no_soft = testing("MDM_TEST_NO_SOFTWARE");
+    let no_card = testing("CDO_TEST_NO_HARDWARE") || reset_testing();
+    let soft_card = testing("CDO_TEST_SOFTWARE_CARD");
+    let no_soft = testing("CDO_TEST_NO_SOFTWARE");
     let hardware = |t: DeviceType| (t != DeviceType::Cpu || soft_card) && !no_card;
     let integrated = |t: DeviceType| t == DeviceType::IntegratedGpu && !no_card;
     let software = |t: DeviceType| t == DeviceType::Cpu && !no_soft;
@@ -2996,7 +2996,7 @@ mod tests {
         // Mesa's own DLLs count as OpenGL's driver in a freeze's or a crash's stack.
         let stack = [
             Some("libgallium_wgl.dll"),
-            Some("misterdownloadmanager.exe"),
+            Some("chiefdownloadofficer.exe"),
         ];
         assert_eq!(
             gl_driver_frame(stack, None).as_deref(),
@@ -3020,24 +3020,24 @@ mod tests {
     #[test]
     fn a_freeze_inside_an_opengl_driver() {
         let at = |modules: &[&'static str]| modules.iter().map(|m| Some(*m)).collect::<Vec<_>>();
-        let mdm = "misterdownloadmanager.exe";
+        let cdo = "chiefdownloadofficer.exe";
         // Intel HD 5500 (#871), AMD (#860), Windows' own OpenGL showing a frame, NVIDIA: above
         // MDM's own code.
         for (stack, driver) in [
             (
-                at(&["win32u.dll", "ig8icd64.dll", "opengl32.dll", mdm]),
+                at(&["win32u.dll", "ig8icd64.dll", "opengl32.dll", cdo]),
                 "ig8icd64.dll",
             ),
             (
-                at(&["ntdll.dll", "atio6axx.dll", "opengl32.dll", mdm]),
+                at(&["ntdll.dll", "atio6axx.dll", "opengl32.dll", cdo]),
                 "atio6axx.dll",
             ),
             (
-                at(&["ntdll.dll", "opengl32.dll", "gdi32full.dll", mdm]),
+                at(&["ntdll.dll", "opengl32.dll", "gdi32full.dll", cdo]),
                 "opengl32.dll",
             ),
-            (at(&["ntdll.dll", "nvoglv64.dll", mdm]), "nvoglv64.dll"),
-            (at(&["kernelbase.dll", "IG9ICD64.DLL", mdm]), "IG9ICD64.DLL"),
+            (at(&["ntdll.dll", "nvoglv64.dll", cdo]), "nvoglv64.dll"),
+            (at(&["kernelbase.dll", "IG9ICD64.DLL", cdo]), "IG9ICD64.DLL"),
         ] {
             assert_eq!(gl_driver_frame(stack, None).as_deref(), Some(driver));
         }
@@ -3047,23 +3047,23 @@ mod tests {
             at(&[
                 "ntdll.dll",
                 "kernelbase.dll",
-                mdm,
+                cdo,
                 "user32.dll",
                 "opengl32.dll",
-                mdm,
+                cdo,
             ]),
-            at(&["ntdll.dll", "nvwgf2umx.dll", "d3d12core.dll", mdm]),
+            at(&["ntdll.dll", "nvwgf2umx.dll", "d3d12core.dll", cdo]),
             vec![None, None],
             // Direct3D 11 counts for a crash only (gl_crash_frame), never for a freeze.
             vec![Some("d3d11.dll"), None],
         ] {
             assert_eq!(gl_driver_frame(stack, None), None);
         }
-        // A test copy's stall (MDM_TEST_GL_STALL): MDM's own code counts.
-        let stall = at(&["ntdll.dll", "kernelbase.dll", mdm, "opengl32.dll"]);
+        // A test copy's stall (CDO_TEST_GL_STALL): MDM's own code counts.
+        let stall = at(&["ntdll.dll", "kernelbase.dll", cdo, "opengl32.dll"]);
         assert_eq!(
-            gl_driver_frame(stall, Some("MDM_TEST_GL_STALL")).as_deref(),
-            Some("MDM_TEST_GL_STALL")
+            gl_driver_frame(stall, Some("CDO_TEST_GL_STALL")).as_deref(),
+            Some("CDO_TEST_GL_STALL")
         );
     }
 
@@ -3072,7 +3072,7 @@ mod tests {
     /// anywhere else.
     #[test]
     fn a_crash_inside_an_opengl_driver() {
-        let mdm = "misterdownloadmanager.exe";
+        let cdo = "chiefdownloadofficer.exe";
         let at = |modules: &[&'static str]| {
             modules
                 .iter()
@@ -3123,31 +3123,31 @@ mod tests {
             (at(&["D3D11.DLL"]), "D3D11.DLL"),
             (intel, "ig9icd64.dll"),
             (amd, "atio6axx.dll"),
-            (at(&["nvoglv64.dll", "opengl32.dll", mdm]), "nvoglv64.dll"),
+            (at(&["nvoglv64.dll", "opengl32.dll", cdo]), "nvoglv64.dll"),
         ] {
             assert_eq!(gl_crash_frame(stack, None).as_deref(), Some(driver));
         }
         for stack in [
             // Direct3D 11 called by MDM's own code (its .exe below or above it): MDM's.
-            at(&["d3d11.dll", mdm]),
-            at(&["d3d11.dll", "?", "user32.dll", mdm]),
-            at(&[mdm, "d3d11.dll"]),
+            at(&["d3d11.dll", cdo]),
+            at(&["d3d11.dll", "?", "user32.dll", cdo]),
+            at(&[cdo, "d3d11.dll"]),
             // Direct3D 11 under another module first: not the driver's thread of its own.
             at(&["ntdll.dll", "d3d11.dll", "?"]),
             // MDM's own crash, Direct3D 12's driver, nothing known.
-            at(&[mdm, "opengl32.dll"]),
-            at(&["nvwgf2umx.dll", "d3d12core.dll", mdm]),
+            at(&[cdo, "opengl32.dll"]),
+            at(&["nvwgf2umx.dll", "d3d12core.dll", cdo]),
             at(&["?", "?"]),
         ] {
             assert_eq!(gl_crash_frame(stack, None), None);
         }
-        // A test copy's crash (MDM_TEST_GL_CRASH): MDM's own code counts, named by the test.
+        // A test copy's crash (CDO_TEST_GL_CRASH): MDM's own code counts, named by the test.
         assert_eq!(
-            gl_crash_frame(at(&[mdm, "user32.dll"]), Some("MDM_TEST_GL_CRASH")).as_deref(),
-            Some("MDM_TEST_GL_CRASH")
+            gl_crash_frame(at(&[cdo, "user32.dll"]), Some("CDO_TEST_GL_CRASH")).as_deref(),
+            Some("CDO_TEST_GL_CRASH")
         );
         assert_eq!(
-            gl_crash_frame(d3d11, Some("MDM_TEST_GL_CRASH")).as_deref(),
+            gl_crash_frame(d3d11, Some("CDO_TEST_GL_CRASH")).as_deref(),
             Some("d3d11.dll")
         );
     }
@@ -3194,7 +3194,7 @@ mod tests {
     /// An OpenGL that can't draw MDM (#835) is the last way, after the system's API on the card
     /// and on a software renderer; the order for any other card is unchanged (above).
     #[test]
-    fn an_opengl_that_cant_draw_mdm_comes_last() {
+    fn an_opengl_that_cant_draw_cdo_comes_last() {
         let gl = Attempt::OpenGl;
         let Some(api) = GPU else {
             // Nothing else to draw with: OpenGL, as before.
@@ -3252,7 +3252,7 @@ mod tests {
     /// The rule: on Windows, OpenGL older than 3.0 can't draw MDM (#835: 2.1 drew garbage);
     /// elsewhere every version is kept.
     #[test]
-    fn opengl_older_than_3_cant_draw_mdm_on_windows() {
+    fn opengl_older_than_3_cant_draw_cdo_on_windows() {
         let v = |major, minor| GlVersion {
             major,
             minor,

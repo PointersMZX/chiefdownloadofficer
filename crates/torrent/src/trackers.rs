@@ -542,7 +542,7 @@ mod tests {
     /// Only the hash, the name and the trackers go on: a file range (`so=`) and anything else
     /// the link carries, however its name is written, never reach librqbit.
     #[test]
-    fn magnets_keep_only_the_parts_mdm_reads() {
+    fn magnets_keep_only_the_parts_cdo_reads() {
         let hash = "xt=urn:btih:0123456789abcdef0123456789abcdef01234567";
         let tr = "tr=udp%3A%2F%2Ft.example%3A1337";
         let m = format!(
@@ -795,7 +795,7 @@ mod tests {
     /// What librqbit would read from a filtered magnet: only trackers MDM may contact, however
     /// the pair was written.
     #[test]
-    fn magnets_keep_only_trackers_mdm_may_contact() {
+    fn magnets_keep_only_trackers_cdo_may_contact() {
         let enc = |s: &str| url::form_urlencoded::byte_serialize(s.as_bytes()).collect::<String>();
         let mut m = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=x".to_owned();
         for host in REFUSED_HOSTS {
@@ -826,7 +826,7 @@ mod tests {
     /// What librqbit would read from a filtered .torrent: only trackers MDM may contact, and
     /// the same info hash.
     #[test]
-    fn torrents_keep_only_trackers_mdm_may_contact() {
+    fn torrents_keep_only_trackers_cdo_may_contact() {
         let info = b"d6:lengthi5e4:name1:a12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaae";
         let s = |v: &str| format!("{}:{v}", v.len());
         let read = |t: &[u8]| -> Vec<String> {

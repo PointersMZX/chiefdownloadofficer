@@ -6,7 +6,7 @@
 # item, and a short screen recording. Nothing personal is on a runner; nothing of another
 # program shows but macOS's own menu bar and wallpaper.
 #
-#   showcase.sh <Mister Download Manager.app> <labserver program> <out folder>
+#   showcase.sh <Chief Download Officer.app> <labserver program> <out folder>
 #
 # <out>/runner.txt says what the runner had (macOS, processor, displays, what this process may
 # do); <out>/light, <out>/dark: the windows (screencapture -l: one window, at the display's own
@@ -14,12 +14,12 @@
 # <out>/themes-light, <out>/themes-dark: the main window (and the progress window) in each style
 # theme; <out>/recording: the recording and what it measured.
 #
-# MDM_SHOWCASE_SIZE="1920 1080": the screen, in points (HiDPI when the virtual display works).
+# CDO_SHOWCASE_SIZE="1920 1080": the screen, in points (HiDPI when the virtual display works).
 set -u
 APP=$1; LABSRV=$2; OUT=$3
 WORK="$HOME/Demo"
 rm -rf "$WORK"; mkdir -p "$WORK" "$OUT"
-MDM_EXE="$APP/Contents/MacOS/misterdownloadmanager"
+CDO_EXE="$APP/Contents/MacOS/chiefdownloadofficer"
 . "$(dirname "$0")/lib.sh"
 SHADOW=1
 
@@ -34,7 +34,7 @@ mactool_build || { log "mactool didn't build"; exit 1; }
 } >"$OUT/runner.txt" 2>&1
 
 # shellcheck disable=SC2086
-display_setup ${MDM_SHOWCASE_SIZE:-1920 1080} | tee -a "$OUT/runner.txt"
+display_setup ${CDO_SHOWCASE_SIZE:-1920 1080} | tee -a "$OUT/runner.txt"
 read -r SW SH SCALE < <(main_display)
 PARK_X=$((SW - 2)); PARK_Y=$((SH / 2))
 desktop_quiet
@@ -57,7 +57,7 @@ fill_list() {
            podcast-episode-42.mp3:38M rust-1.99.1-aarch64-apple-darwin.tar.xz:92M \
            open-data-2026.csv:12M "ubuntu-26.04-desktop-arm64.iso:6G:?rate=1M"; do
     IFS=: read -r name size q <<< "$f"
-    mdm /d "$BASE/gen/$size/$name${q:-}" /p "$WORK/Downloads" /n
+    cdo /d "$BASE/gen/$size/$name${q:-}" /p "$WORK/Downloads" /n
     sleep 0.4
   done
 }
@@ -78,8 +78,8 @@ for mode in light dark; do
   log "---- $mode"
   appearance "$mode"
   DATA="$WORK/data-$mode"; rm -rf "$DATA" "$WORK/Downloads"
-  mdm_settings "$DATA" "$WORK/Downloads" follow "$extra" "$columns"
-  mdm_start "$dir/mdm.log" || { mt windows >"$dir/windows.txt"; screen "$dir/screen-no-window.png"; continue; }
+  cdo_settings "$DATA" "$WORK/Downloads" follow "$extra" "$columns"
+  cdo_start "$dir/cdo.log" || { mt windows >"$dir/windows.txt"; screen "$dir/screen-no-window.png"; continue; }
   fill_list
   sleep 25
   park; sleep 1
@@ -88,7 +88,7 @@ for mode in light dark; do
   # (Early, while MDM has little to do: System Events asks MDM itself where its item is.)
   [ "$mode" = light ] && menu_bar_item "$dir"
   # View → Theme open (MDM's own menus: the main window and the menus, from the screen).
-  mdm /show menu:3:theme; sleep 2
+  cdo /show menu:3:theme; sleep 2
   read -r x y w h < <(bounds "$MAIN")
   read -r ux uy uw uh < <(menus_union "$x" "$y" "$w" "$h")
   if [ -n "${uh:-}" ]; then screen "$dir/menu-theme.png" "$ux,$uy,$uw,$uh"; else mt windows >"$dir/windows-menu.txt"; log "menu-theme: main window at '$x $y $w $h'"; fi
@@ -98,7 +98,7 @@ for mode in light dark; do
   for pair in options=options:connection add-url=addurl scheduler=scheduler safari=safari-steps \
               about=about speed-limiter=speedlimit progress=progress; do
     name=${pair%%=*}; show=${pair#*=}
-    if w=$(opened mdm /show "$show"); then
+    if w=$(opened cdo /show "$show"); then
       sleep 2; park; shoot "$w" "$dir/$name.png"
       [ "$name" = progress ] && PROG=$w || escape
     else
@@ -110,17 +110,17 @@ for mode in light dark; do
   # The style themes: the main window in each, and the progress window in a few.
   tdir="$OUT/themes-$mode"; mkdir -p "$tdir"
   for t in aqua metro emerald luna aero adwaita breeze native high-contrast classic; do
-    mdm /show "theme:$t"; sleep 2.5; park
+    cdo /show "theme:$t"; sleep 2.5; park
     shoot "$MAIN" "$tdir/main-$t.png"
     case $t in aqua|metro|luna|aero|emerald)
-      mdm /show progress; sleep 2; park
+      cdo /show progress; sleep 2; park
       [ -n "${PROG:-}" ] && shoot "$PROG" "$tdir/progress-$t.png" ;;
     esac
   done
-  mdm /show progress; sleep 1; park
+  cdo /show progress; sleep 1; park
   screen "$dir/screen-end.png"
   mt windows "$PID" >"$dir/windows-end.txt"
-  mdm_exit; echo "exit after /exit: $EXIT_SECONDS s ($mode, progress window open)" >>"$OUT/runner.txt"
+  cdo_exit; echo "exit after /exit: $EXIT_SECONDS s ($mode, progress window open)" >>"$OUT/runner.txt"
 done
 
 # ---- The recording (screencapture -v, macOS's own, frames as the screen changes, up to 60 a
@@ -129,22 +129,22 @@ done
 rdir="$OUT/recording"; mkdir -p "$rdir"
 appearance light
 DATA="$WORK/data-rec"; rm -rf "$DATA" "$WORK/Downloads"
-mdm_settings "$DATA" "$WORK/Downloads" follow "$extra" "$columns"
-if mdm_start "$rdir/mdm.log"; then
+cdo_settings "$DATA" "$WORK/Downloads" follow "$extra" "$columns"
+if cdo_start "$rdir/cdo.log"; then
   fill_list; sleep 20; park
   log "recording"
   screencapture -x -v -V 26 "$rdir/screencapture.mov" >"$rdir/screencapture.log" 2>&1 &
   rec=$!
   sleep 2.5
-  for t in aqua metro emerald classic; do mdm /show "theme:$t"; sleep 2.8; done
-  mdm /show progress; sleep 7
-  mdm /show options:connection; sleep 4
+  for t in aqua metro emerald classic; do cdo /show "theme:$t"; sleep 2.8; done
+  cdo /show progress; sleep 7
+  cdo /show options:connection; sleep 4
   for _ in $(seq 40); do kill -0 "$rec" 2>/dev/null || break; sleep 1; done
   sleep 2
   for f in "$rdir"/*.mov; do
     [ -f "$f" ] && log "$(basename "$f"): $(stat -f %z "$f") bytes"
   done
-  mdm_exit
+  cdo_exit
 fi
 
 lab_stop

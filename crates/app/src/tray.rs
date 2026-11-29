@@ -423,9 +423,9 @@ impl Native {
         return self.icon();
         #[cfg(target_os = "macos")]
         {
-            // MDM_TEST_TRAY_RECT=0: the menu bar gives the item no place.
+            // CDO_TEST_TRAY_RECT=0: the menu bar gives the item no place.
             let placed = self.tray.rect().is_some()
-                && std::env::var_os("MDM_TEST_TRAY_RECT").is_none_or(|v| v != "0");
+                && std::env::var_os("CDO_TEST_TRAY_RECT").is_none_or(|v| v != "0");
             if self.answer.replace(Some(placed)) != Some(placed) {
                 tracing::info!("tray icon: placed {placed}");
             }
@@ -470,7 +470,7 @@ impl Native {
         };
         add(
             &menu,
-            crate::i18n::mark("Open Mister Download Manager"),
+            crate::i18n::mark("Open Chief Download Officer"),
             TrayCmd::Show,
         );
         menu.append(&PredefinedMenuItem::separator()).ok();
@@ -557,9 +557,9 @@ impl Native {
                 WindowsShell {
                     hwnd: tray.window_handle() as isize,
                     id: None,
-                    // MDM_TEST_TRAY_RECT=0: the shell gives the icon no place, as the reporters'
+                    // CDO_TEST_TRAY_RECT=0: the shell gives the icon no place, as the reporters'
                     // did for one behind ^ (the close test, with a real icon the shell holds).
-                    rect_withheld: std::env::var_os("MDM_TEST_TRAY_RECT").is_some_and(|v| v == "0"),
+                    rect_withheld: std::env::var_os("CDO_TEST_TRAY_RECT").is_some_and(|v| v == "0"),
                     fit: picture::Fit::new(fitted),
                     shown: None,
                 },
@@ -707,11 +707,11 @@ impl Native {
 }
 
 /// What the tests say of the icon, as off-screen tests can't make the shell answer reliably
-/// (MDM_TEST_TRAY_VISIBLE: 1 there, anything else gone; the startup and close tests use it with
-/// MDM_TEST_TRAY).
+/// (CDO_TEST_TRAY_VISIBLE: 1 there, anything else gone; the startup and close tests use it with
+/// CDO_TEST_TRAY).
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 fn test_visible() -> Option<Icon> {
-    std::env::var_os("MDM_TEST_TRAY_VISIBLE")
+    std::env::var_os("CDO_TEST_TRAY_VISIBLE")
         .map(|v| if v == "1" { Icon::There } else { Icon::Gone })
 }
 
@@ -891,7 +891,7 @@ mod tests {
     /// leaves MDM running there, as Mac apps do, whatever the menu bar shows of its icon and even
     /// with no menu bar icon at all. Unticked, "Keep running when closing the window" still quits.
     #[test]
-    fn on_macos_closing_leaves_mdm_in_the_dock() {
+    fn on_macos_closing_leaves_cdo_in_the_dock() {
         for tray in [true, false] {
             for icon in [Icon::There, Icon::Unknown, Icon::Gone] {
                 assert_eq!(on_close(false, true, tray, icon, true, true), OnClose::Hide);

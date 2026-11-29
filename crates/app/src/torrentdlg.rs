@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use egui::{Color32, Pos2, Rect, Stroke, Ui, pos2, vec2};
-use mdm_torrent::{Lookup, LookupStatus, Meta, Source};
+use cdo_torrent::{Lookup, LookupStatus, Meta, Source};
 
 use crate::dialogs::{Outcome, window};
 use crate::model::{Category, category_folder};
@@ -347,15 +347,15 @@ impl TorrentDialog {
                         return;
                     }
                 },
-                // At most mdm_torrent::MAX_TORRENT_FILE (#40): a bigger file isn't a torrent.
+                // At most cdo_torrent::MAX_TORRENT_FILE (#40): a bigger file isn't a torrent.
                 (None, None) => match tokio::task::spawn_blocking(move || {
-                    mdm_torrent::read_file(std::path::Path::new(&path))
+                    cdo_torrent::read_file(std::path::Path::new(&path))
                 })
                 .await
                 {
                     Ok(Ok(bytes)) => Source::File(bytes),
                     Ok(Err(e)) if e.kind() == std::io::ErrorKind::InvalidData => {
-                        let e = crate::errors::torrent(&mdm_torrent::TorrentError::NotATorrent);
+                        let e = crate::errors::torrent(&cdo_torrent::TorrentError::NotATorrent);
                         *out.lock().unwrap() = Some(Err(e));
                         ctx.request_repaint();
                         return;
@@ -1204,7 +1204,7 @@ impl Net {
         s.torrent_public_trackers = self.public_trackers;
         // The default list is saved as none given: a later release's default then applies.
         let list = self.public_list.trim();
-        s.torrent_public_trackers_url = if list == mdm_torrent::public_trackers::DEFAULT_LIST {
+        s.torrent_public_trackers_url = if list == cdo_torrent::public_trackers::DEFAULT_LIST {
             String::new()
         } else {
             list.to_owned()
@@ -1326,7 +1326,7 @@ impl TorrentSettings {
                     ui,
                     pos2(o.x + 14.0, o.y + 108.0),
                     &mut self.assoc,
-                    "Open magnet links and .torrent files with Mister Download Manager",
+                    "Open magnet links and .torrent files with Chief Download Officer",
                     true,
                 );
                 winui::fit(
@@ -1631,7 +1631,7 @@ impl TorrentSettings {
 }
 
 /// Right-click → Torrent → Add trackers… (#39): tracker addresses, one a line, for download `id`.
-/// OK gives them once each is one MDM may contact (`mdm_torrent::trackers::allowed`).
+/// OK gives them once each is one MDM may contact (`cdo_torrent::trackers::allowed`).
 pub struct AddTrackers {
     pub id: u64,
     name: String,
@@ -1668,7 +1668,7 @@ impl AddTrackers {
             }
             // The rule every torrent's trackers follow (#40), told here rather than dropped
             // out of sight.
-            if !mdm_torrent::trackers::allowed(line, false) {
+            if !cdo_torrent::trackers::allowed(line, false) {
                 return Err(crate::i18n::fmt(
                     // i18n: Add trackers: MDM never contacts a tracker on this computer or the local network
                     crate::i18n::t(
@@ -1908,7 +1908,7 @@ fn visible_rows(tree: &[Node], open: &[bool], show_root: bool) -> Vec<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mdm_torrent::FileEntry;
+    use cdo_torrent::FileEntry;
 
     /// #92: a magnet's wait says what is happening and where the peers came from; after
     /// `HINT_AFTER` without an answer, what may be wrong.
@@ -2051,7 +2051,7 @@ mod tests {
         let mut dialog = TorrentDialog::new(
             Some(String::new()),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
             HashSet::new(),
             std::env::temp_dir(),
             Vec::new(),
@@ -2196,7 +2196,7 @@ mod tests {
     #[test]
     fn categories_without_their_own_folder_follow_general() {
         // Absolute on every system (a path like "/Volumes/…" is drive-relative on Windows).
-        let root = std::env::temp_dir().join("mdm-554");
+        let root = std::env::temp_dir().join("cdo-554");
         let at = |p: &str| root.join(p).display().to_string();
         let dl = root.join("Users/test/Downloads");
         assert_eq!(

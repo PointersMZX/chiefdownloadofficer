@@ -1,4 +1,4 @@
-# Mister Download Manager in Belarusian (Беларуская): tools/i18n/translate.py
+# Chief Download Officer in Belarusian (Беларуская): tools/i18n/translate.py
 # writes the rows marked '#, machine'; a native speaker deletes that line after checking.
 # context	source	translation (craft-i18n format, rows as in en.tsv)
 @id	language.name	Беларуская
@@ -26,7 +26,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from Mister Download Manager list of downloads?|Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?	Вы ўпэўнены, што хочаце выдаліць {n} спампоўку са спісу спамповак Mister Download Manager?|Вы ўпэўнены, што хочаце выдаліць гэтыя {n} спампоўкі са спісу спамповак Mister Download Manager?|Вы ўпэўнены, што хочаце выдаліць гэтыя {n} спамповак са спісу спамповак Mister Download Manager?
+@plural	Are you sure you want to delete {n} download from Chief Download Officer list of downloads?|Are you sure you want to delete these {n} downloads from Chief Download Officer list of downloads?	Вы ўпэўнены, што хочаце выдаліць {n} спампоўку са спісу спамповак Chief Download Officer?|Вы ўпэўнены, што хочаце выдаліць гэтыя {n} спампоўкі са спісу спамповак Chief Download Officer?|Вы ўпэўнены, што хочаце выдаліць гэтыя {n} спамповак са спісу спамповак Chief Download Officer?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -403,7 +403,7 @@
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	Файл WebM не можа ўтрымліваць вокладку: выберыце M4A, MP3, Opus або FLAC
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	About Mister Download Manager	Пра Mister Download Manager
+	About Chief Download Officer	Пра Chief Download Officer
 #. text in whereis.rs
 #. a download's server's round trip: {ms} a number of milliseconds, {reach} near, medium or far
 #, machine
@@ -471,7 +471,7 @@
 #. window title in extension.rs
 #. title of the window that offers the browser extension
 #, machine
-	Add Mister Download Manager to your browser	Дадаць Mister Download Manager у браўзер
+	Add Chief Download Officer to your browser	Дадаць Chief Download Officer у браўзер
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
 #, machine
@@ -680,7 +680,7 @@
 	Always into a folder named after it	Заўсёды ў тэчку з яго імем
 #. checkbox in a dialog box
 #, machine
-	Always turn on Speed Limiter on Mister Download Manager startup	Заўсёды ўключаць абмежавальнік хуткасці пры запуску Mister Download Manager
+	Always turn on Speed Limiter on Chief Download Officer startup	Заўсёды ўключаць абмежавальнік хуткасці пры запуску Chief Download Officer
 #. text in regional.rs; text in the Scheduler window
 #. before noon, after a time of day (12-hour clock). Its pair is "PM": write both the same way (this language's own short marks, or both kept as AM and PM)
 #, machine
@@ -783,7 +783,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	Вы ўпэўнены, што хочаце выдаліць "{name}" са спісу спамповак Mister Download Manager?
+	Are you sure you want to delete "{name}" from Chief Download Officer list of downloads?	Вы ўпэўнены, што хочаце выдаліць "{name}" са спісу спамповак Chief Download Officer?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -978,7 +978,7 @@
 	Browser extension	Пашырэнне браўзера
 #. text in extension.rs
 #, machine
-	Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.	Інтэграцыя з браўзерам не наладжана на гэтым камп’ютары, таму ніводзін браўзер пакуль не можа дасягнуць Mister Download Manager.
+	Browser integration isn't set up on this computer, so no browser can reach Chief Download Officer yet.	Інтэграцыя з браўзерам не наладжана на гэтым камп’ютары, таму ніводзін браўзер пакуль не можа дасягнуць Chief Download Officer.
 #. page title in the Options window
 #, machine
 	Browser/System Integration	Інтэграцыя з браўзерам/сістэмай
@@ -1233,7 +1233,7 @@
 	Choose columns to show	Выберыце слупкі для адлюстравання
 #. text in langpick.rs
 #, machine
-	Choose the language Mister Download Manager shows its windows in:	Выберыце мову, на якой Mister Download Manager будзе паказваць свае вокны:
+	Choose the language Chief Download Officer shows its windows in:	Выберыце мову, на якой Chief Download Officer будзе паказваць свае вокны:
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the title of the window, and the tooltip of the button, that pick a browser profile's folder
 #, machine
@@ -1860,7 +1860,7 @@
 #, machine
 	Downloads complete	Спампоўванне завершана
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what Chief Download Officer is
 #, machine
 	Downloads files, videos and torrents	Спампоўвае файлы, відэа і торэнты
 #. message or event log entry in the main window
@@ -2072,7 +2072,7 @@
 	Exit	Выйсці
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
-	Exit Mister Download Manager when done	Выйсці з Mister Download Manager пасля завяршэння
+	Exit Chief Download Officer when done	Выйсці з Chief Download Officer пасля завяршэння
 #. text in the Checksum window
 #, machine
 	Expected checksum (MD5, SHA-1, SHA-256, SHA-512 or CRC32):	Чаканая кантрольная сума (MD5, SHA-1, SHA-256, SHA-512 або CRC32):
@@ -2637,7 +2637,7 @@
 	Hide web pages	Схаваць вэб-старонкі
 #. text in the Options window
 #, machine
-	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Утрымлівайце Alt, націскаючы на спасылку, каб браўзер спампаваў яе замест Mister Download Manager.
+	Hold Alt while clicking a link to let the browser download it instead of Chief Download Officer.	Утрымлівайце Alt, націскаючы на спасылку, каб браўзер спампаваў яе замест Chief Download Officer.
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Home page	Хатняя старонка
@@ -2678,7 +2678,7 @@
 	Hungary	Венгрыя
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}	Я спампоўваю з Mister Download Manager: хутка, бясплатна, і ён падобны на менеджар спамповак, які вы ўжо ведаеце. {link}
+	I download with Chief Download Officer: fast, free, and it looks like the download manager you already know. {link}	Я спампоўваю з Chief Download Officer: хутка, бясплатна, і ён падобны на менеджар спамповак, які вы ўжо ведаеце. {link}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3026,7 +3026,7 @@
 	Latvia	Латвія
 #. text in the Options window
 #, machine
-	Launch Mister Download Manager on startup	Запускаць Mister Download Manager пры запуску
+	Launch Chief Download Officer on startup	Запускаць Chief Download Officer пры запуску
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3081,7 +3081,7 @@
 #. Site rule / a download's Connection settings: a header MDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Line {line}: Mister Download Manager sets {name} itself	Радок {line}: Mister Download Manager усталёўвае {name} самастойна
+	Line {line}: Chief Download Officer sets {name} itself	Радок {line}: Chief Download Officer усталёўвае {name} самастойна
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: a header's value (or the User-Agent) holds a control character; {line} is the line's number
 #, machine
@@ -3218,11 +3218,11 @@
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write a browser's folder (where the browser finds MDM's helper)
 #, machine
-	macOS keeps Mister Download Manager out of a browser's folder.	macOS не дазваляе Mister Download Manager доступ да папкі браўзера.
+	macOS keeps Chief Download Officer out of a browser's folder.	macOS не дазваляе Chief Download Officer доступ да папкі браўзера.
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
 #, machine
-	macOS keeps Mister Download Manager out of {browser}'s folder.	macOS не дазваляе Mister Download Manager доступ да папкі {browser}.
+	macOS keeps Chief Download Officer out of {browser}'s folder.	macOS не дазваляе Chief Download Officer доступ да папкі {browser}.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3470,62 +3470,62 @@
 	Missing	Адсутнічае
 #. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Mister Download Manager	Mister Download Manager
+	Chief Download Officer	Chief Download Officer
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
 #, machine
-	Mister Download Manager can't open its window: this system lacks {libraries}.	Mister Download Manager не можа адкрыць акно: у сістэме адсутнічаюць бібліятэкі {libraries}.
+	Chief Download Officer can't open its window: this system lacks {libraries}.	Chief Download Officer не можа адкрыць акно: у сістэме адсутнічаюць бібліятэкі {libraries}.
 #. text in crashui.rs
 #. crash report window heading: MDM crashed and is gone
 #, machine
-	Mister Download Manager closed unexpectedly	Mister Download Manager нечакана закрыўся
+	Chief Download Officer closed unexpectedly	Chief Download Officer нечакана закрыўся
 #. window title in the Options window
 #, machine
-	Mister Download Manager Configuration	Канфігурацыя Mister Download Manager
+	Chief Download Officer Configuration	Канфігурацыя Chief Download Officer
 #. text in crashui.rs
 #, machine
-	Mister Download Manager crash report	Справаздача аб збоі Mister Download Manager
+	Chief Download Officer crash report	Справаздача аб збоі Chief Download Officer
 #. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. crash report window heading: an internal error, MDM still running
 #, machine
-	Mister Download Manager hit an internal error	Mister Download Manager сутыкнуўся з унутранай памылкай
+	Chief Download Officer hit an internal error	Chief Download Officer сутыкнуўся з унутранай памылкай
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
 #, machine
-	Mister Download Manager is downloading	Mister Download Manager: спампоўванне
+	Chief Download Officer is downloading	Chief Download Officer: спампоўванне
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 #, machine
-	Mister Download Manager is running the queue "{queue}"	Mister Download Manager запускае чаргу «{queue}»
+	Chief Download Officer is running the queue "{queue}"	Chief Download Officer запускае чаргу «{queue}»
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 #, machine
-	Mister Download Manager shows every window in it. View → Language changes it later.	Mister Download Manager паказвае ўсе вокны на гэтай мове. Можна змяніць пазней у меню Выгляд → Мова.
+	Chief Download Officer shows every window in it. View → Language changes it later.	Chief Download Officer паказвае ўсе вокны на гэтай мове. Можна змяніць пазней у меню Выгляд → Мова.
 #. text in crashui.rs
 #. crash report window heading: MDM's window doesn't answer (frozen)
 #, machine
-	Mister Download Manager stopped responding	Mister Download Manager перастаў адказваць
+	Chief Download Officer stopped responding	Chief Download Officer перастаў адказваць
 #. text in crashui.rs
 #, machine
-	Mister Download Manager stopped responding for a while	Mister Download Manager перастаў адказваць на некаторы час
+	Chief Download Officer stopped responding for a while	Chief Download Officer перастаў адказваць на некаторы час
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Mister Download Manager запісвае кожнае злучэнне непасрэдна ў канчатковы\nфайл (разрэджаны файл часткі побач з ім), таму не патрабуецца часовы каталог і крок зборкі.
+	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Chief Download Officer запісвае кожнае злучэнне непасрэдна ў канчатковы\nфайл (разрэджаны файл часткі побач з ім), таму не патрабуецца часовы каталог і крок зборкі.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager {version} is available (released {date}).	Даступны Mister Download Manager {version} (выпушчаны {date}).
+	Chief Download Officer {version} is available (released {date}).	Даступны Chief Download Officer {version} (выпушчаны {date}).
 #. text in helpers.rs
 #. Video helpers: {version} = the version of MDM's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager's own copy, version {version}	Уласная копія Mister Download Manager, версія {version}
+	Chief Download Officer's own copy, version {version}	Уласная копія Chief Download Officer, версія {version}
 #. text in unix.rs
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
-	Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Для акна Mister Download Manager у X11 патрэбны бібліятэкі {libraries}, якіх няма ў гэтай сістэме: яно адкрываецца ў Wayland, дзе яго меню могуць адкрывацца далёка ад загалоўкаў.
+	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Для акна Chief Download Officer у X11 патрэбны бібліятэкі {libraries}, якіх няма ў гэтай сістэме: яно адкрываецца ў Wayland, дзе яго меню могуць адкрывацца далёка ад загалоўкаў.
 #. text in the Scheduler window
 #. Monday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -4218,11 +4218,11 @@
 	Open in browser	Адкрыць у браўзеры
 #. checkbox in the Add torrent window
 #, machine
-	Open magnet links and .torrent files with Mister Download Manager	Адкрываць магнітныя спасылкі і файлы .torrent з дапамогай Mister Download Manager
+	Open magnet links and .torrent files with Chief Download Officer	Адкрываць магнітныя спасылкі і файлы .torrent з дапамогай Chief Download Officer
 #. text in the tray icon's menu; text in traypanel.rs
 #. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
 #, machine
-	Open Mister Download Manager	Адкрыць Mister Download Manager
+	Open Chief Download Officer	Адкрыць Chief Download Officer
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -4304,7 +4304,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
-	Pair with Mister Download Manager	Спалучыць з Mister Download Manager
+	Pair with Chief Download Officer	Спалучыць з Chief Download Officer
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -4902,7 +4902,7 @@
 	Select or unselect the download with the dotted outline	Выбраць або адмяніць выбар спампоўкі з пункцірным контурам
 #. group box title in the Options window
 #, machine
-	Select sounds for Mister Download Manager events	Выберыце гукі для падзей Mister Download Manager
+	Select sounds for Chief Download Officer events	Выберыце гукі для падзей Chief Download Officer
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Select the downloads in the box	Выбраць спампоўкі ў полі
@@ -5375,7 +5375,7 @@
 	Start download at	Пачаць загрузку ў
 #. checkbox in the Scheduler window
 #, machine
-	Start download on Mister Download Manager startup	Пачаць загрузку пры запуску Mister Download Manager
+	Start download on Chief Download Officer startup	Пачаць загрузку пры запуску Chief Download Officer
 #. checkbox in the Options window
 #, machine
 	Start downloading immediately while displaying "Download File Info" dialog	Пачаць загрузку неадкладна, паказваючы дыялогавае акно «Інфармацыя аб файле загрузкі»
@@ -5415,7 +5415,7 @@
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	Запускаецца разам з камп’ютарам, згорнутым: тут няма вобласці апавяшчэнняў, каб паказаць яго значок
 #. text in the Options window
-#. tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Launch Chief Download Officer on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	Запускаецца разам з камп’ютарам, чакае ў вобласці апавяшчэнняў
 #. message or event log entry in the main window
@@ -5703,11 +5703,11 @@
 #. text in extension.rs
 #. a check of Test browser integration: the browsers find MDM's helper program
 #, machine
-	The browsers can find Mister Download Manager	Браўзеры могуць знайсці Mister Download Manager
+	The browsers can find Chief Download Officer	Браўзеры могуць знайсці Chief Download Officer
 #. text in extension.rs
 #. under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
 #, machine
-	The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	Браўзеры чытаюць яго раней за правільны запіс, і ён вядзе да іншай копіі Mister Download Manager або да копіі, якой ужо няма. Кнопка «Наладзіць» стварае асобны запіс для вашага ўліковага запісу, які браўзеры чытаюць першым.
+	The browsers read it before the right one, and it leads to another copy of Chief Download Officer or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	Браўзеры чытаюць яго раней за правільны запіс, і ён вядзе да іншай копіі Chief Download Officer або да копіі, якой ужо няма. Кнопка «Наладзіць» стварае асобны запіс для вашага ўліковага запісу, які браўзеры чытаюць першым.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -5734,7 +5734,7 @@
 #. text in the Scheduler window
 #. tooltip on the Scheduler's "Wake the computer to run this queue"
 #, machine
-	The computer is woken a minute before the start time and kept awake while the queue runs. Mister Download Manager has to be running (it can wait in the notification area).	Камп’ютар абуджаецца за хвіліну да часу пачатку і застаецца актыўным, пакуль працуе чарга. Mister Download Manager павінен быць запушчаны (ён можа чакаць у вобласці апавяшчэнняў).
+	The computer is woken a minute before the start time and kept awake while the queue runs. Chief Download Officer has to be running (it can wait in the notification area).	Камп’ютар абуджаецца за хвіліну да часу пачатку і застаецца актыўным, пакуль працуе чарга. Chief Download Officer павінен быць запушчаны (ён можа чакаць у вобласці апавяшчэнняў).
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue": when it will happen; {date} = e.g. 06/11/2026, {time} = e.g. 22:59:00
 #. {time} = a time of day (keep the braces as they are)
@@ -5906,7 +5906,7 @@
 #, machine
 	the FTP server answered {code} {reply}	FTP-сервер адказаў {code} {reply}
 #. text in extension.rs
-#. a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
+#. a check of Test browser integration: the browsers are set up, but the small helper program they start (chiefdownloadofficer-nmhost) is gone
 #, machine
 	The helper program the browsers start is missing	Дапаможная праграма, якую запускаюць браўзеры, адсутнічае
 #. message or event log entry in the main window; text in the Options window
@@ -5986,7 +5986,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from Mister Download Manager list of downloads?	Выбранае спампоўванне не завершана. Вы ўпэўненыя, што хочаце выдаліць\nяго са спісу спамповак Mister Download Manager?
+	The selected download is not complete. Are you sure you want to delete\nit from Chief Download Officer list of downloads?	Выбранае спампоўванне не завершана. Вы ўпэўненыя, што хочаце выдаліць\nяго са спісу спамповак Chief Download Officer?
 #. text in errors.rs
 #, machine
 	the server answered {status}	сервер адказаў {status}
@@ -6281,7 +6281,7 @@
 #. text in the Link grabber window
 #. Link grabber, the hover tip of a Google Drive folder's status: the folder isn't shared with everyone; how to send it with the browser's sign-in (the browser's right-click command, keep its name as the browser extension shows it)
 #, machine
-	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.	Для гэтай папкі Google Drive патрабуецца ўваход: увайдзіце ў Google у браўзеры, затым пстрыкніце правай кнопкай мышы спасылку на папку і выберыце «Спампаваць з Mister Download Manager».
+	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Chief Download Officer.	Для гэтай папкі Google Drive патрабуецца ўваход: увайдзіце ў Google у браўзеры, затым пстрыкніце правай кнопкай мышы спасылку на папку і выберыце «Спампаваць з Chief Download Officer».
 #. text in errors.rs
 #. a download's error: the address is a Google Drive folder, which isn't one file
 #, machine
@@ -6585,7 +6585,7 @@
 #. text in extension.rs
 #. step 8 of turning on the Safari extension
 #, machine
-	Turn on "Mister Download Manager" and allow it on all websites.	Уключыць «Mister Download Manager» і дазволіць яго на ўсіх вэб-сайтах.
+	Turn on "Chief Download Officer" and allow it on all websites.	Уключыць «Chief Download Officer» і дазволіць яго на ўсіх вэб-сайтах.
 #. text in extension.rs
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 #, machine
@@ -7025,7 +7025,7 @@
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 #, machine
-	Welcome to Mister Download Manager	Сардэчна запрашаем у Mister Download Manager
+	Welcome to Chief Download Officer	Сардэчна запрашаем у Chief Download Officer
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7072,9 +7072,9 @@
 #, machine
 	Windows refused	Windows адмовіла
 #. message or event log entry in the main window
-#. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
+#. after ticking "Open magnet links and .torrent files with Chief Download Officer", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
-	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows па-ранейшаму адкрывае магнітныя спасылкі або файлы .torrent з дапамогай {apps}, выбраных у праграмах па змаўчанні Windows, дзе толькі вы можаце гэта змяніць. Налады адкрываюцца там зараз: выберыце Mister Download Manager для MAGNET і .torrent.
+	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Chief Download Officer for MAGNET and .torrent.	Windows па-ранейшаму адкрывае магнітныя спасылкі або файлы .torrent з дапамогай {apps}, выбраных у праграмах па змаўчанні Windows, дзе толькі вы можаце гэта змяніць. Налады адкрываюцца там зараз: выберыце Chief Download Officer для MAGNET і .torrent.
 #. text in langpick.rs
 #, machine
 	Windows' language	Мова Windows
@@ -7138,7 +7138,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	You have the latest version of Mister Download Manager ({version}).	У вас апошняя версія Mister Download Manager ({version}).
+	You have the latest version of Chief Download Officer ({version}).	У вас апошняя версія Chief Download Officer ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
 #. {version} = a version number (keep the braces as they are)
@@ -7556,7 +7556,7 @@
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
-	{runtime}, Mister Download Manager's own copy	{runtime}, уласная копія Mister Download Manager
+	{runtime}, Chief Download Officer's own copy	{runtime}, уласная копія Chief Download Officer
 #. text in helpers.rs
 #. Video helpers: the JavaScript runtime the person chose; {runtime} = its name and version ("Node.js 24.11.0"), {path} = where it is
 #, machine
@@ -7776,9 +7776,9 @@ column	Transfer rate	Хуткасць перадачы
 #, machine
 column	Upload speed	Хуткасць аддачы
 #. text in the browser extension
-#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Chief Download Officer as it is
 #, machine
-extension	A list of videos: choose them in Mister Download Manager	Спіс відэа: выберыце іх у Mister Download Manager
+extension	A list of videos: choose them in Chief Download Officer	Спіс відэа: выберыце іх у Chief Download Officer
 #. text in the browser extension
 #. link after popup_by_hand_firefox in the toolbar button's popup: opens the add-on's page on addons.mozilla.org (Firefox's add-ons store), whose copy Firefox keeps and updates; keep addons.mozilla.org as it is
 #, machine
@@ -7796,7 +7796,7 @@ extension	Added to MDM	Дададзена ў MDM
 #, machine
 extension	Added to the queue	Дададзена ў чаргу
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): every download; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): every download; short
 #. chip in the menu of the download button over a video, filtering the list of qualities: show every quality (or any file type, any codec); short, one word
 #, machine
 extension	All	Усе
@@ -7806,9 +7806,9 @@ extension	All	Усе
 #, machine
 extension	All qualities and subtitles...	Усе якасці і субтытры...
 #. text in the browser extension
-#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Mister Download Manager as it is
+#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Chief Download Officer as it is
 #, machine
-extension	Another Mister Download Manager (a server)	Іншы Mister Download Manager (сервер)
+extension	Another Chief Download Officer (a server)	Іншы Chief Download Officer (сервер)
 #. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that are sound only (MP3, Opus and the like); short, one word
 #, machine
@@ -7830,7 +7830,7 @@ extension	best	лепшая
 #, machine
 extension	Browser extension	Пашырэнне браўзера
 #. text in the browser extension
-#. menu command of the download button over a video: opens its settings in Mister Download Manager
+#. menu command of the download button over a video: opens its settings in Chief Download Officer
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Button settings...	Налады кнопкі...
@@ -7839,13 +7839,13 @@ extension	Button settings...	Налады кнопкі...
 #, machine
 extension	can't be saved	нельга захаваць
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the browser can't reach the app (why is said below it); keep the name Chief Download Officer as it is
 #, machine
-extension	Can't reach Mister Download Manager	Немагчыма дасягнуць Mister Download Manager
+extension	Can't reach Chief Download Officer	Немагчыма дасягнуць Chief Download Officer
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; keep the name Chief Download Officer as it is
 #, machine
-extension	Can't reach the Mister Download Manager at {server}	Немагчыма дасягнуць Mister Download Manager на {server}
+extension	Can't reach the Chief Download Officer at {server}	Немагчыма дасягнуць Chief Download Officer на {server}
 #. text in the browser extension
 #. shown briefly on the download button when nothing on the page says which video the player is playing, so nothing was sent
 #, machine
@@ -7855,19 +7855,19 @@ extension	Can't tell which video this is: open its own page and try there	Не �
 #, machine
 extension	Cancel	Скасаваць
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 #, machine
 extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	Праверце, ці працуе ён і ці давярае гэты браўзер яго сертыфікату (Налады → Перадаваць спампоўкі ў → Адкрыць).
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
 #, machine
 extension	Clear	Ачысціць
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list (their files stay); short
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list (their files stay); short
 #, machine
 extension	Clear finished	Ачысціць завершаныя
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before the finished downloads are taken off the list
 #, machine
 extension	Clear finished downloads?	Ачысціць завершаныя спампоўкі?
 #. text in the browser extension
@@ -7879,29 +7879,29 @@ extension	Codec	Кодэк
 #, machine
 extension	Connected	Падключана
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app; keep the name Chief Download Officer as it is
 #, machine
-extension	Connected to Mister Download Manager	Падключана да Mister Download Manager
+extension	Connected to Chief Download Officer	Падключана да Chief Download Officer
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Chief Download Officer as it is
 #. {version} = a version number (keep the braces as they are)
 #, machine
-extension	Connected to Mister Download Manager {version}	Падключана да Mister Download Manager {version}
+extension	Connected to Chief Download Officer {version}	Падключана да Chief Download Officer {version}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: the browser reaches the app; its version follows; short
 #. {version} = a version number (keep the braces as they are)
 #, machine
 extension	Connected · {version}	Падключана · {version}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Copy file
 #, machine
 extension	Copied {file}. Paste it into a folder, a chat or a message.	Скапіравана {file}. Устаўце ў папку, чат або паведамленне.
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
 #, machine
 extension	Copy file	Скапіраваць файл
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): copies the download's address
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): copies the download's address
 #, machine
 extension	Copy link	Скапіраваць спасылку
 #. text in the browser extension
@@ -7909,21 +7909,21 @@ extension	Copy link	Скапіраваць спасылку
 #, machine
 extension	Could not look it up	Не ўдалося знайсці
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): deletes the file; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): deletes the file; verb
 #, machine
 extension	Delete	Выдаліць
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Delete file...	Выдаліць файл...
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before a download's file is deleted
 #, machine
 extension	Delete the file?	Выдаліць файл?
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the finished downloads; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it has just finished; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the finished downloads; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it has just finished; short
 #, machine
 extension	Done	Гатова
 #. text in the browser extension
@@ -7936,13 +7936,13 @@ extension	Download	Спампаваць
 #, machine
 extension	Download a part from here...	Спампаваць частку адсюль...
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): downloads the file again from the start
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): downloads the file again from the start
 #, machine
 extension	Download again	Спампаваць зноў
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Chief Download Officer as it is
 #, machine
-extension	Download all links with Mister Download Manager	Спампаваць усе спасылкі з Mister Download Manager
+extension	Download all links with Chief Download Officer	Спампаваць усе спасылкі з Chief Download Officer
 #. text in the browser extension
 #. first line of the list under the download button over a video: downloads the best quality at once; the quality, its file type and size follow on the same line; short
 #, machine
@@ -7952,9 +7952,9 @@ extension	Download best	Спампаваць у найлепшай якасці
 #, machine
 extension	Download button over videos	Кнопка спампоўвання над відэа
 #. text in the browser extension
-#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Chief Download Officer as it is
 #, machine
-extension	Download selected links with Mister Download Manager	Спампаваць выбраныя спасылкі з Mister Download Manager
+extension	Download selected links with Chief Download Officer	Спампаваць выбраныя спасылкі з Chief Download Officer
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video while the app is still finding its qualities
 #, machine
@@ -7964,15 +7964,15 @@ extension	Download the best quality	Спампаваць лепшую якасц
 #, machine
 extension	Download video	Спампаваць відэа
 #. text in the browser extension
-#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Chief Download Officer as it is
 #, machine
-extension	Download with Mister Download Manager	Спампаваць з дапамогай Mister Download Manager
+extension	Download with Chief Download Officer	Спампаваць з дапамогай Chief Download Officer
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video: what one click downloads; $what$ is a quality, a file type and a size, e.g. '1080p MP4 · 412 MB'
 #, machine
 extension	Download {what}	Спампаваць {what}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Download again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Download again
 #, machine
 extension	Downloading {file} again	Спампоўваецца {file} зноў
 #. text in the browser extension
@@ -7981,7 +7981,7 @@ extension	Downloading {file} again	Спампоўваецца {file} зноў
 #, machine
 extension	Downloading: {count}	Спампоўваецца: {count}
 #. text in the browser extension
-#. tab in the toolbar button's popup: the list of Mister Download Manager's newest downloads; noun, short
+#. tab in the toolbar button's popup: the list of Chief Download Officer's newest downloads; noun, short
 #, machine
 extension	Downloads	Спампоўкі
 #. text in the browser extension
@@ -8002,16 +8002,16 @@ extension	Drag the dots to move it to another corner, or outside the video	Пе�
 #, machine
 extension	Enter its https:// address.	Увядзіце яго https:// адрас.
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads that failed; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the downloads that failed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it failed; short
 #, machine
 extension	Failed	Не атрымалася
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed, and why (the app's words)
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it failed, and why (the app's words)
 #, machine
 extension	Failed: {why}	Не атрымалася: {why}
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when its file is no longer where it was saved
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when its file is no longer where it was saved
 #, machine
 extension	File deleted or moved	Файл выдалены або перамешчаны
 #. text in the browser extension
@@ -8027,7 +8027,7 @@ extension	Find images	Знайсці выявы
 #, machine
 extension	Find this page's pictures at the largest size it lists, then send the ones you want to Link grabber.	Знайсці выявы гэтай старонкі ў найбольшым памеры, які яна паказвае, затым адправіць патрэбныя ў Link grabber.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Clear finished
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Clear finished
 #, machine
 extension	Finished downloads cleared	Завершаныя спампоўкі ачышчаны
 #. text in the browser extension
@@ -8039,9 +8039,9 @@ extension	Forget	Забыць
 #, machine
 extension	Get MDM	Атрымаць MDM
 #. text in the browser extension
-#. the extension's description in the browser's list of extensions; keep the name Mister Download Manager as it is
+#. the extension's description in the browser's list of extensions; keep the name Chief Download Officer as it is
 #, machine
-extension	Hands downloads from the browser to Mister Download Manager.	Перадае спампоўкі з браўзера ў Mister Download Manager.
+extension	Hands downloads from the browser to Chief Download Officer.	Перадае спампоўкі з браўзера ў Chief Download Officer.
 #. text in the browser extension
 #. link in the toolbar button's popup to the help page
 #, machine
@@ -8079,9 +8079,9 @@ extension	It didn't work. Try again.	Не атрымалася. Паспрабу
 #, machine
 extension	It shows no code now: click Pair a device there first.	Цяпер ён не паказвае код: спачатку націсніце там «Спараваць прыладу».
 #. text in the browser extension
-#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Mister Download Manager, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
+#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Chief Download Officer, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
 #, machine
-extension	It's a torrent, and Open magnet links and .torrent files with Mister Download Manager is off in Torrent settings.	Гэта торэнт, і «Адкрываць магнітныя спасылкі і .torrent файлы з дапамогай Mister Download Manager» выключана ў наладах торэнта.
+extension	It's a torrent, and Open magnet links and .torrent files with Chief Download Officer is off in Torrent settings.	Гэта торэнт, і «Адкрываць магнітныя спасылкі і .torrent файлы з дапамогай Chief Download Officer» выключана ў наладах торэнта.
 #. text in the browser extension
 #. why a download stayed with the browser: the file is smaller than the app's minimum size setting
 #, machine
@@ -8091,7 +8091,7 @@ extension	It's smaller than the minimum size in Options → File types.	Ён м�
 #, machine
 extension	Its address is in Options → File types, addresses left to the browser.	Яго адрас знаходзіцца ў Параметры → Тыпы файлаў, адрасы, пакінутыя браўзеру.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a download's file can't be opened, copied or shared
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a download's file can't be opened, copied or shared
 #, machine
 extension	Its file is no longer where it was saved (moved or deleted).	Яго файл больш не знаходзіцца там, дзе ён быў захаваны (перамешчаны або выдалены).
 #. text in the browser extension
@@ -8103,11 +8103,11 @@ extension	Its site is in Options → File types, sites left to the browser.	Яг
 #, machine
 extension	Its type isn't in Options → File types.	Яго тып не ў Параметры → Тыпы файлаў.
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it finished less than a minute ago; lower case where the language allows
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it finished less than a minute ago; lower case where the language allows
 #, machine
 extension	just now	толькі што
 #. text in the browser extension
-#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Mister Download Manager's Options excludes the site (the switch can't be turned off here)
+#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Chief Download Officer's Options excludes the site (the switch can't be turned off here)
 #, machine
 extension	Left to the browser by a rule in Options	Пакінута браўзеру па правілу ў параметрах
 #. text in the browser extension
@@ -8116,7 +8116,7 @@ extension	Left to the browser by a rule in Options	Пакінута браўзе
 #, machine
 extension	Left to the browser: {name}	Пакінута браўзеру: {name}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy link
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Copy link
 #, machine
 extension	Link copied	Спасылка скапіравана
 #. text in the browser extension
@@ -8146,7 +8146,7 @@ extension	Links sent: {sent}, {left} left out	Спасылкі адпраўле�
 #, machine
 extension	Live	Прамая трансляцыя
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads), while it asks the app for them
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads), while it asks the app for them
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Looking for downloads...	Пошук спамповак...
@@ -8167,64 +8167,64 @@ extension	MDM didn't answer	MDM не адказаў
 #, machine
 extension	Media on this page	Медыя на гэтай старонцы
 #. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Mister Download Manager as it is
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager	Mister Download Manager
+extension	Chief Download Officer	Chief Download Officer
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager didn't answer in time. Try again.	Mister Download Manager не адказаў своечасова. Паспрабуйце яшчэ раз.
+extension	Chief Download Officer didn't answer in time. Try again.	Chief Download Officer не адказаў своечасова. Паспрабуйце яшчэ раз.
 #. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Mister Download Manager as it is
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager didn't start in time	Mister Download Manager не запусціўся своечасова
+extension	Chief Download Officer didn't start in time	Chief Download Officer не запусціўся своечасова
 #. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Mister Download Manager as it is
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager doesn't accept this copy of the extension	Mister Download Manager не прымае гэтую копію пашырэння
+extension	Chief Download Officer doesn't accept this copy of the extension	Chief Download Officer не прымае гэтую копію пашырэння
 #. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager is busy with other videos	Mister Download Manager заняты іншымі відэа
+extension	Chief Download Officer is busy with other videos	Chief Download Officer заняты іншымі відэа
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Mister Download Manager is busy. Trying again...	Mister Download Manager заняты. Паўторная спроба...
+extension	Chief Download Officer is busy. Trying again...	Chief Download Officer заняты. Паўторная спроба...
 #. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Mister Download Manager as it is
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't installed or didn't start	Mister Download Manager не ўсталяваны або не запушчаны
+extension	Chief Download Officer isn't installed or didn't start	Chief Download Officer не ўсталяваны або не запушчаны
 #. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Mister Download Manager as it is
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't installed, or its browser integration isn't set up	Mister Download Manager не ўсталяваны або яго інтэграцыя з браўзерам не наладжана
+extension	Chief Download Officer isn't installed, or its browser integration isn't set up	Chief Download Officer не ўсталяваны або яго інтэграцыя з браўзерам не наладжана
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't running	Mister Download Manager не працуе
+extension	Chief Download Officer isn't running	Chief Download Officer не працуе
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't running.	Mister Download Manager не працуе.
+extension	Chief Download Officer isn't running.	Chief Download Officer не працуе.
 #. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager needs yt-dlp for this video	Mister Download Manager патрэбны yt-dlp для гэтага відэа
+extension	Chief Download Officer needs yt-dlp for this video	Chief Download Officer патрэбны yt-dlp для гэтага відэа
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Mister Download Manager спампоўвае праз той жа проксі-сервер, што і гэты браўзер. Браўзер адзін раз запытае дазвол; адключэнне гэтай функцыі адменіць яго.
+extension	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Chief Download Officer спампоўвае праз той жа проксі-сервер, што і гэты браўзер. Браўзер адзін раз запытае дазвол; адключэнне гэтай функцыі адменіць яго.
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Mister Download Manager будзе спампоўваць праз той жа проксі, што і гэты браўзер. Калі гэтая функцыя адключана, пашырэнне не счытвае проксі браўзера.
+extension	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Chief Download Officer будзе спампоўваць праз той жа проксі, што і гэты браўзер. Калі гэтая функцыя адключана, пашырэнне не счытвае проксі браўзера.
 #. text in the browser extension
-#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens its menu
+#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
 #, machine
 extension	More actions	Дадатковыя дзеянні
 #. text in the browser extension
-#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	More actions for {file}	Дадатковыя дзеянні для {file}
 #. text in the browser extension
@@ -8250,11 +8250,11 @@ extension	Never take downloads from {site}	Ніколі не браць спам
 #, machine
 extension	No capturable links ({left} left out)	Няма спасылак для захопу ({left} прапушчана)
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search; the words searched for follow
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when no download matches the search; the words searched for follow
 #, machine
 extension	No download's name or address has “{words}”.	Ні ў адной спампоўцы няма «{words}» у назве або адрасе.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app has no downloads
 #, machine
 extension	No downloads yet	Пакуль няма спамповак
 #. text in the browser extension
@@ -8278,7 +8278,7 @@ extension	Not connected	Не падключана
 #, machine
 extension	Not reached. Open its address once in this browser and accept its certificate, then try again.	Недасяжны. Адкрыйце яго адрас адзін раз у гэтым браўзеры і прыміце яго сертыфікат, потым паспрабуйце яшчэ раз.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search or the filter
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when no download matches the search or the filter
 #, machine
 extension	Nothing matches	Нічога не супадае
 #. text in the browser extension
@@ -8286,7 +8286,7 @@ extension	Nothing matches	Нічога не супадае
 #, machine
 extension	Off on this site	Выключана на гэтым сайце
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the downloaded file; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the downloaded file; verb
 #, machine
 extension	Open	Адкрыць
 #. text in the browser extension
@@ -8294,17 +8294,17 @@ extension	Open	Адкрыць
 #, machine
 extension	Open it	Адкрыць
 #. text in the browser extension
-#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep misterdownloadmanager-cli pair as it is
+#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep chiefdownloadofficer-cli pair as it is
 #, machine
-extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or misterdownloadmanager-cli pair).	Адкрыйце яго адрас адзін раз і прыміце яго сертыфікат, потым увядзіце код з яго «Параметры», «Аддалены», «Спараваць прыладу» (ці misterdownloadmanager-cli pair).
+extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or chiefdownloadofficer-cli pair).	Адкрыйце яго адрас адзін раз і прыміце яго сертыфікат, потым увядзіце код з яго «Параметры», «Аддалены», «Спараваць прыладу» (ці chiefdownloadofficer-cli pair).
 #. text in the browser extension
-#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Mister Download Manager (a server): opens that server's own web page
+#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Chief Download Officer (a server): opens that server's own web page
 #, machine
 extension	Open its page	Адкрыць яго старонку
 #. text in the browser extension
-#. button in the toolbar button's popup; keep the name Mister Download Manager as it is
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
 #, machine
-extension	Open Mister Download Manager	Адкрыць Mister Download Manager
+extension	Open Chief Download Officer	Адкрыць Chief Download Officer
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
 #, machine
@@ -8314,13 +8314,13 @@ extension	Open post	Адкрыць допіс
 #, machine
 extension	Open the post to download it	Адкрыйце допіс, каб спампаваць
 #. text in the browser extension
-#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clicking it opens the file
+#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): clicking it opens the file
 #, machine
 extension	Open {file}	Адкрыць {file}
 #. text in the browser extension
-#. the gear button at the top of in the toolbar button's popup: opens Mister Download Manager's Options window; keep the name Mister Download Manager as it is
+#. the gear button at the top of in the toolbar button's popup: opens Chief Download Officer's Options window; keep the name Chief Download Officer as it is
 #, machine
-extension	Options in Mister Download Manager	Параметры ў Mister Download Manager
+extension	Options in Chief Download Officer	Параметры ў Chief Download Officer
 #. text in the browser extension
 #. button in the toolbar button's popup: open the app's Options
 #. the trailing ... means it is still going on: keep it
@@ -8343,20 +8343,20 @@ extension	Pair	Спараваць
 #, machine
 extension	Pairing code	Код спаравання
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stops a running download, to resume it later; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): stops a running download, to resume it later; verb
 #, machine
 extension	Pause	Паўза
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a running download can't be removed or downloaded again
 #, machine
 extension	Pause it first.	Спачатку пастаўце на паўзу.
 #. text in the browser extension
-#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Pause {file}	Паставіць {file} на паўзу
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: taking downloads from this browser is paused; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): stopped by the user, can be resumed; short
 #, machine
 extension	Paused	На паўзе
 #. text in the browser extension
@@ -8384,7 +8384,7 @@ extension	Protected video	Абароненае відэа
 #, machine
 extension	Put the button back in its corner	Вярнуць кнопку ў кут
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list, its file stays
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the download off the list, its file stays
 #, machine
 extension	Remove from list	Выдаліць са спіса
 #. text in the browser extension
@@ -8392,11 +8392,11 @@ extension	Remove from list	Выдаліць са спіса
 #, machine
 extension	Reset	Скід
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): goes on with a paused, waiting or failed download; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): goes on with a paused, waiting or failed download; verb
 #, machine
 extension	Resume	Аднавіць
 #. text in the browser extension
-#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Resume {file}	Аднавіць {file}
 #. text in the browser extension
@@ -8404,11 +8404,11 @@ extension	Resume {file}	Аднавіць {file}
 #, machine
 extension	Retry	Паўтарыць
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads downloading now; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the downloads downloading now; short
 #, machine
 extension	Running	Выконваецца
 #. text in the browser extension
-#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads); it finds downloads by their name or address
+#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads); it finds downloads by their name or address
 #, machine
 extension	Search downloads	Пошук спамповак
 #. text in the browser extension
@@ -8424,12 +8424,12 @@ extension	Send downloads to	Адправіць спампоўкі ў
 #, machine
 extension	Send to Link grabber	Адправіць у Link grabber
 #. text in the browser extension
-#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Mister Download Manager's short name, keep it as it is; short
+#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Chief Download Officer's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Sending to MDM...	Адпраўка ў MDM...
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: downloads go to another Mister Download Manager, a server, at this address; short
+#. under the extension's name in the toolbar button's popup: downloads go to another Chief Download Officer, a server, at this address; short
 #, machine
 extension	Sending to {server}	Адпраўка на {server}
 #. text in the browser extension
@@ -8437,9 +8437,9 @@ extension	Sending to {server}	Адпраўка на {server}
 #, machine
 extension	Sent to Link grabber: tick the ones to download there.	Адпраўлена ў Link grabber: адзначце тыя, якія трэба спампаваць.
 #. text in the browser extension
-#. shown briefly on the download button after it was clicked; keep the name Mister Download Manager as it is
+#. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 #, machine
-extension	Sent to Mister Download Manager	Адпраўлена ў Mister Download Manager
+extension	Sent to Chief Download Officer	Адпраўлена ў Chief Download Officer
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
 #, machine
@@ -8449,26 +8449,26 @@ extension	Server not reached	Сервер недасяжны
 #, machine
 extension	Settings	Налады
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the system's share sheet for the file
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the system's share sheet for the file
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Share...	Падзяліцца...
 #. text in the browser extension
 #. button on the download button over a video after a download was added: shows that download in the app's window; verb; very short
-#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
+#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
 #. label read by screen readers for the row of chips (All, Video, Audio only) that filters the list of qualities in the menu of the download button over a video; a verb, short
 #, machine
 extension	Show	Паказаць
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clears the search and the filter
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): clears the search and the filter
 #, machine
 extension	Show all downloads	Паказаць усе спампоўкі
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the file's folder with the file selected
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the file's folder with the file selected
 #, machine
 extension	Show in folder	Паказаць у папцы
 #. text in the browser extension
-#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Show {file} in folder	Паказаць {file} у папцы
 #. text in the browser extension
@@ -8489,15 +8489,15 @@ extension	Smallest size, in pixels	Найменшы памер у пікселя
 #, machine
 extension	Smallest width, in pixels	Найменшая шырыня ў пікселях
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
 #, machine
 extension	Start it to see your downloads here.	Запусціце, каб убачыць спампоўкі тут.
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Start Mister Download Manager	Запусціць Mister Download Manager
+extension	Start Chief Download Officer	Запусціць Chief Download Officer
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when it has just started and nothing has come yet
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Starting...	Запуск...
@@ -8510,15 +8510,15 @@ extension	Support MDM	Падтрымаць MDM
 #, machine
 extension	Take downloads from this browser	Забіраць спампоўкі з гэтага браўзера
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button can't act on the download
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button can't act on the download
 #, machine
 extension	That can't be done to this download now.	Гэта немагчыма зрабіць з гэтай спампоўкай зараз.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's action failed
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button's action failed
 #, machine
 extension	That didn't work. Try again.	Не атрымалася. Паспрабуйце яшчэ раз.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's download was removed meanwhile
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button's download was removed meanwhile
 #, machine
 extension	That download is no longer in the list.	Гэтай спампоўкі больш няма ў спісе.
 #. text in the browser extension
@@ -8530,9 +8530,9 @@ extension	The browser doesn't let add-ons read this page.	Браўзер не д
 #, machine
 extension	The Chrome Web Store's rules keep this copy of the add-on away from this site's videos. Help says what you can do.	Правілы Chrome Web Store не дазваляюць гэтай копіі пашырэння працаваць з відэа на гэтым сайце. Што можна зрабіць, расказана ў даведцы.
 #. text in the browser extension
-#. status when the connection to the app broke off (often security software blocking it); keep the name Mister Download Manager as it is
+#. status when the connection to the app broke off (often security software blocking it); keep the name Chief Download Officer as it is
 #, machine
-extension	The connection to Mister Download Manager failed	Злучэнне з Mister Download Manager не ўстаноўлена
+extension	The connection to Chief Download Officer failed	Злучэнне з Chief Download Officer не ўстаноўлена
 #. text in the browser extension
 #. why a download stayed with the browser: the user limited the extension's access to web sites in the browser, so it can't pass the sign-in on
 #, machine
@@ -8542,24 +8542,24 @@ extension	The extension isn't allowed to read this site (the browser's site acce
 #, machine
 extension	The last download was left to the browser.	Апошняя загрузка была пакінута браўзеру.
 #. text in the browser extension
-#. under the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when there are more downloads than it shows; keep the name Mister Download Manager as it is
+#. under the list in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when there are more downloads than it shows; keep the name Chief Download Officer as it is
 #, machine
-extension	The newest {shown} of {total}. Mister Download Manager lists them all.	Найноўшыя {shown} з {total}. Mister Download Manager паказвае ўсе.
+extension	The newest {shown} of {total}. Chief Download Officer lists them all.	Найноўшыя {shown} з {total}. Chief Download Officer паказвае ўсе.
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before the finished downloads are taken off the list
 #. {count} = a number (keep the braces as they are)
 #, machine
 extension	The {count} finished downloads go off the list. Their files stay where they are.	{count} завершаных спамповак выдаляюцца са спіса. Іх файлы застаюцца на месцы.
 #. text in the browser extension
-#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when downloads go to another Mister Download Manager (a server): the buttons that need the file on this computer are not offered; keep the name Mister Download Manager as it is
+#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when downloads go to another Chief Download Officer (a server): the buttons that need the file on this computer are not offered; keep the name Chief Download Officer as it is
 #, machine
-extension	These are the downloads of the Mister Download Manager at {server}. Open their files there.	Гэта спампоўкі Mister Download Manager на {server}. Адкрыйце іх файлы там.
+extension	These are the downloads of the Chief Download Officer at {server}. Open their files there.	Гэта спампоўкі Chief Download Officer на {server}. Адкрыйце іх файлы там.
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
 #, machine
 extension	This browser isn't ticked in Options → General.	Гэты браўзер не адзначаны ў Параметры → Агульныя.
 #. text in the browser extension
-#. choice under Send downloads to: the Mister Download Manager on this computer
+#. choice under Send downloads to: the Chief Download Officer on this computer
 #, machine
 extension	This computer	Гэты камп’ютар
 #. text in the browser extension
@@ -8587,11 +8587,11 @@ extension	This page	Гэтая старонка
 #, machine
 extension	This page's player streams its video in pieces, so there's no file to list. Point at the video and use its Download video button.	Прайгравальнік на гэтай старонцы перадае відэа часткамі, таму файла для спісу няма. Навядзіце курсор на відэа і націсніце яго кнопку «Спампаваць відэа».
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the system has no way to do it
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the system has no way to do it
 #, machine
 extension	This system can't do that.	Гэтая сістэма не можа гэтага зрабіць.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app is too old to list its downloads here
 #, machine
 extension	This version can't list its downloads here yet.	Гэтая версія пакуль не можа паказваць свае спампоўкі тут.
 #. text in the browser extension
@@ -8599,14 +8599,14 @@ extension	This version can't list its downloads here yet.	Гэтая версі�
 #, machine
 extension	Turn on	Уключыць
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Mister Download Manager as it is; short
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here; keep the name Mister Download Manager as it is
+#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Chief Download Officer as it is; short
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app is too old to list its downloads here; keep the name Chief Download Officer as it is
 #, machine
-extension	Update Mister Download Manager	Абнавіць Mister Download Manager
+extension	Update Chief Download Officer	Абнавіць Chief Download Officer
 #. text in the browser extension
-#. status when the app is older than the extension; keep the name Mister Download Manager as it is
+#. status when the app is older than the extension; keep the name Chief Download Officer as it is
 #, machine
-extension	Update Mister Download Manager to use everything this extension offers	Абнавіце Mister Download Manager, каб выкарыстоўваць усе магчымасці гэтага пашырэння
+extension	Update Chief Download Officer to use everything this extension offers	Абнавіце Chief Download Officer, каб выкарыстоўваць усе магчымасці гэтага пашырэння
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
 #, machine
@@ -8620,13 +8620,13 @@ extension	Video	Відэа
 #, machine
 extension	Wait a moment, then try again.	Пачакайце крыху, потым паспрабуйце яшчэ раз.
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): waiting in a queue, never started; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): waiting in a queue, never started; short
 #, machine
 extension	Waiting	Чакае
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app has no downloads; keep the name Chief Download Officer as it is
 #, machine
-extension	What you download with Mister Download Manager shows up here.	Тое, што вы спампоўваеце з Mister Download Manager, з'явіцца тут.
+extension	What you download with Chief Download Officer shows up here.	Тое, што вы спампоўваеце з Chief Download Officer, з'явіцца тут.
 #. text in the browser extension
 #. toolbar button's popup, Settings: second line under 'Download button over videos', saying what Reset puts back: the places the user dragged the button to, and the filters chosen in its menu, remembered per web site
 #, machine
@@ -8645,20 +8645,20 @@ extension	Wrong code.	Няправільны код.
 #, machine
 extension	{count} downloading now	{count} спампоўваецца зараз
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): how much has come of its size
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): how much has come of its size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 extension	{done} of {size}	{done} з {size}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Delete file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Delete file
 #, machine
 extension	{file} deleted	{file} выдалены
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Remove from list
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Remove from list
 #, machine
 extension	{file} removed from the list	{file} выдалены са спіса
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before a download's file is deleted
 #, machine
 extension	{file} will be deleted from your computer, and the download taken off the list. This can't be undone.	{file} будзе выдалены з вашага камп'ютара, а спампоўка выдалена са спіса. Гэта немагчыма адмяніць.
 #. text in the browser extension
@@ -8666,7 +8666,7 @@ extension	{file} will be deleted from your computer, and the download taken off 
 #, machine
 extension	{shown} of {total} selected	{shown} з {total} выбрана
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the time left, as a clock (minutes:seconds)
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the time left, as a clock (minutes:seconds)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 extension	{time} left	Засталося {time}
@@ -8793,7 +8793,7 @@ key	Up / Down	Уверх / Уніз
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Mister Download Manager	&Пра Mister Download Manager
+menu	&About Chief Download Officer	&Пра Chief Download Officer
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9222,7 +9222,7 @@ menu	Metro	Метро
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Mister Download Manager &Home Page	&Хатняя старонка Mister Download Manager
+menu	Chief Download Officer &Home Page	&Хатняя старонка Chief Download Officer
 #. menu command in the main window
 #, machine
 menu	Move/Rename (Ctrl-M)	Перамясціць/Перайменаваць (Ctrl-M)
@@ -9359,7 +9359,7 @@ menu	Select &all	Выбраць &усё
 menu	Show &drop target	Паказаць &мэтавы аб'ект
 #. menu command in the main window
 #, machine
-menu	Show Mister Download Manager	Паказаць Mister Download Manager
+menu	Show Chief Download Officer	Паказаць Chief Download Officer
 #. menu command in the main window
 #. View → Draw with: a greyed note; Mesa's software renderer (llvmpipe, keep the name) failed on this computer, so Windows' own software renderer (WARP, keep the name) draws
 #, machine

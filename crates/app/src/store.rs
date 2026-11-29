@@ -1,4 +1,4 @@
-//! The download list on disk: `%APPDATA%\misterdownloadmanager\downloads.json`, written with craft-atomic.
+//! The download list on disk: `%APPDATA%\chiefdownloadofficer\downloads.json`, written with craft-atomic.
 //! Also holds the list's column layout (order, widths, visibility, sort).
 //!
 //! Generations: `downloads.json.bak` is the list before the last save; `.1.bak` and `.2.bak`
@@ -45,7 +45,7 @@ pub struct Loaded {
 }
 
 pub fn path() -> Option<PathBuf> {
-    mdm_ipc::data_dir().map(|d| d.join("downloads.json"))
+    cdo_ipc::data_dir().map(|d| d.join("downloads.json"))
 }
 
 /// Load the list; a missing file gives an empty list, a damaged one is kept aside.
@@ -153,7 +153,7 @@ fn load_from(p: &Path, empty: Loaded) -> Loaded {
             settings.list_known_browsers();
             // An earlier version's default File types, untouched, become today's (#208); a list
             // the user edited stays as it is.
-            if let Some(types) = mdm_ipc::capture::upgraded_types(&settings.auto_types) {
+            if let Some(types) = cdo_ipc::capture::upgraded_types(&settings.auto_types) {
                 settings.auto_types = types.into();
             }
             Loaded {
@@ -292,11 +292,11 @@ fn encode(
 /// flushed to the disk: slow while a big download writes, hence [`Saver`]).
 fn write(p: &Path, json: &[u8]) -> std::io::Result<()> {
     if let Some(dir) = p.parent() {
-        mdm_ipc::private_dir(dir)?;
+        cdo_ipc::private_dir(dir)?;
     }
     keep_generations(p);
     // The list holds the saved logins: its owner's only (the folder too).
-    mdm_ipc::private_write(p, json)?;
+    cdo_ipc::private_write(p, json)?;
     // On the disk now: keychain entries it no longer names can go.
     crate::secrets::vault().after_write();
     Ok(())
@@ -466,7 +466,7 @@ impl Saver {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mdm_engine::state::{ResumeState, state_path};
+    use cdo_engine::state::{ResumeState, state_path};
 
     fn empty() -> Loaded {
         Loaded {
@@ -782,10 +782,10 @@ mod tests {
         };
         std::fs::write(&p, list(old)).unwrap();
         let s = load_from(&p, empty()).settings;
-        assert_eq!(s.auto_types, mdm_ipc::capture::DEFAULT_AUTO_TYPES);
+        assert_eq!(s.auto_types, cdo_ipc::capture::DEFAULT_AUTO_TYPES);
         assert!(
-            mdm_ipc::capture::type_listed(&s.auto_types, "MDM-0.3.0.dmg")
-                && mdm_ipc::capture::type_listed(&s.auto_types, "mdm_0.3.0_amd64.deb")
+            cdo_ipc::capture::type_listed(&s.auto_types, "MDM-0.3.0.dmg")
+                && cdo_ipc::capture::type_listed(&s.auto_types, "cdo_0.3.0_amd64.deb")
         );
         let edited = format!("{old} NZB");
         std::fs::write(&p, list(&edited)).unwrap();

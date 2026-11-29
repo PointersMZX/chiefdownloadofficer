@@ -5,7 +5,7 @@ fn main() {
     use std::path::Path;
     use std::process::Command;
 
-    const ROOT: &str = "MDM_TEST_SYSTEM_HELPERS";
+    const ROOT: &str = "CDO_TEST_SYSTEM_HELPERS";
     if let Some(root) = std::env::var_os(ROOT) {
         check_windows(Path::new(&root));
         println!("system_helpers: ok (windows)");
@@ -31,7 +31,7 @@ fn main() {
 
 #[cfg(windows)]
 fn check_windows(root: &std::path::Path) {
-    use mdm_tools::Installed;
+    use cdo_tools::Installed;
 
     let dir = root.join("data");
     let system = Installed {
@@ -39,27 +39,27 @@ fn check_windows(root: &std::path::Path) {
         exe: root.join("bin/yt-dlp.exe"),
     };
     assert_eq!(
-        mdm_tools::installed(&dir),
+        cdo_tools::installed(&dir),
         Some(system.clone()),
         "find the executable on PATH"
     );
     assert_eq!(
-        mdm_tools::ffmpeg::installed(&dir).unwrap().exe,
+        cdo_tools::ffmpeg::installed(&dir).unwrap().exe,
         root.join("bin/ffmpeg.exe")
     );
     assert_eq!(
-        mdm_tools::gallery::installed(&dir).unwrap().exe,
+        cdo_tools::gallery::installed(&dir).unwrap().exe,
         root.join("bin/gallery-dl.exe")
     );
 
     let _rt = tokio::runtime::Runtime::new().unwrap();
-    let _net = mdm_engine::Options {
-        route: mdm_engine::Route::Down {
+    let _net = cdo_engine::Options {
+        route: cdo_engine::Route::Down {
             label: "Offline test".into(),
         },
         ..Default::default()
     };
-    assert!(!mdm_tools::refreshable(&dir), "system copy not refreshed");
+    assert!(!cdo_tools::refreshable(&dir), "system copy not refreshed");
     assert!(!dir.join("yt-dlp").exists(), "system helper left unmanaged");
 
     // A managed copy still wins over the system copy.
@@ -74,12 +74,12 @@ fn check_windows(root: &std::path::Path) {
         serde_json::to_vec(&own).unwrap(),
     )
     .unwrap();
-    assert_eq!(mdm_tools::installed(&dir), Some(own.clone()));
-    assert!(mdm_tools::refreshable(&dir), "a managed copy is refreshed");
+    assert_eq!(cdo_tools::installed(&dir), Some(own.clone()));
+    assert!(cdo_tools::refreshable(&dir), "a managed copy is refreshed");
 
     // Once managed copy is removed, falls back to system copy.
     std::fs::remove_file(&own.exe).unwrap();
-    assert_eq!(mdm_tools::installed(&dir), Some(system));
+    assert_eq!(cdo_tools::installed(&dir), Some(system));
 }
 
 #[cfg(unix)]
@@ -88,7 +88,7 @@ fn main() {
     use std::path::Path;
     use std::process::Command;
 
-    const ROOT: &str = "MDM_TEST_SYSTEM_HELPERS";
+    const ROOT: &str = "CDO_TEST_SYSTEM_HELPERS";
     if let Some(root) = std::env::var_os(ROOT) {
         check(Path::new(&root));
         println!("system_helpers: ok");
@@ -124,7 +124,7 @@ fn main() {
 
 #[cfg(unix)]
 fn check(root: &std::path::Path) {
-    use mdm_tools::{Installed, chosen::Helper};
+    use cdo_tools::{Installed, chosen::Helper};
 
     let dir = root.join("data");
     let system = Installed {
@@ -132,12 +132,12 @@ fn check(root: &std::path::Path) {
         exe: root.join("bin/yt-dlp"),
     };
     assert_eq!(
-        mdm_tools::installed(&dir),
+        cdo_tools::installed(&dir),
         Some(system.clone()),
         "find the executable, including a package-manager symlink"
     );
     assert_eq!(
-        mdm_tools::ffmpeg::installed(&dir).unwrap().exe,
+        cdo_tools::ffmpeg::installed(&dir).unwrap().exe,
         root.join("bin/ffmpeg")
     );
 
@@ -145,18 +145,18 @@ fn check(root: &std::path::Path) {
     // explicit install goes to the network: a down adapter refuses network setup, so a regression
     // cannot contact a real release server.
     let rt = tokio::runtime::Runtime::new().unwrap();
-    let net = mdm_engine::Options {
-        route: mdm_engine::Route::Down {
+    let net = cdo_engine::Options {
+        route: cdo_engine::Route::Down {
             label: "Offline test".into(),
         },
         ..Default::default()
     };
-    assert!(!mdm_tools::refreshable(&dir), "system copy not refreshed");
+    assert!(!cdo_tools::refreshable(&dir), "system copy not refreshed");
     assert!(!dir.join("yt-dlp").exists(), "system helper left unmanaged");
     assert!(
         matches!(
-            rt.block_on(mdm_tools::install_latest(&dir, &net, None)),
-            Err(mdm_tools::Error::Adapter(mdm_engine::NetError::Down { .. }))
+            rt.block_on(cdo_tools::install_latest(&dir, &net, None)),
+            Err(cdo_tools::Error::Adapter(cdo_engine::NetError::Down { .. }))
         ),
         "the explicit way to MDM's own copy goes to the network"
     );
@@ -176,28 +176,28 @@ fn check(root: &std::path::Path) {
         serde_json::to_vec(&own).unwrap(),
     )
     .unwrap();
-    assert_eq!(mdm_tools::installed(&dir), Some(own.clone()));
-    assert!(mdm_tools::refreshable(&dir), "a managed copy is refreshed");
+    assert_eq!(cdo_tools::installed(&dir), Some(own.clone()));
+    assert!(cdo_tools::refreshable(&dir), "a managed copy is refreshed");
     assert!(
         matches!(
-            rt.block_on(mdm_tools::install_latest(&dir, &net, None)),
-            Err(mdm_tools::Error::Adapter(mdm_engine::NetError::Down { .. }))
+            rt.block_on(cdo_tools::install_latest(&dir, &net, None)),
+            Err(cdo_tools::Error::Adapter(cdo_engine::NetError::Down { .. }))
         ),
         "a managed copy still takes its ordinary update path"
     );
 
     let picked =
-        mdm_tools::chosen::choose(&dir, Helper::YtDlp, &root.join("package/yt-dlp")).unwrap();
-    assert_eq!(mdm_tools::installed(&dir), Some(picked.clone()));
+        cdo_tools::chosen::choose(&dir, Helper::YtDlp, &root.join("package/yt-dlp")).unwrap();
+    assert_eq!(cdo_tools::installed(&dir), Some(picked.clone()));
     assert_eq!(
-        rt.block_on(mdm_tools::install_latest(&dir, &net, None))
+        rt.block_on(cdo_tools::install_latest(&dir, &net, None))
             .unwrap(),
         picked
     );
-    mdm_tools::chosen::forget(&dir, Helper::YtDlp).unwrap();
-    assert_eq!(mdm_tools::installed(&dir), Some(own.clone()));
+    cdo_tools::chosen::forget(&dir, Helper::YtDlp).unwrap();
+    assert_eq!(cdo_tools::installed(&dir), Some(own.clone()));
     std::fs::remove_file(&own.exe).unwrap();
-    assert_eq!(mdm_tools::installed(&dir), Some(system));
+    assert_eq!(cdo_tools::installed(&dir), Some(system));
 
     gallery_dl(root, &dir, &rt, &net);
 }
@@ -210,16 +210,16 @@ fn gallery_dl(
     root: &std::path::Path,
     dir: &std::path::Path,
     rt: &tokio::runtime::Runtime,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
 ) {
-    use mdm_tools::{Installed, chosen::Helper, gallery};
+    use cdo_tools::{Installed, chosen::Helper, gallery};
 
     let system = Installed {
         version: "system".into(),
         exe: root.join("bin/gallery-dl"),
     };
     assert_eq!(gallery::installed(dir), Some(system.clone()));
-    let args: Vec<String> = mdm_tools::proc::gallery_dl(&system, &[], "https://x.test/g")
+    let args: Vec<String> = cdo_tools::proc::gallery_dl(&system, &[], "https://x.test/g")
         .unwrap()
         .get_args()
         .map(|a| a.to_string_lossy().into_owned())
@@ -230,7 +230,7 @@ fn gallery_dl(
         assert!(
             matches!(
                 rt.block_on(gallery::install_latest(dir, net, None)),
-                Err(mdm_tools::Error::Adapter(mdm_engine::NetError::Down { .. }))
+                Err(cdo_tools::Error::Adapter(cdo_engine::NetError::Down { .. }))
             ),
             "the explicit way to MDM's own copy goes to the network"
         );
@@ -254,11 +254,11 @@ fn gallery_dl(
     .unwrap();
     assert_eq!(gallery::installed(dir), Some(own.clone()));
     let picked =
-        mdm_tools::chosen::choose(dir, Helper::GalleryDl, &root.join("package/gallery-dl"))
+        cdo_tools::chosen::choose(dir, Helper::GalleryDl, &root.join("package/gallery-dl"))
             .unwrap();
     assert_eq!(picked.version, "1.26.9");
     assert_eq!(gallery::installed(dir), Some(picked));
-    mdm_tools::chosen::forget(dir, Helper::GalleryDl).unwrap();
+    cdo_tools::chosen::forget(dir, Helper::GalleryDl).unwrap();
     std::fs::remove_file(&own.exe).unwrap();
     assert_eq!(gallery::installed(dir), Some(system));
 }

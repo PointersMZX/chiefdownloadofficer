@@ -971,7 +971,7 @@ mod tests {
     }
 
     /// Every preset in every mode it offers, against the real services, plus fallback and an
-    /// IP-literal DoH address (`cargo test -p mdm-engine dns::tests::real -- --ignored`).
+    /// IP-literal DoH address (`cargo test -p cdo-engine dns::tests::real -- --ignored`).
     #[tokio::test]
     #[ignore = "asks the real public DNS services"]
     async fn real_providers_answer_in_every_mode() {
@@ -1011,7 +1011,7 @@ mod tests {
         assert!(matches!(
             lookup(
                 &q9,
-                "no-such-name.invalid-test-mdm.example",
+                "no-such-name.invalid-test-cdo.example",
                 443,
                 &[],
                 &Route::Any
@@ -1068,8 +1068,8 @@ mod tests {
         // A resolver keeps only the hosts it was given, whatever their case.
         let r = Resolver::new(&[], 80, &DnsChoice::default(), &[], &Route::Any, None)
             .kept_to(&[("Kept.MDM.test".into(), true)]);
-        assert_eq!(r.family.get("kept.mdm.test"), Some(&true));
-        assert_eq!(r.family.get("other.mdm.test"), None);
+        assert_eq!(r.family.get("kept.cdo.test"), Some(&true));
+        assert_eq!(r.family.get("other.cdo.test"), None);
     }
 
     /// #1660: the other family is asked only of a host the refusing address is one of, that

@@ -2,8 +2,8 @@
 //! (notes/ui-spec/progress-dialog.md). Coordinates are client pixels from the spec.
 
 use egui::{Color32, Pos2, Ui, ViewportId, vec2};
-use mdm_engine::Snapshot;
-use mdm_engine::download::ConnStatus;
+use cdo_engine::Snapshot;
+use cdo_engine::download::ConnStatus;
 
 use crate::dialogs::display_path;
 use crate::model::{self, Item, Status, size3};
@@ -594,7 +594,7 @@ impl Progress {
         #[cfg(not(windows))]
         let hwnd = None;
         let native_title = if cfg!(windows) && hwnd.is_none() {
-            format!("mdm-progress-{}", self.id)
+            format!("cdo-progress-{}", self.id)
         } else {
             title
         };
@@ -863,7 +863,7 @@ impl Progress {
         // window's edge.
         let live = item.live_state();
         self.live_stream |=
-            live.is_some() || matches!(item.video_helper(), Some(mdm_tools::streams::Helper::Live));
+            live.is_some() || matches!(item.video_helper(), Some(cdo_tools::streams::Helper::Live));
         let endless = item.endless();
         self.endless |= endless;
         let mut row = vec![
@@ -1358,7 +1358,7 @@ impl Progress {
             ui,
             o + vec2(33.0, 114.0),
             &mut self.exit,
-            "Exit Mister Download Manager when done",
+            "Exit Chief Download Officer when done",
             on,
         );
         winui::checkbox_until(
@@ -1473,7 +1473,7 @@ impl Progress {
                 // file named; nothing is connecting.
                 let completing = item.torrent.is_none()
                     && snap.is_some_and(|s| {
-                        s.state == mdm_engine::download::State::Completing
+                        s.state == cdo_engine::download::State::Completing
                             || (s.size.is_some_and(|t| t > 0 && s.downloaded >= t)
                                 && !s
                                     .connections
@@ -2384,7 +2384,7 @@ fn number_column_extra(widest: f32, title: f32) -> f32 {
 /// How far the check or the merge after the last byte has come (#736), when it is under way
 /// and that is known.
 fn finishing_fraction(snap: Option<&Snapshot>) -> Option<f64> {
-    use mdm_engine::download::State;
+    use cdo_engine::download::State;
     let s = snap.filter(|s| matches!(s.state, State::Verifying | State::Merging))?;
     s.finishing.map(|f| f.clamp(0.0, 1.0))
 }
@@ -2449,7 +2449,7 @@ fn segment_bar(p: &egui::Painter, o: Pos2, item: &Item, segments: &[(u64, f64)])
 /// What the Pause button does (`pause_button` says it): resume a stopped download, keep an
 /// endless stream (#1780, its only way to be kept), else pause (a live recording is saved by
 /// the app's `halt`).
-fn pause_action(running: bool, live: Option<mdm_tools::video::LiveState>, endless: bool) -> Action {
+fn pause_action(running: bool, live: Option<cdo_tools::video::LiveState>, endless: bool) -> Action {
     if !running {
         Action::Resume
     } else if endless && live.is_none() {
@@ -2465,10 +2465,10 @@ fn pause_action(running: bool, live: Option<mdm_tools::video::LiveState>, endles
 /// button, its other stops keep nothing.
 pub(crate) fn pause_button(
     status: Status,
-    live: Option<mdm_tools::video::LiveState>,
+    live: Option<cdo_tools::video::LiveState>,
     endless: bool,
 ) -> (&'static str, ButtonKind) {
-    use mdm_tools::video::LiveState;
+    use cdo_tools::video::LiveState;
     match live {
         // i18n: button in a live stream's progress window: stop recording it and keep what was recorded as a video file
         Some(LiveState::Recording) => (crate::i18n::mark("Stop and save"), ButtonKind::Normal),
@@ -2501,8 +2501,8 @@ pub(crate) fn pause_labels(live_stream: bool, endless: bool) -> &'static [&'stat
 
 /// A live stream's status (yt-dlp says no progress as it records): being saved, or recording;
 /// before what any other download's says ("Receiving data...", "Connecting...").
-fn live_status(live: Option<mdm_tools::video::LiveState>) -> Option<&'static str> {
-    use mdm_tools::video::LiveState;
+fn live_status(live: Option<cdo_tools::video::LiveState>) -> Option<&'static str> {
+    use cdo_tools::video::LiveState;
     match live? {
         // i18n: a live stream's status: stopped, and what was recorded being made into the video file kept
         LiveState::Saving => Some(crate::i18n::t("Saving...")),
@@ -2512,8 +2512,8 @@ fn live_status(live: Option<mdm_tools::video::LiveState>) -> Option<&'static str
 }
 
 /// Why yt-dlp downloads a video itself rather than MDM's engine (#769), as one short line.
-fn helper_line(why: &mdm_tools::streams::Helper) -> String {
-    use mdm_tools::streams::Helper;
+fn helper_line(why: &cdo_tools::streams::Helper) -> String {
+    use cdo_tools::streams::Helper;
     match why {
         // i18n: progress window, a video's line: MDM's own downloader can't take a live broadcast, so the helper program yt-dlp records it
         Helper::Live => crate::i18n::t("yt-dlp downloads it itself: a live stream").to_owned(),
@@ -2720,7 +2720,7 @@ mod tests {
     /// stream's window lays the button out for "Stop and save".
     #[test]
     fn a_recording_live_streams_pause_button_stops_and_saves_it() {
-        use mdm_tools::video::LiveState;
+        use cdo_tools::video::LiveState;
         let label = |status, live| pause_button(status, live, false).0;
         let enabled = |status, live| pause_button(status, live, false).1 != ButtonKind::Disabled;
         let recording = Some(LiveState::Recording);
@@ -2786,7 +2786,7 @@ mod tests {
     /// resumes.
     #[test]
     fn only_an_endless_streams_button_keeps_it() {
-        use mdm_tools::video::LiveState;
+        use cdo_tools::video::LiveState;
         assert!(matches!(pause_action(true, None, true), Action::Keep));
         assert!(matches!(pause_action(true, None, false), Action::Pause));
         let recording = Some(LiveState::Recording);
@@ -2803,7 +2803,7 @@ mod tests {
     /// would ("Receiving data...", "Connecting..."); any other download has none of its own.
     #[test]
     fn a_live_stream_says_it_is_saved_or_recorded_first() {
-        use mdm_tools::video::LiveState;
+        use cdo_tools::video::LiveState;
         assert_eq!(live_status(Some(LiveState::Saving)), Some("Saving..."));
         assert_eq!(
             live_status(Some(LiveState::Recording)),

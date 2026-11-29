@@ -29,7 +29,7 @@ use crate::win32 as os;
 
 /// The keychain's name for MDM's entries (Credential Manager's targets start with it; Secret
 /// Service's `service` attribute; the macOS keychain's service).
-pub const SERVICE: &str = "Mister Download Manager";
+pub const SERVICE: &str = "Chief Download Officer";
 /// What the settings hold in a secret's place.
 pub const REF: &str = "keychain:";
 
@@ -490,7 +490,7 @@ impl Pass<'_> {
 /// Keeps one data folder's entries apart from another's: a short hash of its path, so a test
 /// copy beside the real data never writes over the real entries.
 fn scope() -> String {
-    let path = mdm_ipc::data_dir()
+    let path = cdo_ipc::data_dir()
         .map(|d| d.to_string_lossy().into_owned())
         .unwrap_or_default();
     let path = if cfg!(windows) {
@@ -502,10 +502,10 @@ fn scope() -> String {
     format!("{:08x}", (h ^ (h >> 32)) as u32)
 }
 
-/// The service's name: `SERVICE`, or a test's own (`MDM_KEYCHAIN_SERVICE=MDM-test-…`; only names
+/// The service's name: `SERVICE`, or a test's own (`CDO_KEYCHAIN_SERVICE=MDM-test-…`; only names
 /// of that form, so a test never writes MDM's real entries).
 fn service() -> String {
-    std::env::var("MDM_KEYCHAIN_SERVICE")
+    std::env::var("CDO_KEYCHAIN_SERVICE")
         .ok()
         .filter(|s| s.starts_with("MDM-test-") && !s.contains('/'))
         .unwrap_or_else(|| SERVICE.to_owned())
@@ -520,7 +520,7 @@ fn global() -> &'static Arc<Vault> {
         #[cfg(not(test))]
         let store: Box<dyn Store> = Box::new(System);
         let portable =
-            std::env::var_os("MDM_DATA_DIR").is_none() && mdm_ipc::portable_dir().is_some();
+            std::env::var_os("CDO_DATA_DIR").is_none() && cdo_ipc::portable_dir().is_some();
         Arc::new(Vault::new(
             store,
             &service(),

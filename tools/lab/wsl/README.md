@@ -1,6 +1,6 @@
-# mdm-lab: Linux builds and window shots on WSL2
+# cdo-lab: Linux builds and window shots on WSL2
 
-`mdm-lab` is a WSL2 distribution (Ubuntu 24.04) of its own. It builds MDM for Linux at the PC's
+`cdo-lab` is a WSL2 distribution (Ubuntu 24.04) of its own. It builds MDM for Linux at the PC's
 full speed and screenshots its windows on a virtual screen (Xvfb) that never shows on Windows.
 The VirtualBox machines in [`../linux-vm/`](../linux-vm/) run on top of Hyper-V here (VirtualBox's
 NEM mode), about three times slower: builds there took 15 to 60 minutes and a shot about 40 s.
@@ -13,17 +13,17 @@ builds to the VMs for the checks only a real desktop can do.
 From PowerShell on the Windows host, once:
 
 ```powershell
-wsl --install -d Ubuntu-24.04 --name mdm-lab --location C:\mdm-wsl --no-launch
-wsl -d mdm-lab -u root -- bash /mnt/d/Projects/misterdownloadmanager/tools/lab/wsl/setup.sh
-wsl --terminate mdm-lab     # its wsl.conf applies at the next start
+wsl --install -d Ubuntu-24.04 --name cdo-lab --location C:\cdo-wsl --no-launch
+wsl -d cdo-lab -u root -- bash /mnt/d/Projects/chiefdownloadofficer/tools/lab/wsl/setup.sh
+wsl --terminate cdo-lab     # its wsl.conf applies at the next start
 ```
 
 `setup.sh` (as root) writes the distribution's `/etc/wsl.conf` (systemd, the `lab` user, and no
-interop: nothing in mdm-lab can start a Windows program), installs the build's libraries (those of
+interop: nothing in cdo-lab can start a Windows program), installs the build's libraries (those of
 `ci.yml` and the VMs), Xvfb, Metacity, ImageMagick, xwd, xdotool, wmctrl, Mesa's software OpenGL
 and Vulkan (llvmpipe, lavapipe), ffmpeg, 7-Zip and an Ubuntu desktop's fonts with every script
 MDM's languages need, then, as `lab`: Rust, the VMs' `vmtest`
-cargo profile, the checkout in `~/src/mdm` (the distribution's own ext4 disk: building from
+cargo profile, the checkout in `~/src/cdo` (the distribution's own ext4 disk: building from
 `/mnt/c` or `/mnt/d` goes through 9P and is many times slower) and the lab scripts in
 `~/lab/tools/`. Running it again only adds what's missing and refreshes the scripts.
 
@@ -31,32 +31,32 @@ After a change to these scripts, the same `setup.sh` line copies them in again (
 packages are there already).
 
 From Git Bash rather than PowerShell, prefix `MSYS_NO_PATHCONV=1` (or Git Bash rewrites `/mnt/...`
-and `~/...` paths) and use `wsl -d mdm-lab --exec bash -c '...'` when the command has `$VARIABLES`:
+and `~/...` paths) and use `wsl -d cdo-lab --exec bash -c '...'` when the command has `$VARIABLES`:
 without `--exec`, `wsl.exe` hands the line to a shell that expands them first.
 
-It changes nothing outside mdm-lab: never `%USERPROFILE%\.wslconfig` and never another
+It changes nothing outside cdo-lab: never `%USERPROFILE%\.wslconfig` and never another
 distribution. Never run `wsl --shutdown` for it (that stops every distribution): `wsl --terminate
-mdm-lab` stops this one.
+cdo-lab` stops this one.
 
 ## Building
 
 ```powershell
-wsl -d mdm-lab -- bash ~/lab/tools/build.sh main                 # ~/lab/bin/main/
-wsl -d mdm-lab -- bash ~/lab/tools/build.sh pr/167 pr-167        # a pull request, labelled
-wsl -d mdm-lab -- bash ~/lab/tools/build.sh --release main       # fat LTO, what ships: main-release
+wsl -d cdo-lab -- bash ~/lab/tools/build.sh main                 # ~/lab/bin/main/
+wsl -d cdo-lab -- bash ~/lab/tools/build.sh pr/167 pr-167        # a pull request, labelled
+wsl -d cdo-lab -- bash ~/lab/tools/build.sh --release main       # fat LTO, what ships: main-release
 ```
 
 A branch, `pr/<number>` or a commit is fetched and checked out (detached), built with the
 `vmtest` profile (release without LTO, incremental) on every core, and its four programs
-(`misterdownloadmanager`, `-nmhost`, `-cli`, `labserver`) copied to `~/lab/bin/<label>/` with a
+(`chiefdownloadofficer`, `-nmhost`, `-cli`, `labserver`) copied to `~/lab/bin/<label>/` with a
 `COMMIT` file. The target folder stays, so the next build recompiles only what changed. The log
-is `~/lab/build.log`. Builds take turns (a lock): every caller shares the one checkout. From Windows the builds are at `\\wsl$\mdm-lab\home\lab\lab\bin\`.
+is `~/lab/build.log`. Builds take turns (a lock): every caller shares the one checkout. From Windows the builds are at `\\wsl$\cdo-lab\home\lab\lab\bin\`.
 
 ## Window shots
 
 ```powershell
-wsl -d mdm-lab -- bash ~/lab/tools/shots.sh main --langs en,de,ar,ja,hi
-wsl -d mdm-lab -- bash ~/lab/tools/shots.sh pr-199 --modes light,dark --theme adwaita `
+wsl -d cdo-lab -- bash ~/lab/tools/shots.sh main --langs en,de,ar,ja,hi
+wsl -d cdo-lab -- bash ~/lab/tools/shots.sh pr-199 --modes light,dark --theme adwaita `
     --windows main,options-general=options:general,about
 ```
 
@@ -66,19 +66,19 @@ window that never settles, such as progress), with its title bar and borders, is
 title bar, then the next. No restart per shot. The default list is 21 windows: the main window and the 20
 dialogs of `tools/lab/docs-shots.ps1` (`<file name>=<show argument>` when they differ). Lists
 take commas: `wsl.exe` hands its command line to a shell again, which splits quoted spaces. A
-`menu:...` show is shot with the main window, grown by `MDM_GROW` pixels (default 300).
+`menu:...` show is shot with the main window, grown by `CDO_GROW` pixels (default 300).
 
-Each run has its own data folder (`MDM_DATA_DIR`), download folder and lab server (port 8197),
+Each run has its own data folder (`CDO_DATA_DIR`), download folder and lab server (port 8197),
 under `~/lab/run/<label>`; the list is downloaded once, for the first language, and given to the
 others. `--finished-only` leaves out the download still running (shots that must not change
 between runs); `--keep-list` reuses the label's last list (the same names and dates: two runs
 compared pixel by pixel). Shots land in `~/lab/shots/<label>/<lang>-<mode>/` with `timing.txt`.
-`MDM_SET` adds settings (a JSON object), as in `../linux-vm/win.sh`; other `MDM_*` variables
-(`MDM_RENDERER`, `MDM_OFFSCREEN`, ...) reach MDM.
+`CDO_SET` adds settings (a JSON object), as in `../linux-vm/win.sh`; other `CDO_*` variables
+(`CDO_RENDERER`, `CDO_OFFSCREEN`, ...) reach MDM.
 
 `renderers.sh <label>` compares OpenGL and Vulkan (lavapipe) on nine windows, pixel by pixel
 (`pixdiff.py` from `../linux-vm/`), for builds with View → Draw with → Vulkan: forced, as the
-saved choice (OpenGL, saying why, with no hardware driver) and with `MDM_TEST_SOFTWARE_CARD=1`.
+saved choice (OpenGL, saying why, with no hardware driver) and with `CDO_TEST_SOFTWARE_CARD=1`.
 
 `screen.sh start|stop|status` runs the virtual screen by hand (`shots.sh` starts it itself):
 Xvfb `:99` at 1600x1000, a session bus, and Metacity (GNOME's window manager, without a
@@ -86,7 +86,7 @@ compositor) for title bars and borders. For anything else on that screen:
 
 ```bash
 . ~/lab/tools/env.sh && bash ~/lab/tools/screen.sh start
-~/lab/bin/main/misterdownloadmanager &        # on :99, never on Windows
+~/lab/bin/main/chiefdownloadofficer &        # on :99, never on Windows
 import -window root /tmp/screen.png        # or capture.py <window id> <out.png>
 bash ~/lab/tools/screen.sh stop               # MDM, the lab server and the screen ended
 ```
@@ -103,16 +103,16 @@ PulseAudio sockets are in its own), and draws with software OpenGL (llvmpipe). W
 ## Into a VM
 
 ```powershell
-tools\lab\wsl\deploy.ps1 main mdm-ubuntu            # mdm-lab's ~/lab/bin/main -> the VM's
-tools\lab\wsl\deploy.ps1 pr-167 mdm-kde -DryRun     # what it would copy (no VBoxManage call)
+tools\lab\wsl\deploy.ps1 main cdo-ubuntu            # cdo-lab's ~/lab/bin/main -> the VM's
+tools\lab\wsl\deploy.ps1 pr-167 cdo-kde -DryRun     # what it would copy (no VBoxManage call)
 ```
 
-The programs are read from `\\wsl$\mdm-lab\...` and copied with `VBoxManage guestcontrol copyto`
+The programs are read from `\\wsl$\cdo-lab\...` and copied with `VBoxManage guestcontrol copyto`
 into a folder beside `~/lab/bin/<label>/`, then swapped in whole. The VM must be running. Its
-account comes from `MDM_VM_USER` / `MDM_VM_PASSWORD` or the git-ignored `k\vm-ubuntu.txt`. The VM's
+account comes from `CDO_VM_USER` / `CDO_VM_PASSWORD` or the git-ignored `k\vm-ubuntu.txt`. The VM's
 own harnesses (`win.sh`, `shots.sh`, `streams.mjs`, ...) then run that build as one of theirs.
 
-## What mdm-lab can't replace
+## What cdo-lab can't replace
 
 Builds and window shots, yes; a desktop, no. These still need the VMs in `../linux-vm/`:
 

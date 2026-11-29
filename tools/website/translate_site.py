@@ -18,7 +18,7 @@ with the reason; one that fails twice stays English on the page (sitei18n falls 
 listed in target/site-i18n/<lang>.failures.json. Each run's spending is appended to
 target/site-i18n/runs.jsonl.
 
-The key: OPENROUTER_API_KEY, else %USERPROFILE%\\.mdm-dev\\openrouter.key (never in the repo).
+The key: OPENROUTER_API_KEY, else %USERPROFILE%\\.cdo-dev\\openrouter.key (never in the repo).
 Needs: pip install markdown babel (the English build and tools/i18n/translate.py's helpers).
 """
 from __future__ import annotations
@@ -113,7 +113,7 @@ def latin_digits(text: str) -> str:
 # Gemini 2.5 Flash on OpenRouter, $ per million tokens: for --dry-run's estimate.
 PRICE_IN, PRICE_OUT = 0.30, 2.50
 
-RULES = """You translate the website of Mister Download Manager (MDM) from English into {english}
+RULES = """You translate the website of Chief Download Officer (MDM) from English into {english}
 ({native}, language code {code}). MDM is a free, open-source download manager for Windows and Linux
 (macOS builds are experimental). It looks and works like Internet Download Manager (IDM), the
 paid download manager many people know, but it is a separate program, written from scratch.
@@ -157,15 +157,15 @@ Rules:
 # ---- The English site's segments -------------------------------------------------------------------
 
 def build_english() -> None:
-    env = dict(os.environ, MDM_SITE_NO_STATS="1")
+    env = dict(os.environ, CDO_SITE_NO_STATS="1")
     # Only English: the catalogs being translated mustn't decide what the English pages are.
-    env["MDM_SITE_ENGLISH_ONLY"] = "1"
+    env["CDO_SITE_ENGLISH_ONLY"] = "1"
     # The star ratings' sheet (build.py rate_sheet) is on the pages, so its words are translated
     # (and kept) before the ratings service is set up: a local address that answers nothing (the
     # sheet then shows the last known numbers) and Turnstile's public test key.
-    if not os.environ.get("MDM_RATINGS_API"):
-        env["MDM_RATINGS_API"] = "http://127.0.0.1:9/api/ratings"
-        env["MDM_TURNSTILE_SITEKEY"] = "1x00000000000000000000AA"
+    if not os.environ.get("CDO_RATINGS_API"):
+        env["CDO_RATINGS_API"] = "http://127.0.0.1:9/api/ratings"
+        env["CDO_TURNSTILE_SITEKEY"] = "1x00000000000000000000AA"
     subprocess.run([sys.executable, str(HERE / "build.py")], check=True, env=env,
                    stdout=subprocess.DEVNULL)
 

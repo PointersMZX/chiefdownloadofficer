@@ -1,12 +1,12 @@
 // The whole browser integration in real browsers, with nothing on the screen: each browser runs
 // headless with its own new profile and loads the extension (target/extension, from pack.ps1);
 // the native messaging host (target/release) hands what it sends to a separate Mister Download
-// Manager instance (its own data folder, MDM_DATA_DIR; off the screens, MDM_OFFSCREEN). Each case
+// Manager instance (its own data folder, CDO_DATA_DIR; off the screens, CDO_OFFSCREEN). Each case
 // checks what MDM received (the lab server's request log, the files in MDM's folders, its list
 // through the automation API, its Download video window through UI Automation) and that the
 // browser kept nothing.
 //
-//   cargo build --release -p mdm-app -p mdm-nmhost -p mdm-labserver; tools\extension\pack.ps1
+//   cargo build --release -p cdo-app -p cdo-nmhost -p cdo-labserver; tools\extension\pack.ps1
 //   node tools/extension/e2e.mjs [chrome] [brave] [edge] [helium] [firefox] [waterfox] [--only=case,case]
 //
 // Waterfox runs with Firefox's driver (E2E_WATERFOX: its program, when not installed in the usual
@@ -132,19 +132,19 @@ const BASE_PORT = process.env.E2E_PORT ? Number(process.env.E2E_PORT) : 0;
 if (!Number.isInteger(BASE_PORT) || BASE_PORT < 0 || BASE_PORT > 65532) throw new Error(`E2E_PORT: ${process.env.E2E_PORT} isn't a port (1 to 65532)`);
 let PORT = BASE_PORT;
 let LAB = `http://127.0.0.1:${PORT}`;
-// The proxy case (#42): a proxy on 127.0.0.1 that alone knows the name lab.mdm.test (the lab
+// The proxy case (#42): a proxy on 127.0.0.1 that alone knows the name lab.cdo.test (the lab
 // server), standing for a VPN extension's proxy.
 let PROXY_PORT = BASE_PORT && BASE_PORT + 1;
-const PROXY_HOST = "lab.mdm.test";
+const PROXY_HOST = "lab.cdo.test";
 const proxyLog = [];
 // The same proxy as a PAC script (Chromium's case: inline, or by its address on that proxy).
 const pac = () => `function FindProxyForURL(url, host) { return host === "${PROXY_HOST}" ? "PROXY 127.0.0.1:${PROXY_PORT}" : "DIRECT"; }`;
 // The extension's own address in Firefox (moz-extension://UUID/), fixed in the test profile so
 // its pages (the popup) can be opened in a tab.
-const FIREFOX_ID = "integration@misterdownloadmanager.com";
+const FIREFOX_ID = "integration@chiefdownloadofficer.com";
 // The extensions the browsers load: pack.ps1's, or their copies for E2E_HOST_NAME (testHost).
 let chromiumExtension = path.join(root, "target", "extension", "chromium");
-let firefoxExtension = { type: "archivePath", path: path.join(root, "target", "extension", "mdm-firefox.xpi") };
+let firefoxExtension = { type: "archivePath", path: path.join(root, "target", "extension", "cdo-firefox.xpi") };
 const FIREFOX_UUID = "5d0c3b8e-7a51-4c1e-9f0a-38e2c4a1d7b6";
 
 const pf = process.env.ProgramFiles || "C:\\Program Files";
@@ -396,7 +396,7 @@ const MORE_AT = `function () {
 function lookupsLogged() {
   let text = "";
   try {
-    text = fs.readFileSync(path.join(data, "logs", "mdm.log"), "utf8");
+    text = fs.readFileSync(path.join(data, "logs", "cdo.log"), "utf8");
   } catch {
     return [];
   }
@@ -833,7 +833,7 @@ async function firefox(bin, profile, dl, page, ready, name = "Firefox") {
     // serializes with includeShadowTree "all": its JSON answer, parsed; null without the button.
     const inShadow = async (fn) => {
       const r = await bidi.send("script.evaluate", {
-        expression: `document.querySelector("mdm-video-button")`,
+        expression: `document.querySelector("cdo-video-button")`,
         target: { context },
         awaitPromise: false,
         resultOwnership: "root",
@@ -992,7 +992,7 @@ async function firefox(bin, profile, dl, page, ready, name = "Firefox") {
   }
 }
 
-// ---- the test instance of Mister Download Manager ----------------------------------------------
+// ---- the test instance of Chief Download Officer ----------------------------------------------
 
 let data = "";
 let downloads = "";
@@ -1000,7 +1000,7 @@ let downloads = "";
 let ytdlp = "";
 // The ffmpeg the qualities case needs (E2E_FFMPEG, else one on PATH).
 let ffmpeg = "";
-const appExe = exe("misterdownloadmanager");
+const appExe = exe("chiefdownloadofficer");
 
 // One command to the instance over its channel (ipc.json), its one-line answer.
 function ipc(cmd, dir = data) {
@@ -1021,7 +1021,7 @@ function ipc(cmd, dir = data) {
 }
 
 // The instance's list (the automation API, on in the test settings).
-async function mdmList() {
+async function cdoList() {
   const a = JSON.parse(await ipc({ query: "list" }));
   if (!a.downloads) throw new Error(`the automation API: ${JSON.stringify(a)}`);
   return a.downloads;
@@ -1050,7 +1050,7 @@ function appProcesses() {
     [
       "-NoProfile",
       "-Command",
-      `Get-CimInstance Win32_Process -Filter "Name='misterdownloadmanager.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
+      `Get-CimInstance Win32_Process -Filter "Name='chiefdownloadofficer.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
     ],
     { encoding: "utf8" },
   ).stdout;
@@ -1071,7 +1071,7 @@ async function startApp() {
   if (ourPids().length) return;
   fs.rmSync(path.join(data, "ipc.json"), { force: true });
   spawn(appExe, [], { env: process.env, stdio: "ignore", detached: false });
-  await until("the test instance", 20000, () => mdmList().then(() => true, () => false));
+  await until("the test instance", 20000, () => cdoList().then(() => true, () => false));
 }
 
 // Saved and quit through its channel; stopped if it doesn't.
@@ -1091,8 +1091,8 @@ async function arrived(file, size, sub = "Compressed", ms = 45000) {
   const want = path.join(downloads, sub, file);
   let last = null;
   try {
-    return await until(`${file} in Mister Download Manager`, ms, async () => {
-      const item = (await mdmList().catch(() => [])).find((d) => d.file === file);
+    return await until(`${file} in Chief Download Officer`, ms, async () => {
+      const item = (await cdoList().catch(() => [])).find((d) => d.file === file);
       last = item || last;
       if (item && item.status === "Error") throw new Error(`${file}: MDM's download failed: ${item.error}`);
       if (!item || item.status !== "Complete") return null;
@@ -1102,7 +1102,7 @@ async function arrived(file, size, sub = "Compressed", ms = 45000) {
   } catch (e) {
     if (last && !/MDM's|saved as/.test(e.message)) e.message += ` (MDM: ${last.status} ${last.downloaded}/${last.size} ${last.path})`;
     if (!last) {
-      const list = await mdmList().catch(() => []);
+      const list = await cdoList().catch(() => []);
       e.message += ` (MDM's latest: ${list.slice(-2).map((d) => `${d.file} ${d.status} ${d.path}`).join("; ") || "none"})`;
     }
     throw e;
@@ -1121,11 +1121,11 @@ const clearLog = () =>
   });
 const brief = (e) => `${e.method} ${e.status} ${e.outcome} ${e.range || "-"}`;
 
-// ---- another Mister Download Manager (the remote case, #157) -------------------------------------
+// ---- another Chief Download Officer (the remote case, #157) -------------------------------------
 
 // The server the remote case sends downloads to: E2E_REMOTE_URL names one already running (the
-// Docker image: E2E_REMOTE_PAIR is a command printing a pairing code, `docker exec mdm
-// misterdownloadmanager-cli pair`, and E2E_REMOTE_DOWNLOADS the folder its downloads land in, as
+// Docker image: E2E_REMOTE_PAIR is a command printing a pairing code, `docker exec cdo
+// chiefdownloadofficer-cli pair`, and E2E_REMOTE_DOWNLOADS the folder its downloads land in, as
 // seen from here); else target/release's app runs headless here, on 127.0.0.1, with its own data
 // and download folders under target/e2e, on E2E_PORT's +2 or a free port (freePort).
 let remote = null;
@@ -1150,7 +1150,7 @@ async function remoteServer() {
   fs.mkdirSync(rdata, { recursive: true });
   const port = BASE_PORT ? BASE_PORT + 2 : await freePort();
   const args = ["--headless", "--data", rdata, "--downloads", downloads, "--listen", "127.0.0.1", "--port", String(port)];
-  const proc = spawn(appExe, args, { env: { ...process.env, MDM_DATA_DIR: rdata }, stdio: "ignore", windowsHide: true });
+  const proc = spawn(appExe, args, { env: { ...process.env, CDO_DATA_DIR: rdata }, stdio: "ignore", windowsHide: true });
   const code = async () => {
     const a = JSON.parse(await ipc({ pair: true }, rdata));
     if (!a.code) throw new Error(`no pairing code: ${JSON.stringify(a)}`);
@@ -1198,7 +1198,7 @@ async function pairRemote(popup, r) {
 // shows no menu), in Firefox's family the real menu, opened on the page's line without a link.
 async function linksMenu(t, page, selected = false) {
   if (t.kind === "chromium") {
-    const id = selected ? "mdm-selected" : "mdm-all";
+    const id = selected ? "cdo-selected" : "cdo-all";
     return t.session.inExtension(`(async () => {
       const tab = (await chrome.tabs.query({})).find((x) => x.url === ${JSON.stringify(page)});
       if (!tab) return "no tab";
@@ -1208,7 +1208,7 @@ async function linksMenu(t, page, selected = false) {
   }
   if (selected) throw new Skip("Download selected links: Chromium only here");
   const at = await t.session.evaluate(`(() => { const b = document.getElementById("blank").getBoundingClientRect(); return [b.left + 4, b.top + b.height / 2]; })()`);
-  const clicked = await t.session.menu(at[0], at[1], "Download all links with Mister Download Manager");
+  const clicked = await t.session.menu(at[0], at[1], "Download all links with Chief Download Officer");
   if (!String(clicked).startsWith("chosen")) throw new Error(`the menu: ${clicked}`);
   return clicked;
 }
@@ -1414,13 +1414,13 @@ const near = (a, b, what) => {
 // An element's rectangle (the button's only while shown).
 const rect = (session, sel) =>
   session.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(sel)});
-    if (!e || (e.localName === "mdm-video-button" && e.style.display !== "block")) return null;
+    if (!e || (e.localName === "cdo-video-button" && e.style.display !== "block")) return null;
     const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; })()`);
 
 // The button shown whole: there, and not faint (it goes faint as the pointer rests over the video
 // or leaves it, and goes some seconds later: video.js fadeState).
 const whole = async (session) => {
-  const b = await rect(session, "mdm-video-button");
+  const b = await rect(session, "cdo-video-button");
   if (!b) return null;
   const p = await session.pill(PILL_STATE).catch(() => null);
   return p && p.faint ? null : b;
@@ -1463,7 +1463,7 @@ export async function videoFocus(session) {
   const fs = await rect(session, "#video");
   await session.mouse((fs.l + fs.r) / 2, (fs.t + fs.b) / 2);
   await until("the fullscreen video button", 5000, shown);
-  if (!(await session.evaluate('document.querySelector("mdm-video-button").parentNode === document.fullscreenElement'))) throw new Error("button is outside fullscreen player");
+  if (!(await session.evaluate('document.querySelector("cdo-video-button").parentNode === document.fullscreenElement'))) throw new Error("button is outside fullscreen player");
   await idle();
   if (await shown()) throw new Error("#480: mouse focus keeps the fullscreen video button visible after idle");
   await session.evaluate("document.exitFullscreen()");
@@ -1482,7 +1482,7 @@ export async function videoFocus(session) {
   await idle();
   if (!(await shown())) throw new Error("keyboard-focused player lost its video button");
   await session.key("Tab");
-  if (!(await session.evaluate('document.activeElement?.localName === "mdm-video-button"'))) throw new Error("Tab skipped the video button");
+  if (!(await session.evaluate('document.activeElement?.localName === "cdo-video-button"'))) throw new Error("Tab skipped the video button");
   await idle();
   if (!(await shown())) throw new Error("keyboard-focused video button faded");
   await session.key("Tab"); // Back through the player to the next page control.
@@ -1499,7 +1499,7 @@ export async function videoFocus(session) {
   await session.mouse((v.l + v.r) / 2 + 1, (v.t + v.b) / 2);
   await until("the hovered video button", 5000, shown);
   await session.key("Tab");
-  if (!(await session.evaluate('document.activeElement?.localName === "mdm-video-button"'))) throw new Error("Tab from a mouse-focused player skipped the video button");
+  if (!(await session.evaluate('document.activeElement?.localName === "cdo-video-button"'))) throw new Error("Tab from a mouse-focused player skipped the video button");
   return "mouse focus fades in normal view and fullscreen; keyboard focus stays, Tab enters and leaves, switching to the mouse fades again";
 }
 
@@ -1507,7 +1507,7 @@ export async function videoFocus(session) {
 async function hover(session, v) {
   for (let i = 0; i < 40; i++) {
     await session.mouse((v.l + v.r) / 2 + (i % 2), (v.t + v.b) / 2);
-    const b = await rect(session, "mdm-video-button");
+    const b = await rect(session, "cdo-video-button");
     if (b) return b;
     await sleep(200);
   }
@@ -1589,11 +1589,11 @@ async function videoButton(session, never) {
   // #703: a click on its main part downloads the video's own plain file at once (no look-up, no
   // window), then says so in green, with "Show" (MDM's window, the download selected). An earlier
   // browser's download of it off the list first: a duplicate would be asked about.
-  const earlier = (await mdmList()).filter((d) => d.url === `${LAB}/gen/1M/clip.mp4`).map((d) => d.id);
+  const earlier = (await cdoList()).filter((d) => d.url === `${LAB}/gen/1M/clip.mp4`).map((d) => d.id);
   if (earlier.length) await ipc({ action: "delete", ids: earlier });
-  const before = new Set((await mdmList()).map((d) => d.id));
+  const before = new Set((await cdoList()).map((d) => d.id));
   await session.mouse(await mainPart(session, b), (b.t + b.b) / 2, "click");
-  const added = await until("the video's file in MDM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
+  const added = await until("the video's file in MDM's list", 15000, async () => (await cdoList()).find((d) => !before.has(d.id))).catch(async (e) => {
     throw new Error(`${e.message} (the button: ${JSON.stringify(await session.pill(PILL_STATE))})`);
   });
   if (added.url !== `${LAB}/gen/1M/clip.mp4`) throw new Error(`MDM downloads ${added.url}`);
@@ -1605,7 +1605,7 @@ async function videoButton(session, never) {
   if (!show) throw new Error(`no "Show" on the button: ${JSON.stringify(sent)}`);
   if (appWindows(appPid()).includes(VIDEO_WINDOW)) throw new Error("the click opened the Download video window");
   await session.mouse(show.x, show.y, "click");
-  await until("MDM's main window, shown", 10000, () => appWindows(appPid()).some((x) => /^Mister Download Manager/.test(x)));
+  await until("MDM's main window, shown", 10000, () => appWindows(appPid()).some((x) => /^Chief Download Officer/.test(x)));
   await session.mouse(5, 5);
   await sleep(300);
   b = await hover(session, v);
@@ -1620,7 +1620,7 @@ async function videoButton(session, never) {
   await session.mouse(v.l + 40, v.b - 30);
   await session.mouse(v.l + 40, v.b - 30, "up");
   await sleep(300);
-  b = await rect(session, "mdm-video-button");
+  b = await rect(session, "cdo-video-button");
   near(b.l, v.l + 8, "dragged: left edge");
   near(b.b, v.b - 8, "dragged: bottom");
   if (appWindows(appPid()).includes(VIDEO_WINDOW)) throw new Error("a drag opened the video window");
@@ -1667,7 +1667,7 @@ async function videoButton(session, never) {
   await until("the site in the app's list", 15000, listed);
   // Its state shown a moment, then gone once the pointer leaves.
   await session.mouse(5, 5);
-  await until("the button gone", 10000, async () => !(await rect(session, "mdm-video-button")));
+  await until("the button gone", 10000, async () => !(await rect(session, "cdo-video-button")));
   await session.navigate(page);
   if (await hover(session, v)) throw new Error("the button still shows on a site it should never show on");
   return "shown, clicked (its file downloaded, Show), its menu's window, dragged, kept, never on the site, turned on, never again";
@@ -1761,7 +1761,7 @@ async function calmButton(session) {
     await session.mouse(x, y);
     await session.mouse(x, y, "up");
     await sleep(300);
-    return rect(session, "mdm-video-button");
+    return rect(session, "cdo-video-button");
   };
   // E2E_CALM_BEFORE=1 (pictures for a pull request): the feed as it was before Automatic, with
   // Full, the old default, chosen: the whole button over the post's video.
@@ -1835,7 +1835,7 @@ async function calmButton(session) {
       const p = await form();
       return p && !p.compact ? p : null;
     });
-    b = await rect(session, "mdm-video-button");
+    b = await rect(session, "cdo-video-button");
     await shoot("player", { l: v.l - 16, t: v.t - 16, r: v.r + 16, b: Math.min(v.b, v.t + 200) });
     done.push(`big player: whole ("${big.text}", ${Math.round(b.r - b.l)} px)`);
 
@@ -1845,11 +1845,11 @@ async function calmButton(session) {
     const rested = Date.now();
     const faint = await until("the faint button, the pointer resting", 4000, async () => {
       const p = await form();
-      return p && p.faint && (await rect(session, "mdm-video-button")) ? p : null;
+      return p && p.faint && (await rect(session, "cdo-video-button")) ? p : null;
     });
     const faintMs = Date.now() - rested;
     await shoot("faint", { l: v.l - 16, t: v.t - 16, r: v.r + 16, b: Math.min(v.b, v.t + 200) });
-    await until("the button gone, the pointer still resting", 6000, async () => !(await rect(session, "mdm-video-button")));
+    await until("the button gone, the pointer still resting", 6000, async () => !(await rect(session, "cdo-video-button")));
     const goneMs = Date.now() - rested;
     if (faintMs < 1200) throw new Error(`faint ${faintMs} ms after the pointer rested, not about 1.5 s`);
     if (goneMs < 4000) throw new Error(`gone ${goneMs} ms after the pointer rested, not about 4.5 s`);
@@ -1996,11 +1996,11 @@ const PILL_LABEL = `function () {
 async function buttonOver(session, v) {
   for (let i = 0; i < 40; i++) {
     await session.mouse((v.l + v.r) / 2 + (i % 2), (v.t + v.b) / 2);
-    const b = await rect(session, "mdm-video-button");
+    const b = await rect(session, "cdo-video-button");
     if (b && b.t >= v.t - 1 && b.b <= v.b + 1 && b.l >= v.l - 1 && b.r <= v.r + 1) {
       // Settled there (it fades in and follows the video).
       await sleep(400);
-      const again = await rect(session, "mdm-video-button");
+      const again = await rect(session, "cdo-video-button");
       if (again && Math.abs(again.l - b.l) < 2 && Math.abs(again.t - b.t) < 2) return again;
     }
     await sleep(200);
@@ -2021,7 +2021,7 @@ async function feedVideos(t) {
     .filter((f) => f.endsWith(".html") && (!only.length || only.includes(f.replace(/\.html$/, ""))))
     .map((f) => {
       const html = fs.readFileSync(path.join(FEEDS, f), "utf8");
-      return { f, html, page: /<meta name="mdm-page" content="([^"]+)"/.exec(html)[1].replaceAll("&amp;", "&") };
+      return { f, html, page: /<meta name="cdo-page" content="([^"]+)"/.exec(html)[1].replaceAll("&amp;", "&") };
     });
   const css = fs.readFileSync(path.join(FEEDS, "feeds.css"), "utf8");
   // media.example.test: a video's own plain file (social.html), never fetched from a network
@@ -2296,13 +2296,13 @@ function startLab() {
 }
 
 // A forward proxy on 127.0.0.1 (#42): plain requests in absolute form and CONNECT tunnels, the
-// name lab.mdm.test sent to the lab server, every request logged ({method, target}). On E2E_PORT's
+// name lab.cdo.test sent to the lab server, every request logged ({method, target}). On E2E_PORT's
 // +1, else on a free port (0, read back into PROXY_PORT once it listens: `started`).
 function startProxy() {
   const to = (host, port) => (host === PROXY_HOST ? ["127.0.0.1", PORT] : [host, Number(port) || 80]);
   const server = http.createServer((req, res) => {
     // Its PAC script, as a VPN extension may set one by its address (Chromium's pac_script.url).
-    if (req.url === "/mdm.pac") {
+    if (req.url === "/cdo.pac") {
       res.writeHead(200, { "content-type": "application/x-ns-proxy-autoconfig" }).end(pac());
       return;
     }
@@ -2354,13 +2354,13 @@ async function clickLink(t, link) {
 }
 
 // The requests MDM made for `p`: all but the browser's own first one.
-async function mdmRequests(p) {
+async function cdoRequests(p) {
   const all = await requests(p);
   if (all.length < 2) throw new Error(`${p}: only the browser's request reached the server (${all.map(brief).join("; ")})`);
   return all.slice(1);
 }
 
-// One file through the lab's host (lab.mdm.test, known to the test proxy only): how many of its
+// One file through the lab's host (lab.cdo.test, known to the test proxy only): how many of its
 // requests went through the proxy (the browser's own first; MDM's when it got the proxy).
 async function throughProxy(t, label, wantMdm) {
   proxyLog.length = 0;
@@ -2411,7 +2411,7 @@ function folderExtension() {
   return dir;
 }
 
-// Firefox's stand-in VPN add-on: it sends the lab's host (lab.mdm.test) through the test proxy
+// Firefox's stand-in VPN add-on: it sends the lab's host (lab.cdo.test) through the test proxy
 // per request (proxy.onRequest), leaving the browser's proxy settings alone.
 function firefoxVpnExtension() {
   const dir = path.join(work, "vpn-addon");
@@ -2424,7 +2424,7 @@ function firefoxVpnExtension() {
       version: "1.0",
       permissions: ["proxy", "<all_urls>"],
       background: { scripts: ["background.js"] },
-      browser_specific_settings: { gecko: { id: "vpn-e2e@misterdownloadmanager.com" } },
+      browser_specific_settings: { gecko: { id: "vpn-e2e@chiefdownloadofficer.com" } },
     }),
   );
   fs.writeFileSync(
@@ -2501,7 +2501,7 @@ async function proxyInChromium(t) {
     if (pacData < 2) throw new Error(`a PAC script (inline): only ${pacData} request(s) through the proxy`);
     done.push(`an inline PAC script: ${pacData} requests through its proxy`);
 
-    await setProxy({ mode: "pac_script", pacScript: { url: `http://127.0.0.1:${PROXY_PORT}/mdm.pac` } });
+    await setProxy({ mode: "pac_script", pacScript: { url: `http://127.0.0.1:${PROXY_PORT}/cdo.pac` } });
     const pacUrl = await throughProxy(t, "pac-url", true);
     if (pacUrl < 2) throw new Error(`a PAC script (by its address): only ${pacUrl} request(s) through the proxy`);
     done.push(`a PAC script by its address: ${pacUrl} requests through its proxy`);
@@ -2544,20 +2544,20 @@ const GALLERY_BACKGROUNDS = ["/gen/192K/bg1.jpg", "/gen/16K/bg2.png", "/gen/64K/
 // browser's own for the pictures it showed: those say Sec-Fetch-Mode no-cors): each of `sent`,
 // and none of `left`. On Windows, Link grabber's window is seen and closed: its windows.
 async function galleryLookups(seed, sent, left) {
-  const mdmFor = async (p) => (await requests(p)).filter((e) => e.sec_fetch_mode !== "no-cors" && new URLSearchParams(e.query || "").get("seed") === String(seed));
+  const cdoFor = async (p) => (await requests(p)).filter((e) => e.sec_fetch_mode !== "no-cors" && new URLSearchParams(e.query || "").get("seed") === String(seed));
   await until(`MDM's look-ups of the ${sent.length} in Link grabber`, 60000, async () => {
-    for (const p of sent) if (!(await mdmFor(p)).length) return false;
+    for (const p of sent) if (!(await cdoFor(p)).length) return false;
     return true;
   }).catch(async (e) => {
     const missing = [];
-    for (const p of sent) if (!(await mdmFor(p)).length) missing.push(p);
+    for (const p of sent) if (!(await cdoFor(p)).length) missing.push(p);
     e.message += ` (none for ${missing.join(", ")})`;
     throw e;
   });
   // A moment more for a look-up that shouldn't come.
   await sleep(3000);
   for (const p of left) {
-    const asked = await mdmFor(p);
+    const asked = await cdoFor(p);
     if (asked.length) throw new Error(`MDM asked for ${p}, left out: ${asked.map(brief).join("; ")}`);
   }
   if (!WIN) return "";
@@ -2591,8 +2591,8 @@ const CASES = {
       } catch {
         throw new Error(`the browser saved it as ${JSON.stringify(where())} (want ${path.join(sub, file)})`);
       }
-      const mdm = (await mdmList().catch(() => [])).filter((d) => d.file === file);
-      if (mdm.length) throw new Error(`MDM took it too: ${JSON.stringify(mdm)}`);
+      const cdo = (await cdoList().catch(() => [])).filter((d) => d.file === file);
+      if (cdo.length) throw new Error(`MDM took it too: ${JSON.stringify(cdo)}`);
       const got = (await requests(`/gen/64K/${file}`)).map(brief);
       for (const f of fs.readdirSync(t.dl)) fs.rmSync(path.join(t.dl, f), { force: true, recursive: true });
       return `download ${id} saved in ${path.join(sub, file)}, MDM left it (the lab's log: ${got.join("; ")})`;
@@ -2600,7 +2600,7 @@ const CASES = {
       await page.close();
     }
   },
-  // #42: the browser behind a proxy (a VPN or proxy extension's). The file's host (lab.mdm.test) is
+  // #42: the browser behind a proxy (a VPN or proxy extension's). The file's host (lab.cdo.test) is
   // known to that proxy only, so MDM can download it only through the same proxy, which the
   // extension hands over with the download, once the user switched that on: the popup's switch
   // asks for the optional "proxy" permission (Firefox). Chrome can't make it optional, so its
@@ -2770,15 +2770,15 @@ const CASES = {
     const link = `/gen/1M/${file}?require_cookie=sid%3D1&require_referer=${encodeURIComponent(prefix)}`;
     await clickLink(t, link);
     await arrived(file, 1 << 20);
-    const mdm = await mdmRequests(`/gen/1M/${file}`);
-    for (const e of mdm) {
+    const cdo = await cdoRequests(`/gen/1M/${file}`);
+    for (const e of cdo) {
       if (!/(^|;\s*)sid=1(;|$)/.test(e.cookie || "")) throw new Error(`MDM's request without the cookie: ${brief(e)} cookie=${e.cookie}`);
       if (!(e.referer || "").startsWith(prefix)) throw new Error(`MDM's request without the referrer: ${brief(e)} referer=${e.referer}`);
       if (e.user_agent !== t.ua) throw new Error(`MDM's User-Agent ${e.user_agent} is not the browser's ${t.ua}`);
       if (e.status >= 400) throw new Error(`MDM's request refused: ${brief(e)}`);
     }
     await keptNothing(t.dl);
-    return `${mdm.length} request(s) with sid=1, the page as referrer, the browser's User-Agent`;
+    return `${cdo.length} request(s) with sid=1, the page as referrer, the browser's User-Agent`;
   },
 
   // #607: a page whose referrer policy is `origin` (as a link to another site's file gets by
@@ -2827,7 +2827,7 @@ const CASES = {
 
   // #1058: a .torrent from a tracker's download.php (named by Content-Disposition, sent as
   // application/x-bittorrent) stays with the browser while Torrent settings' "Open magnet links
-  // and .torrent files with Mister Download Manager" is off, as by default, though TORRENT is in
+  // and .torrent files with Chief Download Officer" is off, as by default, though TORRENT is in
   // File types (it is in this run's list); with it on, MDM takes it (its Add torrent fetches it)
   // and the browser keeps nothing.
   async torrents(t) {
@@ -2845,11 +2845,11 @@ const CASES = {
     await sleep(2000);
     const asked = await requests(p);
     if (asked.length !== 1) throw new Error(`off: ${asked.length} requests (only the browser's expected): ${asked.map(brief).join("; ")}`);
-    if ((await mdmList()).some((d) => d.file === off)) throw new Error("off: MDM took it too");
+    if ((await cdoList()).some((d) => d.file === off)) throw new Error("off: MDM took it too");
     if (WIN && appWindows(appPid()).includes("Add torrent")) throw new Error("off: Add torrent opened");
     // MDM's log says why (the host's line, or the extension's notice it wrote down).
     const logged = () => {
-      const file = path.join(data, "logs", "mdm.log");
+      const file = path.join(data, "logs", "cdo.log");
       const log = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
       return log.split(/\r?\n/).find((l) => l.includes(off) && l.includes("Torrent settings"));
     };
@@ -2923,7 +2923,7 @@ const CASES = {
     await clickLink(t, link);
     const item = await arrived(file, 2 << 20);
     if (item.url !== LAB + link) throw new Error(`MDM's address is ${item.url}, not the one clicked (${LAB + link})`);
-    await mdmRequests(`/gen/2M/${file}`);
+    await cdoRequests(`/gen/2M/${file}`);
     await keptNothing(t.dl);
     return "the address clicked kept, the file from its target";
   },
@@ -2988,7 +2988,7 @@ const CASES = {
     await t.session.navigate(`${LAB}/formpage?size=1M&name=${encodeURIComponent(name)}`);
     await t.session.evaluate("document.getElementById('submit-form').click()");
     await arrived(name, 1 << 20);
-    const posts = await mdmRequests(`/form/1M/${name}`);
+    const posts = await cdoRequests(`/form/1M/${name}`);
     for (const e of posts) {
       if (e.method !== "POST") throw new Error(`MDM didn't post the form again: ${brief(e)}`);
       if (!/(^|&)token=abc(&|$)/.test(e.req_body_head || "")) throw new Error(`MDM's post without token=abc: ${e.req_body_head}`);
@@ -3027,13 +3027,13 @@ const CASES = {
           return names.length === 1 && names[0] === file && fs.statSync(at).size === 1 << 20;
         });
       } catch (e) {
-        const item = (await mdmList()).find((d) => d.file === file);
+        const item = (await cdoList()).find((d) => d.file === file);
         const tab = await t.session.evaluate("location.href").catch((x) => x.message);
         e.message += ` (${label}; MDM: ${item ? `${item.status} ${item.path}` : "nothing"}; the tab: ${tab}; requests: ${(await requests(p)).map(brief).join("; ") || "none"}; the browser's folder: ${fs.readdirSync(t.dl).join(", ") || "empty"})`;
         throw e;
       }
       await sleep(1500);
-      const item = (await mdmList()).find((d) => d.file === file);
+      const item = (await cdoList()).find((d) => d.file === file);
       if (item) throw new Error(`${label}: MDM got it too: ${item.status} ${item.path}`);
       const all = await requests(p);
       // The check's page first (the browser's page load, refused), then the file, once.
@@ -3083,12 +3083,12 @@ const CASES = {
           return names.length === 1 && names[0] === file && fs.statSync(at).size === 1 << 20;
         });
       } catch (e) {
-        const item = (await mdmList()).find((d) => d.file === file);
+        const item = (await cdoList()).find((d) => d.file === file);
         e.message += ` (MDM: ${item ? `${item.status} ${item.path}` : "nothing"}; requests: ${(await requests(p)).map(brief).join("; ") || "none"})`;
         throw e;
       }
       await sleep(1500);
-      const item = (await mdmList()).find((d) => d.file === file);
+      const item = (await cdoList()).find((d) => d.file === file);
       if (item) throw new Error(`MDM got it too: ${item.status} ${item.path}`);
       const all = await requests(p);
       if (all.length !== 1) throw new Error(`${all.length} requests for it (only the browser's expected): ${all.map(brief).join("; ")}`);
@@ -3108,10 +3108,10 @@ const CASES = {
     const n = Number(process.env.E2E_MANY_LINKS || 20000);
     const page = `${LAB}/page?files=${n}&pathlen=200&title=many`;
     await t.session.navigate(page);
-    const log = path.join(data, "logs", "mdm.log");
+    const log = path.join(data, "logs", "cdo.log");
     const from = fs.existsSync(log) ? fs.statSync(log).size : 0;
-    const label = "Download all links with Mister Download Manager";
-    const help = "https://misterdownloadmanager.com/help/browser-help.html";
+    const label = "Download all links with Chief Download Officer";
+    const help = "https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html";
     // The tabs open now (the help page's, when the extension explains a failure).
     const tabs = () =>
       t.kind === "chromium"
@@ -3123,7 +3123,7 @@ const CASES = {
       clicked = await t.session.inExtension(`(async () => {
         const tab = (await chrome.tabs.query({})).find((x) => x.url === ${JSON.stringify(page)});
         if (!tab) return "no tab";
-        await menuClicked({ menuItemId: "mdm-all", pageUrl: tab.url, frameId: 0 }, tab);
+        await menuClicked({ menuItemId: "cdo-all", pageUrl: tab.url, frameId: 0 }, tab);
         const { status } = await chrome.storage.local.get("status");
         return "called; status " + JSON.stringify(status && status.why) + ", badge " + JSON.stringify(await chrome.action.getBadgeText({}));
       })()`);
@@ -3272,7 +3272,7 @@ const CASES = {
         );
         if (got !== 256 << 10) throw new Error(`the page read ${got} bytes`);
         await sleep(3000);
-        const item = (await mdmList()).find((d) => d.file === file);
+        const item = (await cdoList()).find((d) => d.file === file);
         if (item) throw new Error(`MDM took it: ${item.status} ${item.path}`);
         const all = await requests(`/gen/256K/${file}`);
         if (all.length !== 1) throw new Error(`${all.length} requests (only the page's expected): ${all.map(brief).join("; ")}`);
@@ -3294,7 +3294,7 @@ const CASES = {
         await t.session.navigate(`${other}/page?link=none`);
         await t.session.evaluate(`(document.body.insertAdjacentHTML("beforeend", ${JSON.stringify(`<iframe src="${pdf(file)}" width=600 height=400></iframe>`)}), 1)`);
         await sleep(4000);
-        const item = (await mdmList()).find((d) => d.file === file);
+        const item = (await cdoList()).find((d) => d.file === file);
         if (item) throw new Error(`MDM took it: ${item.status} ${item.path}`);
         await keptNothing(t.dl);
         left.push("a listed site's frame: shown by the browser");
@@ -3403,18 +3403,18 @@ const CASES = {
       await until(`${stop}: the page's preview stopped`, 3000, () => t.session.evaluate(`document.body.dataset.preview === "stopped"`));
       await sleep(500);
       await shoot(stop);
-      const kept = await rect(t.session, "mdm-video-button");
+      const kept = await rect(t.session, "cdo-video-button");
       if (!kept) throw new Error(`${stop}: the button went with the preview`);
       near(kept.l, b.l, `${stop}: kept, left edge`);
       near(kept.t, b.t, `${stop}: kept, top`);
       // Still there with the pointer resting on it, past the time the pointer is given to reach it.
       await sleep(2000);
-      if (!(await rect(t.session, "mdm-video-button"))) throw new Error(`${stop}: the button went while the pointer rested on it`);
+      if (!(await rect(t.session, "cdo-video-button"))) throw new Error(`${stop}: the button went while the pointer rested on it`);
       const address = await clickButton(t.session, kept);
       if (address !== `${LAB}/gen/1M/clip.mp4`) throw new Error(`${stop}: the video window got ${address}`);
       // The pointer leaves: it fades, as over any video.
       await t.session.mouse(5, 5);
-      await until(`${stop}: the button gone after the pointer left`, 6000, async () => !(await rect(t.session, "mdm-video-button")));
+      await until(`${stop}: the button gone after the pointer left`, 6000, async () => !(await rect(t.session, "cdo-video-button")));
       done.push(`${stop}: kept, sent ${address.replace(LAB, "")}, gone after`);
     }
     return done.join("; ");
@@ -3457,7 +3457,7 @@ const CASES = {
     await until("the preview's sound button", 3000, () => t.session.evaluate(`Boolean(document.getElementById("preview-sound"))`));
     await sleep(900);
     const c = await rect(t.session, "#preview-sound");
-    const b = await rect(t.session, "mdm-video-button");
+    const b = await rect(t.session, "cdo-video-button");
     if (!b) throw new Error("the button went as the preview started");
     if (b.l < c.r && b.r > c.l && b.t < c.b && b.b > c.t) throw new Error(`the button covers the preview's sound button: ${JSON.stringify({ b, c })}`);
     // The pointer goes to it in steps, then rests on it: the page shrinks the preview and hides
@@ -3467,7 +3467,7 @@ const CASES = {
     const to = [b.l + 14, (b.t + b.b) / 2];
     const seen = [];
     const at = async (what) => {
-      const r = await rect(t.session, "mdm-video-button");
+      const r = await rect(t.session, "cdo-video-button");
       seen.push(r ? `${what} ${Math.round(r.l)},${Math.round(r.t)}` : `${what} gone`);
       return r;
     };
@@ -3503,8 +3503,8 @@ const CASES = {
   // answering as YouTube's do (getVideoData). The button stays while the pointer is on it, and a
   // click sends the preview's video, never the one watched last.
   async ytpreview(t) {
-    const PREVIEW = "mdmPreview1";
-    const WATCHED = "mdmWatched1";
+    const PREVIEW = "cdoPreview1";
+    const WATCHED = "cdoWatched1";
     const html = `<!doctype html><meta charset="utf-8"><title>YouTube</title>
 <style>body{margin:0;font:14px sans-serif}#player{display:none}.card{position:absolute;left:120px;top:100px;width:480px}
 .thumb{display:block;position:relative;width:480px;height:270px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#3b6ea5,#a7c7e7)}
@@ -3536,7 +3536,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const shots = process.env.E2E_YTPREVIEW_SHOT || "";
     if (shots) fs.mkdirSync(shots, { recursive: true });
     if (shots && t.session.screenshot) await t.session.screenshot(path.join(shots, `${t.name}-page.png`));
-    const kept = await rect(t.session, "mdm-video-button");
+    const kept = await rect(t.session, "cdo-video-button");
     if (!kept) throw new Error("the button went with the preview");
     // Where it was: at the thumbnail's top right, its end against the edge (its grip, shown
     // under the pointer, widens it to the left).
@@ -3546,7 +3546,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     if (address === `https://www.youtube.com/watch?v=${WATCHED}`) throw new Error("the video window got the video watched last, not the preview's");
     if (address !== `https://www.youtube.com/watch?v=${PREVIEW}`) throw new Error(`the video window got ${address}`);
     await t.session.mouse(5, 5);
-    await until("the button gone after the pointer left", 6000, async () => !(await rect(t.session, "mdm-video-button")));
+    await until("the button gone after the pointer left", 6000, async () => !(await rect(t.session, "cdo-video-button")));
     return `kept over the stopped preview, sent watch?v=${PREVIEW} (not the main player's ${WATCHED}), gone after`;
   },
 
@@ -3583,7 +3583,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const seen = [];
     const side = (r) => (r ? ((r.l + r.r) / 2 > mid[0] ? "right" : "left") : "gone");
     const look = async (what) => {
-      const r = await rect(t.session, "mdm-video-button");
+      const r = await rect(t.session, "cdo-video-button");
       seen.push(`${what} ${side(r)}${r ? ` ${Math.round(r.l)},${Math.round(r.t)}` : ""}`);
       return r;
     };
@@ -3695,7 +3695,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     let covered = 0;
     const side = (r) => (r ? `${(r.l + r.r) / 2 > mid[0] ? "right" : "left"}-${(r.t + r.b) / 2 > mid[1] ? "bottom" : "top"}` : "gone");
     const look = async (what) => {
-      const r = await rect(t.session, "mdm-video-button");
+      const r = await rect(t.session, "cdo-video-button");
       const f = await t.session.evaluate(`(() => { const e = document.getElementById("player-feedback"); const r = e.getBoundingClientRect();
         return getComputedStyle(e.parentElement).opacity > 0.5 ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; })()`);
       if (r && f && r.l < f.r && r.r > f.l && r.t < f.b && r.b > f.t) covered += 1;
@@ -3742,7 +3742,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     // Gone a moment is fine: it fades while the pointer rests still over the video (#480).
     const away = seen.filter((x) => !x.includes(side(b)) && !x.includes(" gone"));
     if (away.length || covered) throw new Error(`the button moved or covered the feedback button (${covered}): ${seen.join("; ")}`);
-    const landed = await rect(t.session, "mdm-video-button");
+    const landed = await rect(t.session, "cdo-video-button");
     if (!landed) throw new Error("no button under the pointer at the end");
     near(landed.l, b.l, "kept, left edge");
     near(landed.t, b.t, "kept, top");
@@ -3809,7 +3809,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       // The right-click menu on the player (Firefox: its menu can be driven headless).
       if (t.session.menu) {
         done.push(await named(`${kind} menu`, () => streamLookedUp(async () => {
-          const r = await t.session.menu((v.l + v.r) / 2, (v.t + v.b) / 2, "Download with Mister Download Manager");
+          const r = await t.session.menu((v.l + v.r) / 2, (v.t + v.b) / 2, "Download with Chief Download Officer");
           if (!String(r).startsWith("chosen")) throw new Error(`the right-click menu: ${r}`);
           if (process.env.E2E_DEBUG) console.error("menu:", r);
         }, manifest, page, cookie)));
@@ -3937,12 +3937,12 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       // The file: MDM downloads it with the page's cookie and referrer and the browser's UA.
       await click(file);
       await arrived(file, 1 << 20, "Video");
-      const mdm = (await requests(`/gen/1M/${file}`)).filter((e) => e.user_agent === t.ua && e.status < 400);
+      const cdo = (await requests(`/gen/1M/${file}`)).filter((e) => e.user_agent === t.ua && e.status < 400);
       const theirs = (await requests(`/gen/1M/${file}`)).filter((e) => e.status >= 400);
       if (theirs.length) throw new Error(`refused: ${theirs.map(brief).join("; ")}`);
-      if (!mdm.length) throw new Error("no request for the file");
+      if (!cdo.length) throw new Error("no request for the file");
       const said = await until("the popup's word", 5000, () => popup.evaluate(`document.getElementById("media-said").textContent`));
-      if (!/Sent to Mister Download Manager/.test(said)) throw new Error(`the popup said "${said}"`);
+      if (!/Sent to Chief Download Officer/.test(said)) throw new Error(`the popup said "${said}"`);
       // Each stream: the Download video window, for its manifest.
       const pid = appPid();
       const opened = [];
@@ -4133,11 +4133,11 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     };
     // An empty list and no copies of these files from an earlier case or browser: the counts and
     // names are this case's own.
-    const earlier = await mdmList();
+    const earlier = await cdoList();
     if (earlier.length) {
       await ipc({ action: "pause", ids: earlier.filter((d) => d.status === "Downloading").map((d) => d.id) }).catch(() => {});
       await ipc({ action: "remove", ids: earlier.map((d) => d.id) });
-      await until("an empty list", 10000, async () => !(await mdmList()).length);
+      await until("an empty list", 10000, async () => !(await cdoList()).length);
     }
     const stems = Object.values(files).map((f) => f.replace(/\.[^.]+$/, ""));
     const sweep = (dir) => {
@@ -4156,14 +4156,14 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const gone = await arrived(files.gone, 1 << 20);
     fs.rmSync(gone.path, { force: true });
     await ipc({ url: lab(`/gen/1M/${files.failed}?refuse=403&seed=${Date.now()}`), silent: true });
-    await until(`${files.failed} failed`, 30000, async () => (await mdmList()).some((d) => d.file === files.failed && d.status === "Error"));
+    await until(`${files.failed} failed`, 30000, async () => (await cdoList()).some((d) => d.file === files.failed && d.status === "Error"));
     await clickLink(t, `/gen/600M/${files.running}?rate=96K`);
-    await until(`${files.running} running`, 30000, async () => (await mdmList()).some((d) => d.file === files.running && d.status === "Downloading" && d.downloaded > 0));
+    await until(`${files.running} running`, 30000, async () => (await cdoList()).some((d) => d.file === files.running && d.status === "Downloading" && d.downloaded > 0));
     await keptNothing(t.dl);
-    const byName = async () => Object.fromEntries((await mdmList()).map((d) => [d.file, d]));
+    const byName = async () => Object.fromEntries((await cdoList()).map((d) => [d.file, d]));
     const ids = await byName();
     // Each by its id from here (Download again may number the file's new copy).
-    const now = async (file) => (await mdmList()).find((d) => d.id === ids[file].id);
+    const now = async (file) => (await cdoList()).find((d) => d.id === ids[file].id);
     const p = await open();
     const ROWS = `JSON.stringify([...document.querySelectorAll("#dl-list li.dl")].map((li) => ({
       id: Number(li.dataset.id), state: li.dataset.state, name: li.querySelector(".dl-name").dataset.full,
@@ -4175,7 +4175,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const said = () => p.evaluate(`document.getElementById("said").hidden ? "" : document.getElementById("said").textContent`);
     const logged = (what) => {
       try {
-        return fs.readFileSync(path.join(data, "logs", "mdm.log"), "utf8").split(/\r?\n/).filter((l) => l.includes(what));
+        return fs.readFileSync(path.join(data, "logs", "cdo.log"), "utf8").split(/\r?\n/).filter((l) => l.includes(what));
       } catch {
         return [];
       }
@@ -4332,7 +4332,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     } finally {
       await p.close();
       await startApp().catch(() => {});
-      const left = await mdmList().catch(() => []);
+      const left = await cdoList().catch(() => []);
       const ours = left.filter((d) => Object.values(ids).some((i) => i.id === d.id) || Object.values(files).includes(d.file));
       for (const d of ours) await ipc({ action: "pause", ids: [d.id] }).catch(() => {});
       if (ours.length) await ipc({ action: "remove", ids: ours.map((d) => d.id) }).catch(() => {});
@@ -4434,7 +4434,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // and its item chosen; Chromium's can't be opened headless, so its handler is called as the
   // menu calls it.
   async imageslinks(t) {
-    const log = path.join(data, "logs", "mdm.log");
+    const log = path.join(data, "logs", "cdo.log");
     const round = async (selected) => {
       await clearLog();
       // Addresses of this round's own (see images).
@@ -4446,7 +4446,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       // the <picture>, photo1 again and its link).
       if (selected) await t.session.evaluate(`(() => { const r = document.createRange(); r.setStartBefore(document.getElementById("blank")); r.setEndAfter(document.getElementById("full1")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return s.toString().length; })()`);
       const from = fs.existsSync(log) ? fs.statSync(log).size : 0;
-      const item = selected ? "mdm-selected" : "mdm-all";
+      const item = selected ? "cdo-selected" : "cdo-all";
       let clicked;
       if (t.kind === "chromium") {
         clicked = await t.session.inExtension(`(async () => {
@@ -4458,7 +4458,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         })()`);
       } else {
         const at = await t.session.evaluate(`(() => { const b = document.getElementById("blank").getBoundingClientRect(); return [b.left + 4, b.top + b.height / 2]; })()`);
-        clicked = await t.session.menu(at[0], at[1], selected ? "Download selected links with Mister Download Manager" : "Download all links with Mister Download Manager");
+        clicked = await t.session.menu(at[0], at[1], selected ? "Download selected links with Chief Download Officer" : "Download all links with Chief Download Officer");
         if (!String(clicked).startsWith("chosen")) throw new Error(`the menu: ${clicked}`);
       }
       const links = selected ? ["/gen/256K/photo1.jpg"] : ["/gen/256K/photo1.jpg", "/gen/512K/photo3.png", "/gen/1K/notes.pdf"];
@@ -4493,7 +4493,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const page = (week, src) => `${LAB}/page?title=${encodeURIComponent(`Lab lecture: week ${week}`)}&video=${encodeURIComponent(src)}`;
     const said = [];
     // An earlier browser's files of the same names off the list and the disk: they'd be numbered.
-    const earlier = (await mdmList()).filter((d) => /^Lab lecture/.test(d.file)).map((d) => d.id);
+    const earlier = (await cdoList()).filter((d) => /^Lab lecture/.test(d.file)).map((d) => d.id);
     if (earlier.length) await ipc({ action: "delete", ids: earlier });
     // The list: named after the page, typed by its server.
     await t.session.navigate(page(1, `/remote_control.php?id=${t.name}&seed=11`));
@@ -4540,10 +4540,10 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     await until("yt-dlp's lookup (Download Now enabled)", 60000, () => videoReady(pid));
     await sleep(1000);
     if (shots) spawnSync("powershell", ["-NoProfile", "-File", path.join(root, "tools", "lab", "cap-own.ps1"), "-ProcessId", String(pid), "-Title", VIDEO_WINDOW, "-Out", path.join(shots, `${lang}-video-window.png`)]);
-    const before = new Set((await mdmList()).map((d) => d.id));
+    const before = new Set((await cdoList()).map((d) => d.id));
     if (!videoDownloadNow(pid)) throw new Error("no Download Now to press");
     const done = await until("the Download video window's download", 60000, async () => {
-      const d = (await mdmList()).find((x) => !before.has(x.id));
+      const d = (await cdoList()).find((x) => !before.has(x.id));
       if (d && d.status === "Error") throw new Error(`it failed: ${d.error}`);
       return d && d.status === "Complete" ? d : null;
     });
@@ -4584,9 +4584,9 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     fs.rmSync(path.join(data, "ipc.json"), { force: true });
     spawn(appExe, ["/startup"], { env: process.env, stdio: "ignore", detached: false });
     try {
-      await until("the test instance, in the notification area", 20000, () => mdmList().then(() => true, () => false));
+      await until("the test instance, in the notification area", 20000, () => cdoList().then(() => true, () => false));
       const pid = appPid();
-      const main = (titles) => titles.filter((x) => /^Mister Download Manager \d/.test(x));
+      const main = (titles) => titles.filter((x) => /^Chief Download Officer \d/.test(x));
       const progress = (titles) => titles.find((x) => /^\d+% /.test(x));
       const at = appWindows(pid);
       if (main(at).length) throw new Error(`started in the notification area, its main window shows (${at.join(", ")})`);
@@ -4614,11 +4614,11 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const restMs = early - rested;
       // An earlier browser's downloads of this stream off the list (with their files): the same
       // quality again would be a duplicate, which Options' default asks about.
-      const earlier = (await mdmList()).filter((d) => d.url.startsWith(`${LAB}/hls/`)).map((d) => d.id);
+      const earlier = (await cdoList()).filter((d) => d.url.startsWith(`${LAB}/hls/`)).map((d) => d.id);
       if (earlier.length) await ipc({ action: "delete", ids: earlier });
-      const before = new Set((await mdmList()).map((d) => d.id));
+      const before = new Set((await cdoList()).map((d) => d.id));
       // What the page's own shortcuts would see (a player's Space and arrows).
-      await t.session.evaluate('(() => { window.__mdmKeys = 0; document.addEventListener("keydown", () => { window.__mdmKeys += 1; }); return 0; })()');
+      await t.session.evaluate('(() => { window.__cdoKeys = 0; document.addEventListener("keydown", () => { window.__cdoKeys += 1; }); return 0; })()');
       // #703: the look-up starts as the button shows; its chip then names the best quality.
       const chipped = await until("the best quality on the button's chip", 60000, async () => {
         const p = await t.session.pill(PILL_STATE);
@@ -4656,7 +4656,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       // The arrows move through the menu, and the page's shortcuts don't hear them.
       await t.session.key("ArrowDown");
       await t.session.key("ArrowUp");
-      const heard = await t.session.evaluate("window.__mdmKeys");
+      const heard = await t.session.evaluate("window.__cdoKeys");
       if (heard !== 0) throw new Error(`the page heard ${heard} keys the menu used`);
       // "Download best" first, then the picture's qualities under VIDEO and the sound's under AUDIO
       // (the ffmpeg gives MP3, Opus and FLAC beside the picture's), each line its own kind.
@@ -4709,7 +4709,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const picked = Date.now();
       await t.session.mouse(row.x, row.y, "click");
       // MDM downloads the stream's manifest, with only the download's progress window.
-      const item = await until("the quality picked, in MDM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+      const item = await until("the quality picked, in MDM's list", 15000, async () => (await cdoList()).find((d) => !before.has(d.id)));
       if (item.url !== `${LAB}/hls/master.m3u8`) throw new Error(`MDM downloads ${item.url}, not the stream's manifest`);
       const opened = await until("the download's progress window", 15000, () => progress(appWindows(pid)));
       const startMs = Date.now() - picked;
@@ -4723,9 +4723,9 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await sleep(7000);
       const b2 = await hover(t.session, v);
       if (!b2) throw new Error("no button for the second click");
-      const beforeBest = new Set((await mdmList()).map((d) => d.id));
+      const beforeBest = new Set((await cdoList()).map((d) => d.id));
       await t.session.mouse(await mainPart(t.session, b2), (b2.t + b2.b) / 2, "click");
-      const best = await until("the best quality, in MDM's list", 60000, async () => (await mdmList()).find((d) => !beforeBest.has(d.id)));
+      const best = await until("the best quality, in MDM's list", 60000, async () => (await cdoList()).find((d) => !beforeBest.has(d.id)));
       const green = await until("the button's green state", 10000, async () => {
         const p = await t.session.pill(PILL_STATE);
         return p && p.state === "sent" ? p : null;
@@ -4750,7 +4750,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     fs.rmSync(path.join(data, "ipc.json"), { force: true });
     spawn(appExe, ["/startup"], { env: process.env, stdio: "ignore", detached: false });
     try {
-      await until("the test instance, in the notification area", 20000, () => mdmList().then(() => true, () => false));
+      await until("the test instance, in the notification area", 20000, () => cdoList().then(() => true, () => false));
       const pid = appPid();
       appWindows(pid, VIDEO_WINDOW);
       await t.session.navigate(`${LAB}/page?hls=1`);
@@ -4770,7 +4770,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (m.part.y <= m.open.y) throw new Error("the part's line isn't under All qualities and subtitles...");
       const logged = () => {
         try {
-          return fs.readFileSync(path.join(data, "logs", "mdm.log"), "utf8").split(/\r?\n/).filter((l) => l.includes("Download video, a part from"));
+          return fs.readFileSync(path.join(data, "logs", "cdo.log"), "utf8").split(/\r?\n/).filter((l) => l.includes("Download video, a part from"));
         } catch {
           return [];
         }
@@ -4802,11 +4802,11 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     fs.rmSync(path.join(data, "ipc.json"), { force: true });
     spawn(appExe, ["/startup"], { env: process.env, stdio: "ignore", detached: false });
     try {
-      await until("the test instance, in the notification area", 20000, () => mdmList().then(() => true, () => false));
+      await until("the test instance, in the notification area", 20000, () => cdoList().then(() => true, () => false));
       const s = t.session;
       const FILE_A = "/gen/2M/feed-a.mp4";
       // An earlier browser's downloads of these off the list (with their files).
-      const earlier = (await mdmList()).filter((d) => d.url.startsWith(`${LAB}${FILE_A}`) || d.url.startsWith(`${LAB}/hls/`)).map((d) => d.id);
+      const earlier = (await cdoList()).filter((d) => d.url.startsWith(`${LAB}${FILE_A}`) || d.url.startsWith(`${LAB}/hls/`)).map((d) => d.id);
       if (earlier.length) await ipc({ action: "delete", ids: earlier });
       await s.navigate(`${LAB}/feed`);
       const state = await until("the feed's players", 30000, () => s.evaluate("document.body.dataset.feed || ''"));
@@ -4853,7 +4853,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         // "before"), which never offers what played.
         if (process.env.E2E_PLAYED_BEFORE) {
           await sleep(400);
-          const q = (await s.picks()) || m || { box: (await rect(s, "mdm-video-button")) || v };
+          const q = (await s.picks()) || m || { box: (await rect(s, "cdo-video-button")) || v };
           if (shots && shot) await s.shot(path.join(shots, `${lang}-${shot}-before.png`), { l: Math.min(v.l, q.box.l) - 10, t: Math.min(v.t, q.box.t) - 10, r: Math.max(v.r, q.box.r) + 10, b: Math.max(v.b, q.box.b) + 10 });
           return null;
         }
@@ -4892,9 +4892,9 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         throw new Error(`#feed1's menu: ${rows(one.m)}`);
       }
       await clearLog();
-      const before = new Set((await mdmList()).map((d) => d.id));
+      const before = new Set((await cdoList()).map((d) => d.id));
       await s.mouse(top.x, top.y, "click");
-      const item = await until("#feed1's file, in MDM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before.has(d.id))).catch(async (e) => {
+      const item = await until("#feed1's file, in MDM's list", 15000, async () => (await cdoList().catch(() => [])).find((d) => !before.has(d.id))).catch(async (e) => {
         throw new Error(`${e.message} (the button: ${JSON.stringify(await s.pill(PILL_STATE))}, the menu: ${JSON.stringify(await s.picks())})`);
       });
       if (!item.url.startsWith(`${LAB}${FILE_A}?`)) throw new Error(`MDM downloads ${item.url}, not #feed1's file`);
@@ -4903,7 +4903,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         return q && q.state === "sent" ? q : null;
       });
       const done = await until(`${item.file}, complete`, 45000, async () => {
-        const d = (await mdmList().catch(() => [])).find((x) => x.id === item.id);
+        const d = (await cdoList().catch(() => [])).find((x) => x.id === item.id);
         if (d && d.status === "Error") throw new Error(`${item.file}: ${d.error}`);
         return d && d.status === "Complete" ? d : null;
       });
@@ -4915,12 +4915,12 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const two = await menuOver("#feed2", "720p", "played-stream");
       const q360 = two.m.rows.find((r) => r.kind === "video" && /\b360p\b/.test(r.name));
       if (!q360 || !two.m.rows.some((r) => /\b720p\b/.test(r.name))) throw new Error(`#feed2's menu: ${rows(two.m)}`);
-      const before2 = new Set((await mdmList()).map((d) => d.id));
+      const before2 = new Set((await cdoList()).map((d) => d.id));
       await s.mouse(q360.x, q360.y, "click");
-      const stream = await until("#feed2's 360p, in MDM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before2.has(d.id)));
+      const stream = await until("#feed2's 360p, in MDM's list", 15000, async () => (await cdoList().catch(() => [])).find((d) => !before2.has(d.id)));
       if (stream.url !== `${LAB}/hls/master.m3u8`) throw new Error(`MDM downloads ${stream.url}, not #feed2's stream`);
       const streamed = await until(`${stream.file}, complete`, 90000, async () => {
-        const d = (await mdmList().catch(() => [])).find((x) => x.id === stream.id);
+        const d = (await cdoList().catch(() => [])).find((x) => x.id === stream.id);
         if (d && d.status === "Error") throw new Error(`${stream.file}: ${d.error}`);
         return d && d.status === "Complete" ? d : null;
       });
@@ -4947,7 +4947,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     fs.rmSync(path.join(data, "ipc.json"), { force: true });
     spawn(appExe, ["/startup"], { env: process.env, stdio: "ignore", detached: false });
     try {
-      await until("the test instance, in the notification area", 20000, () => mdmList().then(() => true, () => false));
+      await until("the test instance, in the notification area", 20000, () => cdoList().then(() => true, () => false));
       const s = t.session;
       const HOST = "clips.example.test";
       const esc = (p) => JSON.stringify(`${LAB}${p}`).replaceAll("/", "\\/");
@@ -4963,7 +4963,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
         const page = pages[new URL(url).pathname];
         return page ? { status: 200, type: "text/html; charset=utf-8", body: page } : { status: 404, type: "text/plain", body: "not a sample page" };
       });
-      const earlier = (await mdmList()).filter((d) => d.url.startsWith(`${LAB}/hls/`)).map((d) => d.id);
+      const earlier = (await cdoList()).filter((d) => d.url.startsWith(`${LAB}/hls/`)).map((d) => d.id);
       if (earlier.length) await ipc({ action: "delete", ids: earlier });
       // What the lab was asked for under /hls/ since its log was cleared.
       const asked = async () => (await (await fetch(`${LAB}/_log`)).json()).filter((e) => e.path.startsWith("/hls")).map((e) => `${e.path} ${e.status}`);
@@ -5008,12 +5008,12 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       if (!one.p || one.p.chip !== "720p") throw new Error(`/one.html: the chip is "${one.p && one.p.chip}", not 720p`);
       const strange = one.asked.filter((a) => !/^\/hls\/(?:master\.m3u8|(?:720p|360p|audio)\/[\w.]+) 200$/.test(a));
       if (!one.asked.length || strange.length) throw new Error(`/one.html: the lab was asked for ${one.asked.join(", ") || "nothing"}`);
-      const before = new Set((await mdmList()).map((d) => d.id));
+      const before = new Set((await cdoList()).map((d) => d.id));
       await s.mouse(one.m.rows[0].x, one.m.rows[0].y, "click");
-      const item = await until("/one.html's best quality, in MDM's list", 15000, async () => (await mdmList().catch(() => [])).find((d) => !before.has(d.id)));
+      const item = await until("/one.html's best quality, in MDM's list", 15000, async () => (await cdoList().catch(() => [])).find((d) => !before.has(d.id)));
       if (item.url !== `${LAB}/hls/master.m3u8`) throw new Error(`MDM downloads ${item.url}, not the stream the page named`);
       const done = await until(`${item.file}, complete`, 90000, async () => {
-        const d = (await mdmList().catch(() => [])).find((x) => x.id === item.id);
+        const d = (await cdoList().catch(() => [])).find((x) => x.id === item.id);
         if (d && d.status === "Error") throw new Error(`${item.file}: ${d.error}`);
         return d && d.status === "Complete" ? d : null;
       });
@@ -5053,15 +5053,15 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     // Without the page's Origin, the stream's server refuses it, as the issue's did.
     const bare = await fetch(`${LAB}/hlsg/${site}/master.m3u8`, { headers: { Referer: `${page}/page` } });
     if (bare.status !== 403) throw new Error(`the guarded stream answered ${bare.status} without the page's Origin`);
-    const earlier = (await mdmList()).filter((d) => d.url.startsWith(`${LAB}/hlsg/`)).map((d) => d.id);
+    const earlier = (await cdoList()).filter((d) => d.url.startsWith(`${LAB}/hlsg/`)).map((d) => d.id);
     if (earlier.length) await ipc({ action: "delete", ids: earlier });
     await clearLog();
     const v = await rect(t.session, "#player");
     const b = await hover(t.session, v);
     if (!b) throw new Error("no button over the stream's player");
-    const before = new Set((await mdmList()).map((d) => d.id));
-    const mdm = async () => (await (await fetch(`${LAB}/_log`)).json()).filter(guarded);
-    const refused = async () => (await mdm()).filter((x) => x.status !== 200).map((x) => `${x.path} ${x.status} (origin ${x.origin || "none"}, referer ${x.referer || "none"})`);
+    const before = new Set((await cdoList()).map((d) => d.id));
+    const cdo = async () => (await (await fetch(`${LAB}/_log`)).json()).filter(guarded);
+    const refused = async () => (await cdo()).filter((x) => x.status !== 200).map((x) => `${x.path} ${x.status} (origin ${x.origin || "none"}, referer ${x.referer || "none"})`);
     // The look-up: its chip names the best quality (a failed one names none).
     let last = null;
     const pill = await until("the best quality on the button's chip", 60000, async () => {
@@ -5085,15 +5085,15 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const row = m.rows.find((r) => r.kind === "audio" && /original/i.test(r.name));
     if (!row) throw new Error(`no original sound in the menu: ${JSON.stringify(m.rows.map((r) => r.name))}`);
     await t.session.mouse(row.x, row.y, "click");
-    const item = await until("the stream, in MDM's list", 60000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+    const item = await until("the stream, in MDM's list", 60000, async () => (await cdoList()).find((d) => !before.has(d.id)));
     const done = await until("the download's end", 120000, async () => {
-      const d = (await mdmList()).find((x) => x.id === item.id);
+      const d = (await cdoList()).find((x) => x.id === item.id);
       if (d && d.status === "Error") throw new Error(`the download failed: ${d.error}; refused: ${(await refused()).join(", ")}`);
       return d && d.status === "Complete" ? d : null;
     });
     // Every request of MDM's (yt-dlp's look-up and the engine's playlists and segments): 200,
     // with the page's Origin and Referer.
-    const asked = await mdm();
+    const asked = await cdo();
     const segments = asked.filter((x) => x.path.endsWith(".ts"));
     const bad = await refused();
     if (bad.length) throw new Error(`refused: ${bad.join(", ")}`);
@@ -5122,7 +5122,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     fs.rmSync(path.join(data, "ipc.json"), { force: true });
     spawn(appExe, ["/startup"], { env: process.env, stdio: "ignore", detached: false });
     try {
-      await until("the test instance, in the notification area", 20000, () => mdmList().then(() => true, () => false));
+      await until("the test instance, in the notification area", 20000, () => cdoList().then(() => true, () => false));
       await t.session.navigate(address);
       // Timing the click: the video playing, as a person watching it would have it (a player
       // that waits for its play button shows no picture before).
@@ -5180,11 +5180,11 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const now = await t.session.picks();
       const seen = now.rows.find((r) => r.choice === row.choice) || row;
       if (shots) await snap("page-pick", now);
-      const before = new Set((await mdmList()).map((d) => d.id));
+      const before = new Set((await cdoList()).map((d) => d.id));
       await t.session.mouse(seen.x, seen.y, "click");
-      const item = await until("the line picked, in MDM's list", 30000, async () => (await mdmList()).find((d) => !before.has(d.id)));
+      const item = await until("the line picked, in MDM's list", 30000, async () => (await cdoList()).find((d) => !before.has(d.id)));
       const done = await until("the download's end", 20 * 60000, async () => {
-        const d = (await mdmList()).find((x) => x.id === item.id);
+        const d = (await cdoList()).find((x) => x.id === item.id);
         if (d && d.status === "Error") throw new Error(`the download failed: ${d.error}`);
         return d && d.status === "Complete" ? d : null;
       });
@@ -5239,7 +5239,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     })()`);
     // The buttons on the page (shown or not), and how many show.
     const count = () =>
-      s.evaluate(`(() => { const all = [...document.querySelectorAll("mdm-video-button")];
+      s.evaluate(`(() => { const all = [...document.querySelectorAll("cdo-video-button")];
         return { all: all.length, shown: all.filter((b) => b.style.getPropertyValue("display") === "block").length }; })()`);
     const one = async (when) => {
       const v = await rect(s, "#video");
@@ -5248,7 +5248,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await sleep(300);
       const n = await count();
       if (n.shown > 1 || n.all !== 1) {
-        const where = await s.evaluate(`[...document.querySelectorAll("mdm-video-button")].map((b) => [b.parentNode.localName + "#" + b.parentNode.id, b.style.getPropertyValue("display"), b.style.getPropertyValue("transform")].join(" ")).join("; ") + " | fs: " + (document.fullscreenElement ? document.fullscreenElement.localName + "#" + document.fullscreenElement.id : "none")`);
+        const where = await s.evaluate(`[...document.querySelectorAll("cdo-video-button")].map((b) => [b.parentNode.localName + "#" + b.parentNode.id, b.style.getPropertyValue("display"), b.style.getPropertyValue("transform")].join(" ")).join("; ") + " | fs: " + (document.fullscreenElement ? document.fullscreenElement.localName + "#" + document.fullscreenElement.id : "none")`);
         throw new Error(`${when}: ${n.shown} buttons shown, ${n.all} on the page (${where})`);
       }
     };
@@ -5334,7 +5334,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
   // browser can't start it), then put back.
   async reconnect(t) {
     const s = t.session;
-    const nmhost = exe("misterdownloadmanager-nmhost");
+    const nmhost = exe("chiefdownloadofficer-nmhost");
     const away = `${nmhost}.e2e-away`;
     const page = `${LAB}/page?video=${encodeURIComponent("/gen/1M/clip.mp4")}`;
     const clip = `${LAB}/gen/1M/clip.mp4`;
@@ -5374,12 +5374,12 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       // MDM isn't running: the click starts it, which takes the video. (Its earlier copy of the
       // file first off its list: a duplicate would be asked about.)
       await startApp();
-      const earlier = (await mdmList()).filter((d) => d.url === clip).map((d) => d.id);
+      const earlier = (await cdoList()).filter((d) => d.url === clip).map((d) => d.id);
       if (earlier.length) await ipc({ action: "delete", ids: earlier });
       await stopApp();
       await click(v, "MDM not running");
       const first = await until("the video's file in MDM's list (MDM started by the host)", 45000, async () =>
-        (await mdmList().catch(() => [])).find((d) => d.url === clip),
+        (await cdoList().catch(() => [])).find((d) => d.url === clip),
       );
       if (ourApps().length !== 1) throw new Error(`${ourApps().length} instances run after the click`);
       const said = await status();
@@ -5389,12 +5389,12 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       await ipc({ action: "delete", ids: [first.id] });
       await stopApp();
       await startApp();
-      const before = new Set((await mdmList()).map((d) => d.id));
+      const before = new Set((await cdoList()).map((d) => d.id));
       // The first click's green "Added to MDM" over (6 s): a click on it isn't a new one.
       await s.mouse(5, 5);
       await until("the first click's state over", 10000, async () => (await s.pill(PILL_STATE).catch(() => null))?.state !== "sent");
       await click(v, "MDM started again");
-      const again = await until("the video's file in the restarted MDM's list", 15000, async () => (await mdmList()).find((d) => !before.has(d.id))).catch(async (e) => {
+      const again = await until("the video's file in the restarted MDM's list", 15000, async () => (await cdoList()).find((d) => !before.has(d.id))).catch(async (e) => {
         throw new Error(`${e.message} (the button: ${JSON.stringify(await s.pill(PILL_STATE))})`);
       });
       if (again.url !== clip) throw new Error(`MDM downloads ${again.url}`);
@@ -5423,7 +5423,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     return `started by the host (pid ${pids[0]})${WIN ? ", off the screens" : ""}, stopped`;
   },
 
-  // #157: Send downloads to → Another Mister Download Manager. The popup pairs with a server (its
+  // #157: Send downloads to → Another Chief Download Officer. The popup pairs with a server (its
   // address and a code); a link clicked then downloads there, into the server's folders, the
   // browser's cookies not sent: neither the browser nor this computer's MDM keeps it. The popup
   // goes back to This computer at the end.
@@ -5442,7 +5442,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
       const theirs = (await requests(`/gen/1M/${file}`)).filter((e) => e.user_agent !== t.ua);
       if (!theirs.length) throw new Error("no request from the server");
       if (theirs.some((e) => (e.cookie || "").length)) throw new Error(`a cookie went to the server's download: ${theirs.map((e) => e.cookie).join("; ")}`);
-      if ((await mdmList().catch(() => [])).some((d) => d.file === file)) throw new Error("this computer's MDM got it too");
+      if ((await cdoList().catch(() => [])).some((d) => d.file === file)) throw new Error("this computer's MDM got it too");
       await keptNothing(t.dl);
       // The popup's Downloads tab (#1496): the server's downloads, with a word saying so, and
       // none of the buttons that need the file on this computer.
@@ -5499,7 +5499,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     // The page's links to its files (`#files`), and every link it has.
     const linksOf = async () =>
       JSON.parse(await s.evaluate(`JSON.stringify({ files: [...document.querySelectorAll("#files a")].map((a) => new URL(a.href).pathname), all: new Set([...document.querySelectorAll("a[href]")].map((a) => a.href)).size })`));
-    const here = async () => (await mdmList().catch(() => [])).filter((d) => d.url.includes("/gen/1K/")).length;
+    const here = async () => (await cdoList().catch(() => [])).filter((d) => d.url.includes("/gen/1K/")).length;
     // A batch from `page` (`selected`: its first two lines selected first): the other MDM asked
     // for exactly `want` of its files, the tip said `tip`, nothing came to this computer.
     const batch = async (page, want, tip, selected = false) => {
@@ -5598,7 +5598,7 @@ const KNOWN_BUGS = {};
 // Also this account's .torrent and magnet associations (TORRENT_KEYS), which Torrent settings'
 // switch writes (win32.rs set_torrent_handlers): no test instance may touch them (#1058); one
 // changed fails the run, after being put back.
-const HOST = "com.misterdownloadmanager.host";
+const HOST = "com.chiefdownloadofficer.host";
 const REG_KEYS = ["HKCU", "HKLM"].flatMap((root) => [
   ...[
     "Software\\Google\\Chrome\\NativeMessagingHosts",
@@ -5608,7 +5608,7 @@ const REG_KEYS = ["HKCU", "HKLM"].flatMap((root) => [
     "Software\\Mozilla\\NativeMessagingHosts",
   ].map((k) => [`${root}\\${k}\\${HOST}`, false]),
   [`${root}\\Software\\Google\\Chrome\\Extensions`, true],
-]).concat([".torrent", "magnet", "MisterDownloadManager.Torrent"].map((k) => [`HKCU\\Software\\Classes\\${k}`, false]));
+]).concat([".torrent", "magnet", "ChiefDownloadOfficer.Torrent"].map((k) => [`HKCU\\Software\\Classes\\${k}`, false]));
 const TORRENT_KEYS = new Set(REG_KEYS.filter(([k]) => k.includes("\\Classes\\")).map(([k]) => k));
 
 // Linux and macOS: the host's manifests (`<HOST>.json`) in the home folder's browser folders,
@@ -5689,7 +5689,7 @@ export function regRestore(before, dir, written = []) {
   return { changed, differ: differ.map((b) => b.key) };
 }
 
-// E2E_HOST_NAME=com.mdm.sometest (Windows): the host is registered under that test name only, for
+// E2E_HOST_NAME=com.cdo.sometest (Windows): the host is registered under that test name only, for
 // this run's browsers only (per user), instead of `nmhost --register`'s every browser under the
 // real name: a browser you have open never reaches the test's host. The extensions loaded are
 // pack.ps1's with that name in background.js (Firefox's family: its folder, as a temporary
@@ -5725,7 +5725,7 @@ function testHost(name, browsers, nmhost) {
   const write = (kind, more) => {
     const file = path.join(work, "host", `${name}.${kind}.json`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ name, description: "Mister Download Manager (test)", path: nmhost, type: "stdio", ...more }, null, 2));
+    fs.writeFileSync(file, JSON.stringify({ name, description: "Chief Download Officer (test)", path: nmhost, type: "stdio", ...more }, null, 2));
     manifests[kind] = file;
   };
   if (kinds.has("chromium")) {
@@ -5792,7 +5792,7 @@ async function run() {
     idmRunning = /IDMan\.exe/i.test(idm);
     if (idmRunning && process.env.E2E_IDM_OK !== "1") throw new Error("Internet Download Manager is running: quit it first (it takes the browsers' downloads), or set E2E_IDM_OK=1 if it leaves 127.0.0.1 alone");
   }
-  for (const p of [appExe, exe("misterdownloadmanager-nmhost"), exe("labserver")]) {
+  for (const p of [appExe, exe("chiefdownloadofficer-nmhost"), exe("labserver")]) {
     if (!fs.existsSync(p)) throw new Error(`build it first: ${p}`);
   }
   const t0 = Date.now();
@@ -5853,11 +5853,11 @@ async function run() {
     fs.writeFileSync(path.join(data, "tools", "programs.json"), JSON.stringify(programs));
   }
   // The browsers pass these on to the host, and the host to an app it starts.
-  process.env.MDM_DATA_DIR = data;
-  process.env.MDM_OFFSCREEN = "1";
+  process.env.CDO_DATA_DIR = data;
+  process.env.CDO_OFFSCREEN = "1";
 
   before = new Set(appProcesses().map(([pid]) => pid));
-  const nmhost = exe("misterdownloadmanager-nmhost");
+  const nmhost = exe("chiefdownloadofficer-nmhost");
   const results = [];
   let regBefore = null;
   let regCheck = null;
@@ -5913,14 +5913,14 @@ async function run() {
     await proxy.started;
     console.error(`  lab server on ${PORT}, proxy on ${PROXY_PORT}`);
     await until("the lab server", 10000, () => fetch(`${LAB}/`).then((r) => r.ok, () => false));
-    // An installed Mister Download Manager's registration is never replaced or removed.
+    // An installed Chief Download Officer's registration is never replaced or removed.
     // Linux and macOS: its manifests (files) are put back byte for byte at the end, so a lab
     // machine's (E2E_REPLACE_HOST=1) may be replaced while the run lasts. E2E_HOST_NAME never
     // touches the real name (testHost), so it runs beside an installed copy.
-    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.misterdownloadmanager.host";
+    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.chiefdownloadofficer.host";
     const installed = WIN ? spawnSync("reg", ["query", key], { stdio: "ignore" }).status === 0 : regSnapshot().some((m) => m.bytes) && process.env.E2E_REPLACE_HOST !== "1";
     if (installed && !process.env.E2E_HOST_NAME) {
-      throw new Error("Mister Download Manager's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");
+      throw new Error("Chief Download Officer's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");
     }
     regBefore = regSnapshot(path.join(work, "registry", "before"));
     if (process.env.E2E_HOST_NAME) {
@@ -5936,10 +5936,10 @@ async function run() {
       const [kind, candidates] = BROWSERS[name];
       const bin = candidates.find((p) => fs.existsSync(p));
       // A Snap (Ubuntu's Firefox) reads its profile only from its own folder, and starts the host
-      // through the desktop portal, without the browser's environment (MDM_DATA_DIR): the host
+      // through the desktop portal, without the browser's environment (CDO_DATA_DIR): the host
       // would reach this computer's own MDM, not the test instance, so only the remote case runs.
       const snap = Boolean(bin) && bin.startsWith("/snap/");
-      const profile = snap ? path.join(process.env.HOME, "snap", name, "common", "mdm-e2e-profile") : path.join(work, `profile-${name}`);
+      const profile = snap ? path.join(process.env.HOME, "snap", name, "common", "cdo-e2e-profile") : path.join(work, `profile-${name}`);
       const dl = path.join(work, `browser-${name}`);
       fs.rmSync(profile, { recursive: true, force: true });
       fs.mkdirSync(profile, { recursive: true });

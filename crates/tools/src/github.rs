@@ -96,7 +96,7 @@ pub fn file_at(raw: &str, repo: &str, tag: &str, path: &str) -> String {
 }
 
 /// The latest release's tag of `repo` on GitHub's pages at `web`: where `releases/latest`
-/// redirects. `client` follows no redirect ([`mdm_engine::hop_client`], or a client built with
+/// redirects. `client` follows no redirect ([`cdo_engine::hop_client`], or a client built with
 /// `redirect::Policy::none()`): each hop is read here, up to [`HOPS`], on `web`'s server only, so
 /// the release's page itself is never downloaded. A client that follows them works too (the tag is
 /// then read from where it ended).
@@ -189,7 +189,7 @@ struct ApiAsset {
 /// there shows when it is downloaded). When the pages fail too, the API's refusal is the error
 /// (the pages' failure is logged).
 pub(crate) async fn latest_release(
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     api: &str,
     web: &str,
     repo: &str,
@@ -220,8 +220,8 @@ pub(crate) async fn latest_release(
     tracing::info!("{repo}: looking for its latest release on {page} instead (#1337)");
     let found = async {
         let url = url::Url::parse(&page).map_err(|e| Error::BadRelease(e.to_string()))?;
-        let hops = mdm_engine::hop_client(net, &url).map_err(|error| match error {
-            mdm_engine::Error::Adapter(a) => Error::Adapter(a),
+        let hops = cdo_engine::hop_client(net, &url).map_err(|error| match error {
+            cdo_engine::Error::Adapter(a) => Error::Adapter(a),
             error => Error::Download {
                 host: url.host_str().unwrap_or_default().to_owned(),
                 error,
@@ -285,7 +285,7 @@ mod tests {
     fn the_tag_is_read_from_the_release_page_address() {
         // As github.com redirects today (checked 2026-11-17).
         assert_eq!(
-            tag_from("https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2"),
+            tag_from("https://github.com/PointersMZX/chiefdownloadofficer/releases/tag/v0.5.2"),
             Some("v0.5.2".into())
         );
         assert_eq!(
@@ -334,11 +334,11 @@ mod tests {
         assert_eq!(
             download_url(
                 WEB,
-                "anefzaoui/misterdownloadmanager",
+                "anefzaoui/chiefdownloadofficer",
                 "v0.6.0",
-                "MisterDownloadManager-0.6.0-setup-arm64.exe"
+                "ChiefDownloadOfficer-0.6.0-setup-arm64.exe"
             ),
-            "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-setup-arm64.exe"
+            "https://github.com/PointersMZX/chiefdownloadofficer/releases/download/v0.6.0/ChiefDownloadOfficer-0.6.0-setup-arm64.exe"
         );
         assert_eq!(
             download_url(
@@ -367,18 +367,18 @@ mod tests {
         }
     }
 
-    const MDM: &str = "anefzaoui/misterdownloadmanager";
-    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
-    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
+    const MDM: &str = "anefzaoui/chiefdownloadofficer";
+    const ZIP: &str = "ChiefDownloadOfficer-9.9.9-x64.zip";
+    const SETUP: &str = "ChiefDownloadOfficer-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);
 
-    /// A lab server whose fake GitHub (`mdm_labserver`'s `github`) has `releases`; its API
+    /// A lab server whose fake GitHub (`cdo_labserver`'s `github`) has `releases`; its API
     /// refuses every request for its rate limit.
     async fn fake_github(
         releases: &[FakeRelease<'_>],
-    ) -> (mdm_labserver::LabServer, tempfile::TempDir) {
+    ) -> (cdo_labserver::LabServer, tempfile::TempDir) {
         let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
         let dir = tempfile::tempdir().unwrap();
         for (repo, tag, files) in releases {
@@ -389,7 +389,7 @@ mod tests {
                 std::fs::copy(fixtures.join(fixture), root.join(tag).join(name)).unwrap();
             }
         }
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(dir.path().to_owned()),
             ..Default::default()
         })
@@ -405,23 +405,23 @@ mod tests {
     /// the same way and passes yt-dlp's key.
     #[tokio::test]
     async fn a_rate_limited_api_gives_way_to_the_release_pages() {
-        let mdm_files: &[(&str, &str)] = &[
-            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+        let cdo_files: &[(&str, &str)] = &[
+            ("SHA256SUMS.txt", "cdo-SHA256SUMS.txt"),
+            ("SHA256SUMS.txt.sig", "cdo-SHA256SUMS.txt.sig"),
             (ZIP, ZIP),
             // Not what the signed list says it is.
-            (SETUP, "mdm-SHA256SUMS.txt"),
+            (SETUP, "cdo-SHA256SUMS.txt"),
         ];
         let ytdlp_files: &[(&str, &str)] = &[
             ("SHA2-256SUMS", "SHA2-256SUMS"),
             ("SHA2-256SUMS.sig", "SHA2-256SUMS.sig"),
         ];
         let (lab, _dir) = fake_github(&[
-            (MDM, "v9.9.9", mdm_files),
+            (MDM, "v9.9.9", cdo_files),
             ("yt-dlp/yt-dlp", "2026.10.26", ytdlp_files),
         ])
         .await;
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         let api = lab.url(&format!("/gh/api/repos/{MDM}/releases/latest"));
         let web = lab.url("/gh/web");
         let names = ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", ZIP, SETUP];
@@ -497,7 +497,7 @@ mod tests {
     #[tokio::test]
     async fn when_the_pages_fail_too_the_rate_limit_is_the_error() {
         let (lab, _dir) = fake_github(&[]).await;
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         let api = lab.url("/gh/api/repos/x/y/releases/latest");
         let err = latest_release(&net, &api, &lab.url("/gh/web"), "x/y", &["a"])
             .await
@@ -506,7 +506,7 @@ mod tests {
             err.network(),
             Some((
                 "127.0.0.1".to_owned(),
-                mdm_engine::fault::Fault::Status(403)
+                cdo_engine::fault::Fault::Status(403)
             )),
             "{err:?}"
         );
@@ -522,13 +522,13 @@ mod tests {
             r#"{"tag_name":"v1.0.0","assets":[{"name":"a.zip","browser_download_url":"https://example.invalid/a.zip","digest":"sha256:00ff"},{"name":"b.zip","browser_download_url":"https://example.invalid/b.zip"}]}"#,
         )
         .unwrap();
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(dir.path().to_owned()),
             ..Default::default()
         })
         .await
         .unwrap();
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         let web = lab.url("/gh/web");
         let found = latest_release(&net, &lab.url("/files/latest.json"), &web, "x/y", &["b"])
             .await

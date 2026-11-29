@@ -3,52 +3,52 @@
 //! address (and says when it can't), and saves a picture with MDM's User-Agent; one older than
 //! `gallery::OLDEST` is refused when chosen.
 //!
-//! Ignored: it needs `MDM_TEST_GALLERYDLS`, the programs separated as in PATH (`:` or `;`):
+//! Ignored: it needs `CDO_TEST_GALLERYDLS`, the programs separated as in PATH (`:` or `;`):
 //!
-//!   MDM_TEST_GALLERYDLS=$HOME/gdl/1.20.0/bin/gallery-dl:/usr/bin/gallery-dl \
-//!     cargo test -p mdm-tools --test gallery_dl -- --ignored --nocapture
+//!   CDO_TEST_GALLERYDLS=$HOME/gdl/1.20.0/bin/gallery-dl:/usr/bin/gallery-dl \
+//!     cargo test -p cdo-tools --test gallery_dl -- --ignored --nocapture
 
 use std::time::{Duration, Instant};
 
-use mdm_labserver::{Config, LabServer};
-use mdm_tools::chosen::Helper;
-use mdm_tools::gallery::{Ask, GalleryJob, USER_AGENT};
-use mdm_tools::video::State;
+use cdo_labserver::{Config, LabServer};
+use cdo_tools::chosen::Helper;
+use cdo_tools::gallery::{Ask, GalleryJob, USER_AGENT};
+use cdo_tools::video::State;
 
 #[test]
 #[ignore]
-fn every_release_mdm_can_drive_saves_a_gallery() {
-    let list = std::env::var_os("MDM_TEST_GALLERYDLS").expect("set MDM_TEST_GALLERYDLS");
+fn every_release_cdo_can_drive_saves_a_gallery() {
+    let list = std::env::var_os("CDO_TEST_GALLERYDLS").expect("set CDO_TEST_GALLERYDLS");
     let rt = tokio::runtime::Runtime::new().unwrap();
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
     let mut rows = Vec::new();
     for exe in std::env::split_paths(&list) {
-        let asked = mdm_tools::chosen::ask(Helper::GalleryDl, &exe)
+        let asked = cdo_tools::chosen::ask(Helper::GalleryDl, &exe)
             .unwrap_or_else(|e| panic!("{}: {e}", exe.display()));
         let v = asked.version.clone();
         let data = tempfile::tempdir().unwrap();
-        let chosen = mdm_tools::chosen::choose(data.path(), Helper::GalleryDl, &exe);
-        if mdm_tools::gallery::too_old(&v) {
+        let chosen = cdo_tools::chosen::choose(data.path(), Helper::GalleryDl, &exe);
+        if cdo_tools::gallery::too_old(&v) {
             assert!(
-                matches!(chosen, Err(mdm_tools::Error::TooOld { .. })),
+                matches!(chosen, Err(cdo_tools::Error::TooOld { .. })),
                 "{v}: {chosen:?}"
             );
-            assert_eq!(mdm_tools::gallery::installed(data.path()), None);
+            assert_eq!(cdo_tools::gallery::installed(data.path()), None);
             rows.push(format!("{v}: too old, refused when chosen"));
             continue;
         }
         let tool = chosen.unwrap_or_else(|e| panic!("{v}: {e}"));
         assert_eq!(
-            mdm_tools::gallery::installed(data.path()),
+            cdo_tools::gallery::installed(data.path()),
             Some(tool.clone())
         );
         let picture = lab.url(&format!("/gen/64K/picture-{}.jpg", v.replace('.', "-")));
         assert!(
-            mdm_tools::gallery::handles(&tool, &picture).unwrap_or_else(|e| panic!("{v}: {e}")),
+            cdo_tools::gallery::handles(&tool, &picture).unwrap_or_else(|e| panic!("{v}: {e}")),
             "{v} reads a picture's address"
         );
         assert!(
-            !mdm_tools::gallery::handles(&tool, &lab.url("/page"))
+            !cdo_tools::gallery::handles(&tool, &lab.url("/page"))
                 .unwrap_or_else(|e| panic!("{v}: {e}")),
             "{v} says a page isn't one of its"
         );
@@ -99,7 +99,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
         // saves it under gallery-dl's name; gallery-dl then finds it there. An older one
         // downloads it itself, as before.
         lab.clear_log();
-        let engine = mdm_tools::streams::Engine {
+        let engine = cdo_tools::streams::Engine {
             handle: rt.handle().clone(),
             opts: Default::default(),
         };
@@ -139,7 +139,7 @@ fn every_release_mdm_can_drive_saves_a_gallery() {
             "{v}: gallery-dl's own name"
         );
         let events: Vec<&str> = p.events.iter().map(|(_, e)| e.as_str()).collect();
-        let by_engine = mdm_tools::gallery::Accepts::of(&v).print;
+        let by_engine = cdo_tools::gallery::Accepts::of(&v).print;
         assert_eq!(
             events.iter().any(|e| e.starts_with("MDM saved 1 files")),
             by_engine,

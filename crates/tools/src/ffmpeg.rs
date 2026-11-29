@@ -22,9 +22,9 @@ use crate::{Error, Installed, mark_downloaded, newer};
 /// MDM's signed list of the ffmpeg builds it installs, a file of its latest release; its
 /// signature is the same address with `.sig`.
 const LIST: &str =
-    "https://github.com/anefzaoui/misterdownloadmanager/releases/latest/download/ffmpeg-builds.txt";
+    "https://github.com/PointersMZX/chiefdownloadofficer/releases/latest/download/ffmpeg-builds.txt";
 /// The list's first line: what it is, and its format.
-const FORMAT: &str = "mdm-ffmpeg-builds 1";
+const FORMAT: &str = "cdo-ffmpeg-builds 1";
 /// The newest list's sequence number this copy of MDM has seen, in `tools/ffmpeg/`.
 const SEEN: &str = "builds-list.json";
 
@@ -249,7 +249,7 @@ fn seen(root: &Path) -> u64 {
 /// Mesa's lines: each keeps its own).
 pub(crate) async fn checked_list(
     root: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     source: &Source<'_>,
 ) -> Result<List, ListError> {
     let fetched = async {
@@ -290,9 +290,9 @@ pub(crate) async fn checked_list(
 /// The list's address: MDM's latest release's.
 pub(crate) fn list_url() -> String {
     // The real app's tests only (feature `test-update`, never in a release): a list on a lab
-    // server, signed with the test key MDM_TEST_UPDATE_KEY names (`signed_by_mdm`).
+    // server, signed with the test key CDO_TEST_UPDATE_KEY names (`signed_by_mdm`).
     #[cfg(feature = "test-update")]
-    if let Ok(url) = std::env::var("MDM_TEST_FFMPEG_LIST") {
+    if let Ok(url) = std::env::var("CDO_TEST_FFMPEG_LIST") {
         return url;
     }
     LIST.to_owned()
@@ -322,7 +322,7 @@ fn own(dir: &Path) -> Option<Installed> {
 /// zip downloaded with MDM's engine (`net`), counted into `progress`.
 pub async fn install_latest(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     // The person's own copy: theirs to update (#51).
@@ -338,7 +338,7 @@ pub async fn install_latest(
 /// once the runs using ffmpeg end.
 pub(crate) async fn install_with(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
 ) -> Result<Got, Error> {
@@ -355,7 +355,7 @@ pub(crate) async fn install_with(
 /// them).
 async fn install_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
     source: &Source<'_>,
@@ -616,7 +616,7 @@ mod tests {
         let sum = hex::encode([1; 32]);
         for bad in [
             String::new(),
-            "mdm-ffmpeg-builds 2\nsequence 1\n".into(),
+            "cdo-ffmpeg-builds 2\nsequence 1\n".into(),
             format!("sequence 1\n{FORMAT}\n"),
             format!("{FORMAT}\n"),
             format!("{FORMAT}\nsequence x\n"),
@@ -665,7 +665,7 @@ mod tests {
         arch: &str,
         signed: &(dyn Fn(&[u8], &[u8]) -> bool + Sync),
     ) -> Result<Got, Error> {
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         let source = Source { list, signed };
         install_from(dir, &net, None, None, &source, ("windows", arch)).await
     }
@@ -683,7 +683,7 @@ mod tests {
         let arm = "ffmpeg-n9.0.2-39-g7adfbe40dc-winarm64-lgpl-shared-9.0.zip";
         zip_of(&f.join(x64), "the checked build");
         zip_of(&f.join(arm), "a build nobody checked");
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(f.to_owned()),
             ..Default::default()
         })

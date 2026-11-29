@@ -568,7 +568,7 @@
           ]
         },
         "checksum": {
-          "description": "The checksum the finished file must have, as the command line takes it (`sha256:…`, a\nbare hex value, …): `mdm_engine::verify::Hash` reads it.",
+          "description": "The checksum the finished file must have, as the command line takes it (`sha256:…`, a\nbare hex value, …): `cdo_engine::verify::Hash` reads it.",
           "type": [
             "string",
             "null"
@@ -706,7 +706,7 @@
         },
         "pair": {
           "default": false,
-          "description": "The remote control (#157, `misterdownloadmanager-cli pair`): show a new pairing code;\nanswered with it, the page's addresses and a QR code to scan ([`api::PairAnswer`]).",
+          "description": "The remote control (#157, `chiefdownloadofficer-cli pair`): show a new pairing code;\nanswered with it, the page's addresses and a QR code to scan ([`api::PairAnswer`]).",
           "type": "boolean"
         },
         "panel_hide_site": {
@@ -1180,9 +1180,9 @@
       "type": "object"
     }
   },
-  "$id": "https://misterdownloadmanager.com/automation-api.schema.json",
+  "$id": "https://github.com/PointersMZX/chiefdownloadofficer/automation-api.schema.json",
   "$ref": "#/$defs/Request",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One JSON line to the port in ipc.json (on 127.0.0.1), one line back. A request is `Request`. A command (an address to add, start_queue) is answered `ok`; a question is answered with the JSON object for it (`ListAnswer`, `ActAnswer`, `ApiAnswer`) or an `ErrorAnswer`. A wrong token is answered `denied`, an app that doesn't answer within 2 seconds `timeout`. The browser's quality menu (`video_lookup`, `video_poll`, `video_pick`, sent by its native host) is answered with a `VideoLookupAnswer`; the browser popup's list (`recent`, `recent_act`, sent by its native host too, #1496) with a `RecentAnswer` or a `RecentActAnswer`. Guide: https://misterdownloadmanager.com/help/command-line.html#the-automation-api",
-  "title": "Mister Download Manager automation API"
+  "description": "One JSON line to the port in ipc.json (on 127.0.0.1), one line back. A request is `Request`. A command (an address to add, start_queue) is answered `ok`; a question is answered with the JSON object for it (`ListAnswer`, `ActAnswer`, `ApiAnswer`) or an `ErrorAnswer`. A wrong token is answered `denied`, an app that doesn't answer within 2 seconds `timeout`. The browser's quality menu (`video_lookup`, `video_poll`, `video_pick`, sent by its native host) is answered with a `VideoLookupAnswer`; the browser popup's list (`recent`, `recent_act`, sent by its native host too, #1496) with a `RecentAnswer` or a `RecentActAnswer`. Guide: https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/command-line.md#the-automation-api",
+  "title": "Chief Download Officer automation API"
 }

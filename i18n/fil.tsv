@@ -1,4 +1,4 @@
-# Mister Download Manager in Filipino (Filipino): tools/i18n/translate.py
+# Chief Download Officer in Filipino (Filipino): tools/i18n/translate.py
 # writes the rows marked '#, machine'; a native speaker deletes that line after checking.
 # context	source	translation (craft-i18n format, rows as in en.tsv)
 @id	language.name	Filipino
@@ -26,7 +26,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from Mister Download Manager list of downloads?|Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?	Sigurado ka bang gusto mong tanggalin ang {n} download mula sa listahan ng mga download ng Mister Download Manager?|Sigurado ka bang gusto mong tanggalin ang {n} (na) download na ito mula sa listahan ng mga download ng Mister Download Manager?
+@plural	Are you sure you want to delete {n} download from Chief Download Officer list of downloads?|Are you sure you want to delete these {n} downloads from Chief Download Officer list of downloads?	Sigurado ka bang gusto mong tanggalin ang {n} download mula sa listahan ng mga download ng Chief Download Officer?|Sigurado ka bang gusto mong tanggalin ang {n} (na) download na ito mula sa listahan ng mga download ng Chief Download Officer?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -403,7 +403,7 @@
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	Hindi puwedeng lagyan ng cover ang WebM file: pumili ng M4A, MP3, Opus o FLAC
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	About Mister Download Manager	Tungkol sa Mister Download Manager
+	About Chief Download Officer	Tungkol sa Chief Download Officer
 #. text in whereis.rs
 #. a download's server's round trip: {ms} a number of milliseconds, {reach} near, medium or far
 #, machine
@@ -471,7 +471,7 @@
 #. window title in extension.rs
 #. title of the window that offers the browser extension
 #, machine
-	Add Mister Download Manager to your browser	Idagdag ang Mister Download Manager sa iyong browser
+	Add Chief Download Officer to your browser	Idagdag ang Chief Download Officer sa iyong browser
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
 #, machine
@@ -680,7 +680,7 @@
 	Always into a folder named after it	Palaging sa isang folder na ipinangalan dito
 #. checkbox in a dialog box
 #, machine
-	Always turn on Speed Limiter on Mister Download Manager startup	Palaging i-on ang Speed Limiter sa pagsisimula ng Mister Download Manager
+	Always turn on Speed Limiter on Chief Download Officer startup	Palaging i-on ang Speed Limiter sa pagsisimula ng Chief Download Officer
 #. text in regional.rs; text in the Scheduler window
 #. before noon, after a time of day (12-hour clock). Its pair is "PM": write both the same way (this language's own short marks, or both kept as AM and PM)
 #, machine
@@ -783,7 +783,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	Sigurado ka bang gusto mong tanggalin ang "{name}" mula sa listahan ng mga download ng Mister Download Manager?
+	Are you sure you want to delete "{name}" from Chief Download Officer list of downloads?	Sigurado ka bang gusto mong tanggalin ang "{name}" mula sa listahan ng mga download ng Chief Download Officer?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -978,7 +978,7 @@
 	Browser extension	Extension ng browser
 #. text in extension.rs
 #, machine
-	Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.	Hindi pa naka-set up ang integrasyon ng browser sa computer na ito, kaya wala pang browser ang makakaabot sa Mister Download Manager.
+	Browser integration isn't set up on this computer, so no browser can reach Chief Download Officer yet.	Hindi pa naka-set up ang integrasyon ng browser sa computer na ito, kaya wala pang browser ang makakaabot sa Chief Download Officer.
 #. page title in the Options window
 #, machine
 	Browser/System Integration	Pagsasama ng Browser/System
@@ -1233,7 +1233,7 @@
 	Choose columns to show	Pumili ng mga column na ipapakita
 #. text in langpick.rs
 #, machine
-	Choose the language Mister Download Manager shows its windows in:	Piliin ang wikang ipinapakita ng Mister Download Manager sa mga window nito:
+	Choose the language Chief Download Officer shows its windows in:	Piliin ang wikang ipinapakita ng Chief Download Officer sa mga window nito:
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the title of the window, and the tooltip of the button, that pick a browser profile's folder
 #, machine
@@ -1865,7 +1865,7 @@
 #, machine
 	Downloads complete	Nakumpleto ang mga download
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what Chief Download Officer is
 #, machine
 	Downloads files, videos and torrents	Nagda-download ng mga file, video, at torrent
 #. message or event log entry in the main window
@@ -2077,7 +2077,7 @@
 	Exit	Lumabas
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
-	Exit Mister Download Manager when done	Lumabas sa Mister Download Manager kapag tapos na
+	Exit Chief Download Officer when done	Lumabas sa Chief Download Officer kapag tapos na
 #. text in the Checksum window
 #, machine
 	Expected checksum (MD5, SHA-1, SHA-256, SHA-512 or CRC32):	Inaasahang checksum (MD5, SHA-1, SHA-256, SHA-512 o CRC32):
@@ -2642,7 +2642,7 @@
 	Hide web pages	Itago ang mga web page
 #. text in the Options window
 #, machine
-	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Pindutin ang Alt habang nagki-click ng link para hayaang i-download ito ng browser sa halip na Mister Download Manager.
+	Hold Alt while clicking a link to let the browser download it instead of Chief Download Officer.	Pindutin ang Alt habang nagki-click ng link para hayaang i-download ito ng browser sa halip na Chief Download Officer.
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Home page	Home page
@@ -2683,7 +2683,7 @@
 	Hungary	Hungary
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}	Nagda-download ako gamit ang Mister Download Manager: mabilis, libre, at mukha itong download manager na alam mo na. {link}
+	I download with Chief Download Officer: fast, free, and it looks like the download manager you already know. {link}	Nagda-download ako gamit ang Chief Download Officer: mabilis, libre, at mukha itong download manager na alam mo na. {link}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3031,7 +3031,7 @@
 	Latvia	Latvia
 #. text in the Options window
 #, machine
-	Launch Mister Download Manager on startup	Ilunsad ang Mister Download Manager sa startup
+	Launch Chief Download Officer on startup	Ilunsad ang Chief Download Officer sa startup
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3086,7 +3086,7 @@
 #. Site rule / a download's Connection settings: a header MDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Line {line}: Mister Download Manager sets {name} itself	Linya {line}: itinakda mismo ng Mister Download Manager ang {name}
+	Line {line}: Chief Download Officer sets {name} itself	Linya {line}: itinakda mismo ng Chief Download Officer ang {name}
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: a header's value (or the User-Agent) holds a control character; {line} is the line's number
 #, machine
@@ -3223,11 +3223,11 @@
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write a browser's folder (where the browser finds MDM's helper)
 #, machine
-	macOS keeps Mister Download Manager out of a browser's folder.	Pinipigilan ng macOS ang Mister Download Manager na makapasok sa folder ng browser.
+	macOS keeps Chief Download Officer out of a browser's folder.	Pinipigilan ng macOS ang Chief Download Officer na makapasok sa folder ng browser.
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
 #, machine
-	macOS keeps Mister Download Manager out of {browser}'s folder.	Pinipigilan ng macOS ang Mister Download Manager na makapasok sa folder ng {browser}.
+	macOS keeps Chief Download Officer out of {browser}'s folder.	Pinipigilan ng macOS ang Chief Download Officer na makapasok sa folder ng {browser}.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3475,62 +3475,62 @@
 	Missing	Nawawala
 #. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Mister Download Manager	Mister Download Manager
+	Chief Download Officer	Chief Download Officer
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
 #, machine
-	Mister Download Manager can't open its window: this system lacks {libraries}.	Hindi mabuksan ng Mister Download Manager ang window nito: kulang ang system na ito ng {libraries}.
+	Chief Download Officer can't open its window: this system lacks {libraries}.	Hindi mabuksan ng Chief Download Officer ang window nito: kulang ang system na ito ng {libraries}.
 #. text in crashui.rs
 #. crash report window heading: MDM crashed and is gone
 #, machine
-	Mister Download Manager closed unexpectedly	Hindi inaasahang nagsara ang Mister Download Manager
+	Chief Download Officer closed unexpectedly	Hindi inaasahang nagsara ang Chief Download Officer
 #. window title in the Options window
 #, machine
-	Mister Download Manager Configuration	Configuration ng Mister Download Manager
+	Chief Download Officer Configuration	Configuration ng Chief Download Officer
 #. text in crashui.rs
 #, machine
-	Mister Download Manager crash report	Ulat ng pag-crash ng Mister Download Manager
+	Chief Download Officer crash report	Ulat ng pag-crash ng Chief Download Officer
 #. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. crash report window heading: an internal error, MDM still running
 #, machine
-	Mister Download Manager hit an internal error	Nakaranas ang Mister Download Manager ng panloob na error
+	Chief Download Officer hit an internal error	Nakaranas ang Chief Download Officer ng panloob na error
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
 #, machine
-	Mister Download Manager is downloading	Nagda-download ang Mister Download Manager
+	Chief Download Officer is downloading	Nagda-download ang Chief Download Officer
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 #, machine
-	Mister Download Manager is running the queue "{queue}"	Pinapatakbo ng Mister Download Manager ang queue na "{queue}"
+	Chief Download Officer is running the queue "{queue}"	Pinapatakbo ng Chief Download Officer ang queue na "{queue}"
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 #, machine
-	Mister Download Manager shows every window in it. View → Language changes it later.	Ipinapakita ng Mister Download Manager ang bawat window dito. Maaari mo itong baguhin sa View → Language sa ibang pagkakataon.
+	Chief Download Officer shows every window in it. View → Language changes it later.	Ipinapakita ng Chief Download Officer ang bawat window dito. Maaari mo itong baguhin sa View → Language sa ibang pagkakataon.
 #. text in crashui.rs
 #. crash report window heading: MDM's window doesn't answer (frozen)
 #, machine
-	Mister Download Manager stopped responding	Hindi tumugon ang Mister Download Manager
+	Chief Download Officer stopped responding	Hindi tumugon ang Chief Download Officer
 #. text in crashui.rs
 #, machine
-	Mister Download Manager stopped responding for a while	Hindi tumugon ang Mister Download Manager nang ilang sandali
+	Chief Download Officer stopped responding for a while	Hindi tumugon ang Chief Download Officer nang ilang sandali
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Direktang isinusulat ng Mister Download Manager ang bawat koneksyon sa final\nfile (isang sparse part file sa tabi nito), kaya hindi kailangan ng temporary directory at\nwalang assembling step.
+	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Direktang isinusulat ng Chief Download Officer ang bawat koneksyon sa final\nfile (isang sparse part file sa tabi nito), kaya hindi kailangan ng temporary directory at\nwalang assembling step.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager {version} is available (released {date}).	Available ang Mister Download Manager {version} (inilabas noong {date}).
+	Chief Download Officer {version} is available (released {date}).	Available ang Chief Download Officer {version} (inilabas noong {date}).
 #. text in helpers.rs
 #. Video helpers: {version} = the version of MDM's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager's own copy, version {version}	Sariling kopya ng Mister Download Manager, bersyon {version}
+	Chief Download Officer's own copy, version {version}	Sariling kopya ng Chief Download Officer, bersyon {version}
 #. text in unix.rs
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
-	Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Kailangan ng X11 window ng Mister Download Manager ang {libraries}, na kulang sa system na ito: bubuksan ito sa Wayland, kung saan maaaring lumabas ang mga menu nito malayo sa mga pamagat nito.
+	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Kailangan ng X11 window ng Chief Download Officer ang {libraries}, na kulang sa system na ito: bubuksan ito sa Wayland, kung saan maaaring lumabas ang mga menu nito malayo sa mga pamagat nito.
 #. text in the Scheduler window
 #. Monday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -4223,11 +4223,11 @@
 	Open in browser	Buksan sa browser
 #. checkbox in the Add torrent window
 #, machine
-	Open magnet links and .torrent files with Mister Download Manager	Buksan ang mga magnet link at .torrent file gamit ang Mister Download Manager
+	Open magnet links and .torrent files with Chief Download Officer	Buksan ang mga magnet link at .torrent file gamit ang Chief Download Officer
 #. text in the tray icon's menu; text in traypanel.rs
 #. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
 #, machine
-	Open Mister Download Manager	Buksan ang Mister Download Manager
+	Open Chief Download Officer	Buksan ang Chief Download Officer
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -4309,7 +4309,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
-	Pair with Mister Download Manager	Ipares sa Mister Download Manager
+	Pair with Chief Download Officer	Ipares sa Chief Download Officer
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -4907,7 +4907,7 @@
 	Select or unselect the download with the dotted outline	Piliin o i-unselect ang download na may tuldok na balangkas
 #. group box title in the Options window
 #, machine
-	Select sounds for Mister Download Manager events	Pumili ng mga tunog para sa mga event ng Mister Download Manager
+	Select sounds for Chief Download Officer events	Pumili ng mga tunog para sa mga event ng Chief Download Officer
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Select the downloads in the box	Piliin ang mga download sa kahon
@@ -5380,7 +5380,7 @@
 	Start download at	Simulan ang download sa
 #. checkbox in the Scheduler window
 #, machine
-	Start download on Mister Download Manager startup	Simulan ang download sa pagsisimula ng Mister Download Manager
+	Start download on Chief Download Officer startup	Simulan ang download sa pagsisimula ng Chief Download Officer
 #. checkbox in the Options window
 #, machine
 	Start downloading immediately while displaying "Download File Info" dialog	Simulan agad ang pag-download habang ipinapakita ang dialog na "Impormasyon ng File ng Download"
@@ -5420,7 +5420,7 @@
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	Sinimulan kasama ng computer, nagsisimula itong naka-minimize: walang lugar ng notification na nagpapakita ng icon nito rito
 #. text in the Options window
-#. tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Launch Chief Download Officer on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	Sinimulan kasama ng computer, naghihintay ito sa lugar ng notification
 #. message or event log entry in the main window
@@ -5708,11 +5708,11 @@
 #. text in extension.rs
 #. a check of Test browser integration: the browsers find MDM's helper program
 #, machine
-	The browsers can find Mister Download Manager	Mahahanap ng mga browser ang Mister Download Manager
+	The browsers can find Chief Download Officer	Mahahanap ng mga browser ang Chief Download Officer
 #. text in extension.rs
 #. under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
 #, machine
-	The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	Binabasa ito ng mga browser bago ang tamang entry, at humahantong ito sa isa pang kopya ng Mister Download Manager o sa isang nawala na. Ang I-set up ito ay nagbibigay sa iyong account ng sarili nitong entry, na unang binabasa ng mga browser.
+	The browsers read it before the right one, and it leads to another copy of Chief Download Officer or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	Binabasa ito ng mga browser bago ang tamang entry, at humahantong ito sa isa pang kopya ng Chief Download Officer o sa isang nawala na. Ang I-set up ito ay nagbibigay sa iyong account ng sarili nitong entry, na unang binabasa ng mga browser.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -5739,7 +5739,7 @@
 #. text in the Scheduler window
 #. tooltip on the Scheduler's "Wake the computer to run this queue"
 #, machine
-	The computer is woken a minute before the start time and kept awake while the queue runs. Mister Download Manager has to be running (it can wait in the notification area).	Gagawin ang computer isang minuto bago ang oras ng pagsisimula at pananatilihing gising habang tumatakbo ang queue. Kailangang tumatakbo ang Mister Download Manager (maaari itong maghintay sa notification area).
+	The computer is woken a minute before the start time and kept awake while the queue runs. Chief Download Officer has to be running (it can wait in the notification area).	Gagawin ang computer isang minuto bago ang oras ng pagsisimula at pananatilihing gising habang tumatakbo ang queue. Kailangang tumatakbo ang Chief Download Officer (maaari itong maghintay sa notification area).
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue": when it will happen; {date} = e.g. 06/11/2026, {time} = e.g. 22:59:00
 #. {time} = a time of day (keep the braces as they are)
@@ -5911,7 +5911,7 @@
 #, machine
 	the FTP server answered {code} {reply}	sumagot ang FTP server ng {code} {reply}
 #. text in extension.rs
-#. a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
+#. a check of Test browser integration: the browsers are set up, but the small helper program they start (chiefdownloadofficer-nmhost) is gone
 #, machine
 	The helper program the browsers start is missing	Nawawala ang helper program na sinisimulan ng mga browser
 #. message or event log entry in the main window; text in the Options window
@@ -5991,7 +5991,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from Mister Download Manager list of downloads?	Hindi kumpleto ang napiling download. Sigurado ka bang gusto mong tanggalin\nito mula sa listahan ng mga download ng Mister Download Manager?
+	The selected download is not complete. Are you sure you want to delete\nit from Chief Download Officer list of downloads?	Hindi kumpleto ang napiling download. Sigurado ka bang gusto mong tanggalin\nito mula sa listahan ng mga download ng Chief Download Officer?
 #. text in errors.rs
 #, machine
 	the server answered {status}	sumagot ang server ng {status}
@@ -6286,7 +6286,7 @@
 #. text in the Link grabber window
 #. Link grabber, the hover tip of a Google Drive folder's status: the folder isn't shared with everyone; how to send it with the browser's sign-in (the browser's right-click command, keep its name as the browser extension shows it)
 #, machine
-	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.	Kailangan mong mag-sign in sa Google Drive folder na ito: mag-sign in sa Google sa iyong browser, pagkatapos ay i-right-click ang link ng folder doon at piliin ang I-download gamit ang Mister Download Manager.
+	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Chief Download Officer.	Kailangan mong mag-sign in sa Google Drive folder na ito: mag-sign in sa Google sa iyong browser, pagkatapos ay i-right-click ang link ng folder doon at piliin ang I-download gamit ang Chief Download Officer.
 #. text in errors.rs
 #. a download's error: the address is a Google Drive folder, which isn't one file
 #, machine
@@ -6590,7 +6590,7 @@
 #. text in extension.rs
 #. step 8 of turning on the Safari extension
 #, machine
-	Turn on "Mister Download Manager" and allow it on all websites.	I-on ang "Mister Download Manager" at payagan ito sa lahat ng website.
+	Turn on "Chief Download Officer" and allow it on all websites.	I-on ang "Chief Download Officer" at payagan ito sa lahat ng website.
 #. text in extension.rs
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 #, machine
@@ -7038,7 +7038,7 @@
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 #, machine
-	Welcome to Mister Download Manager	Maligayang pagdating sa Mister Download Manager
+	Welcome to Chief Download Officer	Maligayang pagdating sa Chief Download Officer
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7085,9 +7085,9 @@
 #, machine
 	Windows refused	Tinanggihan ng Windows
 #. message or event log entry in the main window
-#. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
+#. after ticking "Open magnet links and .torrent files with Chief Download Officer", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
-	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Binubuksan pa rin ng Windows ang mga magnet link o .torrent file gamit ang {apps}, na pinili sa Default apps ng Windows, kung saan ikaw lang ang makakapagbago nito. Bubukas ang Mga Setting doon ngayon: piliin ang Mister Download Manager para sa MAGNET at .torrent.
+	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Chief Download Officer for MAGNET and .torrent.	Binubuksan pa rin ng Windows ang mga magnet link o .torrent file gamit ang {apps}, na pinili sa Default apps ng Windows, kung saan ikaw lang ang makakapagbago nito. Bubukas ang Mga Setting doon ngayon: piliin ang Chief Download Officer para sa MAGNET at .torrent.
 #. text in langpick.rs
 #, machine
 	Windows' language	Wika ng Windows
@@ -7151,7 +7151,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	You have the latest version of Mister Download Manager ({version}).	Mayroon ka ng pinakabagong bersyon ng Mister Download Manager ({version}).
+	You have the latest version of Chief Download Officer ({version}).	Mayroon ka ng pinakabagong bersyon ng Chief Download Officer ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
 #. {version} = a version number (keep the braces as they are)
@@ -7569,7 +7569,7 @@
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
-	{runtime}, Mister Download Manager's own copy	{runtime}, sariling kopya ng Mister Download Manager
+	{runtime}, Chief Download Officer's own copy	{runtime}, sariling kopya ng Chief Download Officer
 #. text in helpers.rs
 #. Video helpers: the JavaScript runtime the person chose; {runtime} = its name and version ("Node.js 24.11.0"), {path} = where it is
 #, machine
@@ -7789,9 +7789,9 @@ column	Transfer rate	Rate ng paglipat
 #, machine
 column	Upload speed	Bilis ng upload
 #. text in the browser extension
-#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Chief Download Officer as it is
 #, machine
-extension	A list of videos: choose them in Mister Download Manager	Listahan ng mga video: piliin ang mga ito sa Mister Download Manager
+extension	A list of videos: choose them in Chief Download Officer	Listahan ng mga video: piliin ang mga ito sa Chief Download Officer
 #. text in the browser extension
 #. link after popup_by_hand_firefox in the toolbar button's popup: opens the add-on's page on addons.mozilla.org (Firefox's add-ons store), whose copy Firefox keeps and updates; keep addons.mozilla.org as it is
 #, machine
@@ -7809,7 +7809,7 @@ extension	Added to MDM	Idinagdag sa MDM
 #, machine
 extension	Added to the queue	Naidagdag sa queue
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): every download; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): every download; short
 #. chip in the menu of the download button over a video, filtering the list of qualities: show every quality (or any file type, any codec); short, one word
 #, machine
 extension	All	Lahat
@@ -7819,9 +7819,9 @@ extension	All	Lahat
 #, machine
 extension	All qualities and subtitles...	Lahat ng kalidad at subtitle...
 #. text in the browser extension
-#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Mister Download Manager as it is
+#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Chief Download Officer as it is
 #, machine
-extension	Another Mister Download Manager (a server)	Isa pang Mister Download Manager (isang server)
+extension	Another Chief Download Officer (a server)	Isa pang Chief Download Officer (isang server)
 #. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that are sound only (MP3, Opus and the like); short, one word
 #, machine
@@ -7843,7 +7843,7 @@ extension	best	pinakamahusay
 #, machine
 extension	Browser extension	Extension ng browser
 #. text in the browser extension
-#. menu command of the download button over a video: opens its settings in Mister Download Manager
+#. menu command of the download button over a video: opens its settings in Chief Download Officer
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Button settings...	Mga setting ng button...
@@ -7852,13 +7852,13 @@ extension	Button settings...	Mga setting ng button...
 #, machine
 extension	can't be saved	hindi ma-save
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the browser can't reach the app (why is said below it); keep the name Chief Download Officer as it is
 #, machine
-extension	Can't reach Mister Download Manager	Hindi maabot ang Mister Download Manager
+extension	Can't reach Chief Download Officer	Hindi maabot ang Chief Download Officer
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; keep the name Chief Download Officer as it is
 #, machine
-extension	Can't reach the Mister Download Manager at {server}	Hindi maabot ang Mister Download Manager sa {server}
+extension	Can't reach the Chief Download Officer at {server}	Hindi maabot ang Chief Download Officer sa {server}
 #. text in the browser extension
 #. shown briefly on the download button when nothing on the page says which video the player is playing, so nothing was sent
 #, machine
@@ -7868,19 +7868,19 @@ extension	Can't tell which video this is: open its own page and try there	Hindi 
 #, machine
 extension	Cancel	Kanselahin
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 #, machine
 extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	Tiyaking tumatakbo ito at tinatanggap ng browser na ito ang certificate nito (Mga setting → Ipadala ang mga download sa → Buksan ito).
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
 #, machine
 extension	Clear	I-clear
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list (their files stay); short
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list (their files stay); short
 #, machine
 extension	Clear finished	I-clear ang mga natapos
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before the finished downloads are taken off the list
 #, machine
 extension	Clear finished downloads?	I-clear ang mga natapos na download?
 #. text in the browser extension
@@ -7892,29 +7892,29 @@ extension	Codec	Codec
 #, machine
 extension	Connected	Nakakonekta
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app; keep the name Chief Download Officer as it is
 #, machine
-extension	Connected to Mister Download Manager	Nakakonekta sa Mister Download Manager
+extension	Connected to Chief Download Officer	Nakakonekta sa Chief Download Officer
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Chief Download Officer as it is
 #. {version} = a version number (keep the braces as they are)
 #, machine
-extension	Connected to Mister Download Manager {version}	Nakakonekta sa Mister Download Manager {version}
+extension	Connected to Chief Download Officer {version}	Nakakonekta sa Chief Download Officer {version}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: the browser reaches the app; its version follows; short
 #. {version} = a version number (keep the braces as they are)
 #, machine
 extension	Connected · {version}	Nakakonekta · {version}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Copy file
 #, machine
 extension	Copied {file}. Paste it into a folder, a chat or a message.	Nakopya ang {file}. Idikit ito sa isang folder, chat, o mensahe.
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
 #, machine
 extension	Copy file	Kopyahin ang file
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): copies the download's address
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): copies the download's address
 #, machine
 extension	Copy link	Kopyahin ang link
 #. text in the browser extension
@@ -7922,21 +7922,21 @@ extension	Copy link	Kopyahin ang link
 #, machine
 extension	Could not look it up	Hindi ito nahanap
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): deletes the file; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): deletes the file; verb
 #, machine
 extension	Delete	I-delete
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Delete file...	I-delete ang file...
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before a download's file is deleted
 #, machine
 extension	Delete the file?	I-delete ang file?
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the finished downloads; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it has just finished; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the finished downloads; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it has just finished; short
 #, machine
 extension	Done	Tapos na
 #. text in the browser extension
@@ -7949,13 +7949,13 @@ extension	Download	I-download
 #, machine
 extension	Download a part from here...	I-download ang isang bahagi mula dito...
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): downloads the file again from the start
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): downloads the file again from the start
 #, machine
 extension	Download again	I-download muli
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Chief Download Officer as it is
 #, machine
-extension	Download all links with Mister Download Manager	I-download ang lahat ng link gamit ang Mister Download Manager
+extension	Download all links with Chief Download Officer	I-download ang lahat ng link gamit ang Chief Download Officer
 #. text in the browser extension
 #. first line of the list under the download button over a video: downloads the best quality at once; the quality, its file type and size follow on the same line; short
 #, machine
@@ -7965,9 +7965,9 @@ extension	Download best	I-download ang pinakamahusay
 #, machine
 extension	Download button over videos	Button ng pag-download sa mga video
 #. text in the browser extension
-#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Chief Download Officer as it is
 #, machine
-extension	Download selected links with Mister Download Manager	I-download ang mga napiling link gamit ang Mister Download Manager
+extension	Download selected links with Chief Download Officer	I-download ang mga napiling link gamit ang Chief Download Officer
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video while the app is still finding its qualities
 #, machine
@@ -7977,15 +7977,15 @@ extension	Download the best quality	I-download ang pinakamahusay na kalidad
 #, machine
 extension	Download video	I-download ang video
 #. text in the browser extension
-#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Chief Download Officer as it is
 #, machine
-extension	Download with Mister Download Manager	I-download gamit ang Mister Download Manager
+extension	Download with Chief Download Officer	I-download gamit ang Chief Download Officer
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video: what one click downloads; $what$ is a quality, a file type and a size, e.g. '1080p MP4 · 412 MB'
 #, machine
 extension	Download {what}	I-download ang {what}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Download again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Download again
 #, machine
 extension	Downloading {file} again	Dina-download muli ang {file}
 #. text in the browser extension
@@ -7994,7 +7994,7 @@ extension	Downloading {file} again	Dina-download muli ang {file}
 #, machine
 extension	Downloading: {count}	Nagda-download: {count}
 #. text in the browser extension
-#. tab in the toolbar button's popup: the list of Mister Download Manager's newest downloads; noun, short
+#. tab in the toolbar button's popup: the list of Chief Download Officer's newest downloads; noun, short
 #, machine
 extension	Downloads	Mga download
 #. text in the browser extension
@@ -8015,16 +8015,16 @@ extension	Drag the dots to move it to another corner, or outside the video	I-dra
 #, machine
 extension	Enter its https:// address.	Ilagay ang https:// address nito.
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads that failed; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the downloads that failed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it failed; short
 #, machine
 extension	Failed	Nabigo
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed, and why (the app's words)
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it failed, and why (the app's words)
 #, machine
 extension	Failed: {why}	Nabigo: {why}
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when its file is no longer where it was saved
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when its file is no longer where it was saved
 #, machine
 extension	File deleted or moved	Na-delete o nailipat ang file
 #. text in the browser extension
@@ -8040,7 +8040,7 @@ extension	Find images	Hanapin ang mga larawan
 #, machine
 extension	Find this page's pictures at the largest size it lists, then send the ones you want to Link grabber.	Hanapin ang mga larawan ng page na ito sa pinakamalaking sukat na nakalista, pagkatapos ay ipadala ang mga gusto mo sa Link grabber.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Clear finished
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Clear finished
 #, machine
 extension	Finished downloads cleared	Na-clear ang mga natapos na download
 #. text in the browser extension
@@ -8052,9 +8052,9 @@ extension	Forget	Kalimutan
 #, machine
 extension	Get MDM	Kunin ang MDM
 #. text in the browser extension
-#. the extension's description in the browser's list of extensions; keep the name Mister Download Manager as it is
+#. the extension's description in the browser's list of extensions; keep the name Chief Download Officer as it is
 #, machine
-extension	Hands downloads from the browser to Mister Download Manager.	Ibinibigay ang mga download mula sa browser sa Mister Download Manager.
+extension	Hands downloads from the browser to Chief Download Officer.	Ibinibigay ang mga download mula sa browser sa Chief Download Officer.
 #. text in the browser extension
 #. link in the toolbar button's popup to the help page
 #, machine
@@ -8092,9 +8092,9 @@ extension	It didn't work. Try again.	Hindi ito gumana. Subukang muli.
 #, machine
 extension	It shows no code now: click Pair a device there first.	Wala itong ipinapakitang code ngayon: i-click muna ang Ipares ang device doon.
 #. text in the browser extension
-#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Mister Download Manager, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
+#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Chief Download Officer, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
 #, machine
-extension	It's a torrent, and Open magnet links and .torrent files with Mister Download Manager is off in Torrent settings.	Ito ay isang torrent, at naka-off ang Buksan ang mga magnet link at .torrent file gamit ang Mister Download Manager sa mga setting ng Torrent.
+extension	It's a torrent, and Open magnet links and .torrent files with Chief Download Officer is off in Torrent settings.	Ito ay isang torrent, at naka-off ang Buksan ang mga magnet link at .torrent file gamit ang Chief Download Officer sa mga setting ng Torrent.
 #. text in the browser extension
 #. why a download stayed with the browser: the file is smaller than the app's minimum size setting
 #, machine
@@ -8104,7 +8104,7 @@ extension	It's smaller than the minimum size in Options → File types.	Mas mali
 #, machine
 extension	Its address is in Options → File types, addresses left to the browser.	Ang address nito ay nasa Mga Opsyon → Mga uri ng file, mga address na iniwan sa browser.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a download's file can't be opened, copied or shared
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a download's file can't be opened, copied or shared
 #, machine
 extension	Its file is no longer where it was saved (moved or deleted).	Wala na ang file nito sa pinag-save-han (nailipat o na-delete).
 #. text in the browser extension
@@ -8116,11 +8116,11 @@ extension	Its site is in Options → File types, sites left to the browser.	Ang 
 #, machine
 extension	Its type isn't in Options → File types.	Ang uri nito ay wala sa Mga Opsyon → Mga uri ng file.
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it finished less than a minute ago; lower case where the language allows
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it finished less than a minute ago; lower case where the language allows
 #, machine
 extension	just now	ngayon lang
 #. text in the browser extension
-#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Mister Download Manager's Options excludes the site (the switch can't be turned off here)
+#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Chief Download Officer's Options excludes the site (the switch can't be turned off here)
 #, machine
 extension	Left to the browser by a rule in Options	Iniwan sa browser dahil sa panuntunan sa Mga opsyon
 #. text in the browser extension
@@ -8129,7 +8129,7 @@ extension	Left to the browser by a rule in Options	Iniwan sa browser dahil sa pa
 #, machine
 extension	Left to the browser: {name}	Iniwan sa browser: {name}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy link
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Copy link
 #, machine
 extension	Link copied	Nakopya ang link
 #. text in the browser extension
@@ -8159,7 +8159,7 @@ extension	Links sent: {sent}, {left} left out	Mga link na ipinadala: {sent}, {le
 #, machine
 extension	Live	Live
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads), while it asks the app for them
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads), while it asks the app for them
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Looking for downloads...	Naghahanap ng mga download...
@@ -8180,64 +8180,64 @@ extension	MDM didn't answer	Hindi sumagot ang MDM
 #, machine
 extension	Media on this page	Media sa pahinang ito
 #. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Mister Download Manager as it is
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager	Mister Download Manager
+extension	Chief Download Officer	Chief Download Officer
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager didn't answer in time. Try again.	Hindi sumagot ang Mister Download Manager sa oras. Subukan muli.
+extension	Chief Download Officer didn't answer in time. Try again.	Hindi sumagot ang Chief Download Officer sa oras. Subukan muli.
 #. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Mister Download Manager as it is
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager didn't start in time	Hindi nagsimula sa oras ang Mister Download Manager
+extension	Chief Download Officer didn't start in time	Hindi nagsimula sa oras ang Chief Download Officer
 #. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Mister Download Manager as it is
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager doesn't accept this copy of the extension	Hindi tinatanggap ng Mister Download Manager ang kopyang ito ng extension
+extension	Chief Download Officer doesn't accept this copy of the extension	Hindi tinatanggap ng Chief Download Officer ang kopyang ito ng extension
 #. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager is busy with other videos	Abala ang Mister Download Manager sa ibang mga video
+extension	Chief Download Officer is busy with other videos	Abala ang Chief Download Officer sa ibang mga video
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Mister Download Manager is busy. Trying again...	Abala ang Mister Download Manager. Sinusubukan muli...
+extension	Chief Download Officer is busy. Trying again...	Abala ang Chief Download Officer. Sinusubukan muli...
 #. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Mister Download Manager as it is
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't installed or didn't start	Hindi naka-install ang Mister Download Manager o hindi nagsimula
+extension	Chief Download Officer isn't installed or didn't start	Hindi naka-install ang Chief Download Officer o hindi nagsimula
 #. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Mister Download Manager as it is
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't installed, or its browser integration isn't set up	Hindi naka-install ang Mister Download Manager, o hindi naka-set up ang integrasyon nito sa browser
+extension	Chief Download Officer isn't installed, or its browser integration isn't set up	Hindi naka-install ang Chief Download Officer, o hindi naka-set up ang integrasyon nito sa browser
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't running	Hindi tumatakbo ang Mister Download Manager
+extension	Chief Download Officer isn't running	Hindi tumatakbo ang Chief Download Officer
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't running.	Hindi tumatakbo ang Mister Download Manager.
+extension	Chief Download Officer isn't running.	Hindi tumatakbo ang Chief Download Officer.
 #. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager needs yt-dlp for this video	Kailangan ng Mister Download Manager ng yt-dlp para sa video na ito
+extension	Chief Download Officer needs yt-dlp for this video	Kailangan ng Chief Download Officer ng yt-dlp para sa video na ito
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Pagkatapos ay magda-download ang Mister Download Manager sa pamamagitan ng parehong proxy gaya ng browser na ito. Isang beses kang tatanungin ng browser na payagan ito; ang pag-off nito ay babawiin iyon.
+extension	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Pagkatapos ay magda-download ang Chief Download Officer sa pamamagitan ng parehong proxy gaya ng browser na ito. Isang beses kang tatanungin ng browser na payagan ito; ang pag-off nito ay babawiin iyon.
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Pagkatapos ay magda-download ang Mister Download Manager sa pamamagitan ng parehong proxy gaya ng browser na ito. Habang naka-off ito, hindi binabasa ng extension ang proxy ng browser.
+extension	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Pagkatapos ay magda-download ang Chief Download Officer sa pamamagitan ng parehong proxy gaya ng browser na ito. Habang naka-off ito, hindi binabasa ng extension ang proxy ng browser.
 #. text in the browser extension
-#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens its menu
+#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
 #, machine
 extension	More actions	Higit pang aksiyon
 #. text in the browser extension
-#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	More actions for {file}	Higit pang aksiyon para sa {file}
 #. text in the browser extension
@@ -8263,11 +8263,11 @@ extension	Never take downloads from {site}	Huwag kailanman kumuha ng mga downloa
 #, machine
 extension	No capturable links ({left} left out)	Walang makukuhang link ({left} ang naiwan)
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search; the words searched for follow
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when no download matches the search; the words searched for follow
 #, machine
 extension	No download's name or address has “{words}”.	Walang pangalan o address ng download na naglalaman ng “{words}”.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app has no downloads
 #, machine
 extension	No downloads yet	Wala pang download
 #. text in the browser extension
@@ -8291,7 +8291,7 @@ extension	Not connected	Hindi nakakonekta
 #, machine
 extension	Not reached. Open its address once in this browser and accept its certificate, then try again.	Hindi naabot. Buksan ang address nito nang isang beses sa browser na ito at tanggapin ang certificate nito, pagkatapos ay subukang muli.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search or the filter
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when no download matches the search or the filter
 #, machine
 extension	Nothing matches	Walang tumutugma
 #. text in the browser extension
@@ -8299,7 +8299,7 @@ extension	Nothing matches	Walang tumutugma
 #, machine
 extension	Off on this site	Naka-off sa site na ito
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the downloaded file; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the downloaded file; verb
 #, machine
 extension	Open	Buksan
 #. text in the browser extension
@@ -8307,17 +8307,17 @@ extension	Open	Buksan
 #, machine
 extension	Open it	Buksan ito
 #. text in the browser extension
-#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep misterdownloadmanager-cli pair as it is
+#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep chiefdownloadofficer-cli pair as it is
 #, machine
-extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or misterdownloadmanager-cli pair).	Buksan ang address nito nang isang beses at tanggapin ang certificate nito, pagkatapos ay maglagay ng code mula sa Options, Remote, Ipares ang device nito (o misterdownloadmanager-cli pair).
+extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or chiefdownloadofficer-cli pair).	Buksan ang address nito nang isang beses at tanggapin ang certificate nito, pagkatapos ay maglagay ng code mula sa Options, Remote, Ipares ang device nito (o chiefdownloadofficer-cli pair).
 #. text in the browser extension
-#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Mister Download Manager (a server): opens that server's own web page
+#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Chief Download Officer (a server): opens that server's own web page
 #, machine
 extension	Open its page	Buksan ang page nito
 #. text in the browser extension
-#. button in the toolbar button's popup; keep the name Mister Download Manager as it is
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
 #, machine
-extension	Open Mister Download Manager	Buksan ang Mister Download Manager
+extension	Open Chief Download Officer	Buksan ang Chief Download Officer
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
 #, machine
@@ -8327,13 +8327,13 @@ extension	Open post	Buksan ang post
 #, machine
 extension	Open the post to download it	Buksan ang post para i-download ito
 #. text in the browser extension
-#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clicking it opens the file
+#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): clicking it opens the file
 #, machine
 extension	Open {file}	Buksan ang {file}
 #. text in the browser extension
-#. the gear button at the top of in the toolbar button's popup: opens Mister Download Manager's Options window; keep the name Mister Download Manager as it is
+#. the gear button at the top of in the toolbar button's popup: opens Chief Download Officer's Options window; keep the name Chief Download Officer as it is
 #, machine
-extension	Options in Mister Download Manager	Mga Opsyon sa Mister Download Manager
+extension	Options in Chief Download Officer	Mga Opsyon sa Chief Download Officer
 #. text in the browser extension
 #. button in the toolbar button's popup: open the app's Options
 #. the trailing ... means it is still going on: keep it
@@ -8356,20 +8356,20 @@ extension	Pair	Ipares
 #, machine
 extension	Pairing code	Code ng pagpapares
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stops a running download, to resume it later; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): stops a running download, to resume it later; verb
 #, machine
 extension	Pause	I-pause
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a running download can't be removed or downloaded again
 #, machine
 extension	Pause it first.	I-pause muna ito.
 #. text in the browser extension
-#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Pause {file}	I-pause ang {file}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: taking downloads from this browser is paused; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): stopped by the user, can be resumed; short
 #, machine
 extension	Paused	Naka-pause
 #. text in the browser extension
@@ -8397,7 +8397,7 @@ extension	Protected video	Protektadong video
 #, machine
 extension	Put the button back in its corner	Ibalik ang button sa sulok nito
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list, its file stays
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the download off the list, its file stays
 #, machine
 extension	Remove from list	Alisin sa listahan
 #. text in the browser extension
@@ -8405,11 +8405,11 @@ extension	Remove from list	Alisin sa listahan
 #, machine
 extension	Reset	I-reset
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): goes on with a paused, waiting or failed download; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): goes on with a paused, waiting or failed download; verb
 #, machine
 extension	Resume	Ipagpatuloy
 #. text in the browser extension
-#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Resume {file}	Ipagpatuloy ang {file}
 #. text in the browser extension
@@ -8417,11 +8417,11 @@ extension	Resume {file}	Ipagpatuloy ang {file}
 #, machine
 extension	Retry	Subukang muli
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads downloading now; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the downloads downloading now; short
 #, machine
 extension	Running	Kasalukuyang dina-download
 #. text in the browser extension
-#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads); it finds downloads by their name or address
+#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads); it finds downloads by their name or address
 #, machine
 extension	Search downloads	Maghanap ng mga download
 #. text in the browser extension
@@ -8437,12 +8437,12 @@ extension	Send downloads to	Ipadala ang mga download sa
 #, machine
 extension	Send to Link grabber	Ipadala sa Link grabber
 #. text in the browser extension
-#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Mister Download Manager's short name, keep it as it is; short
+#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Chief Download Officer's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Sending to MDM...	Ipinapadala sa MDM...
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: downloads go to another Mister Download Manager, a server, at this address; short
+#. under the extension's name in the toolbar button's popup: downloads go to another Chief Download Officer, a server, at this address; short
 #, machine
 extension	Sending to {server}	Ipinapadala sa {server}
 #. text in the browser extension
@@ -8450,9 +8450,9 @@ extension	Sending to {server}	Ipinapadala sa {server}
 #, machine
 extension	Sent to Link grabber: tick the ones to download there.	Naipadala na sa Link grabber: lagyan ng tsek doon ang mga ida-download.
 #. text in the browser extension
-#. shown briefly on the download button after it was clicked; keep the name Mister Download Manager as it is
+#. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 #, machine
-extension	Sent to Mister Download Manager	Ipinadala sa Mister Download Manager
+extension	Sent to Chief Download Officer	Ipinadala sa Chief Download Officer
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
 #, machine
@@ -8462,26 +8462,26 @@ extension	Server not reached	Hindi maabot ang server
 #, machine
 extension	Settings	Mga Setting
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the system's share sheet for the file
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the system's share sheet for the file
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Share...	Ibahagi...
 #. text in the browser extension
 #. button on the download button over a video after a download was added: shows that download in the app's window; verb; very short
-#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
+#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
 #. label read by screen readers for the row of chips (All, Video, Audio only) that filters the list of qualities in the menu of the download button over a video; a verb, short
 #, machine
 extension	Show	Ipakita
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clears the search and the filter
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): clears the search and the filter
 #, machine
 extension	Show all downloads	Ipakita ang lahat ng download
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the file's folder with the file selected
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the file's folder with the file selected
 #, machine
 extension	Show in folder	Buksan sa folder
 #. text in the browser extension
-#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Show {file} in folder	Buksan ang folder ng {file}
 #. text in the browser extension
@@ -8502,15 +8502,15 @@ extension	Smallest size, in pixels	Pinakamaliit na laki, sa pixel
 #, machine
 extension	Smallest width, in pixels	Pinakamaliit na lapad, sa pixel
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
 #, machine
 extension	Start it to see your downloads here.	Simulan ito para makita rito ang mga download.
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Start Mister Download Manager	Simulan ang Mister Download Manager
+extension	Start Chief Download Officer	Simulan ang Chief Download Officer
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when it has just started and nothing has come yet
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Starting...	Sinisimulan...
@@ -8523,15 +8523,15 @@ extension	Support MDM	Suportahan ang MDM
 #, machine
 extension	Take downloads from this browser	Kumuha ng mga download mula sa browser na ito
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button can't act on the download
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button can't act on the download
 #, machine
 extension	That can't be done to this download now.	Hindi ito magagawa sa download na ito ngayon.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's action failed
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button's action failed
 #, machine
 extension	That didn't work. Try again.	Hindi ito gumana. Subukang muli.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's download was removed meanwhile
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button's download was removed meanwhile
 #, machine
 extension	That download is no longer in the list.	Wala na sa listahan ang download na iyon.
 #. text in the browser extension
@@ -8543,9 +8543,9 @@ extension	The browser doesn't let add-ons read this page.	Hindi pinapayagan ng b
 #, machine
 extension	The Chrome Web Store's rules keep this copy of the add-on away from this site's videos. Help says what you can do.	Pinapanatili ng mga patakaran ng Chrome Web Store ang kopyang ito ng add-on na malayo sa mga video ng site na ito. Sinasabi ng Tulong kung ano ang magagawa mo.
 #. text in the browser extension
-#. status when the connection to the app broke off (often security software blocking it); keep the name Mister Download Manager as it is
+#. status when the connection to the app broke off (often security software blocking it); keep the name Chief Download Officer as it is
 #, machine
-extension	The connection to Mister Download Manager failed	Nabigo ang koneksyon sa Mister Download Manager
+extension	The connection to Chief Download Officer failed	Nabigo ang koneksyon sa Chief Download Officer
 #. text in the browser extension
 #. why a download stayed with the browser: the user limited the extension's access to web sites in the browser, so it can't pass the sign-in on
 #, machine
@@ -8555,24 +8555,24 @@ extension	The extension isn't allowed to read this site (the browser's site acce
 #, machine
 extension	The last download was left to the browser.	Ang huling download ay iniwan sa browser.
 #. text in the browser extension
-#. under the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when there are more downloads than it shows; keep the name Mister Download Manager as it is
+#. under the list in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when there are more downloads than it shows; keep the name Chief Download Officer as it is
 #, machine
-extension	The newest {shown} of {total}. Mister Download Manager lists them all.	Ang pinakabagong {shown} sa {total}. Inililista ng Mister Download Manager ang lahat ng ito.
+extension	The newest {shown} of {total}. Chief Download Officer lists them all.	Ang pinakabagong {shown} sa {total}. Inililista ng Chief Download Officer ang lahat ng ito.
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before the finished downloads are taken off the list
 #. {count} = a number (keep the braces as they are)
 #, machine
 extension	The {count} finished downloads go off the list. Their files stay where they are.	Aalis sa listahan ang {count} nakumpletong download. Mananatili sa kinalalagyan ng mga ito ang mga file.
 #. text in the browser extension
-#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when downloads go to another Mister Download Manager (a server): the buttons that need the file on this computer are not offered; keep the name Mister Download Manager as it is
+#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when downloads go to another Chief Download Officer (a server): the buttons that need the file on this computer are not offered; keep the name Chief Download Officer as it is
 #, machine
-extension	These are the downloads of the Mister Download Manager at {server}. Open their files there.	Ito ang mga download ng Mister Download Manager sa {server}. Buksan ang kanilang mga file doon.
+extension	These are the downloads of the Chief Download Officer at {server}. Open their files there.	Ito ang mga download ng Chief Download Officer sa {server}. Buksan ang kanilang mga file doon.
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
 #, machine
 extension	This browser isn't ticked in Options → General.	Hindi naka-tick ang browser na ito sa Mga Opsyon → Pangkalahatan.
 #. text in the browser extension
-#. choice under Send downloads to: the Mister Download Manager on this computer
+#. choice under Send downloads to: the Chief Download Officer on this computer
 #, machine
 extension	This computer	Ang computer na ito
 #. text in the browser extension
@@ -8600,11 +8600,11 @@ extension	This page	Ang pahinang ito
 #, machine
 extension	This page's player streams its video in pieces, so there's no file to list. Point at the video and use its Download video button.	Ini-stream ng player ng page na ito ang video nang piraso-piraso, kaya walang file na maililista. Ituro ang video at gamitin ang button nitong I-download ang video.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the system has no way to do it
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the system has no way to do it
 #, machine
 extension	This system can't do that.	Hindi ito kayang gawin ng system na ito.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app is too old to list its downloads here
 #, machine
 extension	This version can't list its downloads here yet.	Hindi pa maililista rito ng bersyong ito ang mga download nito.
 #. text in the browser extension
@@ -8612,14 +8612,14 @@ extension	This version can't list its downloads here yet.	Hindi pa maililista ri
 #, machine
 extension	Turn on	I-on
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Mister Download Manager as it is; short
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here; keep the name Mister Download Manager as it is
+#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Chief Download Officer as it is; short
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app is too old to list its downloads here; keep the name Chief Download Officer as it is
 #, machine
-extension	Update Mister Download Manager	I-update ang Mister Download Manager
+extension	Update Chief Download Officer	I-update ang Chief Download Officer
 #. text in the browser extension
-#. status when the app is older than the extension; keep the name Mister Download Manager as it is
+#. status when the app is older than the extension; keep the name Chief Download Officer as it is
 #, machine
-extension	Update Mister Download Manager to use everything this extension offers	I-update ang Mister Download Manager para magamit ang lahat ng iniaalok ng extension na ito
+extension	Update Chief Download Officer to use everything this extension offers	I-update ang Chief Download Officer para magamit ang lahat ng iniaalok ng extension na ito
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
 #, machine
@@ -8633,13 +8633,13 @@ extension	Video	Video
 #, machine
 extension	Wait a moment, then try again.	Maghintay sandali, pagkatapos ay subukang muli.
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): waiting in a queue, never started; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): waiting in a queue, never started; short
 #, machine
 extension	Waiting	Naghihintay
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app has no downloads; keep the name Chief Download Officer as it is
 #, machine
-extension	What you download with Mister Download Manager shows up here.	Ang dina-download mo gamit ang Mister Download Manager ay lalabas dito.
+extension	What you download with Chief Download Officer shows up here.	Ang dina-download mo gamit ang Chief Download Officer ay lalabas dito.
 #. text in the browser extension
 #. toolbar button's popup, Settings: second line under 'Download button over videos', saying what Reset puts back: the places the user dragged the button to, and the filters chosen in its menu, remembered per web site
 #, machine
@@ -8658,20 +8658,20 @@ extension	Wrong code.	Maling code.
 #, machine
 extension	{count} downloading now	{count} dina-download ngayon
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): how much has come of its size
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): how much has come of its size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 extension	{done} of {size}	{done} sa {size}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Delete file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Delete file
 #, machine
 extension	{file} deleted	Na-delete ang {file}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Remove from list
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Remove from list
 #, machine
 extension	{file} removed from the list	Inalis ang {file} sa listahan
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before a download's file is deleted
 #, machine
 extension	{file} will be deleted from your computer, and the download taken off the list. This can't be undone.	Ide-delete ang {file} mula sa iyong computer, at aalisin ang download sa listahan. Hindi ito mababawi.
 #. text in the browser extension
@@ -8679,7 +8679,7 @@ extension	{file} will be deleted from your computer, and the download taken off 
 #, machine
 extension	{shown} of {total} selected	{shown} sa {total} ang napili
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the time left, as a clock (minutes:seconds)
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the time left, as a clock (minutes:seconds)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 extension	{time} left	May natitira pang {time}
@@ -8806,7 +8806,7 @@ key	Up / Down	Pataas / Pababa
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Mister Download Manager	&Tungkol sa Mister Download Manager
+menu	&About Chief Download Officer	&Tungkol sa Chief Download Officer
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9245,7 +9245,7 @@ menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Mister Download Manager &Home Page	Mister Download Manager &Home Page
+menu	Chief Download Officer &Home Page	Chief Download Officer &Home Page
 #. menu command in the main window
 #, machine
 menu	Move/Rename (Ctrl-M)	Ilipat/Palitan ang Pangalan (Ctrl-M)
@@ -9382,7 +9382,7 @@ menu	Select &all	Piliin &lahat
 menu	Show &drop target	Ipakita ang &drop target
 #. menu command in the main window
 #, machine
-menu	Show Mister Download Manager	Ipakita ang Mister Download Manager
+menu	Show Chief Download Officer	Ipakita ang Chief Download Officer
 #. menu command in the main window
 #. View → Draw with: a greyed note; Mesa's software renderer (llvmpipe, keep the name) failed on this computer, so Windows' own software renderer (WARP, keep the name) draws
 #, machine

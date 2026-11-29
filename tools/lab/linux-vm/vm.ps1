@@ -12,9 +12,9 @@ and clipboard are never touched; keep the VM's clipboard sharing and drag-and-dr
   tools/lab/linux-vm/vm.ps1 get <guest path> <host folder>
   tools/lab/linux-vm/vm.ps1 put <host file> <guest path>
   tools/lab/linux-vm/vm.ps1 clone <new name> [-Snapshot <name>] [-Cpus 6] [-MemoryMb 10240]
-                                                    # a linked clone of a snapshot of $MDM_VM, its own
-                                                    # hostname; then `start` it with MDM_VM=<name>
-  tools/lab/linux-vm/vm.ps1 deploy <to VM> <label>  # ~/lab/bin/<label> from $MDM_VM to another VM
+                                                    # a linked clone of a snapshot of $CDO_VM, its own
+                                                    # hostname; then `start` it with CDO_VM=<name>
+  tools/lab/linux-vm/vm.ps1 deploy <to VM> <label>  # ~/lab/bin/<label> from $CDO_VM to another VM
                                                     # (through a folder on the host), with the guest
                                                     # scripts: a clone tests a build without making it
 
@@ -47,8 +47,8 @@ Snapshots for clones are taken powered off (`clone` shuts the VM down first when
 doesn't exist yet): a live snapshot saves the whole memory, and under Hyper-V (VirtualBox's NEM
 mode, "VT-x is not available") it stalled with an empty .sav file and had to be killed.
 
-The VM's name, user and password come from MDM_VM, MDM_VM_USER and MDM_VM_PASSWORD (defaults:
-mdm-ubuntu and mdm; the password has no default). Commands run with the desktop session's
+The VM's name, user and password come from CDO_VM, CDO_VM_USER and CDO_VM_PASSWORD (defaults:
+cdo-ubuntu and cdo; the password has no default). Commands run with the desktop session's
 DISPLAY and D-Bus, so GUI programs open on the VM's screen.
 #>
 param(
@@ -62,7 +62,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $vbox = Join-Path $env:ProgramFiles 'Oracle\VirtualBox\VBoxManage.exe'
-$vm = if ($env:MDM_VM) { $env:MDM_VM } else { 'mdm-ubuntu' }
+$vm = if ($env:CDO_VM) { $env:CDO_VM } else { 'cdo-ubuntu' }
 # The account, its password only ever in files (account.ps1): never on a command line.
 . (Join-Path $PSScriptRoot 'account.ps1')
 $account = Open-VmAccount
@@ -148,7 +148,7 @@ switch ($Action) {
         Start-Sleep 10
         Install-VmSudo $account $name $vbox
         & $vbox guestcontrol $name run --exe /bin/bash @auth --wait-stdout --wait-stderr -- -c `
-            "sudo -S -p '' hostnamectl set-hostname $name < ~/.config/mdm-lab/sudo && sudo -S -p '' sed -i 's/\b$vm\b/$name/g' /etc/hosts < ~/.config/mdm-lab/sudo && hostname"
+            "sudo -S -p '' hostnamectl set-hostname $name < ~/.config/cdo-lab/sudo && sudo -S -p '' sed -i 's/\b$vm\b/$name/g' /etc/hosts < ~/.config/cdo-lab/sudo && hostname"
     }
     'deploy' {
         # The programs of one build, from the VM that built them to one that only tests (a clone
@@ -156,7 +156,7 @@ switch ($Action) {
         # between guest and host only, so through a folder on the host, removed afterwards.
         $to = $Arg1; $label = $Arg2
         if (-not $to -or -not $label) { throw 'deploy: <to VM> <label>' }
-        $tmp = Join-Path ([IO.Path]::GetTempPath()) "mdm-lab-deploy-$label"
+        $tmp = Join-Path ([IO.Path]::GetTempPath()) "cdo-lab-deploy-$label"
         Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
         New-Item -ItemType Directory $tmp | Out-Null
         try {

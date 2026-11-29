@@ -212,10 +212,10 @@ mod tests {
     use super::*;
 
     /// Not a test of its own: the program the tests below watch, this test binary run again with
-    /// `MDM_TEST_SLEEPER` set, which then waits a minute. Run as a test, it returns at once.
+    /// `CDO_TEST_SLEEPER` set, which then waits a minute. Run as a test, it returns at once.
     #[test]
     fn sleeper() {
-        if std::env::var_os("MDM_TEST_SLEEPER").is_some() {
+        if std::env::var_os("CDO_TEST_SLEEPER").is_some() {
             std::thread::sleep(Duration::from_secs(60));
         }
     }
@@ -228,7 +228,7 @@ mod tests {
             "--nocapture",
             "--test-threads=1",
         ])
-        .env("MDM_TEST_SLEEPER", "1");
+        .env("CDO_TEST_SLEEPER", "1");
         cmd
     }
 

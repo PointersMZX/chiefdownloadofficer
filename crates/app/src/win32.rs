@@ -1,4 +1,4 @@
-//! The only Windows FFI in Mister Download Manager (D-008): IDM's dialog frame for our dialog windows, and the
+//! The only Windows FFI in Chief Download Officer (D-008): IDM's dialog frame for our dialog windows, and the
 //! shell's own small file-type icons (the ones Explorer and IDM show — Windows' artwork, not IDM's),
 //! and the drop target's OLE `IDropTarget` (`ole`).
 #![allow(unsafe_code)]
@@ -396,7 +396,7 @@ pub fn set_main_window(cc: &eframe::CreationContext<'_>) {
 /// at 0,0 and then gives it `WS_VISIBLE | WS_POPUP` (it has to be visible to get WM_PAINT): never
 /// drawn (layered, with nothing given to draw) and clicks go through it, but a shown window, 6×6
 /// px at the top left of the main screen, for every program that lists windows (an agent's or a
-/// screen reader's, a recorder's window picker). An off-screen test copy (MDM_OFFSCREEN) showed it
+/// screen reader's, a recorder's window picker). An off-screen test copy (CDO_OFFSCREEN) showed it
 /// there, on the screen of the person at the computer, while its own windows were far off.
 const EVENT_TARGET_CLASS: &str = "Winit Thread Event Target";
 
@@ -741,7 +741,7 @@ mod session_end_tests {
         use std::cell::RefCell;
         use std::rc::Rc;
         let ran: Rc<RefCell<Vec<SessionEnd>>> = Rc::default();
-        let class: Vec<u16> = "mdm-session-end-test\0".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-session-end-test\0".encode_utf16().collect();
         let title: Vec<u16> = "mdm session end test\0".encode_utf16().collect();
         // SAFETY: a class with the system's own procedure and a hidden window of it on this
         // thread, destroyed below; NUL-terminated strings; messages sent to it.
@@ -826,7 +826,7 @@ fn own_window(title: &str, known: Option<HWND>) -> Option<HWND> {
 /// The address a connection to `dst` would leave from (PAC's `myIpAddress`), asked of the
 /// routing table (GetBestRoute2). No socket is opened: a UDP socket, the usual way to ask, is a
 /// listening socket to Windows' firewall, which would ask the user about MDM. Installed as the
-/// engine's lookup at start (`mdm_engine::net::set_source_lookup`); unix.rs has none (the
+/// engine's lookup at start (`cdo_engine::net::set_source_lookup`); unix.rs has none (the
 /// engine's UDP way raises no prompt there).
 pub fn source_address(dst: std::net::IpAddr) -> Option<std::net::IpAddr> {
     use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
@@ -870,7 +870,7 @@ pub fn source_address(dst: std::net::IpAddr) -> Option<std::net::IpAddr> {
     }
 }
 
-/// Off-screen test runs (MDM_OFFSCREEN=1): every top-level window of ours gets WS_EX_NOACTIVATE,
+/// Off-screen test runs (CDO_OFFSCREEN=1): every top-level window of ours gets WS_EX_NOACTIVATE,
 /// so Windows never makes it the foreground window, whatever asks (a click, a dialog coming to
 /// the front, an accessibility client): the user's keystrokes stay in their own window while
 /// tests run. UI Automation still works on them (Select, Invoke, Toggle need no activation).
@@ -2285,7 +2285,7 @@ mod caption_less_tests {
             let wide: Vec<u16> = title.encode_utf16().chain(Some(0)).collect();
             // A class of its own whose procedure is the system's (a STATIC control answers
             // every hit test as transparent).
-            let class: Vec<u16> = "mdm-caption-less-test\0".encode_utf16().collect();
+            let class: Vec<u16> = "cdo-caption-less-test\0".encode_utf16().collect();
             // SAFETY: a class registered with the system's own procedure, and a hidden window
             // of it on this thread, destroyed below; the strings are NUL-terminated; plain
             // queries and messages to it.
@@ -2554,7 +2554,7 @@ mod size_to_client_tests {
         .into_iter()
         .enumerate()
         {
-            let class: Vec<u16> = format!("mdm-size-to-client-test-{n}\0")
+            let class: Vec<u16> = format!("cdo-size-to-client-test-{n}\0")
                 .encode_utf16()
                 .collect();
             // SAFETY: a class of this test's, and a hidden window of it on this thread,
@@ -2606,7 +2606,7 @@ mod find_own_window_tests {
     /// after its file, #540), and never by a title that only starts the same.
     #[test]
     fn a_window_is_found_by_its_whole_title_however_long() {
-        let class: Vec<u16> = "mdm-find-own-window-test\0".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-find-own-window-test\0".encode_utf16().collect();
         // SAFETY: a class registered with the system's own procedure, and hidden windows of it
         // on this thread, destroyed below; the strings are NUL-terminated.
         unsafe {
@@ -2672,7 +2672,7 @@ mod find_own_window_tests {
 
     /// A hidden test window of this thread titled `title`, destroyed by the caller.
     fn test_window(title: &str) -> HWND {
-        let class: Vec<u16> = "mdm-find-own-window-test-2\0".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-find-own-window-test-2\0".encode_utf16().collect();
         let t: Vec<u16> = title.encode_utf16().chain(Some(0)).collect();
         // SAFETY: a class registered with the system's own procedure (again: a no-op), and a
         // hidden window of it on this thread; the strings are NUL-terminated.
@@ -2796,7 +2796,7 @@ mod come_forward_tests {
     fn above_others_lifts_a_real_window_and_changes_nothing_else() {
         const WINIT_PROGRESS: u32 = 0x04CE_0000;
         const WINIT_EX: u32 = 0x0004_0100;
-        let class: Vec<u16> = "mdm-come-forward-test\0".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-come-forward-test\0".encode_utf16().collect();
         // SAFETY: a class registered with the system's own procedure, and hidden windows of it on
         // this thread, destroyed below; the strings are NUL-terminated; plain queries, and
         // z-order changes of our own windows.
@@ -2866,7 +2866,7 @@ mod main_window_tests {
     /// the search by title still answers.
     #[test]
     fn the_known_window_wins_over_its_namesake() {
-        let class: Vec<u16> = "mdm-main-window-test ".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-main-window-test ".encode_utf16().collect();
         let name = format!("mdm main window test {}", std::process::id());
         let title: Vec<u16> = name.encode_utf16().chain(Some(0)).collect();
         // SAFETY: a class registered with the system's own procedure, and hidden windows of it
@@ -3009,7 +3009,7 @@ pub enum TrayAnswer {
 ///   before 26200 give an icon behind ^ no place (#750, #718, #754: 0.5.2 asked only this, and
 ///   left the window in the taskbar with the icon there); build 26200 gives it the place of ^.
 ///
-/// `rect_withheld` answers "no place" without asking (MDM_TEST_TRAY_RECT=0: the reporters' case,
+/// `rect_withheld` answers "no place" without asking (CDO_TEST_TRAY_RECT=0: the reporters' case,
 /// on a Windows that gives one).
 pub fn tray_icon_ask(hwnd: isize, known: Option<u32>, rect_withheld: bool) -> TrayAnswer {
     use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, IsHungAppWindow};
@@ -4259,7 +4259,7 @@ mod dragout {
     impl Watch {
         fn start() -> Option<Watch> {
             static CLASS: std::sync::Once = std::sync::Once::new();
-            let class: Vec<u16> = "mdm-drag-out-watch\0".encode_utf16().collect();
+            let class: Vec<u16> = "cdo-drag-out-watch\0".encode_utf16().collect();
             // SAFETY: a class with our procedure, registered once; a message-only window of
             // this thread, destroyed in Drop (or below when the shell won't watch); the desktop's
             // item list freed once registered (the shell keeps its own copy).
@@ -4488,10 +4488,10 @@ mod dragout {
             .collect::<Result<Vec<_>, std::io::Error>>()
             .map_err(|e| e.to_string())?;
         // Watched from before the drop: a move on the same drive is done before the drag ends.
-        // MDM_TEST_NO_SHELL_WATCH=1 (debug builds, for checks): not watched, as when the shell
+        // CDO_TEST_NO_SHELL_WATCH=1 (debug builds, for checks): not watched, as when the shell
         // won't say, so a move is one MDM can't follow.
         let unwatched = cfg!(debug_assertions)
-            && std::env::var_os("MDM_TEST_NO_SHELL_WATCH").is_some_and(|v| v == "1");
+            && std::env::var_os("CDO_TEST_NO_SHELL_WATCH").is_some_and(|v| v == "1");
         let watch = if unwatched { None } else { Watch::start() };
         if watch.is_none() {
             tracing::warn!("drag out: the shell won't say where files go: a move isn't followed");
@@ -4662,10 +4662,10 @@ mod dragout {
 }
 
 /// The key of Windows' "Choose your app mode" (`AppsUseLightTheme`), under HKEY_CURRENT_USER.
-/// For tests, `MDM_PERSONALIZE_KEY` names another key to read it from (and to watch), so a check
+/// For tests, `CDO_PERSONALIZE_KEY` names another key to read it from (and to watch), so a check
 /// can switch the mode MDM sees without touching the system's.
 fn personalize_key() -> String {
-    std::env::var("MDM_PERSONALIZE_KEY")
+    std::env::var("CDO_PERSONALIZE_KEY")
         .ok()
         .filter(|k| !k.trim().is_empty())
         .unwrap_or_else(|| r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize".into())
@@ -5269,7 +5269,7 @@ mod pop_ups_wait_tests {
             WM_WTSSESSION_CHANGE, WNDCLASSW, WS_OVERLAPPEDWINDOW, WTS_SESSION_LOCK,
             WTS_SESSION_UNLOCK,
         };
-        let class: Vec<u16> = "mdm-session-lock-test\0".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-session-lock-test\0".encode_utf16().collect();
         let woke = Rc::new(Cell::new(0));
         // SAFETY: a class with the system's own procedure and a hidden window of it on this
         // thread, destroyed below; NUL-terminated strings; messages sent to it.
@@ -5815,7 +5815,7 @@ mod taskbar_tests {
                         crate::i18n::isolate(&item.file_name)
                     ));
                     if pass == 0 {
-                        assert_eq!(*title, format!("mdm-progress-{}", item.id));
+                        assert_eq!(*title, format!("cdo-progress-{}", item.id));
                         assert!(
                             out.viewport_output[&vid].commands.iter().any(|cmd| {
                                 matches!(cmd, egui::ViewportCommand::Title(t) if t == &expected)
@@ -5855,9 +5855,9 @@ mod taskbar_tests {
             CreateWindowExW, DefWindowProcW, DestroyWindow, GetWindowRect, RegisterClassW,
             SetWindowTextW, WNDCLASSW, WS_EX_APPWINDOW, WS_POPUP,
         };
-        let class: Vec<u16> = "mdm-taskbar-binding-test\0".encode_utf16().collect();
+        let class: Vec<u16> = "cdo-taskbar-binding-test\0".encode_utf16().collect();
         let titles: Vec<Vec<u16>> = (0..2)
-            .map(|id| format!("mdm-progress-test-{id}\0").encode_utf16().collect())
+            .map(|id| format!("cdo-progress-test-{id}\0").encode_utf16().collect())
             .collect();
         let same: Vec<u16> = "25% same.bin\0".encode_utf16().collect();
         // SAFETY: hidden test windows on this thread, with the system's window procedure.
@@ -5888,7 +5888,7 @@ mod taskbar_tests {
                 .collect();
             assert!(windows.iter().all(|h| !h.is_null()));
             for (i, h) in windows.iter().enumerate() {
-                let title = format!("mdm-progress-test-{i}");
+                let title = format!("cdo-progress-test-{i}");
                 assert_eq!(super::find_own_window(&title), Some(*h));
                 SetWindowTextW(*h, same.as_ptr());
             }
@@ -6017,7 +6017,7 @@ fn reg_string(key: &str, name: &str) -> Option<String> {
 /// names have `_` for `-`.
 pub fn take_install_language() -> Option<String> {
     use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RegDeleteKeyValueW};
-    const KEY: &str = r"Software\MisterDownloadManager";
+    const KEY: &str = r"Software\ChiefDownloadOfficer";
     const NAME: &str = "InstallLanguage";
     let value = reg_string(KEY, NAME)?;
     let w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(Some(0)).collect() };
@@ -6034,7 +6034,7 @@ pub fn take_install_language() -> Option<String> {
 /// installer wrote it. Only read: the app settles Torrent settings' switch from it once
 /// (`Settings::settle_torrent_handler`, #1058), and an upgrade's value is never asked again.
 pub fn install_torrents() -> Option<bool> {
-    reg_string(r"Software\MisterDownloadManager", "InstallTorrents").map(|v| v.trim() == "1")
+    reg_string(r"Software\ChiefDownloadOfficer", "InstallTorrents").map(|v| v.trim() == "1")
 }
 
 /// Is this program what Windows opens .torrent files with by their class (the user's or
@@ -6053,7 +6053,7 @@ pub fn torrent_handler_is_ours() -> bool {
         .is_some_and(|c| runs_program(&c, &exe.display().to_string()))
 }
 
-/// Does an open command (`"C:\…\misterdownloadmanager.exe" "%1"`) start `exe`? Windows' paths
+/// Does an open command (`"C:\…\chiefdownloadofficer.exe" "%1"`) start `exe`? Windows' paths
 /// are case-insensitive.
 fn runs_program(command: &str, exe: &str) -> bool {
     !exe.is_empty() && command.to_lowercase().contains(&exe.to_lowercase())
@@ -6063,8 +6063,8 @@ fn runs_program(command: &str, exe: &str) -> bool {
 mod torrent_handler_tests {
     #[test]
     fn an_open_command_names_its_program() {
-        let exe = r"C:\Program Files\Mister Download Manager\misterdownloadmanager.exe";
-        let ours = r#""c:\program files\mister download manager\MisterDownloadManager.exe" "%1""#;
+        let exe = r"C:\Program Files\Chief Download Officer\chiefdownloadofficer.exe";
+        let ours = r#""c:\program files\mister download manager\ChiefDownloadOfficer.exe" "%1""#;
         assert!(super::runs_program(ours, exe));
         let other = r#""C:\Program Files\qBittorrent\qbittorrent.exe" "%1""#;
         assert!(!super::runs_program(other, exe));
@@ -6190,8 +6190,8 @@ pub fn windows_version() -> String {
 /// The default browser (#668): the program https links open with (the user's choice in Default
 /// apps, `UserChoice`'s ProgId, and that ProgId's `shell\open\command`), and its file's version.
 /// None when it isn't a browser MDM knows (MDM then speaks as Chrome).
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
-    use mdm_engine::agent::{Browser, Found};
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
+    use cdo_engine::agent::{Browser, Found};
     use windows_sys::Win32::System::Registry::HKEY_CLASSES_ROOT;
     const HTTPS: &str = r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https";
     // Windows 11 keeps the choice in UserChoiceLatest since 2025, its ProgId in a key of its
@@ -6401,13 +6401,13 @@ pub fn play_sound(file: &str) {
 /// the same as its Capabilities' ApplicationName (Microsoft: "ApplicationName must always match
 /// the name that is registered under RegisteredApplications"). tools/installer/mdm.iss writes
 /// the same.
-pub const REGISTERED_NAME: &str = "Mister Download Manager";
+pub const REGISTERED_NAME: &str = "Chief Download Officer";
 /// MDM's Capabilities (Default apps' list of what it can open), under HKCU or HKLM.
-const CAPABILITIES: &str = r"Software\MisterDownloadManager\Capabilities";
+const CAPABILITIES: &str = r"Software\ChiefDownloadOfficer\Capabilities";
 /// The ProgIDs MDM's Capabilities name: Default apps wants an application-specific one for each
 /// file type and protocol, never the generic `magnet` class.
-const TORRENT_PROGID: &str = "MisterDownloadManager.Torrent";
-const MAGNET_PROGID: &str = "MisterDownloadManager.Magnet";
+const TORRENT_PROGID: &str = "ChiefDownloadOfficer.Torrent";
+const MAGNET_PROGID: &str = "ChiefDownloadOfficer.Magnet";
 
 /// Make MDM (on) or stop it being (off) what Windows opens magnet links and .torrent files
 /// with, for the current user (HKCU; no admin). Off removes only what points at us.
@@ -6490,7 +6490,7 @@ pub fn set_torrent_handlers(on: bool) {
             set(
                 CAPABILITIES,
                 Some("ApplicationDescription"),
-                // i18n: Windows' Settings → Default apps: what Mister Download Manager is
+                // i18n: Windows' Settings → Default apps: what Chief Download Officer is
                 crate::i18n::t("Downloads files, videos and torrents"),
             );
             set(CAPABILITIES, Some("ApplicationIcon"), &icon);
@@ -6673,7 +6673,7 @@ fn others(handlers: &[Handler], exe: &str) -> Vec<String> {
 mod default_apps_tests {
     use super::{Handler, default_apps_uri, others};
 
-    const MDM: &str = r"C:\Program Files\Mister Download Manager\misterdownloadmanager.exe";
+    const MDM: &str = r"C:\Program Files\Chief Download Officer\chiefdownloadofficer.exe";
     const FDM: &str = r"C:\Program Files\Softdeluxe\Free Download Manager\fdm.exe";
 
     fn h(program: Option<&str>, name: Option<&str>) -> Handler {
@@ -6701,7 +6701,7 @@ mod default_apps_tests {
     #[test]
     fn another_default_is_named_once() {
         let fdm = || h(Some(FDM), Some("Free Download Manager"));
-        let ours = || h(Some(&MDM.to_uppercase()), Some("Mister Download Manager"));
+        let ours = || h(Some(&MDM.to_uppercase()), Some("Chief Download Officer"));
         assert_eq!(others(&[fdm(), fdm()], MDM), ["Free Download Manager"]);
         assert_eq!(others(&[fdm(), ours()], MDM), ["Free Download Manager"]);
         assert!(others(&[ours(), ours()], MDM).is_empty());
@@ -6715,7 +6715,7 @@ mod default_apps_tests {
     }
 
     /// #1091, run by hand only, as it redirects this process's HKEY_CURRENT_USER, which other
-    /// tests read: `cargo test -p mdm-app --bin misterdownloadmanager scratch_hive -- --ignored
+    /// tests read: `cargo test -p cdo-app --bin chiefdownloadofficer scratch_hive -- --ignored
     /// --test-threads=1`. `set_torrent_handlers` writes into a scratch key standing for HKCU
     /// (RegOverridePredefKey), never the account's own associations: on, the classes and MDM's
     /// Default apps registration as Microsoft documents it; off, all of it gone.
@@ -6730,7 +6730,7 @@ mod default_apps_tests {
             HKEY, HKEY_CURRENT_USER, KEY_ALL_ACCESS, REG_OPTION_NON_VOLATILE, RegCloseKey,
             RegCreateKeyExW, RegDeleteKeyW, RegDeleteTreeW, RegOverridePredefKey,
         };
-        let scratch: Vec<u16> = r"Software\MisterDownloadManagerTest1091"
+        let scratch: Vec<u16> = r"Software\ChiefDownloadOfficerTest1091"
             .encode_utf16()
             .chain(Some(0))
             .collect();
@@ -6760,21 +6760,21 @@ mod default_apps_tests {
                 (r"Software\Classes\magnet\shell\open\command", ""),
                 (r"Software\Classes\.torrent", ""),
                 (
-                    r"Software\Classes\MisterDownloadManager.Magnet",
+                    r"Software\Classes\ChiefDownloadOfficer.Magnet",
                     "URL Protocol",
                 ),
                 (
-                    r"Software\Classes\MisterDownloadManager.Magnet\shell\open\command",
+                    r"Software\Classes\ChiefDownloadOfficer.Magnet\shell\open\command",
                     "",
                 ),
                 (CAPABILITIES, "ApplicationName"),
                 (CAPABILITIES, "ApplicationDescription"),
                 (
-                    r"Software\MisterDownloadManager\Capabilities\UrlAssociations",
+                    r"Software\ChiefDownloadOfficer\Capabilities\UrlAssociations",
                     "magnet",
                 ),
                 (
-                    r"Software\MisterDownloadManager\Capabilities\FileAssociations",
+                    r"Software\ChiefDownloadOfficer\Capabilities\FileAssociations",
                     ".torrent",
                 ),
                 (r"Software\RegisteredApplications", REGISTERED_NAME),
@@ -6811,14 +6811,14 @@ mod default_apps_tests {
 
 /// The Run key's value MDM keeps its startup entry in (Options → "Launch on startup", the
 /// installer's "Start when Windows starts"). An off-screen test copy never touches the user's:
-/// it uses `MDM_TEST_RUN_VALUE`'s name when given one, else none at all (#226's checks).
+/// it uses `CDO_TEST_RUN_VALUE`'s name when given one, else none at all (#226's checks).
 fn run_value() -> Option<String> {
     if crate::offscreen() {
-        return std::env::var("MDM_TEST_RUN_VALUE")
+        return std::env::var("CDO_TEST_RUN_VALUE")
             .ok()
-            .filter(|v| v.starts_with("MisterDownloadManagerTest"));
+            .filter(|v| v.starts_with("ChiefDownloadOfficerTest"));
     }
-    Some("MisterDownloadManager".to_owned())
+    Some("ChiefDownloadOfficer".to_owned())
 }
 
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -6826,7 +6826,7 @@ const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 /// The startup entry's command for the program `exe`: started with the session, MDM waits in
 /// the notification area (`/startup`, #226).
 fn startup_command(exe: &std::path::Path) -> String {
-    format!("\"{}\" {}", exe.display(), mdm_ipc::STARTUP)
+    format!("\"{}\" {}", exe.display(), cdo_ipc::STARTUP)
 }
 
 /// A startup entry `value` (a command line) written before #226 for the program `exe`: the same
@@ -6854,10 +6854,10 @@ fn startup_outdated(value: &str, exe: &std::path::Path) -> bool {
     };
     !args
         .split_whitespace()
-        .any(|a| a.eq_ignore_ascii_case(mdm_ipc::STARTUP))
+        .any(|a| a.eq_ignore_ascii_case(cdo_ipc::STARTUP))
 }
 
-/// Is Mister Download Manager in the user's Run key (set by Options or by the installer's
+/// Is Chief Download Officer in the user's Run key (set by Options or by the installer's
 /// "Start when Windows starts")? The registry is the truth for Options → "Launch on startup".
 pub fn run_at_startup() -> bool {
     run_value().is_some_and(|name| {
@@ -6928,18 +6928,18 @@ mod startup_tests {
     use super::{startup_command, startup_outdated};
     use std::path::Path;
 
-    const EXE: &str = r"C:\Program Files\Mister Download Manager\misterdownloadmanager.exe";
+    const EXE: &str = r"C:\Program Files\Chief Download Officer\chiefdownloadofficer.exe";
 
     /// The entry Options and the installer write (#226): the program, quoted, then `/startup`.
     #[test]
-    fn the_startup_entry_starts_mdm_in_the_tray() {
+    fn the_startup_entry_starts_cdo_in_the_tray() {
         let cmd = startup_command(Path::new(EXE));
         assert_eq!(
             cmd,
             format!("\"{EXE}\" /startup"),
             "as tools/installer/mdm.iss writes it too"
         );
-        let args = mdm_ipc::parse_args(&["/startup".to_owned()]).unwrap();
+        let args = cdo_ipc::parse_args(&["/startup".to_owned()]).unwrap();
         assert!(args.startup);
         assert!(!startup_outdated(&cmd, Path::new(EXE)));
     }
@@ -6966,7 +6966,7 @@ mod startup_tests {
         assert!(!startup_outdated(&format!("\"{EXE}\" /STARTUP"), exe));
         // Another copy's (a portable one, a build elsewhere).
         assert!(!startup_outdated(
-            r#""D:\mdm\misterdownloadmanager.exe""#,
+            r#""D:\mdm\chiefdownloadofficer.exe""#,
             exe
         ));
         assert!(!startup_outdated("", exe));
@@ -6977,7 +6977,7 @@ mod startup_tests {
     fn the_installer_writes_the_same_entry() {
         let iss = include_str!("../../../tools/installer/mdm.iss");
         assert!(iss.contains(
-            r#"ValueName: "MisterDownloadManager"; ValueData: """{app}\{#AppExe}"" /startup""#
+            r#"ValueName: "ChiefDownloadOfficer"; ValueData: """{app}\{#AppExe}"" /startup""#
         ));
     }
 }
@@ -7756,7 +7756,7 @@ pub mod ole {
             Some(Registration { hwnd, target })
         }
 
-        /// Off-screen test copies only (MDM_TEST_DROP, droptarget.rs): `text` dropped on the
+        /// Off-screen test copies only (CDO_TEST_DROP, droptarget.rs): `text` dropped on the
         /// window as a browser drops a link, without a mouse: a data object holding it as
         /// "UniformResourceLocatorW" goes to the drop target OLE has registered for the window
         /// (DragEnter, then Drop), as OLE's drag loop hands it. False when the window holds no
@@ -7885,22 +7885,22 @@ pub mod ole {
 /// with the process.
 pub fn mark_running() {
     use windows_sys::Win32::System::Threading::CreateMutexW;
-    let name: Vec<u16> = "MisterDownloadManager.Running\0".encode_utf16().collect();
+    let name: Vec<u16> = "ChiefDownloadOfficer.Running\0".encode_utf16().collect();
     // SAFETY: NUL-terminated name; the handle is deliberately kept for the process's life.
     unsafe {
         CreateMutexW(std::ptr::null(), 0, name.as_ptr());
     }
 }
 
-// ---- Crash reports (crash.rs, mdm-crash) -------------------------------------------------------
+// ---- Crash reports (crash.rs, cdo-crash) -------------------------------------------------------
 
-static CRASH_HANDLER: std::sync::OnceLock<mdm_crash::crash_handler::CrashHandler> =
+static CRASH_HANDLER: std::sync::OnceLock<cdo_crash::crash_handler::CrashHandler> =
     std::sync::OnceLock::new();
 
 /// Catch native crashes (access violations, stack overflows, … : Windows' structured exceptions)
 /// and have `reporter`'s monitor dump this process when one comes. False when it can't attach.
-pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter>) -> bool {
-    use mdm_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
+pub fn attach_crash_handler(reporter: std::sync::Arc<cdo_crash::client::Reporter>) -> bool {
+    use cdo_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
     // SAFETY: the closure runs in the exception's context; it only sends the dump request over
     // the monitor's socket, when its connection is open (no allocation needed by minidumper's
     // request; before it is, the dump is refused and the process dies the system's way).
@@ -7920,7 +7920,7 @@ pub fn dump_now() -> bool {
     CRASH_HANDLER.get().is_some_and(|h| {
         matches!(
             h.simulate_exception(None),
-            mdm_crash::crash_handler::CrashEventResult::Handled(true)
+            cdo_crash::crash_handler::CrashEventResult::Handled(true)
         )
     })
 }
@@ -8034,7 +8034,7 @@ pub fn process_alive(pid: u32) -> bool {
     }
 }
 
-/// The command line in this windowed program (main.rs, `misterdownloadmanager-cli`'s
+/// The command line in this windowed program (main.rs, `chiefdownloadofficer-cli`'s
 /// launcher started it): the console it was started from, for what it prints and reads and for
 /// Ctrl+C. Input and output the launcher handed over stay as they are (a file, a pipe, the console
 /// itself); only those it didn't have get the console's. With the launcher's process id, this
@@ -8259,7 +8259,7 @@ pub mod private_clipboard {
     use std::ffi::c_void;
 
     /// Set in the process [`in_private_clipboard`] starts: the test runs there, and only there.
-    const CHILD: &str = "MDM_TEST_PRIVATE_CLIPBOARD";
+    const CHILD: &str = "CDO_TEST_PRIVATE_CLIPBOARD";
 
     #[link(name = "user32")]
     unsafe extern "system" {
@@ -8365,7 +8365,7 @@ pub mod private_clipboard {
                 "process not moved: {}",
                 std::io::Error::last_os_error()
             );
-            let desk = wide(&format!("mdm-test-{}", std::process::id()));
+            let desk = wide(&format!("cdo-test-{}", std::process::id()));
             // SAFETY: a NUL-terminated name, no device, mode or security attributes; it is made
             // on the process's window station, the test's.
             let desktop = unsafe {
@@ -8519,7 +8519,7 @@ pub fn end_process(pid: u32) -> bool {
     }
 }
 
-/// The crash test's access violation (MDM_CRASH_TEST=1, `/show crash-test:crash`).
+/// The crash test's access violation (CDO_CRASH_TEST=1, `/show crash-test:crash`).
 pub fn crash_now() {
     // SAFETY: none: a write through a null pointer, on purpose, to test the crash reports.
     unsafe { std::ptr::write_volatile(std::ptr::null_mut::<u32>(), 1) };
@@ -8565,11 +8565,11 @@ fn reg_subkeys(root: windows_sys::Win32::System::Registry::HKEY, key: &str) -> V
 
 /// The browsers installed, by name, with their program: those Windows lists for "default
 /// browser" (StartMenuInternet, this user's then everyone's), named by their program
-/// (mdm_ipc::browsers::windows_named: Helium's chrome.exe isn't Chrome) or else by their own
+/// (cdo_ipc::browsers::windows_named: Helium's chrome.exe isn't Chrome) or else by their own
 /// display name; then the known programs registered only under the shell's App Paths (a zip or
 /// portable install). The browser extension's offer (extension.rs) opens its page in each.
 pub fn browsers() -> Vec<(String, std::path::PathBuf)> {
-    use mdm_ipc::browsers::{command_program, windows_can_run_extension, windows_named};
+    use cdo_ipc::browsers::{command_program, windows_can_run_extension, windows_named};
     use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
     const CLIENTS: &str = r"Software\Clients\StartMenuInternet";
     const APP_PATHS: &str = r"Software\Microsoft\Windows\CurrentVersion\App Paths";
@@ -8601,7 +8601,7 @@ pub fn browsers() -> Vec<(String, std::path::PathBuf)> {
             add(name.unwrap_or(sub), std::path::PathBuf::from(program));
         }
     }
-    for (exe, _, _) in mdm_ipc::browsers::WINDOWS_PROGRAMS {
+    for (exe, _, _) in cdo_ipc::browsers::WINDOWS_PROGRAMS {
         let key = format!(r"{APP_PATHS}\{exe}");
         let Some(path) = reg_string_in(HKEY_CURRENT_USER, &key, "")
             .or_else(|| reg_string_in(HKEY_LOCAL_MACHINE, &key, ""))
@@ -8715,8 +8715,8 @@ pub fn rename_no_replace(from: &std::path::Path, to: &std::path::Path) -> std::i
 
 /// The default value of the key at `place` (HKLM or HKCU, in its view: #1688), when it is a
 /// string.
-fn reg_string_at(place: &mdm_ipc::browsers::RegPlace) -> Option<String> {
-    use mdm_ipc::browsers::RegView;
+fn reg_string_at(place: &cdo_ipc::browsers::RegPlace) -> Option<String> {
+    use cdo_ipc::browsers::RegView;
     use windows_sys::Win32::System::Registry::{
         HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ, RRF_SUBKEY_WOW6432KEY,
         RRF_SUBKEY_WOW6464KEY, RegGetValueW,
@@ -8756,11 +8756,11 @@ fn reg_string_at(place: &mdm_ipc::browsers::RegPlace) -> Option<String> {
 }
 
 /// What each browser's registry entries for the native host lead to, for every key the browsers
-/// read (`mdm_ipc::browsers::WINDOWS_HOST_KEYS`): the user's (HKCU) and the computer's (HKLM)
+/// read (`cdo_ipc::browsers::WINDOWS_HOST_KEYS`): the user's (HKCU) and the computer's (HKLM)
 /// in both its views, 32-bit and 64-bit (#1688), each with its key. Off-screen test copies read
-/// a test registry instead (`mdm_ipc::browsers::test_registry`).
-fn host_holders() -> Vec<(&'static str, mdm_ipc::browsers::HostEntries)> {
-    use mdm_ipc::browsers::{
+/// a test registry instead (`cdo_ipc::browsers::test_registry`).
+fn host_holders() -> Vec<(&'static str, cdo_ipc::browsers::HostEntries)> {
+    use cdo_ipc::browsers::{
         HOST_NAME, Holder, HostEntries, RegView, WINDOWS_HOST_KEYS, reg_place, registered_manifest,
         test_registry,
     };
@@ -8792,7 +8792,7 @@ fn host_holders() -> Vec<(&'static str, mdm_ipc::browsers::HostEntries)> {
 /// one, the one people find, looked right). Options → General → Test browser integration.
 pub fn host_registration() -> crate::extension::Registration {
     use crate::extension::Registration;
-    use mdm_ipc::browsers::{HOST_NAME, Holder, RegView};
+    use cdo_ipc::browsers::{HOST_NAME, Holder, RegView};
     let mut ready = false;
     let mut dead = None;
     let mut in_the_way = None;
@@ -8823,13 +8823,13 @@ pub fn host_registration() -> crate::extension::Registration {
 }
 
 /// At each start, on a thread of its own (#818): when a browser's registration leads nowhere
-/// (`mdm_ipc::browsers::windows_repair`: its manifest or helper gone, such as a copy run from
+/// (`cdo_ipc::browsers::windows_repair`: its manifest or helper gone, such as a copy run from
 /// inside a zip whose temporary folder was deleted; the computer's 32-bit entry too, which the
 /// browsers read first, #1688), the native host's `--repair` points it at this copy, for this
 /// user. Nothing runs while every one works or there is none: one that works naming another copy
 /// is that copy's, and none is the setup's box unticked.
 pub fn repair_browsers() {
-    use mdm_ipc::browsers::{Repair, windows_repair};
+    use cdo_ipc::browsers::{Repair, windows_repair};
     let started = std::thread::Builder::new()
         .name("repair-browsers".into())
         .spawn(|| {
@@ -8843,7 +8843,7 @@ pub fn repair_browsers() {
                 .map_err(|e| e.to_string())
                 .and_then(|exe| {
                     crate::extension::run_host(
-                        &exe.with_file_name("misterdownloadmanager-nmhost.exe"),
+                        &exe.with_file_name("chiefdownloadofficer-nmhost.exe"),
                         "--repair",
                         crate::extension::SET_UP_LIMIT,
                     )
@@ -9192,7 +9192,7 @@ pub fn wake_at(at: Option<(i64, &str)>) -> Result<(), String> {
     let tx = THREAD.get_or_init(|| {
         let (tx, rx) = mpsc::channel();
         let _ = std::thread::Builder::new()
-            .name("mdm-wake".into())
+            .name("cdo-wake".into())
             .spawn(move || wake_thread(rx));
         Mutex::new(tx)
     });
@@ -9825,7 +9825,7 @@ pub fn open_file_shell(path: &std::path::Path) -> Result<(), std::io::Error> {
 mod open_file_tests {
     /// #1216: the program a file opens with starts in the file's folder, not in MDM's own
     /// working folder. A batch file writes where it runs; Windows shows its console a moment,
-    /// so it is run by hand: `cargo test -p mdm-app opened_in_its_folder -- --ignored`.
+    /// so it is run by hand: `cargo test -p cdo-app opened_in_its_folder -- --ignored`.
     #[test]
     #[ignore = "opens a console window for a moment"]
     fn a_file_is_opened_in_its_folder() {
@@ -10280,7 +10280,7 @@ impl GlobalHotKeyOs {
         let vk = shortcut.key.win32_vk();
         let mods = shortcut.win32_modifiers();
         let handle = std::thread::Builder::new()
-            .name("mdm-global-hotkey".into())
+            .name("cdo-global-hotkey".into())
             .spawn(move || {
                 // SAFETY: creates the thread's message queue (`PeekMessageW` with `PM_NOREMOVE`)
                 // before publishing `thread_id`, so `PostThreadMessageW(WM_QUIT)` from `Drop`

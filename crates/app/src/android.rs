@@ -4,7 +4,7 @@
 //! its start ([`set_host`]).
 //!
 //! Built on this system too with the `android-core` feature, so its tests run here:
-//! `cargo test -p mdm-app --features android-core --lib android`.
+//! `cargo test -p cdo-app --features android-core --lib android`.
 
 use std::sync::{Arc, OnceLock};
 
@@ -40,7 +40,7 @@ fn host() -> Option<&'static Arc<dyn Host>> {
 }
 
 /// The default browser, for the User-Agent of links added by hand: none known here.
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
     None
 }
 
@@ -181,7 +181,7 @@ mod tests {
     /// One test for the whole module: the host is given once per process.
     #[test]
     fn calls_reach_the_host() {
-        assert!(matches!(keychain_probe("mdm"), Err(Fault::Missing)));
+        assert!(matches!(keychain_probe("cdo"), Err(Fault::Missing)));
         assert!(wake_at(Some(1)).is_err());
         assert_eq!(wake_support(), crate::wake::Support::NoAlarm);
         assert!(!keep_awake(Some("downloads")));
@@ -190,18 +190,18 @@ mod tests {
         assert!(set_host(fake.clone()));
         assert!(!set_host(Arc::new(Fake::default())), "the first host stays");
 
-        assert!(keychain_probe("mdm").is_ok());
-        assert_eq!(keychain_read("mdm", "debrid").unwrap(), None);
-        keychain_write("mdm", "debrid", "label", "token-1").unwrap();
-        keychain_write("mdm", "proxy", "label", "secret").unwrap();
+        assert!(keychain_probe("cdo").is_ok());
+        assert_eq!(keychain_read("cdo", "debrid").unwrap(), None);
+        keychain_write("cdo", "debrid", "label", "token-1").unwrap();
+        keychain_write("cdo", "proxy", "label", "secret").unwrap();
         keychain_write("other", "x", "label", "y").unwrap();
         assert_eq!(
-            keychain_read("mdm", "debrid").unwrap().as_deref(),
+            keychain_read("cdo", "debrid").unwrap().as_deref(),
             Some("token-1")
         );
-        assert_eq!(keychain_list("mdm").unwrap(), ["debrid", "proxy"]);
-        keychain_delete("mdm", "debrid").unwrap();
-        assert_eq!(keychain_list("mdm").unwrap(), ["proxy"]);
+        assert_eq!(keychain_list("cdo").unwrap(), ["debrid", "proxy"]);
+        keychain_delete("cdo", "debrid").unwrap();
+        assert_eq!(keychain_list("cdo").unwrap(), ["proxy"]);
 
         assert_eq!(wake_support(), crate::wake::Support::Ready);
         wake_at(Some(1_800_000_000)).unwrap();

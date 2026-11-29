@@ -665,7 +665,7 @@ pub static CLASSIC: Theme = Theme {
 /// (written out above), then the ones shipped as theme files (`assets/themes/`, in the format
 /// users write, so they double as examples). Native follows the system and is made when chosen
 /// (`crate::native`).
-pub fn builtins() -> [&'static Theme; 9] {
+pub fn builtins() -> [&'static Theme; 6] {
     static HIGH_CONTRAST: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
         crate::themefile::builtin(
             "high-contrast",
@@ -682,15 +682,6 @@ pub fn builtins() -> [&'static Theme; 9] {
     static BREEZE: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
         crate::themefile::builtin("breeze", include_str!("../assets/themes/breeze.toml"))
     });
-    static LUNA: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
-        crate::themefile::builtin("luna", include_str!("../assets/themes/luna.toml"))
-    });
-    static AERO: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
-        crate::themefile::builtin("aero", include_str!("../assets/themes/aero.toml"))
-    });
-    static AQUA: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
-        crate::themefile::builtin("aqua", include_str!("../assets/themes/aqua.toml"))
-    });
     static EMERALD: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
         crate::themefile::builtin("emerald", include_str!("../assets/themes/emerald.toml"))
     });
@@ -700,9 +691,6 @@ pub fn builtins() -> [&'static Theme; 9] {
         &METRO,
         &ADWAITA,
         &BREEZE,
-        &LUNA,
-        &AERO,
-        &AQUA,
         &EMERALD,
     ]
 }
@@ -908,9 +896,6 @@ mod tests {
                 "Breeze",
                 include_str!("../assets/themes/breeze.toml"),
             ),
-            ("luna", "Luna", include_str!("../assets/themes/luna.toml")),
-            ("aero", "Aero", include_str!("../assets/themes/aero.toml")),
-            ("aqua", "Aqua", include_str!("../assets/themes/aqua.toml")),
             (
                 "emerald",
                 "Emerald",
@@ -946,91 +931,27 @@ mod tests {
         assert_eq!(breeze.controls.check, CheckLook::Breeze);
         assert_eq!(breeze.controls.button, ButtonLook::Breeze);
         assert_eq!(breeze.controls.field_focus, FieldFocus::Border);
-        // The era themes: their own buttons, boxes, bars and title bars, and icon sets.
-        for (i, id, button, check, progress, caption) in [
-            (
-                5,
-                "luna",
-                ButtonLook::Luna,
-                CheckLook::Luna,
-                ProgressLook::Blocks,
-                CaptionLook::Luna,
-            ),
-            (
-                6,
-                "aero",
-                ButtonLook::Aero,
-                CheckLook::Aero,
-                ProgressLook::Gloss,
-                CaptionLook::Aero,
-            ),
-            (
-                7,
-                "aqua",
-                ButtonLook::Aqua,
-                CheckLook::Aqua,
-                ProgressLook::Gloss,
-                CaptionLook::Aqua,
-            ),
-        ] {
-            let t = builtins()[i];
-            assert_eq!(t.id, id);
-            assert_eq!(t.icon_set.as_deref(), Some(id));
-            assert_eq!(t.controls.button, button, "{id}");
-            assert_eq!(t.controls.check, check, "{id}");
-            assert_eq!(t.controls.progress, progress, "{id}");
-            assert_eq!(t.controls.caption, caption, "{id}");
-            // Their buttons shine: the gloss isn't the face.
-            for p in [&t.light, &t.dark] {
-                assert_ne!(p.gloss, p.button, "{id} {}", p.dark);
-            }
-        }
-        // Aqua's keyboard focus is a ring, as Mac OS X draws it; Luna's and Aero's Windows'
-        // dotted rectangle.
-        assert_eq!(builtins()[7].controls.focus, FocusLook::Ring);
-        assert_eq!(builtins()[5].controls.focus, FocusLook::Dotted);
-        assert_eq!(builtins()[6].controls.focus, FocusLook::Dotted);
-        // Luna alone takes Windows XP's scroll bars, column headers and Tahoma menus, and its
-        // light side the connections table's own background; the others keep theirs.
-        let luna = builtins()[5];
-        assert_eq!(luna.controls.scroll, ScrollLook::Luna);
-        assert_eq!(luna.controls.header, HeaderLook::Luna);
-        assert_eq!(luna.controls.ui_font, UiFont::Tahoma);
-        assert!(luna.light.connections.a() > 0);
-        // Its title bar's buttons while the window isn't the active one: XP's own faces, edge
-        // and solid glyphs, the glyphs seen on both faces (3:1, WCAG's non-text contrast).
-        for p in [&luna.light, &luna.dark] {
-            assert_eq!(p.caption_glyph_inactive.a(), 255, "{}", p.dark);
-            assert_eq!(p.caption_edge_inactive.a(), 255, "{}", p.dark);
-            for face in [p.caption_button_inactive, p.caption_close_inactive] {
-                assert_eq!(face.a(), 255, "{}", p.dark);
-                let r = contrast(p.caption_glyph_inactive, face);
-                assert!(r >= 3.0, "luna {}: inactive glyph {r:.2}", p.dark);
-            }
-        }
         for t in builtins() {
-            if t.id != "luna" {
-                // The other themes' inactive buttons keep their own, faded into the bar.
-                for p in [&t.light, &t.dark] {
-                    for c in [
-                        p.caption_button_inactive,
-                        p.caption_close_inactive,
-                        p.caption_glyph_inactive,
-                        p.caption_edge_inactive,
-                    ] {
-                        assert_eq!(c, Color32::TRANSPARENT, "{} {}", t.id, p.dark);
-                    }
+            // Every theme's inactive caption buttons stay transparent, fading into the bar.
+            for p in [&t.light, &t.dark] {
+                for c in [
+                    p.caption_button_inactive,
+                    p.caption_close_inactive,
+                    p.caption_glyph_inactive,
+                    p.caption_edge_inactive,
+                ] {
+                    assert_eq!(c, Color32::TRANSPARENT, "{} {}", t.id, p.dark);
                 }
-                assert_eq!(t.controls.header, HeaderLook::Flat, "{}", t.id);
-                assert_eq!(t.controls.ui_font, UiFont::System, "{}", t.id);
-                assert_ne!(t.controls.scroll, ScrollLook::Luna, "{}", t.id);
-                assert_eq!(t.light.connections, Color32::TRANSPARENT, "{}", t.id);
-                assert_eq!(t.dark.connections, Color32::TRANSPARENT, "{}", t.id);
             }
+            assert_eq!(t.controls.header, HeaderLook::Flat, "{}", t.id);
+            assert_eq!(t.controls.ui_font, UiFont::System, "{}", t.id);
+            assert_ne!(t.controls.scroll, ScrollLook::Luna, "{}", t.id);
+            assert_eq!(t.light.connections, Color32::TRANSPARENT, "{}", t.id);
+            assert_eq!(t.dark.connections, Color32::TRANSPARENT, "{}", t.id);
         }
         // Emerald: flat 6-point corners, ring focus, and its chips inked rather than lettered
         // in white — the soft fill carries the near-black text in both variants.
-        let emerald = builtins()[8];
+        let emerald = builtins()[5];
         assert_eq!(emerald.metrics.control_radius, 6.0);
         assert_eq!(emerald.controls.field_focus, FieldFocus::Ring);
         assert_eq!(emerald.controls.focus, FocusLook::Ring);

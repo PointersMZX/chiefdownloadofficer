@@ -1,15 +1,15 @@
 //! Torrent settings' DHT switch, at the first frame: a magnet link Windows starts MDM for is
 //! handled before the clock's first pass gave the torrent engine its settings, and its session
 //! started with the engine's defaults (the DHT, local discovery, UPnP and incoming connections
-//! on) whatever Torrent settings said. The real app, off the screens (MDM_OFFSCREEN), with a data
+//! on) whatever Torrent settings said. The real app, off the screens (CDO_OFFSCREEN), with a data
 //! folder of its own and the DHT off in its saved settings, started for a magnet link: its
 //! session must say the DHT is off.
 //!
 //! Every socket stays on this computer: the session is held to a test adapter on 127.0.0.2
-//! (MDM_TEST_ADAPTER, debug builds), so even the defaults never reach the network.
+//! (CDO_TEST_ADAPTER, debug builds), so even the defaults never reach the network.
 //!
 //! It opens windows, which needs OpenGL or Direct3D, so it runs on request:
-//! `cargo test -p mdm-app --test dht_off_at_launch -- --ignored`.
+//! `cargo test -p cdo-app --test dht_off_at_launch -- --ignored`.
 //!
 //! Windows only: the test adapter is bound by its address there (Linux binds a device by name,
 //! which a made-up adapter doesn't have).
@@ -19,7 +19,7 @@ use std::path::Path;
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
 
 /// The app's log so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -54,7 +54,7 @@ fn wait_for_any(app: &mut Child, data: &Path, lines: &[&str], wait: Duration) ->
 
 #[test]
 #[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]
-fn a_magnet_mdm_was_started_for_keeps_the_dht_off() {
+fn a_magnet_cdo_was_started_for_keeps_the_dht_off() {
     let dir = tempfile::tempdir().unwrap();
     let data = dir.path();
     let settings = serde_json::json!({
@@ -74,9 +74,9 @@ fn a_magnet_mdm_was_started_for_keeps_the_dht_off() {
     let magnet = "magnet:?xt=urn:btih:5b4f0c3a9e1d27f86c0b3a4e9d1f2a7c6e8b0d14&dn=MDM%20test";
     let mut app = Command::new(APP)
         .arg(magnet)
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_TEST_ADAPTER", adapter)
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_TEST_ADAPTER", adapter)
         .spawn()
         .unwrap();
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -97,9 +97,9 @@ fn a_magnet_mdm_was_started_for_keeps_the_dht_off() {
     }));
     let _ = Command::new(APP)
         .arg("/exit")
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_TEST_ADAPTER", adapter)
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_TEST_ADAPTER", adapter)
         .status();
     let until = Instant::now() + Duration::from_secs(15);
     while app.try_wait().unwrap().is_none() && Instant::now() < until {

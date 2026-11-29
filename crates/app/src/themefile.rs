@@ -44,9 +44,9 @@ pub struct Loaded {
 }
 
 /// Where theme files are: the data folder's `themes` (portable copies' next to the program,
-/// `MDM_DATA_DIR`'s in tests). None when there is no data folder (built-ins only).
+/// `CDO_DATA_DIR`'s in tests). None when there is no data folder (built-ins only).
 pub fn dir() -> Option<PathBuf> {
-    mdm_ipc::data_dir().map(|d| d.join("themes"))
+    cdo_ipc::data_dir().map(|d| d.join("themes"))
 }
 
 /// A theme the user can pick: a built-in, or a file in [`dir`].
@@ -811,7 +811,7 @@ mod tests {
 
     #[test]
     fn files_in_the_folder_inherit_one_another() {
-        let dir = std::env::temp_dir().join(format!("mdm-themes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cdo-themes-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("base.toml"), "[colors]\naccent = \"#112233\"\n").unwrap();
         std::fs::write(
@@ -832,7 +832,7 @@ mod tests {
     }
 
     fn temp_dir(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("mdm-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cdo-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir

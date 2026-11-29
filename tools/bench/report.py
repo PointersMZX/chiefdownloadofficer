@@ -138,7 +138,7 @@ def main():
     (run / "results.json").write_text(json.dumps(out, indent=1))
 
     # Markdown report.
-    lines = [f"# IDM {env['idm_version']} vs MDM {env['mdm_commit']} — {env['date']}", "",
+    lines = [f"# IDM {env['idm_version']} vs MDM {env['cdo_commit']} — {env['date']}", "",
              f"{env['cpu']}, {env['ram_gb']} GB RAM, {env['os']}. {env['server']}. {env['settings']}.", "",
              "| scenario | IDM median ms (IQR) | MDM median ms (IQR) | IDM / MDM (95% CI) | p (Mann-Whitney) |",
              "|---|---|---|---|---|"]

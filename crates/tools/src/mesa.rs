@@ -139,7 +139,7 @@ pub fn installed(dir: &Path) -> Option<Installed> {
 
 /// What MDM's signed list offers for this system (its version and download size), fetched and
 /// checked as the install would; [`ListError::NoBuild`] where it offers none.
-pub async fn offer(dir: &Path, net: &mdm_engine::Options) -> Result<Build, Error> {
+pub async fn offer(dir: &Path, net: &cdo_engine::Options) -> Result<Build, Error> {
     let list = crate::ffmpeg::list_url();
     let source = Source {
         list: &list,
@@ -151,7 +151,7 @@ pub async fn offer(dir: &Path, net: &mdm_engine::Options) -> Result<Build, Error
 
 async fn offer_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     source: &Source<'_>,
     (os, arch): (&str, &str),
 ) -> Result<Build, Error> {
@@ -170,7 +170,7 @@ async fn offer_from(
 #[cfg(windows)]
 pub async fn install(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     let list = crate::ffmpeg::list_url();
@@ -185,7 +185,7 @@ pub async fn install(
 #[cfg(windows)]
 async fn install_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
     source: &Source<'_>,
     system: (&str, &str),
@@ -391,7 +391,7 @@ mod tests {
     fn mesa_lines_beside_ffmpegs() {
         let s = [3u8; 32];
         let m = line("https://x/a.7z", &s, &[("x64/opengl32.dll", s)]);
-        let text = format!("mdm-ffmpeg-builds 1\nsequence 3\n{m}\n");
+        let text = format!("cdo-ffmpeg-builds 1\nsequence 3\n{m}\n");
         assert_eq!(crate::ffmpeg::parse(&text).unwrap().mesa.len(), 1);
         let twice = format!("{text}{m}\n");
         assert!(crate::ffmpeg::parse(&twice).is_err());
@@ -409,7 +409,7 @@ mod tests {
         let files = tempfile::tempdir().unwrap();
         let f = files.path();
         std::fs::write(f.join("mesa.7z"), FIXTURE).unwrap();
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(f.to_owned()),
             ..Default::default()
         })
@@ -437,9 +437,9 @@ mod tests {
                     ("x64/libgallium_wgl.dll", gallium),
                 ],
             );
-            format!("mdm-ffmpeg-builds 1\nsequence {seq}\n{m}\n")
+            format!("cdo-ffmpeg-builds 1\nsequence {seq}\n{m}\n")
         };
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         let install = |dir: PathBuf, list: String| {
             let signed = signed.clone();
             let net = net.clone();

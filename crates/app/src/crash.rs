@@ -1,4 +1,4 @@
-//! Crash and freeze reports, the app's side (mdm-crash has the rest). At start MDM launches its
+//! Crash and freeze reports, the app's side (cdo-crash has the rest). At start MDM launches its
 //! monitor (itself with `--crash-monitor`), which writes a minidump when MDM:
 //! - crashes natively (win32.rs / unix.rs catch it through crash-handler),
 //! - panics (the hook here sends the message, then asks for the dump),
@@ -18,8 +18,8 @@ use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
 
-use mdm_crash::client::Reporter;
-use mdm_crash::protocol::{AppState, Busy, Freeze, Panic, Session};
+use cdo_crash::client::Reporter;
+use cdo_crash::protocol::{AppState, Busy, Freeze, Panic, Session};
 
 /// A frame running this long is a freeze (Windows calls a window "Not responding" after 5 s).
 pub const FREEZE_AFTER: Duration = Duration::from_secs(8);
@@ -192,7 +192,7 @@ fn hook_panics() {
         };
         tracing::error!("panic: {} at {} ({})", p.message, p.location, p.thread);
         // In the file before the report reads the log's end (the log writes on its own thread).
-        mdm_crash::logs::flush(LOG_FOR_A_REPORT);
+        cdo_crash::logs::flush(LOG_FOR_A_REPORT);
         // Linux: winit's calls on an X server that went away (logout) panic on the window's
         // thread: the session's end, saved as one (MDM ends there), or, the app busy in its
         // frame, by the app's drop as the panic unwinds; not a crash.
@@ -515,7 +515,7 @@ pub fn clean_exit() {
         r.clean();
     }
     // Some ends exit at once after this: the log's last lines first.
-    mdm_crash::logs::flush(LOG_FOR_A_REPORT);
+    cdo_crash::logs::flush(LOG_FOR_A_REPORT);
 }
 
 /// How long a report (or an exit) waits for the log's last lines to be in the file: the log
@@ -795,7 +795,7 @@ fn watchdog(at_login: bool) {
         if let Some(b) = busy {
             told(b);
         }
-        mdm_crash::logs::flush(LOG_FOR_A_REPORT);
+        cdo_crash::logs::flush(LOG_FOR_A_REPORT);
         if let Some(r) = REPORTER.get() {
             r.freeze(&Freeze {
                 ui_thread: ui,
@@ -853,7 +853,7 @@ pub fn session(language: &str, dark: bool) -> Session {
     Session {
         version: crate::help::VERSION.to_owned(),
         commit: crate::help::COMMIT.to_owned(),
-        install: mdm_tools::update::Install::detect().label().to_owned(),
+        install: cdo_tools::update::Install::detect().label().to_owned(),
         os: if cfg!(windows) {
             "Windows"
         } else if cfg!(target_os = "macos") {
@@ -876,7 +876,7 @@ pub fn session(language: &str, dark: bool) -> Session {
     }
 }
 
-/// MDM_CRASH_TEST=1 lets `/show crash-test:<what>` crash MDM on purpose (the crash reports'
+/// CDO_CRASH_TEST=1 lets `/show crash-test:<what>` crash MDM on purpose (the crash reports'
 /// own end-to-end check): panic, crash (an access violation / SIGSEGV), freeze (a deadlock on
 /// the window thread), spin (the window thread busy for 12 s, then it answers again), abort.
 /// With the window hidden in the notification area first ([`testing`], app.rs), a few seconds
@@ -910,9 +910,9 @@ pub fn test(what: &str) {
     }
 }
 
-/// Whether the crash tests are on (MDM_CRASH_TEST=1).
+/// Whether the crash tests are on (CDO_CRASH_TEST=1).
 pub fn testing() -> bool {
-    std::env::var_os("MDM_CRASH_TEST").is_some_and(|v| v == "1")
+    std::env::var_os("CDO_CRASH_TEST").is_some_and(|v| v == "1")
 }
 
 /// A test stall armed for a later tick ([`test`]): when (ms since EPOCH, + 1; 0: none), how
@@ -1205,15 +1205,15 @@ mod watchdog_tests {
             busy: Some(busy),
             step: "the torrents".to_owned(),
         };
-        let input = mdm_crash::report::Input {
-            kind: Some(mdm_crash::protocol::Kind::Freeze),
-            notes: mdm_crash::protocol::Notes {
+        let input = cdo_crash::report::Input {
+            kind: Some(cdo_crash::protocol::Kind::Freeze),
+            notes: cdo_crash::protocol::Notes {
                 freeze: Some(freeze),
                 ..Default::default()
             },
             ..Default::default()
         };
-        let t = mdm_crash::report::text(&input, None);
+        let t = cdo_crash::report::text(&input, None);
         assert!(t.contains("Its thread ran 0.1 of 8.0 s."), "{t}");
         assert!(
             t.contains("812 page-ins during the freeze (pages of MDM read from disk"),

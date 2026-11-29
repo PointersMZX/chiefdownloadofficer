@@ -103,10 +103,10 @@ pub enum SubReason {
 }
 
 /// How long to wait before asking once more for the subtitles a site refused. A site that
-/// answers "too many requests" wants a pause, not a quick retry. `MDM_SUBS_RETRY_SECS`
+/// answers "too many requests" wants a pause, not a quick retry. `CDO_SUBS_RETRY_SECS`
 /// shortens it for the tests (tests/fake_ytdlp.rs).
 fn subs_retry_delay() -> std::time::Duration {
-    let secs = std::env::var("MDM_SUBS_RETRY_SECS")
+    let secs = std::env::var("CDO_SUBS_RETRY_SECS")
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(20);
@@ -334,7 +334,7 @@ fn chapter_title_room(folder: &Path, stem: &str) -> usize {
     const NUMBER: usize = 6;
     const EXTENSION: usize = 5;
     const MARGIN: usize = 12;
-    let limits = mdm_engine::naming::Limits::here();
+    let limits = cdo_engine::naming::Limits::here();
     let base = limits.len(stem) + NUMBER + EXTENSION + MARGIN;
     let path_room = limits
         .path
@@ -654,9 +654,9 @@ const SUBTITLES: [&str; 10] = [
 /// saved as `<stem>.%(ext)s`: an unfinished run's (`<ext>.part`, `<ext>.ytdl`,
 /// `<ext>.part-Frag<N>[.part]`, each also for one stream of a merged choice as `f<id>.<ext>…`,
 /// that stream once whole, `f<id>.<ext>`, and a merge's `temp.<ext>`; MDM's engine's part file
-/// and resume state for such a stream, `f<id>.<ext>.mdm.part` and `.mdm.json`, #769); with
+/// and resume state for such a stream, `f<id>.<ext>.cdo.part` and `.cdo.json`, #769); with
 /// `outputs`, also the finished file (`<ext>`) and its subtitles (`<language>.<srt|vtt…>`).
-/// Nothing else: another download's files (MDM's own `.mdm.part`), a file merely named alike.
+/// Nothing else: another download's files (MDM's own `.cdo.part`), a file merely named alike.
 fn yt_dlp_leftover(rest: &str, outputs: bool) -> bool {
     let media = |s: &str| MEDIA.contains(&s);
     let word = |s: &str| {
@@ -819,7 +819,7 @@ fn recordings(dir: &Path, stem: &str) -> Vec<PathBuf> {
                 .file_name()
                 .map(|n| n.to_string_lossy().to_lowercase())
                 .unwrap_or_default();
-            name.ends_with(".part") && !name.ends_with(".mdm.part") && !name.contains(".part-frag")
+            name.ends_with(".part") && !name.ends_with(".cdo.part") && !name.contains(".part-frag")
         })
         .collect();
     parts.sort();
@@ -1783,7 +1783,7 @@ fn info_file() -> PathBuf {
     use std::sync::atomic::{AtomicU64, Ordering};
     static N: AtomicU64 = AtomicU64::new(0);
     crate::workdir::temp_dir().join(format!(
-        "mdm-video-{}-{}.json",
+        "cdo-video-{}-{}.json",
         std::process::id(),
         N.fetch_add(1, Ordering::Relaxed)
     ))
@@ -1930,7 +1930,7 @@ fn supervise(
     retry: Option<&SubsRetry>,
     preloaded: Option<Preloaded>,
     engine: Option<&ByEngine>,
-    saved: Option<&mdm_engine::FileHook>,
+    saved: Option<&cdo_engine::FileHook>,
     recorder: &Recorder,
     part: Option<&PartRun>,
     cover: bool,
@@ -2145,7 +2145,7 @@ fn supervise(
 /// for what it holds, its size and the subtitles beside it said, shown to `saved` first (#1103).
 fn done(
     progress: &Mutex<Progress>,
-    saved: Option<&mdm_engine::FileHook>,
+    saved: Option<&cdo_engine::FileHook>,
     f: PathBuf,
     problems: Vec<SubProblem>,
     chapter_files: Vec<PathBuf>,
@@ -3607,7 +3607,7 @@ impl ByEngine {
         if let (crate::streams::Fetched::Done, Some(view)) = (&out, &mut p.engine) {
             view.connections
                 .iter_mut()
-                .for_each(mdm_engine::download::ConnView::finish);
+                .for_each(cdo_engine::download::ConnView::finish);
         }
         drop(p);
         match out {
@@ -3687,7 +3687,7 @@ pub fn too_long(error: &str) -> Option<PathBuf> {
     SAID.iter().find_map(|(said, always)| {
         let (_, rest) = error.split_once(said)?;
         let path = python_quoted(rest.split_once(": ")?.1)?;
-        (*always || !mdm_engine::naming::fits(&path)).then_some(path)
+        (*always || !cdo_engine::naming::fits(&path)).then_some(path)
     })
 }
 
@@ -3788,7 +3788,7 @@ impl VideoJob {
         subs: &Subs,
         preloaded: Option<Preloaded>,
         engine: Option<crate::streams::Engine>,
-        saved: Option<mdm_engine::FileHook>,
+        saved: Option<cdo_engine::FileHook>,
         part: Option<crate::part::Part>,
     ) -> Result<VideoJob, ProcError> {
         proc::safe(url)?;
@@ -3797,7 +3797,7 @@ impl VideoJob {
         let folder = crate::workdir::absolute(dir);
         // Every file of the video within the path limits (#1102), or the download says so now:
         // yt-dlp would only say `[Errno 2] No such file or directory` once it has the page.
-        if !mdm_engine::naming::stem_fits(&folder, stem) {
+        if !cdo_engine::naming::stem_fits(&folder, stem) {
             return Err(ProcError::PathTooLong(folder.join(stem)));
         }
         let output = folder.join(format!("{}.%(ext)s", template_text(stem)));
@@ -4173,9 +4173,9 @@ mod tests {
             "Clip.fdash-1.m4a.part",
             "Clip.fhttp-480p.mp4",
             "clip.temp.mp4",
-            "Clip.f137.mp4.mdm.part",
-            "Clip.f137.mp4.mdm.json",
-            "Clip.f251.webm.mdm.part",
+            "Clip.f137.mp4.cdo.part",
+            "Clip.f137.mp4.cdo.json",
+            "Clip.f251.webm.cdo.part",
         ];
         let finished = [
             "Clip.mp4",
@@ -4191,11 +4191,11 @@ mod tests {
             "Clip.f1.jpg",
             "Clip.fhls-video.mp4",
             "Clip.v2.mp4.part",
-            "Clip.pdf.mdm.part",
-            "Clip.v2.zip.mdm.part",
-            "Clip.mp4.mdm.part",
-            "Clip.f137.mp4.mdm.zip",
-            "Clip.f1.jpg.mdm.part",
+            "Clip.pdf.cdo.part",
+            "Clip.v2.zip.cdo.part",
+            "Clip.mp4.cdo.part",
+            "Clip.f137.mp4.cdo.zip",
+            "Clip.f1.jpg.cdo.part",
             "Clip.zip",
             "Clip.notes.txt",
             "Clip.final cut.mp4",
@@ -4299,25 +4299,25 @@ mod tests {
         assert_eq!(s(limit_args(Some(524_288))), "--limit-rate 524288");
     }
 
-    /// Live (network, yt-dlp): `MDM_LIVE_YTDLP=<yt-dlp.exe> MDM_LIVE_PAGE=<video page>
-    /// cargo test -p mdm-tools live_download -- --ignored --nocapture`. Downloads the smallest
+    /// Live (network, yt-dlp): `CDO_LIVE_YTDLP=<yt-dlp.exe> CDO_LIVE_PAGE=<video page>
+    /// cargo test -p cdo-tools live_download -- --ignored --nocapture`. Downloads the smallest
     /// audio and prints the log (a swapped server shows there).
     #[test]
     #[ignore]
     fn live_download() {
-        let exe = PathBuf::from(std::env::var("MDM_LIVE_YTDLP").expect("MDM_LIVE_YTDLP"));
-        let page = std::env::var("MDM_LIVE_PAGE").expect("MDM_LIVE_PAGE");
+        let exe = PathBuf::from(std::env::var("CDO_LIVE_YTDLP").expect("CDO_LIVE_YTDLP"));
+        let page = std::env::var("CDO_LIVE_PAGE").expect("CDO_LIVE_PAGE");
         let dir = tempfile::tempdir().unwrap();
-        let format = std::env::var("MDM_LIVE_FORMAT").unwrap_or_else(|_| "worstaudio".into());
-        let ffmpeg = std::env::var("MDM_LIVE_FFMPEG").ok().map(PathBuf::from);
-        // MDM's engine downloads the streams (#769), unless MDM_LIVE_YTDLP_ALONE is set.
+        let format = std::env::var("CDO_LIVE_FORMAT").unwrap_or_else(|_| "worstaudio".into());
+        let ffmpeg = std::env::var("CDO_LIVE_FFMPEG").ok().map(PathBuf::from);
+        // MDM's engine downloads the streams (#769), unless CDO_LIVE_YTDLP_ALONE is set.
         let rt = tokio::runtime::Runtime::new().unwrap();
         let engine =
-            std::env::var_os("MDM_LIVE_YTDLP_ALONE")
+            std::env::var_os("CDO_LIVE_YTDLP_ALONE")
                 .is_none()
                 .then(|| crate::streams::Engine {
                     handle: rt.handle().clone(),
-                    opts: mdm_engine::Options::default(),
+                    opts: cdo_engine::Options::default(),
                 });
         let job = VideoJob::start(
             &exe,
@@ -4366,15 +4366,15 @@ mod tests {
         );
     }
 
-    /// Live (#61): `MDM_LIVE_YTDLP=<yt-dlp.exe> MDM_LIVE_SLOW=<a slow file's address>
-    /// cargo test -p mdm-tools live_stop -- --ignored --nocapture` (the lab server:
+    /// Live (#61): `CDO_LIVE_YTDLP=<yt-dlp.exe> CDO_LIVE_SLOW=<a slow file's address>
+    /// cargo test -p cdo-tools live_stop -- --ignored --nocapture` (the lab server:
     /// `/gen/20M/clip.mp4?rate=50K`). Stopping a video download ends every yt-dlp process it
     /// started (Windows: the launcher and its child), and the part file stops growing.
     #[test]
     #[ignore]
     fn live_stop_ends_every_process() {
-        let exe = PathBuf::from(std::env::var("MDM_LIVE_YTDLP").expect("MDM_LIVE_YTDLP"));
-        let url = std::env::var("MDM_LIVE_SLOW").expect("MDM_LIVE_SLOW");
+        let exe = PathBuf::from(std::env::var("CDO_LIVE_YTDLP").expect("CDO_LIVE_YTDLP"));
+        let url = std::env::var("CDO_LIVE_SLOW").expect("CDO_LIVE_SLOW");
         let dir = tempfile::tempdir().unwrap();
         let job = VideoJob::start(
             &exe,
@@ -4885,7 +4885,7 @@ mod tests {
     /// number alone, never past the system's limits.
     #[test]
     fn a_deep_folder_names_chapters_by_their_number() {
-        let limits = mdm_engine::naming::Limits::here();
+        let limits = cdo_engine::naming::Limits::here();
         let deep = PathBuf::from(format!("/{}", "d".repeat(limits.path - 30)));
         assert_eq!(chapter_title_room(&deep, "Clip"), 0);
         let args = split_chapter_args(true, true, &deep, "Clip");
@@ -5408,7 +5408,7 @@ mod tests {
 
     /// A live stream's earlier run left empty files (stopped before the recorder's first block):
     /// removed before it records again, none that holds anything, none with yt-dlp's resume state
-    /// beside it, none of MDM's own (`.mdm.part`) nor of another download's name.
+    /// beside it, none of MDM's own (`.cdo.part`) nor of another download's name.
     #[test]
     fn an_earlier_runs_empty_recording_is_removed_and_nothing_else() {
         let progress = Mutex::new(Progress::default());
@@ -5422,7 +5422,7 @@ mod tests {
         write("Talk.f2.m4a.part", b"");
         write("Talk.f2.m4a.part-Frag0", b"x");
         write("Talk.f3.m4a.part", &ts(500));
-        write("Talk.mp4.mdm.part", b"");
+        write("Talk.mp4.cdo.part", b"");
         write("Other.mp4.part", b"");
         assert_eq!(set_aside_recordings(&ours, &progress), Ok(()));
         // Only the empty `Talk.mp4.part` went; the one holding something was kept aside (the
@@ -5436,7 +5436,7 @@ mod tests {
                 "Talk.f1.mp4.ytdl",
                 "Talk.f2.m4a.part",
                 "Talk.f2.m4a.part-Frag0",
-                "Talk.mp4.mdm.part"
+                "Talk.mp4.cdo.part"
             ]
         );
         assert_eq!(
@@ -5479,7 +5479,7 @@ mod tests {
         std::fs::write(d.join("Talk.f137.mp4.part"), vec![1u8; 1000]).unwrap();
         std::fs::write(d.join("Talk.f1.mp4.part"), ts(1000)).unwrap();
         std::fs::write(d.join("Talk.f1.mp4.ytdl"), b"{}").unwrap();
-        std::fs::write(d.join("Talk.f140.m4a.mdm.part"), ts(1000)).unwrap();
+        std::fs::write(d.join("Talk.f140.m4a.cdo.part"), ts(1000)).unwrap();
         std::fs::write(d.join("Talk.mkv.part"), vec![1u8; 1000]).unwrap();
         std::fs::write(d.join("Talk.webm.part"), b"").unwrap();
         let before = listed(d);
@@ -5838,7 +5838,7 @@ mod tests {
         );
     }
 
-    /// Real ffmpeg: `MDM_LIVE_FFMPEG=<ffmpeg> cargo test -p mdm-tools real_ -- --ignored
+    /// Real ffmpeg: `CDO_LIVE_FFMPEG=<ffmpeg> cargo test -p cdo-tools real_ -- --ignored
     /// --nocapture` (ffprobe beside it, as MDM's ffmpeg has it). `args` for ffmpeg, which must end
     /// well.
     fn ffmpeg_made(ffmpeg: &Path, args: &[&str], out: &Path) {
@@ -5870,7 +5870,7 @@ mod tests {
     ];
 
     fn real_ffmpeg() -> (PathBuf, PathBuf) {
-        let ffmpeg = PathBuf::from(std::env::var("MDM_LIVE_FFMPEG").expect("MDM_LIVE_FFMPEG"));
+        let ffmpeg = PathBuf::from(std::env::var("CDO_LIVE_FFMPEG").expect("CDO_LIVE_FFMPEG"));
         let probe = ffprobe_of(&ffmpeg).expect("ffprobe beside ffmpeg");
         (ffmpeg, probe)
     }

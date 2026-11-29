@@ -364,7 +364,7 @@ fn prepare_saved(dir: &Path, proxied: bool) {
         let kept = match trackers::filter_torrent(&bytes, proxied) {
             Some(filtered) if filtered == bytes => true,
             Some(filtered) => {
-                let tmp = dir.join(format!("{hash}.torrent.mdm-tmp"));
+                let tmp = dir.join(format!("{hash}.torrent.cdo-tmp"));
                 replace_file(&file, &tmp, &filtered).is_ok()
             }
             None => false,
@@ -386,7 +386,7 @@ fn prepare_saved(dir: &Path, proxied: bool) {
     let Ok(out) = serde_json::to_string(&doc) else {
         return;
     };
-    let _ = replace_file(&db, &dir.join("session.json.mdm-tmp"), out.as_bytes());
+    let _ = replace_file(&db, &dir.join("session.json.cdo-tmp"), out.as_bytes());
 }
 
 /// The torrent's file names checked for this system (`names`); padding files are never written.
@@ -623,15 +623,15 @@ pub enum Bind {
 }
 
 impl Bind {
-    /// How a session binds to `route` (#35, #143): `Ok(None)` for [`mdm_engine::Route::Any`],
+    /// How a session binds to `route` (#35, #143): `Ok(None)` for [`cdo_engine::Route::Any`],
     /// or `Err(adapter_label)` when the chosen adapter is gone or has no usable address.
-    pub fn for_route(route: &mdm_engine::Route) -> Result<Option<Bind>, String> {
+    pub fn for_route(route: &cdo_engine::Route) -> Result<Option<Bind>, String> {
         match route {
-            mdm_engine::Route::Any => Ok(None),
-            mdm_engine::Route::Down { label } => Err(label.clone()),
-            // Windows: its address (strong host model, see mdm_engine::net); IPv4 when it has one.
+            cdo_engine::Route::Any => Ok(None),
+            cdo_engine::Route::Down { label } => Err(label.clone()),
+            // Windows: its address (strong host model, see cdo_engine::net); IPv4 when it has one.
             #[cfg(windows)]
-            mdm_engine::Route::Bound(b) => {
+            cdo_engine::Route::Bound(b) => {
                 b.v4.map(std::net::IpAddr::V4)
                     .or(b.v6.map(std::net::IpAddr::V6))
                     .map(|ip| Some(Bind::Address(ip)))
@@ -639,7 +639,7 @@ impl Bind {
             }
             // Linux and macOS: its device.
             #[cfg(not(windows))]
-            mdm_engine::Route::Bound(b) => Ok(Some(Bind::Device {
+            cdo_engine::Route::Bound(b) => Ok(Some(Bind::Device {
                 name: b.name.clone(),
                 v4_only: b.v6.is_none(),
             })),
@@ -1090,13 +1090,13 @@ impl Torrents {
             }),
             // Major and minor only: the exact build would help someone aiming at one (#40).
             client_name_and_version: Some(format!(
-                "MisterDownloadManager/{}.{}",
+                "ChiefDownloadOfficer/{}.{}",
                 env!("CARGO_PKG_VERSION_MAJOR"),
                 env!("CARGO_PKG_VERSION_MINOR")
             )),
             // Its HTTP clients (trackers, UPnP) with MDM's TLS setup: on a system without CA
             // certificates librqbit's own can't be built and the session wouldn't start; with
-            // it, plain HTTP trackers work and HTTPS ones fail saying why (mdm_engine::tls).
+            // it, plain HTTP trackers work and HTTPS ones fail saying why (cdo_engine::tls).
             // A tracker's redirects and the addresses its name leads to are held to the same
             // rule as the trackers a torrent names (`tracker_http`).
             configure_http_client: Some({
@@ -2870,7 +2870,7 @@ mod tests {
             .unwrap();
         let out = tmp.path().join("out");
         let bad = if cfg!(windows) {
-            ["Q:mdm-test.bin", "x.bin:hidden", "NUL.txt"].as_slice()
+            ["Q:cdo-test.bin", "x.bin:hidden", "NUL.txt"].as_slice()
         } else {
             ["tab\there.bin"].as_slice()
         };
@@ -3036,7 +3036,7 @@ mod tests {
     /// the client refuses a redirect elsewhere, and names that lead to this computer, is tested
     /// in `tracker_http`.
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn the_session_asks_trackers_through_mdm_s_client() {
+    async fn the_session_asks_trackers_through_cdo_s_client() {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
         let tmp = tempfile::tempdir().unwrap();
         let src = tmp.path().join("seed").join("set");
@@ -3190,7 +3190,7 @@ mod tests {
                 tokio::time::sleep(Duration::from_millis(50)).await;
             }
         }
-        // RUST_LOG=mdm_torrent=warn shows the warning (the PR's log excerpt).
+        // RUST_LOG=cdo_torrent=warn shows the warning (the PR's log excerpt).
         let _ = tracing_subscriber::fmt()
             .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
             .with_test_writer()

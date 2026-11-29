@@ -247,7 +247,7 @@ pub fn banner(
     // `r` gives the rect where it is on screen (mirrored in RTL): the logo at the start side.
     p.rect_filled(r(o, 0.0, 0.0, w, h), 0.0, FIELD());
     fill_l(p, o.x, o.y + h, o.x + w - 1.0, o.y + h, FIELD_EDGE());
-    egui::Image::new(egui::include_image!("../assets/icons/app/mdm-48.png"))
+    egui::Image::new(egui::include_image!("../assets/icons/app/cdo-48.png"))
         .paint_at(ui, r(o, 18.0, 18.0, 48.0, 48.0));
     // The headline on one line: cut with "..." at the far edge (a long translation), whole on
     // hover.
@@ -577,7 +577,7 @@ fn paint_galley(
     drawn
 }
 
-/// `MDM_FIT_AUDIT=<file>` (a check for translations, beyond IDM): every distinct text drawn past
+/// `CDO_FIT_AUDIT=<file>` (a check for translations, beyond IDM): every distinct text drawn past
 /// the edge of what its painter may show (the window, a box), and every two texts drawn over each
 /// other in one window, are appended to the file, so a run through the windows in each language
 /// lists what doesn't fit. Off otherwise (one env lookup).
@@ -595,7 +595,7 @@ fn fit_audit(p: &Painter, drawn: Rect, text: &str) {
     )>;
     static AUDIT: OnceLock<Option<Audit>> = OnceLock::new();
     let Some(audit) = AUDIT.get_or_init(|| {
-        let path = std::env::var_os("MDM_FIT_AUDIT")?;
+        let path = std::env::var_os("CDO_FIT_AUDIT")?;
         let file = std::fs::OpenOptions::new()
             .create(true)
             .append(true)
@@ -1202,7 +1202,7 @@ pub fn wrap_lines_font(p: &Painter, font: FontId, s: &str, room: f32) -> Vec<Str
                     n = k + 1;
                 }
                 let latin = |k: usize| g[k].chars().all(|c| c.is_ascii_alphanumeric());
-                // Not inside a Latin word ("Mister Download Manager" in Japanese): before it.
+                // Not inside a Latin word ("Chief Download Officer" in Japanese): before it.
                 if n > 0
                     && n < g.len()
                     && latin(n - 1)
@@ -4291,7 +4291,7 @@ pub fn number_in(value: &str, min: u64, max: u64) -> u64 {
 }
 
 /// A time typed in a box (a video's part, #1662): `h:mm:ss`, `m:ss` or seconds
-/// ([`mdm_tools::part::parse_time`]), digits and colons only; Up / Down step it by a second,
+/// ([`cdo_tools::part::parse_time`]), digits and colons only; Up / Down step it by a second,
 /// Page Up / Down by ten, within `0..=max` (the video's length, when known). Left, a time it can
 /// read is written as the window shows times (`hours`: `0:01:30` beside a video of an hour or
 /// more) and brought within `max`. `ok`: the caller's word on it (it may be fine alone and wrong
@@ -4325,15 +4325,15 @@ pub fn time_field(
             0
         };
         if step != 0 {
-            let now = i64::from(mdm_tools::part::parse_time(value).unwrap_or(0));
+            let now = i64::from(cdo_tools::part::parse_time(value).unwrap_or(0));
             let next = (now + step).clamp(0, i64::from(max)) as u32;
-            *value = mdm_tools::part::clock(next, hours);
+            *value = cdo_tools::part::clock(next, hours);
         }
     }
     if resp.lost_focus()
-        && let Some(t) = mdm_tools::part::parse_time(value)
+        && let Some(t) = cdo_tools::part::parse_time(value)
     {
-        *value = mdm_tools::part::clock(t.min(max), hours);
+        *value = cdo_tools::part::clock(t.min(max), hours);
     }
     if enabled && !ok {
         error_frame(ui.painter(), rc);
@@ -6250,7 +6250,7 @@ pub fn saved_name(was: &str, picked: &std::path::Path) -> std::path::PathBuf {
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let mut name = mdm_engine::naming::sanitize(&typed);
+    let mut name = cdo_engine::naming::sanitize(&typed);
     if ext(&name).is_none()
         && let Some(e) = ext(was)
     {
@@ -6310,7 +6310,7 @@ struct PickStarter;
 
 impl egui::Plugin for PickStarter {
     fn debug_name(&self) -> &'static str {
-        "mdm-system-dialogs"
+        "cdo-system-dialogs"
     }
 
     fn on_begin_pass(&mut self, ui: &mut Ui) {
@@ -8083,10 +8083,10 @@ pub mod caption {
         title: &str,
         buttons: &[(CaptionButton, bool)],
     ) -> TitleBar {
-        // MDM_TEST_ACTIVE: every bar drawn as the active window's (pictures of windows off the
+        // CDO_TEST_ACTIVE: every bar drawn as the active window's (pictures of windows off the
         // screens, which never have the focus).
         static ALWAYS_ACTIVE: std::sync::LazyLock<bool> =
-            std::sync::LazyLock::new(|| std::env::var_os("MDM_TEST_ACTIVE").is_some());
+            std::sync::LazyLock::new(|| std::env::var_os("CDO_TEST_ACTIVE").is_some());
         let active = *ALWAYS_ACTIVE || ui.ctx().input(|i| i.viewport().focused) != Some(false);
         let rtl = rtl();
         let p = ui.painter().clone();
@@ -8136,7 +8136,7 @@ pub mod caption {
             } else {
                 pos2(rect.left() + 16.0, rect.center().y)
             };
-            egui::Image::new(egui::include_image!("../assets/icons/app/mdm-32.png"))
+            egui::Image::new(egui::include_image!("../assets/icons/app/cdo-32.png"))
                 .paint_at(ui, Rect::from_center_size(icon_c.round(), vec2(16.0, 16.0)));
         }
         let font = if st.era == Some(Shine::Luna) {
@@ -8369,7 +8369,7 @@ mod tests {
     /// extension kept or replaced as typed, the same on every system.
     #[test]
     fn a_name_typed_in_the_save_dialog_is_the_one_saved() {
-        let dir = std::env::temp_dir().join("mdm-1088");
+        let dir = std::env::temp_dir().join("cdo-1088");
         let was = "MPC-BE.1.9.3.x86.7z";
         // As a dialog answers, the name whole after the folder (`join` would read `a:` as a
         // drive on Windows).
@@ -8757,14 +8757,14 @@ mod tests {
     fn data_keeps_its_own_lines_and_reads_left_to_right() {
         with_painter(|p| {
             // A report's lines (Windows' line ends too) stay lines; only a long one wraps.
-            let report = "Kind: freeze\r\nTime: 2026-11-06 10:00:01\n\n  at mdm::app::update\nend";
+            let report = "Kind: freeze\r\nTime: 2026-11-06 10:00:01\n\n  at cdo_app::app::update\nend";
             assert_eq!(
                 wrap_lines(p, report, 1000.0),
                 vec![
                     "Kind: freeze",
                     "Time: 2026-11-06 10:00:01",
                     "",
-                    "  at mdm::app::update",
+                    "  at cdo_app::app::update",
                     "end"
                 ]
             );

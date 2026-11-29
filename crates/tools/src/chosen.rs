@@ -245,7 +245,7 @@ mod tests {
         assert_eq!(crate::installed(dir.path()), Some(mine.clone()));
         assert_eq!(crate::ffmpeg::installed(dir.path()), Some(mine.clone()));
         assert_eq!(crate::gallery::installed(dir.path()), Some(mine.clone()));
-        let net = mdm_engine::Options::default();
+        let net = cdo_engine::Options::default();
         assert_eq!(
             crate::install_latest(dir.path(), &net, None).await.unwrap(),
             mine

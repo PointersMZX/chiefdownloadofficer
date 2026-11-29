@@ -31,7 +31,7 @@ sign       Signs the list with gpg as MDM's release key (--local-user, its finge
            default), from the keyring of whoever runs it, into ffmpeg-builds.txt.sig; then
            verify. This script never reads a key file.
 verify     Checks the signature against the public key MDM pins (crates/tools/keys/
-           mdm-release.asc, in a keyring of its own made for the check) and that the list reads.
+           cdo-release.asc, in a keyring of its own made for the check) and that the list reads.
 
 release.yml signs and publishes the committed list with each release (ffmpeg-builds.txt and its
 .sig beside SHA256SUMS.txt), where MDM fetches it from its latest release. To move ffmpeg on
@@ -59,21 +59,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "tools" / "release" / "ffmpeg-builds.txt"
-PINNED = ROOT / "crates" / "tools" / "keys" / "mdm-release.asc"
+PINNED = ROOT / "crates" / "tools" / "keys" / "cdo-release.asc"
 # MDM's release key (crates/tools/src/lib.rs, release.yml).
 FINGERPRINT = "5826D399249DE856EA087D802E293C28E8A69D74"
 REPO = "BtbN/FFmpeg-Builds"
-FORMAT = "mdm-ffmpeg-builds 1"
+FORMAT = "cdo-ffmpeg-builds 1"
 # (system, processor) as Rust names them, and BtbN's name for that build.
 BUILDS = [("windows", "x86_64", "win64"), ("windows", "aarch64", "winarm64")]
-AGENT = "mdm-ffmpeg-list"
+AGENT = "cdo-ffmpeg-list"
 MESA_REPO = "pal1000/mesa-dist-win"
 # (system, processor) as Rust names them, and the files MDM takes from pal1000's archive for it,
 # opengl32.dll first (the one MDM loads; the other sits beside it). pal1000 builds no ARM64, and
 # its 32-bit archive has no llvmpipe OpenGL files.
 MESA_BUILDS = [("windows", "x86_64", ["x64/opengl32.dll", "x64/libgallium_wgl.dll"])]
 HEADER = (
-    "# The ffmpeg builds Mister Download Manager installs: BtbN's LGPL shared builds, each\n"
+    "# The ffmpeg builds Chief Download Officer installs: BtbN's LGPL shared builds, each\n"
     "# downloaded and hashed by tools/release/ffmpeg_list.py. MDM installs one only when this\n"
     "# list carries MDM's release key's signature (ffmpeg-builds.txt.sig) and the zip's\n"
     "# SHA-256 is the one below, and never takes a list older than one it has seen.\n"

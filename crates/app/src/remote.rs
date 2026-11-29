@@ -11,25 +11,25 @@ use crate::settings::Settings;
 /// The remote control for `settings`, started (or not) as they say. None without a data folder.
 pub fn start(
     rt: &tokio::runtime::Handle,
-    sink: mdm_ipc::Sink,
+    sink: cdo_ipc::Sink,
     settings: &Settings,
-) -> Option<mdm_remote::Remote> {
-    let dir = mdm_ipc::data_dir()?.join("remote");
-    let texts: mdm_remote::Texts = Arc::new(|langs: &str| page_texts(langs));
-    let remote = mdm_remote::Remote::new(rt.clone(), dir, sink, texts);
+) -> Option<cdo_remote::Remote> {
+    let dir = cdo_ipc::data_dir()?.join("remote");
+    let texts: cdo_remote::Texts = Arc::new(|langs: &str| page_texts(langs));
+    let remote = cdo_remote::Remote::new(rt.clone(), dir, sink, texts);
     remote.apply(config(settings));
     Some(remote)
 }
 
-/// The page's address as people open it (`MDM_REMOTE_URL`, #157): a container's own address
+/// The page's address as people open it (`CDO_REMOTE_URL`, #157): a container's own address
 /// isn't the server's.
 pub fn public_url() -> Option<String> {
-    let url = std::env::var("MDM_REMOTE_URL").ok()?;
+    let url = std::env::var("CDO_REMOTE_URL").ok()?;
     let url = url.trim();
     url.starts_with("https://").then(|| url.to_owned())
 }
 
-/// The names `--hosts` gave a headless run (#157), over `MDM_REMOTE_HOSTS`.
+/// The names `--hosts` gave a headless run (#157), over `CDO_REMOTE_HOSTS`.
 static HOSTS: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// Use `hosts` (names separated by commas) as [`config`]'s extra names.
@@ -39,19 +39,19 @@ pub fn set_hosts(hosts: Option<&str>) {
     }
 }
 
-/// Where and whether to listen, from `settings`; `MDM_REMOTE_HOSTS` (names separated by commas)
+/// Where and whether to listen, from `settings`; `CDO_REMOTE_HOSTS` (names separated by commas)
 /// adds the names a request may use besides the addresses (a server's, a reverse proxy's).
-pub fn config(settings: &Settings) -> mdm_remote::Config {
+pub fn config(settings: &Settings) -> cdo_remote::Config {
     let hosts = HOSTS
         .get()
         .cloned()
-        .or_else(|| std::env::var("MDM_REMOTE_HOSTS").ok())
+        .or_else(|| std::env::var("CDO_REMOTE_HOSTS").ok())
         .unwrap_or_default()
         .split(',')
         .map(|h| h.trim().to_ascii_lowercase())
         .filter(|h| !h.is_empty())
         .collect();
-    mdm_remote::Config {
+    cdo_remote::Config {
         on: settings.remote_on,
         port: settings.remote_port,
         listen: settings.remote_listen.clone(),
@@ -66,7 +66,7 @@ const PAGE: &[&str] = &[
     // i18n: remote control page (on a phone): menu command: unpair this phone or computer from MDM
     crate::i18n::mark("Forget this device"),
     // i18n: remote control page (on a phone): title of the pairing screen
-    crate::i18n::mark("Pair with Mister Download Manager"),
+    crate::i18n::mark("Pair with Chief Download Officer"),
     // i18n: remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are MDM's dialog, tab and button
     crate::i18n::mark(
         "On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.",
@@ -174,7 +174,7 @@ const UNITS: &[&str] = &["{n} KB", "{n} MB", "{n} GB", "{n} KB/sec", "{n} MB/sec
 
 /// The page's texts in the first of `langs` (the browser's languages, most wanted first) that
 /// MDM speaks; else in MDM's own language.
-pub fn page_texts(langs: &str) -> mdm_remote::PageTexts {
+pub fn page_texts(langs: &str) -> cdo_remote::PageTexts {
     let i = crate::i18n::i18n();
     let lang = langs
         .split(',')
@@ -189,7 +189,7 @@ pub fn page_texts(langs: &str) -> mdm_remote::PageTexts {
     for u in UNITS {
         texts.insert(format!("unit:{u}"), i.tc(lang, "unit", u).to_owned());
     }
-    mdm_remote::PageTexts {
+    cdo_remote::PageTexts {
         lang: i.code(lang).to_owned(),
         rtl: i.rtl(lang),
         texts,
@@ -255,7 +255,7 @@ pub fn qr_text(text: &str) -> String {
 }
 
 /// A torrent's files being looked up: filled in on the runtime when they are known.
-pub type Slot = Arc<Mutex<Option<Result<mdm_torrent::Meta, String>>>>;
+pub type Slot = Arc<Mutex<Option<Result<cdo_torrent::Meta, String>>>>;
 
 /// A torrent a paired device sent, or a magnet link ticked in Link grabber (#709): its files
 /// looked up on the runtime, then added as Add torrent would with everything chosen.
@@ -296,7 +296,7 @@ mod tests {
             }
         }
         // The statuses, looked up by their English name.
-        for s in mdm_ipc::api::STATUSES {
+        for s in cdo_ipc::api::STATUSES {
             used.push(s.to_owned());
         }
         assert!(used.len() > 40, "the page's texts were found");

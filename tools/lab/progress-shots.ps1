@@ -1,13 +1,13 @@
 # The progress window of a video and of a torrent, for the docs (progress-video.png,
 # progress-torrent.png: docs/images/*.webp through `tools/shots/make.py docs`), at 1x and off the screens, as docs-shots.ps1 takes the others. Each
-# runs in a Mister Download Manager instance of its own (MDM_DATA_DIR, MDM_OFFSCREEN) whose list
+# runs in a Chief Download Officer instance of its own (CDO_DATA_DIR, CDO_OFFSCREEN) whose list
 # holds that one download; the automation API starts it and /show progress opens its window,
 # so nothing is clicked or typed. The video comes from the labserver through yt-dlp (copied
 # from your own MDM's tools folder: Tasks → Download video from a page installs it); the
 # torrent from the swarm example (seeders and a tracker on this computer):
 #
-#   cargo build --release -p mdm-app -p mdm-cli -p mdm-labserver
-#   cargo build --release -p mdm-torrent --example swarm
+#   cargo build --release -p cdo-app -p cdo-cli -p cdo-labserver
+#   cargo build --release -p cdo-torrent --example swarm
 #   tools\lab\progress-shots.ps1 -Bin target\release
 #
 # On a machine without MDM (GitHub's runner, docs-shots.yml), yt-dlp comes from -YtDlp:
@@ -33,14 +33,14 @@ param(
   # The run's temporary folder (its path shows in the torrent's window); default
   # target\progress-shots in this checkout.
   [string]$Work = "",
-  # Where the windows open instead of far off the screens (MDM_OFFSCREEN_AT, as docs-shots.ps1).
+  # Where the windows open instead of far off the screens (CDO_OFFSCREEN_AT, as docs-shots.ps1).
   [string]$At = ""
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $bin = (Resolve-Path (Join-Path $root $Bin)).Path
-$exe = Join-Path $bin "misterdownloadmanager.exe"
-$cli = Join-Path $bin "misterdownloadmanager-cli.exe"
+$exe = Join-Path $bin "chiefdownloadofficer.exe"
+$cli = Join-Path $bin "chiefdownloadofficer-cli.exe"
 $out = if ([IO.Path]::IsPathRooted($OutDir)) { $OutDir } else { Join-Path $root $OutDir }
 # Under the repository (ignored target/): the temp folder's path names the user.
 $work = if ($Work) { $Work } else { Join-Path $root "target\progress-shots" }
@@ -97,9 +97,9 @@ function Scenario([string]$name, [hashtable]$item, [int]$wait, [scriptblock]$pre
   }
   if ($prepare) { & $prepare $dir }
   [IO.File]::WriteAllText("$dir\data\downloads.json", ($list | ConvertTo-Json -Depth 8))
-  $env:MDM_DATA_DIR = "$dir\data"
-  $env:MDM_OFFSCREEN = "1"
-  if ($At) { $env:MDM_OFFSCREEN_AT = $At }
+  $env:CDO_DATA_DIR = "$dir\data"
+  $env:CDO_OFFSCREEN = "1"
+  if ($At) { $env:CDO_OFFSCREEN_AT = $At }
   $app = Start-Process -PassThru $exe
   try {
     Start-Sleep 3
@@ -134,7 +134,7 @@ function Scenario([string]$name, [hashtable]$item, [int]$wait, [scriptblock]$pre
     }
   } finally {
     Stop-Process -Id $app.Id -ErrorAction SilentlyContinue
-    Remove-Item Env:MDM_DATA_DIR, Env:MDM_OFFSCREEN, Env:MDM_OFFSCREEN_AT, Env:MDM_LAB_PEERS -ErrorAction SilentlyContinue
+    Remove-Item Env:CDO_DATA_DIR, Env:CDO_OFFSCREEN, Env:CDO_OFFSCREEN_AT, Env:CDO_LAB_PEERS -ErrorAction SilentlyContinue
   }
 }
 
@@ -144,7 +144,7 @@ try {
   New-Item -ItemType Directory -Force $work, $out | Out-Null
 
   if (Want "video") {
-    $tools = Join-Path ([Environment]::GetFolderPath("ApplicationData")) "misterdownloadmanager\tools"
+    $tools = Join-Path ([Environment]::GetFolderPath("ApplicationData")) "chiefdownloadofficer\tools"
     if ($YtDlp) {
       # A tools folder of the run's own, holding the given yt-dlp as MDM installs it.
       $tools = Join-Path $work "tools"
@@ -193,8 +193,8 @@ try {
     $torrent = $lines[0]
     $hash = ([regex]::Match($lines[1], '[0-9a-f]{40}')).Value
     # MDM leaves out trackers on this computer (#40): an off-screen copy is handed the seeders
-    # instead (MDM_LAB_PEERS, torrents.rs).
-    $env:MDM_LAB_PEERS = $lines[2] -replace '^peers ', ''
+    # instead (CDO_LAB_PEERS, torrents.rs).
+    $env:CDO_LAB_PEERS = $lines[2] -replace '^peers ', ''
     $name = "Open Movie Night"
     $folder = "$work\torrent\Downloads\Torrents\$name"
     $item = @{

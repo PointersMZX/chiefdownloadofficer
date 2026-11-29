@@ -1279,7 +1279,7 @@ Everything below ships together, in version 0.6.0, the next release.
   **Close** and the others pressed nothing), letters of other scripts too, and **Alt** in such a
   window underlines the letters in every look, as in the main window
 - ✅ With **Start immediately** on, picking the folder the early download already saves to in
-  **Save As** keeps its name: the download's own `.mdm.part` and `.mdm.json` no longer count as
+  **Save As** keeps its name: the download's own `.cdo.part` and `.cdo.json` no longer count as
   taken, so it isn't offered as `song (1).mp3` and doesn't start over
   ([#597](https://github.com/anefzaoui/misterdownloadmanager/issues/597))
 - ✅ The crash crate's tests build on 32-bit Windows again: the alternate-stack test uses a

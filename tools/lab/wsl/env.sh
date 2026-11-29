@@ -1,4 +1,4 @@
-# Sourced by every mdm-lab script that starts a program with a window: it opens on the lab's
+# Sourced by every cdo-lab script that starts a program with a window: it opens on the lab's
 # own virtual screen (Xvfb :99, screen.sh), never on Windows.
 #
 # WSLg would show a Linux window on the Windows desktop (Wayland at WAYLAND_DISPLAY, X11 at :0)

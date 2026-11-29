@@ -416,7 +416,7 @@ class Output(Base):
 
 
 class ThisRepository(unittest.TestCase):
-    def test_mdm_is_clean(self):
+    def test_cdo_is_clean(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = scan.main(["--tree", "HEAD", "--repo", ROOT])

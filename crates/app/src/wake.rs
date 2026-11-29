@@ -133,14 +133,14 @@ pub fn support() -> Support {
     s
 }
 
-/// An off-screen test run (MDM_OFFSCREEN) may play another system's answer with MDM_TEST_WAKE
+/// An off-screen test run (CDO_OFFSCREEN) may play another system's answer with CDO_TEST_WAKE
 /// (`timers-off`, `battery-off`, `not-on-battery`, `needs-admin`, `no-alarm`, `mac-admin`), so
 /// every state of the Scheduler's line can be shown and checked on one computer.
 fn test_support() -> Option<Support> {
     if !crate::offscreen() {
         return None;
     }
-    Some(match std::env::var("MDM_TEST_WAKE").ok()?.as_str() {
+    Some(match std::env::var("CDO_TEST_WAKE").ok()?.as_str() {
         "timers-off" => Support::TimersOff { battery: false },
         "battery-off" => Support::TimersOff { battery: true },
         "not-on-battery" => Support::NotOnBattery,
@@ -188,12 +188,12 @@ impl Awake<'_> {
         match self {
             Awake::Queue(queue) => crate::i18n::fmt(
                 // i18n: why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-                crate::i18n::t("Mister Download Manager is running the queue \"{queue}\""),
+                crate::i18n::t("Chief Download Officer is running the queue \"{queue}\""),
                 &[("queue", crate::i18n::t(queue))],
             ),
             Awake::Downloads => {
                 // i18n: why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-                crate::i18n::t("Mister Download Manager is downloading").to_owned()
+                crate::i18n::t("Chief Download Officer is downloading").to_owned()
             }
         }
     }
@@ -725,7 +725,7 @@ mod tests {
             ..Waker::default()
         };
         // The translations are read once, on the first text (the app has read them long before).
-        let _ = crate::i18n::t("Mister Download Manager is running the queue \"{queue}\"");
+        let _ = crate::i18n::t("Chief Download Officer is running the queue \"{queue}\"");
         let system = System {
             calls: calls_rx,
             answers: answers_tx,
@@ -882,10 +882,10 @@ mod tests {
         queues[1].schedule.wake = true;
         assert_eq!(why_awake(&queues, false), Some(Awake::Queue(QUEUE)));
         assert_eq!(why_awake(&queues, true), Some(Awake::Queue(QUEUE)));
-        let _ = crate::i18n::t("Mister Download Manager is downloading");
+        let _ = crate::i18n::t("Chief Download Officer is downloading");
         assert_eq!(
             Awake::Downloads.reason(),
-            "Mister Download Manager is downloading"
+            "Chief Download Officer is downloading"
         );
     }
 
@@ -902,7 +902,7 @@ mod tests {
         w.keep_awake(Some(Awake::Downloads));
         assert_eq!(
             sys.next().as_deref(),
-            Some("Mister Download Manager is downloading")
+            Some("Chief Download Officer is downloading")
         );
         sys.answer(true);
         tick_until(&mut w, Some(Awake::Downloads), |w| !w.holder.asking());

@@ -223,10 +223,10 @@ pub fn follow_pywal(files: Option<&crate::lookwatch::ThemeFiles>) -> bool {
     }
 }
 
-/// The theme to start with: `MDM_THEME` (tests and screenshots: an id or a theme file's path),
+/// The theme to start with: `CDO_THEME` (tests and screenshots: an id or a theme file's path),
 /// else the setting.
 pub fn startup_id(setting: &str) -> String {
-    std::env::var("MDM_THEME")
+    std::env::var("CDO_THEME")
         .ok()
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| setting.to_owned())
@@ -2519,7 +2519,7 @@ mod font_file_tests {
     /// metadata alone, never read into memory.
     #[test]
     fn a_chosen_file_too_large_to_be_a_font_is_refused_unread() {
-        let path = std::env::temp_dir().join(format!("mdm-font-cap-{}.ttf", std::process::id()));
+        let path = std::env::temp_dir().join(format!("cdo-font-cap-{}.ttf", std::process::id()));
         let file = std::fs::File::create(&path).unwrap();
         file.set_len(super::MAX_CHOSEN_FONT_BYTES + 1).unwrap();
         drop(file);
@@ -2534,7 +2534,7 @@ mod font_file_tests {
     /// empty and then read forever, so it is refused from its metadata.
     #[test]
     fn a_chosen_path_that_is_not_a_regular_file_is_refused() {
-        let path = std::env::temp_dir().join(format!("mdm-font-dir-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("cdo-font-dir-{}", std::process::id()));
         std::fs::create_dir_all(&path).unwrap();
         assert!(
             super::read_chosen_font(&path).is_none(),
@@ -2698,7 +2698,7 @@ mod font_file_tests {
         }
 
         let mut fonts = Fonts::new(TextOptions::default(), defs);
-        assert!(fonts.has_glyphs(&FontId::proportional(13.0), "Mister Download Manager"));
+        assert!(fonts.has_glyphs(&FontId::proportional(13.0), "Chief Download Officer"));
         assert!(fonts.has_glyphs(&FontId::monospace(13.0), "0123456789"));
     }
 

@@ -4679,8 +4679,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-app"
-version = "0.5.2"
+name = "cdo-app"
+version = "0.9.0-beta"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -4699,19 +4699,19 @@ dependencies = [
  "image",
  "libc",
  "md-5",
- "mdm-cli",
- "mdm-cnl",
- "mdm-crash",
- "mdm-debrid",
- "mdm-engine",
- "mdm-extract",
- "mdm-filedialog",
- "mdm-geo",
- "mdm-ipc",
- "mdm-labserver",
- "mdm-remote",
- "mdm-tools",
- "mdm-torrent",
+ "cdo-cli",
+ "cdo-cnl",
+ "cdo-crash",
+ "cdo-debrid",
+ "cdo-engine",
+ "cdo-extract",
+ "cdo-filedialog",
+ "cdo-geo",
+ "cdo-ipc",
+ "cdo-labserver",
+ "cdo-remote",
+ "cdo-tools",
+ "cdo-torrent",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
@@ -4748,16 +4748,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-cli"
-version = "0.5.2"
+name = "cdo-cli"
+version = "0.9.0-beta"
 dependencies = [
  "anyhow",
  "clap",
  "ctrlc",
- "mdm-engine",
- "mdm-ipc",
- "mdm-tools",
- "mdm-torrent",
+ "cdo-engine",
+ "cdo-ipc",
+ "cdo-tools",
+ "cdo-torrent",
  "reqwest 0.13.5",
  "serde_json",
  "tempfile",
@@ -4767,8 +4767,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-cnl"
-version = "0.5.2"
+name = "cdo-cnl"
+version = "0.9.0-beta"
 dependencies = [
  "aes",
  "axum",
@@ -4780,15 +4780,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-crash"
-version = "0.5.2"
+name = "cdo-crash"
+version = "0.9.0-beta"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
  "chrono",
  "crash-handler",
  "libc",
- "mdm-engine",
+ "cdo-engine",
  "minidump",
  "minidump-processor",
  "minidump-unwind",
@@ -4806,14 +4806,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-debrid"
-version = "0.5.2"
+name = "cdo-debrid"
+version = "0.9.0-beta"
 dependencies = [
  "bytes",
  "chrono",
  "futures",
- "mdm-engine",
- "mdm-labserver",
+ "cdo-engine",
+ "cdo-labserver",
  "reqwest 0.13.5",
  "serde",
  "serde_json",
@@ -4826,8 +4826,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-engine"
-version = "0.5.2"
+name = "cdo-engine"
+version = "0.9.0-beta"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -4844,7 +4844,7 @@ dependencies = [
  "httpdate",
  "hyper-util",
  "md-5",
- "mdm-labserver",
+ "cdo-labserver",
  "network-interface",
  "percent-encoding",
  "proptest",
@@ -4879,13 +4879,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-extract"
-version = "0.5.2"
+name = "cdo-extract"
+version = "0.9.0-beta"
 dependencies = [
  "crc32fast",
  "flate2",
  "lzma-rust2",
- "mdm-engine",
+ "cdo-engine",
  "tar",
  "tempfile",
  "tracing",
@@ -4893,15 +4893,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-filedialog"
-version = "0.5.2"
+name = "cdo-filedialog"
+version = "0.9.0-beta"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
-name = "mdm-geo"
-version = "0.5.2"
+name = "cdo-geo"
+version = "0.9.0-beta"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -4909,8 +4909,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-ipc"
-version = "0.5.2"
+name = "cdo-ipc"
+version = "0.9.0-beta"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -4922,8 +4922,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-labserver"
-version = "0.5.2"
+name = "cdo-labserver"
+version = "0.9.0-beta"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4953,10 +4953,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-mcp"
-version = "0.5.2"
+name = "cdo-mcp"
+version = "0.9.0-beta"
 dependencies = [
- "mdm-ipc",
+ "cdo-ipc",
  "rmcp",
  "schemars 1.2.3",
  "serde",
@@ -4967,25 +4967,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-nmhost"
-version = "0.5.2"
+name = "cdo-nmhost"
+version = "0.9.0-beta"
 dependencies = [
  "chrono",
- "mdm-ipc",
+ "cdo-ipc",
  "serde",
  "serde_json",
  "windows-sys 0.61.2",
 ]
 
 [[package]]
-name = "mdm-remote"
-version = "0.5.2"
+name = "cdo-remote"
+version = "0.9.0-beta"
 dependencies = [
  "aws-lc-rs",
  "axum",
  "hex",
- "mdm-engine",
- "mdm-ipc",
+ "cdo-engine",
+ "cdo-ipc",
  "rcgen",
  "reqwest 0.13.5",
  "rustls",
@@ -4999,8 +4999,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-tools"
-version = "0.5.2"
+name = "cdo-tools"
+version = "0.9.0-beta"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -5009,9 +5009,9 @@ dependencies = [
  "flate2",
  "futures",
  "hex",
- "mdm-engine",
- "mdm-ipc",
- "mdm-labserver",
+ "cdo-engine",
+ "cdo-ipc",
+ "cdo-labserver",
  "percent-encoding",
  "reqwest 0.13.5",
  "rustix 1.1.6",
@@ -5032,14 +5032,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-torrent"
-version = "0.5.2"
+name = "cdo-torrent"
+version = "0.9.0-beta"
 dependencies = [
  "anyhow",
  "flate2",
  "librqbit",
  "librqbit-dualstack-sockets",
- "mdm-engine",
+ "cdo-engine",
  "reqwest 0.13.5",
  "serde_json",
  "tempfile",

@@ -1,11 +1,11 @@
-// The toolbar button's popup: whether the browser reaches Mister Download Manager (and, when it
+// The toolbar button's popup: whether the browser reaches Chief Download Officer (and, when it
 // doesn't, a link to the help page's section for why), then three tabs (#1496): Downloads (MDM's
 // newest downloads, popup-downloads.js), This page (the media the tab loaded, #38, each to
 // download; its images to Link grabber, #1781; leaving its site to the browser, #404) and Settings (pausing capture, the browser's
 // proxy, the video button in full screen, where downloads go, #157; MDM's Options). background.js
 // does the work; popup-ui.js has the shared pieces.
 const ext = globalThis.browser ?? globalThis.chrome;
-const HELP = "https://misterdownloadmanager.com/help/browser-help.html";
+const HELP = "https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html";
 // The creator's GitHub Sponsors page (the app's Help → Support MDM): a plain link, in a new tab.
 const SPONSORS = "https://github.com/sponsors/anefzaoui";
 const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;

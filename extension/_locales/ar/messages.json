@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Mister Download Manager"
+    "message": "Chief Download Officer"
   },
   "description": {
-    "message": "يسلم التنزيلات من المستعرض إلى Mister Download Manager."
+    "message": "يسلم التنزيلات من المستعرض إلى Chief Download Officer."
   },
   "menu": {
-    "message": "تنزيل باستخدام Mister Download Manager"
+    "message": "تنزيل باستخدام Chief Download Officer"
   },
   "video_download": {
     "message": "تنزيل الفيديو"
@@ -30,19 +30,19 @@
     "message": "إعدادات الزر..."
   },
   "video_sent": {
-    "message": "تم الإرسال إلى Mister Download Manager"
+    "message": "تم الإرسال إلى Chief Download Officer"
   },
   "menu_selected": {
-    "message": "تنزيل الروابط المحددة باستخدام Mister Download Manager"
+    "message": "تنزيل الروابط المحددة باستخدام Chief Download Officer"
   },
   "menu_all": {
-    "message": "تنزيل جميع الروابط باستخدام Mister Download Manager"
+    "message": "تنزيل جميع الروابط باستخدام Chief Download Officer"
   },
   "status_connected": {
-    "message": "متصل بـ Mister Download Manager"
+    "message": "متصل بـ Chief Download Officer"
   },
   "status_connected_version": {
-    "message": "متصل بـ Mister Download Manager $version$",
+    "message": "متصل بـ Chief Download Officer $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -54,22 +54,22 @@
     "message": "متوقف مؤقتا: تبقى التنزيلات مع المستعرض"
   },
   "status_not_installed": {
-    "message": "لم يتم تثبيت Mister Download Manager، أو لم يتم إعداد الربط بالمستعرض الخاص به"
+    "message": "لم يتم تثبيت Chief Download Officer، أو لم يتم إعداد الربط بالمستعرض الخاص به"
   },
   "status_forbidden": {
-    "message": "لا يقبل Mister Download Manager هذه النسخة من الملحق"
+    "message": "لا يقبل Chief Download Officer هذه النسخة من الملحق"
   },
   "status_not_running": {
-    "message": "لم يبدأ Mister Download Manager في الوقت المحدد"
+    "message": "لم يبدأ Chief Download Officer في الوقت المحدد"
   },
   "status_host_failed": {
-    "message": "فشل الاتصال بـ Mister Download Manager"
+    "message": "فشل الاتصال بـ Chief Download Officer"
   },
   "status_too_large": {
     "message": "كانت تفاصيل هذا التنزيل كبيرة جدا بحيث لا يمكن تسليمها"
   },
   "status_update_app": {
-    "message": "قم بتحديث Mister Download Manager لاستخدام كل ما يوفره هذا الملحق"
+    "message": "قم بتحديث Chief Download Officer لاستخدام كل ما يوفره هذا الملحق"
   },
   "popup_take": {
     "message": "تلقي التنزيلات من هذا المستعرض"
@@ -78,10 +78,10 @@
     "message": "إرسال التنزيلات عبر وكيل هذا المستعرض أو ملحق VPN"
   },
   "popup_proxy_title": {
-    "message": "يجري Mister Download Manager التنزيل بعد ذلك عبر الوكيل نفسه الذي يستخدمه هذا المستعرض. يطلب منك المستعرض مرة واحدة السماح بذلك؛ وإيقاف هذا يلغي ذلك."
+    "message": "يجري Chief Download Officer التنزيل بعد ذلك عبر الوكيل نفسه الذي يستخدمه هذا المستعرض. يطلب منك المستعرض مرة واحدة السماح بذلك؛ وإيقاف هذا يلغي ذلك."
   },
   "popup_proxy_title_chromium": {
-    "message": "يجري Mister Download Manager التنزيل بعد ذلك عبر الوكيل نفسه الذي يستخدمه هذا المستعرض. عندما يكون هذا الخيار متوقفا، لا يقرأ الملحق وكيل المستعرض."
+    "message": "يجري Chief Download Officer التنزيل بعد ذلك عبر الوكيل نفسه الذي يستخدمه هذا المستعرض. عندما يكون هذا الخيار متوقفا، لا يقرأ الملحق وكيل المستعرض."
   },
   "popup_exclude_site": {
     "message": "عدم التقاط التنزيلات من $site$ أبدا",
@@ -102,7 +102,7 @@
     }
   },
   "popup_open": {
-    "message": "فتح Mister Download Manager"
+    "message": "فتح Chief Download Officer"
   },
   "popup_options": {
     "message": "خيارات..."
@@ -159,7 +159,7 @@
     "message": "استخدام الربط المتقدم بالمستعرض معطل في خيارات ← عام."
   },
   "declined_torrents": {
-    "message": "إنه تورنت، وخيار «فتح روابط مغناطيسية وملفات .torrent باستخدام Mister Download Manager» متوقف في إعدادات التورنت."
+    "message": "إنه تورنت، وخيار «فتح روابط مغناطيسية وملفات .torrent باستخدام Chief Download Officer» متوقف في إعدادات التورنت."
   },
   "declined_site_access": {
     "message": "لا يسمح للملحق بقراءة هذا الموقع (وصول الملحق إلى الموقع)."
@@ -204,16 +204,16 @@
     "message": "لا يوجد فيديو للتنزيل هنا"
   },
   "video_playlist": {
-    "message": "قائمة فيديوهات: اختر منها في Mister Download Manager"
+    "message": "قائمة فيديوهات: اختر منها في Chief Download Officer"
   },
   "video_no_ytdlp": {
-    "message": "يحتاج Mister Download Manager إلى yt-dlp لهذا الفيديو"
+    "message": "يحتاج Chief Download Officer إلى yt-dlp لهذا الفيديو"
   },
   "video_too_long": {
     "message": "استغرق البحث وقتا طويلا"
   },
   "video_busy": {
-    "message": "Mister Download Manager مشغول بفيديوهات أخرى"
+    "message": "Chief Download Officer مشغول بفيديوهات أخرى"
   },
   "video_queued": {
     "message": "تمت الإضافة إلى قائمة الانتظار"
@@ -237,7 +237,7 @@
     "message": "هذا الكمبيوتر"
   },
   "popup_send_remote": {
-    "message": "Mister Download Manager آخر (خادم)"
+    "message": "Chief Download Officer آخر (خادم)"
   },
   "popup_remote_code": {
     "message": "رمز الإقران"
@@ -249,7 +249,7 @@
     "message": "إقران"
   },
   "popup_remote_help": {
-    "message": "افتح عنوانه مرة واحدة واقبل شهادته، ثم أدخل رمزا من خياراته، عن بعد، إقران جهاز (أو misterdownloadmanager-cli pair)."
+    "message": "افتح عنوانه مرة واحدة واقبل شهادته، ثم أدخل رمزا من خياراته، عن بعد، إقران جهاز (أو chiefdownloadofficer-cli pair)."
   },
   "status_remote": {
     "message": "تنتقل التنزيلات إلى $address$",
@@ -394,7 +394,7 @@
     "message": "تنزيل جزء من هنا..."
   },
   "video_failed": {
-    "message": "لم يتم تثبيت Mister Download Manager أو لم يبدأ"
+    "message": "لم يتم تثبيت Chief Download Officer أو لم يبدأ"
   },
   "video_download_best": {
     "message": "تنزيل بأفضل جودة"
@@ -415,7 +415,7 @@
     "message": "نسيان"
   },
   "popup_gear": {
-    "message": "خيارات في Mister Download Manager"
+    "message": "خيارات في Chief Download Officer"
   },
   "popup_tabs": {
     "message": "أقسام النافذة المنبثقة"
@@ -448,7 +448,7 @@
     "message": "متوقف مؤقتا"
   },
   "popup_conn_update": {
-    "message": "تحديث Mister Download Manager"
+    "message": "تحديث Chief Download Officer"
   },
   "popup_conn_remote": {
     "message": "إرسال إلى $server$",
@@ -499,7 +499,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "هذه هي تنزيلات Mister Download Manager على $server$. افتح ملفاتها هناك.",
+    "message": "هذه هي تنزيلات Chief Download Officer على $server$. افتح ملفاتها هناك.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +508,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "أحدث $shown$ من $total$. يسرد Mister Download Manager كل التنزيلات.",
+    "message": "أحدث $shown$ من $total$. يسرد Chief Download Officer كل التنزيلات.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +579,7 @@
     "message": "لا توجد تنزيلات بعد"
   },
   "popup_dl_none_text": {
-    "message": "ما تنزله باستخدام Mister Download Manager يظهر هنا."
+    "message": "ما تنزله باستخدام Chief Download Officer يظهر هنا."
   },
   "popup_dl_no_match": {
     "message": "لا يوجد ما يطابق"
@@ -597,28 +597,28 @@
     "message": "إظهار كل التنزيلات"
   },
   "popup_list_off": {
-    "message": "Mister Download Manager غير قيد التشغيل"
+    "message": "Chief Download Officer غير قيد التشغيل"
   },
   "popup_list_off_text": {
     "message": "شغله لترى تنزيلاتك هنا."
   },
   "popup_list_start": {
-    "message": "تشغيل Mister Download Manager"
+    "message": "تشغيل Chief Download Officer"
   },
   "popup_list_old": {
-    "message": "تحديث Mister Download Manager"
+    "message": "تحديث Chief Download Officer"
   },
   "popup_list_old_text": {
     "message": "لا يمكن لهذا الإصدار سرد تنزيلاته هنا بعد."
   },
   "popup_list_busy": {
-    "message": "Mister Download Manager مشغول. تتم إعادة المحاولة..."
+    "message": "Chief Download Officer مشغول. تتم إعادة المحاولة..."
   },
   "popup_list_unreached": {
-    "message": "تعذر الوصول إلى Mister Download Manager"
+    "message": "تعذر الوصول إلى Chief Download Officer"
   },
   "popup_list_remote_unreachable": {
-    "message": "تعذر الوصول إلى Mister Download Manager على $server$",
+    "message": "تعذر الوصول إلى Chief Download Officer على $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +801,10 @@
     "message": "لا يمكن لهذا النظام القيام بذلك."
   },
   "popup_act_off": {
-    "message": "Mister Download Manager ليس قيد التشغيل."
+    "message": "Chief Download Officer ليس قيد التشغيل."
   },
   "popup_act_busy": {
-    "message": "لم يستجب Mister Download Manager في الوقت المحدد. حاول مرة أخرى."
+    "message": "لم يستجب Chief Download Officer في الوقت المحدد. حاول مرة أخرى."
   },
   "popup_act_failed": {
     "message": "لم ينجح ذلك. حاول مرة أخرى."

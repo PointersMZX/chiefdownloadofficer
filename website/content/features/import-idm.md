@@ -4,7 +4,7 @@ title: Import your download list from IDM
 headline: Switching is easy. Bring your downloads with you.
 line: Your IDM list comes over in one file, each download with its address, referrer and cookies.
 lede: Moving from Internet Download Manager? Export your list there and import it in MDM. Every download comes over with its address, referrer and cookies, into a window laid out the way you know.
-description: Move from Internet Download Manager to Mister Download Manager: import an IDM export file (.ef2) or a text list of links, with referrers and cookies.
+description: Move from Internet Download Manager to Chief Download Officer: import an IDM export file (.ef2) or a text list of links, with referrers and cookies.
 group: organising
 order: 160
 since: 0.1.0
@@ -38,7 +38,7 @@ connection, queues and the Scheduler. It is free, with no trial and no sign-up.
 
 IDM is the more mature product, refined over many years. MDM finished faster in [our
 benchmark](/benchmark.html): a 1 GiB file in 1.0 s against IDM 6.42's 5.5 s, both on one PC,
-downloading from a test server on that PC (a loopback test). The [FAQ](/faq/mdm-vs-idm.html) sums up the other differences.
+downloading from a test server on that PC (a loopback test). The [FAQ](/faq/cdo-vs-idm.html) sums up the other differences.
 
 ## Choose before you add
 

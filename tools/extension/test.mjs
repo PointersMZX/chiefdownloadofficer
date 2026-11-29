@@ -246,7 +246,7 @@ function fakeApi({
     // The browser's language: German here.
     i18n: {
       getMessage: (key, subs = []) => {
-        if (key === "menu") return "Mit Mister Download Manager herunterladen";
+        if (key === "menu") return "Mit Chief Download Officer herunterladen";
         const m = enMessages[key];
         if (!m) return "";
         let text = m.message;
@@ -386,7 +386,7 @@ const ok = (what) => {
   const cookies = calls.find((c) => c[0] === "cookies");
   assert.deepEqual(cookies[1], { url: "https://x/a.zip", storeId: "firefox-container-2" });
   const native = calls.find((c) => c[0] === "native");
-  assert.equal(native[1], "com.misterdownloadmanager.host");
+  assert.equal(native[1], "com.chiefdownloadofficer.host");
   const m = native[2];
   assert.deepEqual(
     [m.url, m.referrer, m.cookies, m.filename, m.size, m.mime, m.userAgent, m.v],
@@ -512,12 +512,12 @@ const ok = (what) => {
     const { api, listeners } = fakeApi({ firefox: false });
     load(api, false);
     const other = item.byExtensionId && !creator ? { filename: `Pic/OthersW/${item.filename}` } : undefined;
-    let mdm = "none";
-    listeners.determining(item, (s) => (mdm = s));
+    let cdo = "none";
+    listeners.determining(item, (s) => (cdo = s));
     await settle();
-    assert.notEqual(mdm, "none", `${what}: answered, the download doesn't wait`);
+    assert.notEqual(cdo, "none", `${what}: answered, the download doesn't wait`);
     const want = other ? other.filename : creator;
-    assert.equal(determined(creator, other ? [other, mdm] : [mdm]), want, `${what}: MDM's answer gives no name of its own`);
+    assert.equal(determined(creator, other ? [other, cdo] : [cdo]), want, `${what}: MDM's answer gives no name of its own`);
   }
   // The model, checked: Chromium's own cases.
   assert.equal(determined("Pic/a.jpg", [undefined]), "", "suggest() empties the creator's name");
@@ -550,7 +550,7 @@ const ok = (what) => {
   ok("the app's file types decide, asked once");
 }
 
-// Mister Download Manager not installed (no host): everything stays with the browser, and the
+// Chief Download Officer not installed (no host): everything stays with the browser, and the
 // toolbar button says something is wrong.
 {
   const { api, calls, listeners, store } = fakeApi({ firefox: false, host: false });
@@ -579,7 +579,7 @@ const ok = (what) => {
   await settle();
   assert.ok(calls.some((c) => c[0] === "openTab" && c[1].endsWith("#not-installed")));
   const items = calls.filter((c) => c[0] === "menu-item").map((c) => c[1].id);
-  assert.deepEqual(items, ["mdm-link", "mdm-selected", "mdm-all"]);
+  assert.deepEqual(items, ["cdo-link", "cdo-selected", "cdo-all"]);
   ok("installed without the app: the help page, the menus");
 }
 
@@ -829,21 +829,21 @@ const ok = (what) => {
   ok("#948 Chromium: a name only the address gave is sent as a guess; the rule keeps attachments");
 }
 
-// Right-click → Download with Mister Download Manager: handed over as an explicit request, so
+// Right-click → Download with Chief Download Officer: handed over as an explicit request, so
 // the host takes any link (an .html page here); a failure opens the help page's section.
 {
   const { api, calls, listeners } = fakeApi({ firefox: false });
   load(api, false);
-  await listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://x/page.html", pageUrl: "https://x/" }, { incognito: false });
+  await listeners.menu({ menuItemId: "cdo-link", linkUrl: "https://x/page.html", pageUrl: "https://x/" }, { incognito: false });
   await settle();
   const [m] = natives(calls);
   assert.deepEqual([m.url, m.explicit, m.referrer], ["https://x/page.html", true, "https://x/"]);
-  await listeners.menu({ menuItemId: "mdm-all", pageUrl: "https://x/" }, { id: 1, incognito: false });
+  await listeners.menu({ menuItemId: "cdo-all", pageUrl: "https://x/" }, { id: 1, incognito: false });
   await settle();
   assert.deepEqual(natives(calls)[1].links, ["https://x/1.zip", "https://x/2.zip"]);
   const failing = fakeApi({ firefox: false, reply: { ok: false, why: "not-running" } });
   load(failing.api, false);
-  await failing.listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://x/a.zip", pageUrl: "https://x/" }, {});
+  await failing.listeners.menu({ menuItemId: "cdo-link", linkUrl: "https://x/a.zip", pageUrl: "https://x/" }, {});
   await settle();
   assert.ok(failing.calls.some((c) => c[0] === "openTab" && c[1].endsWith("#not-running")));
   ok("context menus: explicit links, a page's links, failures explained");
@@ -909,7 +909,7 @@ const ok = (what) => {
     load(f.api, false);
     // Its start's own asking for the rules done first.
     await settle();
-    await f.listeners.menu({ menuItemId: "mdm-all", pageUrl: "https://x.test/files/", frameId: 0 }, { id: 1, incognito: false });
+    await f.listeners.menu({ menuItemId: "cdo-all", pageUrl: "https://x.test/files/", frameId: 0 }, { id: 1, incognito: false });
     await settle();
     return { sent: natives(f.calls), tabs: f.calls.filter((c) => c[0] === "openTab").map((c) => c[1]), store: f.store };
   };
@@ -945,17 +945,17 @@ const ok = (what) => {
   let answered = 0;
   ({ sent, tabs } = await run(long, () => (++answered === 3 ? { ok: false, why: "not-running" } : { ok: true })));
   assert.equal(sent.length, 3);
-  assert.deepEqual(tabs, ["https://misterdownloadmanager.com/help/browser-help.html#not-running"]);
+  assert.deepEqual(tabs, ["https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html#not-running"]);
   // A link longer than a whole message: the others go, and the help page says one was left out.
   const huge = `https://x.test/${"x".repeat(MAX)}`;
   ({ sent, tabs } = await run([...long, huge]));
   assert.deepEqual(sent.flatMap((m) => m.links), long);
-  assert.deepEqual(tabs, ["https://misterdownloadmanager.com/help/browser-help.html#too-large"]);
+  assert.deepEqual(tabs, ["https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html#too-large"]);
   // Only such links: nothing goes, too large.
   let store;
   ({ sent, tabs, store } = await run([huge]));
   assert.deepEqual(sent, []);
-  assert.deepEqual(tabs, ["https://misterdownloadmanager.com/help/browser-help.html#too-large"]);
+  assert.deepEqual(tabs, ["https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html#too-large"]);
   assert.equal(store.status.why, "too-large");
   ok("Download all links: a list at the limit whole, past it in parts the host takes, failures explained");
 }
@@ -1042,7 +1042,7 @@ const ok = (what) => {
   listeners.responseStarted({ tabId: 7, frameId: 2, url: "https://cdn.test/s/master.m3u8", responseHeaders: [] });
   listeners.responseStarted({ tabId: 7, frameId: 0, url: "https://other.test/x/main.mpd", responseHeaders: [] });
   await listeners.menu(
-    { menuItemId: "mdm-link", srcUrl: "blob:https://player.test/1", frameId: 2, frameUrl: "https://player.test/embed", pageUrl: "https://blog.test/post" },
+    { menuItemId: "cdo-link", srcUrl: "blob:https://player.test/1", frameId: 2, frameUrl: "https://player.test/embed", pageUrl: "https://blog.test/post" },
     { id: 7, incognito: false, title: "A post with a film" },
   );
   await settle();
@@ -1053,17 +1053,17 @@ const ok = (what) => {
     "the frame's stream, not the page alone; the tab's title names its file",
   );
   assert.ok(calls.some((c) => c[0] === "cookies" && c[1].url === "https://cdn.test/s/master.m3u8"), "the stream's cookies");
-  await listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://cdn.test/s/other.m3u8", pageUrl: "https://blog.test/post" }, { id: 7, incognito: false, title: "A post with a film" });
+  await listeners.menu({ menuItemId: "cdo-link", linkUrl: "https://cdn.test/s/other.m3u8", pageUrl: "https://blog.test/post" }, { id: 7, incognito: false, title: "A post with a film" });
   await settle();
   const linked = natives(calls).filter((x) => x.video)[1];
   assert.deepEqual([linked.src, linked.title], ["https://cdn.test/s/other.m3u8", "A post with a film"], "a manifest's link: named after its tab");
   assert.ok(calls.some((c) => c[0] === "cookies" && c[1].url === "https://cdn.test/s/other.m3u8"), "the manifest's cookies");
   // Firefox names no address for a player fed by a MediaSource: the same stream goes.
-  await listeners.menu({ menuItemId: "mdm-link", mediaType: "video", frameId: 2, frameUrl: "https://player.test/embed", pageUrl: "https://blog.test/post" }, { id: 7, incognito: false });
+  await listeners.menu({ menuItemId: "cdo-link", mediaType: "video", frameId: 2, frameUrl: "https://player.test/embed", pageUrl: "https://blog.test/post" }, { id: 7, incognito: false });
   await settle();
   assert.equal(natives(calls).filter((x) => x.video).pop().src, "https://cdn.test/s/master.m3u8", "Firefox: no srcUrl");
   // Nothing loaded in that tab: the page, as before (a page yt-dlp may know).
-  await listeners.menu({ menuItemId: "mdm-link", srcUrl: "blob:https://tube.test/2", frameId: 0, pageUrl: "https://tube.test/watch" }, { id: 9, incognito: false });
+  await listeners.menu({ menuItemId: "cdo-link", srcUrl: "blob:https://tube.test/2", frameId: 0, pageUrl: "https://tube.test/watch" }, { id: 9, incognito: false });
   await settle();
   const page = natives(calls).filter((x) => x.video).pop();
   assert.deepEqual([page.url, page.src], ["https://tube.test/watch", undefined]);
@@ -1391,11 +1391,11 @@ const ok = (what) => {
     const sent = natives(calls);
     assert.ok(sent.some((x) => x.showDownload === "https://news.test/story" && !x.url));
     assert.ok(sent.some((x) => x.showSite === "news.test" && !x.url));
-    await ask(listeners, { type: "get-mdm" }, from);
+    await ask(listeners, { type: "get-cdo" }, from);
     await ask(listeners, { type: "open-post", url: "https://news.test/p/1" }, from);
     assert.deepEqual(await ask(listeners, { type: "open-post", url: "https://elsewhere.test/p/1" }, from), { ok: false }, "a post on this page's site only");
     assert.deepEqual(opened, [
-      { url: "https://misterdownloadmanager.com/download", openerTabId: 5, index: 3 },
+      { url: "https://github.com/PointersMZX/chiefdownloadofficer/download", openerTabId: 5, index: 3 },
       { url: "https://news.test/p/1", openerTabId: 5, index: 3 },
     ]);
     // A plain file: `direct` with it, and `show` back for "Show".
@@ -2025,7 +2025,7 @@ const MPD = (protect) => `<?xml version="1.0"?>
   await settle();
   fetched.length = 0;
   await listeners.menu(
-    { menuItemId: "mdm-link", srcUrl: "blob:https://emb.test/1", frameId: 2, frameUrl: "https://emb.test/player", pageUrl: "https://blog.test/post" },
+    { menuItemId: "cdo-link", srcUrl: "blob:https://emb.test/1", frameId: 2, frameUrl: "https://emb.test/player", pageUrl: "https://blog.test/post" },
     { id: 7, incognito: false },
   );
   await settle();
@@ -2315,7 +2315,7 @@ function samplePage(html) {
       yield* all(c);
     }
   };
-  const page = doc.querySelector('meta[name="mdm-page"]').getAttribute("content");
+  const page = doc.querySelector('meta[name="cdo-page"]').getAttribute("content");
   base = page;
   return { document: doc, page, videos: [...all(doc)].filter((e) => e.localName === "video") };
 }
@@ -2373,7 +2373,7 @@ function samplePage(html) {
       ${comment ? `<ul><li><a href="${comment}">1d</a></li></ul>` : ""}</div></div>`;
   };
   const send = (html, at = "https://www.facebook.com/") => {
-    const { document, videos } = samplePage(`<html><head><meta name="mdm-page" content="${at}"></head><body><div role="main"><div role="feed">${html}</div></div></body></html>`);
+    const { document, videos } = samplePage(`<html><head><meta name="cdo-page" content="${at}"></head><body><div role="main"><div role="feed">${html}</div></div></body></html>`);
     return videoPageOn(new URL(at), document)(videos[0]);
   };
   const ID = "8901234567890123";
@@ -2437,7 +2437,7 @@ function samplePage(html) {
 // file, the page its Referer, rather than looking the file up as a page.
 {
   const file = (n) => `https://aws-br-cdn.kwai.net/upic/2026/11/18/20/BMjAyNjExMTgy_b_Bsample${n}.mp4?tag=1-1795051555-s-0-sample${n}-8830deb705ea7edb`;
-  const html = `<!doctype html><html><head><meta name="mdm-page" content="https://www.kwai.com/@sample/video/5250000000000000001"><title>kwai-nuxt-pwa-pc</title></head><body>
+  const html = `<!doctype html><html><head><meta name="cdo-page" content="https://www.kwai.com/@sample/video/5250000000000000001"><title>kwai-nuxt-pwa-pc</title></head><body>
     <div class="video-swiper"><div class="video-content"><div class="video-box"><a-video-player class="container video-detail-player">
       <div class="video-tag _kwai-player_uxc1a_2"><div class="_kwai-player-video_uxc1a_11"><video src="${file(1)}"></video></div></div>
     </a-video-player></div><div class="video-box"><a-video-player class="container video-detail-player">
@@ -2794,7 +2794,7 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
       getBoundingClientRect: () => ({ left: 0, top: 0, right: 640, bottom: 360, width: 640, height: 360 }),
     };
     el.handlers = {};
-    if (name === "mdm-video-button") root = el;
+    if (name === "cdo-video-button") root = el;
     return el;
   };
   const rect = { left: 0, top: 0, right: 640, bottom: 360, width: 640, height: 360 };
@@ -3290,11 +3290,11 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
   // #852: the app's word on what the look-up lacked, shown with the qualities: its text, and a
   // link to MDM's own help page only (never another address a page could slip in).
   const { noticeOf } = make(["noticeOf"], "{ noticeOf }");
-  const help = "https://misterdownloadmanager.com/de/help/video.html#javascript-runtime";
+  const help = "https://github.com/PointersMZX/chiefdownloadofficer/de/help/video.html#javascript-runtime";
   const notice = { text: "YouTube needs a JavaScript runtime", link: "How to install one", url: help };
   assert.deepEqual(noticeOf({ ...ready, notice }), notice);
   assert.deepEqual(noticeOf({ state: "failed", reason: "no-choices", notice }), notice);
-  for (const url of ["javascript:alert(1)", "https://misterdownloadmanager.com.evil.test/", "http://misterdownloadmanager.com/help/", 7]) {
+  for (const url of ["javascript:alert(1)", "https://github.com/PointersMZX/chiefdownloadofficer.evil.test/", "http://chiefdownloadofficer.com/help/", 7]) {
     assert.deepEqual(noticeOf({ ...ready, notice: { ...notice, url } }), { text: notice.text, link: "", url: "" }, String(url));
   }
   for (const n of [undefined, null, "words", { text: "" }, { text: 7 }, { link: "x", url: help }]) {
@@ -3855,7 +3855,7 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
   load(api, false);
   await listeners.installed({ reason: "update" });
   const item = calls.find((c) => c[0] === "menu-item")[1];
-  assert.equal(item.title, "Mit Mister Download Manager herunterladen");
+  assert.equal(item.title, "Mit Chief Download Officer herunterladen");
   const dir = new URL("../../extension/_locales/", import.meta.url);
   const english = JSON.parse(readText(new URL("en/messages.json", dir)));
   for (const locale of readdirSync(dir)) {
@@ -4245,7 +4245,7 @@ for (const firefox of [false, true]) {
 }
 ok("#1058: a torrent stays with the browser while the app's Torrent settings leave torrents alone");
 
-// The codes agree end to end: the app's (mdm_ipc::capture::Declined::code), the extension's own
+// The codes agree end to end: the app's (cdo_ipc::capture::Declined::code), the extension's own
 // ("site-access"), and a popup text for each.
 {
   const rust = readText("../../crates/ipc/src/capture.rs");
@@ -5061,7 +5061,7 @@ for (const here of [true, false]) {
     ["show-download", () => send({ type: "show-download", address: "https://cdn.test/v/clip.mp4" }, page), []],
     ["show-site", () => send({ type: "show-site" }, page), []],
     ["options", () => send({ type: "options" }, page), []],
-    ["get-mdm", () => send({ type: "get-mdm" }, page), []],
+    ["get-cdo", () => send({ type: "get-cdo" }, page), []],
     ["open-post", () => send({ type: "open-post", url: "https://tube.test/p/1" }, page), []],
     ["rules", () => send({ type: "rules" }, page), []],
     ["bypass", () => send({ type: "bypass", url: "https://x.test/a.zip" }, page), []],
@@ -5081,11 +5081,11 @@ for (const here of [true, false]) {
     // menu's link, its player and a stream's manifest. Each one api/add, of its address.
     ["video", () => send({ type: "video", src: "https://cdn.test/v/clip.mp4", url: film, title: "A film" }, page), [["api/add", film]]],
     ["download", () => (listeners.determining({ id: 91, url: "https://dl.test/f.zip", filename: "f.zip" }, () => {}), settle()), [["api/add", "https://dl.test/f.zip"]]],
-    ["menu link", () => listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://dl.test/g.zip", pageUrl: film }, tab), [["api/add", "https://dl.test/g.zip"]]],
-    ["menu all links", () => listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab), [["api/add", "https://x/1.zip"], ["api/add", "https://x/2.zip"]]],
-    ["menu selected links", () => listeners.menu({ menuItemId: "mdm-selected", pageUrl: film }, tab), [["api/add", "https://x/1.zip"], ["api/add", "https://x/2.zip"]]],
-    ["menu player", () => listeners.menu({ menuItemId: "mdm-link", mediaType: "video", srcUrl: "blob:https://tube.test/1", frameId: 0, pageUrl: film }, tab), [["api/add", film]]],
-    ["menu stream", () => listeners.menu({ menuItemId: "mdm-link", linkUrl: "https://cdn.test/s/a.m3u8", pageUrl: film }, tab), [["api/add", film]]],
+    ["menu link", () => listeners.menu({ menuItemId: "cdo-link", linkUrl: "https://dl.test/g.zip", pageUrl: film }, tab), [["api/add", "https://dl.test/g.zip"]]],
+    ["menu all links", () => listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab), [["api/add", "https://x/1.zip"], ["api/add", "https://x/2.zip"]]],
+    ["menu selected links", () => listeners.menu({ menuItemId: "cdo-selected", pageUrl: film }, tab), [["api/add", "https://x/1.zip"], ["api/add", "https://x/2.zip"]]],
+    ["menu player", () => listeners.menu({ menuItemId: "cdo-link", mediaType: "video", srcUrl: "blob:https://tube.test/1", frameId: 0, pageUrl: film }, tab), [["api/add", film]]],
+    ["menu stream", () => listeners.menu({ menuItemId: "cdo-link", linkUrl: "https://cdn.test/s/a.m3u8", pageUrl: film }, tab), [["api/add", film]]],
   ];
   for (const [kind, act, want] of table) {
     const from = fetched.length;
@@ -5134,7 +5134,7 @@ for (const here of [true, false]) {
   await send({ type: "video", src: "https://cdn.test/v/clip.mp4", url: film, title: "A film" });
   listeners.determining({ id: 92, url: "https://dl.test/f.zip", filename: "f.zip" }, () => {});
   await settle();
-  await listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab);
+  await listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab);
   await settle();
   const sent = natives(calls);
   assert.deepEqual(
@@ -5163,7 +5163,7 @@ for (const here of [true, false]) {
     store.remote = { url: R, token: "token-test" };
     served[`${R}api/add`] = { status: 200, body: JSON.stringify({ ok: true }) };
     const from = fetched.length;
-    await listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab);
+    await listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab);
     await settle();
     const adds = fetched.slice(from).filter(([u]) => u.includes("api/add"));
     assert.equal(adds.length, 100, "capped at 100 remote links");
@@ -5189,7 +5189,7 @@ for (const here of [true, false]) {
       }
       return { status: 200, body: JSON.stringify({ ok: true }) };
     };
-    await listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab);
+    await listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab);
     await settle();
     assert.equal(store.status.notice, "Links sent: 2, refused: 2");
     assert.ok(calls.some((c) => c[0] === "badge" && c[1] === ""), "badge count left out on partial send");
@@ -5207,7 +5207,7 @@ for (const here of [true, false]) {
     store.remote = { url: R, token: "token-test" };
     served[`${R}api/add`] = () => { throw new TypeError("Failed to fetch"); };
     const from = fetched.length;
-    await listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab);
+    await listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab);
     await settle();
     const adds = fetched.slice(from).filter(([u]) => u.includes("api/add"));
     assert.equal(adds.length, 1, "stops immediately on first status 0");
@@ -5217,7 +5217,7 @@ for (const here of [true, false]) {
 
     // A later send that works (single or batch) clears "unreachable" and the "!" badge
     served[`${R}api/add`] = { status: 200, body: JSON.stringify({ ok: true }) };
-    await listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab);
+    await listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab);
     await settle();
     assert.equal(store.status.remoteWhy, null, "unreachable cleared by later successful send");
     assert.ok(calls.some((c) => c[0] === "badge" && c[1] === ""), "badge ! cleared");
@@ -5246,7 +5246,7 @@ for (const here of [true, false]) {
       if (callsCount === 1) return { status: 200, body: JSON.stringify({ ok: true }) };
       return { status: 401, body: JSON.stringify({ error: "unauthorized" }) };
     };
-    await listeners.menu({ menuItemId: "mdm-all", pageUrl: film }, tab);
+    await listeners.menu({ menuItemId: "cdo-all", pageUrl: film }, tab);
     await settle();
     assert.equal(callsCount, 2, "stops on 401 at second link");
     assert.equal(store.remote, null, "active server cleared on 401");
@@ -5922,7 +5922,7 @@ const MP4 = (() => {
   ok("#1613 a copy loaded by hand says it won't update itself, with its store; the store's, a policy's or a sideloaded one says nothing");
 }
 
-// Another MDM's list cut to the popup's view as the app cuts its own (mdm_ipc RecentAnswer::of,
+// Another MDM's list cut to the popup's view as the app cuts its own (cdo_ipc RecentAnswer::of,
 // its test recent_view_filters_counts_and_limits: the same downloads, the same answers).
 {
   const { api } = fakeApi({ firefox: false });
@@ -6277,7 +6277,7 @@ const until = async (what, ms, check) => {
   ];
   f = run({ pageImages: shown, pageLinks: [`${page}a.zip`, `${page}full.png`, "https://ads.test/banner.gif#ad"] });
   await settle();
-  await f.listeners.menu({ menuItemId: "mdm-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
+  await f.listeners.menu({ menuItemId: "cdo-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
   await settle();
   assert.deepEqual(f.calls.filter((c) => c[0] === "pageImages").map((c) => c.slice(1)), [[{ tabId: 9, allFrames: true }, [false]]]);
   const pageSent = natives(f.calls).filter((m) => m.links);
@@ -6287,7 +6287,7 @@ const until = async (what, ms, check) => {
   assert.deepEqual([pageSent[0].referrer, pageSent[0].private, pageSent[0].cookies], [page, false, "sid=1"]);
   f = run({ pageImages: [shown[0]], pageLinks: [`${page}a.zip`] });
   await settle();
-  await f.listeners.menu({ menuItemId: "mdm-selected", pageUrl: page, frameId: 3 }, { id: 9, incognito: false });
+  await f.listeners.menu({ menuItemId: "cdo-selected", pageUrl: page, frameId: 3 }, { id: 9, incognito: false });
   await settle();
   assert.deepEqual(f.calls.filter((c) => c[0] === "pageImages").map((c) => c.slice(1)), [[{ tabId: 9, frameIds: [3] }, [true]]], "the selection's, in its frame");
   assert.deepEqual(natives(f.calls).filter((m) => m.links).map((m) => [m.links, m.pageImages]), [[[`${page}a.zip`, `${page}p1.jpg`], [`${page}p1.jpg`]]]);
@@ -6295,12 +6295,12 @@ const until = async (what, ms, check) => {
   // nothing marked.
   f = run({ pageImages: shown, pageLinks: [] });
   await settle();
-  await f.listeners.menu({ menuItemId: "mdm-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
+  await f.listeners.menu({ menuItemId: "cdo-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
   await settle();
   assert.deepEqual(natives(f.calls).filter((m) => m.links)[0].pageImages, [`${page}p1.jpg`, "https://ads.test/banner.gif"]);
   f = run({ pageLinks: [`${page}a.zip`] });
   await settle();
-  await f.listeners.menu({ menuItemId: "mdm-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
+  await f.listeners.menu({ menuItemId: "cdo-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
   await settle();
   assert.deepEqual(natives(f.calls).filter((m) => m.links).map((m) => [m.links, m.pageImages]), [[[`${page}a.zip`], undefined]]);
   // Too long for one message: each part names its own pictures, measured with them.
@@ -6308,7 +6308,7 @@ const until = async (what, ms, check) => {
   const pics = Array.from({ length: 6000 }, (_, k) => ({ url: `${page}i/${String(k).padStart(6, "0")}-${"y".repeat(40)}.jpg`, w: 0, h: 0, type: "" }));
   f = run({ pageImages: [pics], pageLinks: many });
   await settle();
-  await f.listeners.menu({ menuItemId: "mdm-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
+  await f.listeners.menu({ menuItemId: "cdo-all", pageUrl: page, frameId: 0 }, { id: 9, incognito: false });
   await settle();
   const parts = natives(f.calls).filter((m) => m.links);
   assert.ok(parts.length >= 2, `${parts.length} parts`);

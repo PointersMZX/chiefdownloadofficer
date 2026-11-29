@@ -1,5 +1,5 @@
 //! Zip preview (#1775): the files inside a ZIP on its server, listed from the archive's table of
-//! contents (read with a few range requests, `mdm_engine::remotezip`), to tick those to
+//! contents (read with a few range requests, `cdo_engine::remotezip`), to tick those to
 //! download instead of the whole archive. Opened by Preview in Download File Info, for a `.zip`
 //! address whose server sends parts of files. Its columns: File Name (the path in the archive),
 //! Packed, Size, Modified. OK hands the ticked files back to Download File Info, whose Start
@@ -11,7 +11,7 @@
 
 use std::sync::{Arc, Mutex};
 
-use mdm_engine::remotezip::Listing;
+use cdo_engine::remotezip::Listing;
 
 use crate::dialogs::{self, Outcome};
 use crate::winui::{self, ButtonKind, LIGHT_BG};
@@ -83,7 +83,7 @@ impl ZipPreview {
             let (out, ctx) = (read.clone(), ctx.clone());
             let (headers, opts) = (request.headers.clone(), request.opts.clone());
             rt.spawn(async move {
-                let got = mdm_engine::remotezip::list(&url, &headers, &opts, size)
+                let got = cdo_engine::remotezip::list(&url, &headers, &opts, size)
                     .await
                     .map_err(|e| {
                         tracing::info!("zip preview: the table couldn't be read: {e}");

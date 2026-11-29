@@ -8,8 +8,8 @@ use std::time::{Duration, Instant};
 
 use base64::Engine as _;
 use egui::{Pos2, Ui, pos2};
-use mdm_engine::state::state_path;
-use mdm_engine::{Destination, Download, Options, Request};
+use cdo_engine::state::state_path;
+use cdo_engine::{Destination, Download, Options, Request};
 use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 use crate::chrome::{
@@ -25,7 +25,7 @@ use crate::queue::{self, Member, Queue};
 use crate::settings::Settings;
 use crate::store;
 use crate::winui;
-use mdm_ipc as ipc;
+use cdo_ipc as ipc;
 
 /// A node of the Categories tree, what the list shows (saved: the last one comes back).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize, serde::Deserialize)]
@@ -294,10 +294,10 @@ fn answered(dup: u64, there: bool, choice: usize, pending: Pending) -> Answer {
 /// only while fresh ([`crate::videolookup::TTL`], as at its start): a question answered long
 /// after, or a download queued, looks the page up afresh.
 fn kept_lookup(
-    preloaded: Option<mdm_tools::video::Preloaded>,
+    preloaded: Option<cdo_tools::video::Preloaded>,
     goes: VideoGoes,
     now: Instant,
-) -> Option<mdm_tools::video::Preloaded> {
+) -> Option<cdo_tools::video::Preloaded> {
     preloaded.filter(|p| {
         goes == VideoGoes::Start
             && now.saturating_duration_since(p.slot.born()) < crate::videolookup::TTL
@@ -307,7 +307,7 @@ fn kept_lookup(
 /// What replacing download `id` takes from the disk; None when it isn't in `items` or runs (it
 /// is left alone, the new copy then gets a numbered name). Its finished file, state and part
 /// file, as for any download; with `yt_dlp` (Options' overwrite, chosen: never #342's automatic
-/// one), for a video also what yt-dlp left for it (`mdm_tools::video::own_files`). Never a file
+/// one), for a video also what yt-dlp left for it (`cdo_tools::video::own_files`). Never a file
 /// another download may own: its file, or one named after its name or stem and a dot (its part
 /// files, running or paused) in that folder, letter case aside.
 ///
@@ -344,7 +344,7 @@ fn replaced_files(items: &[Item], id: u64, yt_dlp: bool) -> Option<Vec<PathBuf>>
     replaced(items, id, yt_dlp).map(crate::deleter::Doomed::all_files)
 }
 
-/// What yt-dlp left beside video download `id`'s file (`mdm_tools::video::own_files`): the
+/// What yt-dlp left beside video download `id`'s file (`cdo_tools::video::own_files`): the
 /// streams of an unfinished run or a failed merge, their part files, the merge's file; with
 /// `outputs`, also the finished file and its subtitles. Never a file another download in that
 /// folder may own: one named after its name or stem and a dot, letter case aside. Nothing for a
@@ -429,7 +429,7 @@ impl LeftoverSearch {
     /// The look in the folder (the disk).
     fn find(self) -> Vec<PathBuf> {
         let low = |p: &std::path::Path| p.to_string_lossy().to_lowercase();
-        let mut found = mdm_tools::video::own_files(&self.dir, &self.stem, self.outputs);
+        let mut found = cdo_tools::video::own_files(&self.dir, &self.stem, self.outputs);
         for p in self.kept {
             if p.is_file() && !found.iter().any(|f| low(f) == low(&p)) {
                 found.push(p);
@@ -471,15 +471,10 @@ fn menu_answer(step: DupStep, start_now: bool) -> &'static str {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Cmd {
     AddUrl,
-    /// Help → a page of the website (`""` = home).
-    HelpPage(&'static str),
-    Shortcuts,
-    ReportProblem,
+    /// Updates menu (CDO v0.9.0, the upstream Help's kept item): the running copy's update.
     CheckUpdates,
+    /// About menu (CDO v0.9.0): the About window.
     About,
-    TellFriend,
-    /// Help → Support MDM: the creator's GitHub Sponsors page in the browser.
-    Support,
     Exit,
     Stop,
     Remove,
@@ -641,7 +636,7 @@ enum RssEvent {
         rule: u64,
         feed: u64,
         title: String,
-        res: Result<mdm_torrent::Meta, String>,
+        res: Result<cdo_torrent::Meta, String>,
     },
 }
 
@@ -689,8 +684,8 @@ enum AutoStop {
 /// its recorder opens its file, before its first block is written (0 bytes recorded): ffmpeg is
 /// connected and holds what it has read, which a restart would drop. A network adapter change
 /// still restarts a recording (its next start sets the recording so far aside).
-fn auto_stop_spares(why: AutoStop, live: Option<mdm_tools::video::LiveState>) -> bool {
-    use mdm_tools::video::LiveState;
+fn auto_stop_spares(why: AutoStop, live: Option<cdo_tools::video::LiveState>) -> bool {
+    use cdo_tools::video::LiveState;
     match live {
         Some(LiveState::Saving) => true,
         Some(LiveState::Recording) => why == AutoStop::SpeedLimit,
@@ -701,10 +696,10 @@ fn auto_stop_spares(why: AutoStop, live: Option<mdm_tools::video::LiveState>) ->
 /// `halt`'s stop began to save a live stream's recording: it was recording as it was stopped
 /// (`before`), or is being saved now (`after`: its recording had begun in between).
 fn halt_saved(
-    before: Option<mdm_tools::video::LiveState>,
-    after: Option<mdm_tools::video::LiveState>,
+    before: Option<cdo_tools::video::LiveState>,
+    after: Option<cdo_tools::video::LiveState>,
 ) -> bool {
-    use mdm_tools::video::LiveState;
+    use cdo_tools::video::LiveState;
     before == Some(LiveState::Recording) || after == Some(LiveState::Saving)
 }
 
@@ -796,10 +791,10 @@ fn place_in(
         Some(i) if i > 0 => (&name[..i], &name[i..]),
         _ => (name, ""),
     };
-    let mut at = mdm_engine::naming::destination(dir, name);
+    let mut at = cdo_engine::naming::destination(dir, name);
     let mut n = 1u32;
     while !taken.insert(at.clone()) {
-        at = mdm_engine::naming::destination(dir, &format!("{stem} ({n}){ext}"));
+        at = cdo_engine::naming::destination(dir, &format!("{stem} ({n}){ext}"));
         n += 1;
     }
     at
@@ -989,7 +984,7 @@ fn folder_has_untracked_item_files(item: &Item) -> bool {
     {
         let manifest = crate::torrents::torrent_file(&spec.hash)
             .and_then(|f| std::fs::read(f).ok())
-            .and_then(|b| mdm_torrent::files_from_bytes(&b).ok());
+            .and_then(|b| cdo_torrent::files_from_bytes(&b).ok());
         if let Some(entries) = manifest {
             let allowed: Vec<PathBuf> = entries
                 .into_iter()
@@ -1079,16 +1074,16 @@ fn place_to_take(item: &Item, items: &[Item]) -> Option<PathBuf> {
             && !item
                 .dest
                 .file_stem()
-                .is_some_and(|s| mdm_engine::naming::stem_fits(dir, &s.to_string_lossy()));
+                .is_some_and(|s| cdo_engine::naming::stem_fits(dir, &s.to_string_lossy()));
         let in_use = |s: &str| {
             let s = s.to_lowercase();
             others().any(|o| stem(o).as_ref() == Some(&s) && o.holds_place())
         };
         (too_long || others().any(|o| stem(o) == stem(item) && o.holds_place())).then(|| {
             if video.named {
-                mdm_engine::naming::typed_stem_destination(dir, &item.file_name, in_use)
+                cdo_engine::naming::typed_stem_destination(dir, &item.file_name, in_use)
             } else {
-                mdm_engine::naming::stem_destination(dir, &item.file_name, in_use)
+                cdo_engine::naming::stem_destination(dir, &item.file_name, in_use)
             }
         })
     } else {
@@ -1119,7 +1114,7 @@ fn video_place(item: &Item, items: &[Item]) -> Option<PathBuf> {
     // the old files being deleted there for a new start are gone (a duplicate overwritten: the
     // new copy takes its name, `naming::clear`).
     if let Some(dir) = item.dest.parent().filter(|d| !d.as_os_str().is_empty()) {
-        mdm_engine::naming::wait_cleared(dir);
+        cdo_engine::naming::wait_cleared(dir);
         if item.video.is_some() {
             let _ = std::fs::create_dir_all(dir);
         }
@@ -1140,9 +1135,9 @@ fn video_place(item: &Item, items: &[Item]) -> Option<PathBuf> {
         })
     };
     Some(if item.video.as_ref().is_some_and(|v| v.named) {
-        mdm_engine::naming::typed_stem_destination(dir, &item.file_name, in_use)
+        cdo_engine::naming::typed_stem_destination(dir, &item.file_name, in_use)
     } else {
-        mdm_engine::naming::stem_destination(dir, &item.file_name, in_use)
+        cdo_engine::naming::stem_destination(dir, &item.file_name, in_use)
     })
 }
 
@@ -1154,7 +1149,7 @@ fn video_place(item: &Item, items: &[Item]) -> Option<PathBuf> {
 struct RenameCheck {
     disabled: Option<&'static str>,
     is_dir: bool,
-    target: Option<(PathBuf, Option<mdm_engine::naming::Reservation>)>,
+    target: Option<(PathBuf, Option<cdo_engine::naming::Reservation>)>,
 }
 
 impl RenameCheck {
@@ -1362,11 +1357,11 @@ enum Branch {
 }
 
 /// A newer helper for a failing download: found and ready, none, or why it couldn't be looked for.
-type HealSlot = Arc<Mutex<Option<Result<Option<mdm_tools::Installed>, String>>>>;
+type HealSlot = Arc<Mutex<Option<Result<Option<cdo_tools::Installed>, String>>>>;
 
 /// A failing download's helper being brought up to date (#1544, [`App::heal_if_outdated`]).
 struct Healing {
-    tool: mdm_tools::autoupdate::Tool,
+    tool: cdo_tools::autoupdate::Tool,
     /// The newer version found and ready, none, or why it couldn't be looked for.
     slot: HealSlot,
     /// The download's error as it failed, put back when nothing newer is found.
@@ -1423,21 +1418,19 @@ pub struct App {
     zip_preview_asked: Option<usize>,
     /// Download File Info's open answers, for the download each was given to (by id) to start
     /// from (#28: a one-time link refuses a second request).
-    kept_answers: std::collections::HashMap<u64, mdm_engine::KeptAnswer>,
+    kept_answers: std::collections::HashMap<u64, cdo_engine::KeptAnswer>,
     /// Certificates allowed for one download only ("Continue once", #1964).
-    once_certs: std::collections::HashMap<u64, Vec<mdm_engine::AllowedCert>>,
+    once_certs: std::collections::HashMap<u64, Vec<cdo_engine::AllowedCert>>,
     /// Downloads started interactively (not by a queue/scheduler), which may prompt on a
     /// refused certificate (#1964).
     interactive_starts: std::collections::HashSet<u64>,
     /// Refused-certificate prompts waiting to be shown (#1964).
-    cert_asks: std::collections::VecDeque<(u64, mdm_engine::CertInfo, String)>,
+    cert_asks: std::collections::VecDeque<(u64, cdo_engine::CertInfo, String)>,
     /// The refused-certificate prompt currently open (#1964).
-    cert_ask: Option<(u64, mdm_engine::CertInfo, String)>,
-    /// Help menu windows.
+    cert_ask: Option<(u64, cdo_engine::CertInfo, String)>,
+    /// CDO's menu windows (the upstream Help's kept items): About and Check for updates.
     about: Option<crate::help::About>,
     updates: Option<crate::help::Updates>,
-    shortcuts: Option<crate::help::Shortcuts>,
-    tell_friend: Option<crate::help::TellFriend>,
     /// The language picker (View → Language...).
     lang_picker: Option<crate::langpick::Picker>,
     /// The first start's setup (#1839): the language, the video helpers and the browser
@@ -1529,7 +1522,7 @@ pub struct App {
     /// The tests MDM's closing stopped were queued again (at the first frame).
     tests_resumed: bool,
     /// A damaged ZIP's file being made a part file again beside the window, its damaged parts to
-    /// download (`mdm_engine::repair::reopen`): the download and the answer.
+    /// download (`cdo_engine::repair::reopen`): the download and the answer.
     refetching: Vec<(u64, std::sync::mpsc::Receiver<std::io::Result<u64>>)>,
     /// Deleted downloads' files, deleted beside the window (#1170).
     deleter: crate::deleter::Deleter,
@@ -1610,7 +1603,7 @@ pub struct App {
     /// The torrent session, started on first use (D-014).
     torrent_host: crate::torrents::Host,
     /// The remote control (#141): paired phones and computers on the local network.
-    pub remote: Option<mdm_remote::Remote>,
+    pub remote: Option<cdo_remote::Remote>,
     /// Torrents a paired device sent, their files being looked up (`remote::poll_torrents`).
     pub remote_torrents: Vec<crate::remote::Lookup>,
     /// Click'n'Load (#37): what pages post waits here, for its site's answer and Link grabber.
@@ -1625,9 +1618,9 @@ pub struct App {
     netwatch: crate::netwatch::NetWatch,
     /// Options → Accounts (#44): the debrid accounts downloads go through, and what they were
     /// set up from (so they are set up again only when that changes).
-    debrid: mdm_debrid::Debrid,
+    debrid: cdo_debrid::Debrid,
     debrid_from: u64,
-    route: mdm_engine::Route,
+    route: cdo_engine::Route,
     adapter_paused: Vec<u64>,
     /// Videos and galleries (#708): yt-dlp and gallery-dl take a speed limit only as they start
     /// (`--limit-rate`). The limits each running one was started under (`helper_limits`), the limit
@@ -1675,9 +1668,9 @@ pub struct App {
     /// A finished queue asked to turn the computer off: the countdown, cancellable.
     turn_off: Option<dialogs::TurnOffCountdown>,
     /// The global speed cap shared by every download (Speed Limiter settings).
-    global: std::sync::Arc<mdm_engine::limiter::Limiter>,
+    global: std::sync::Arc<cdo_engine::limiter::Limiter>,
     /// Connection caps learned per host, shared by every download.
-    host_limits: std::sync::Arc<mdm_engine::hosts::HostLimits>,
+    host_limits: std::sync::Arc<cdo_engine::hosts::HostLimits>,
     /// Scheduler → Download limits: traffic in the window, and what the limit holds back.
     quota: crate::quota::Quota,
     /// "Show warning before stopping downloads": the notice, while open.
@@ -1887,9 +1880,9 @@ fn page_data_for(link: &str, page: Option<&str>, data: Option<&str>) -> Option<S
 /// before they say they are done (#1103): never on the window's thread, where a disk slow to take
 /// the mark froze the window (#510), and always before the file can be opened or renamed (a
 /// rename keeps the mark).
-pub(crate) fn mark_hook(url: &url::Url, referrer: Option<&str>) -> mdm_engine::FileHook {
+pub(crate) fn mark_hook(url: &url::Url, referrer: Option<&str>) -> cdo_engine::FileHook {
     let (url, referrer) = (url.to_string(), referrer.map(str::to_owned));
-    mdm_engine::FileHook::new(move |path: &std::path::Path| {
+    cdo_engine::FileHook::new(move |path: &std::path::Path| {
         crate::webmark::mark(path, &url, referrer.as_deref());
     })
 }
@@ -1914,7 +1907,7 @@ fn torrent_file_path(s: &str) -> bool {
 /// own stream (on Google's hosts), the file identified by `driveid` / `docid` or the page it came from
 /// (`referer`). None for any other video.
 fn drive_file_behind_player(cmd: &ipc::Command) -> Option<String> {
-    use mdm_engine::sites::gdrive;
+    use cdo_engine::sites::gdrive;
     let drive_file = |s: &str| {
         url::Url::parse(s)
             .ok()
@@ -1971,10 +1964,10 @@ fn drive_file_behind_player(cmd: &ipc::Command) -> Option<String> {
 /// being dropped. The one place that reads it.
 fn add_checksum(
     cmd: &ipc::Command,
-) -> Result<Option<mdm_engine::verify::Hash>, (&'static str, &'static str)> {
+) -> Result<Option<cdo_engine::verify::Hash>, (&'static str, &'static str)> {
     match cmd.checksum.as_deref() {
         None => Ok(None),
-        Some(text) => mdm_engine::verify::Hash::parse(text).map(Some).ok_or((
+        Some(text) => cdo_engine::verify::Hash::parse(text).map(Some).ok_or((
             "bad-request",
             "not a readable checksum (hex MD5, SHA-1, SHA-256, SHA-512 or CRC32, optionally \
              named \"sha256:…\")",
@@ -2167,7 +2160,7 @@ impl App {
         // leaves the value; take it so an upgrade's can't override a later choice); a portable
         // copy writes nothing to the registry. With neither, the first start asks.
         #[cfg(windows)]
-        let installer = mdm_ipc::portable_dir()
+        let installer = cdo_ipc::portable_dir()
             .is_none()
             .then(crate::win32::take_install_language)
             .flatten();
@@ -2196,7 +2189,7 @@ impl App {
         #[cfg(windows)]
         {
             settings.launch_on_startup = crate::win32::run_at_startup();
-            if settings.launch_on_startup && mdm_ipc::portable_dir().is_none() {
+            if settings.launch_on_startup && cdo_ipc::portable_dir().is_none() {
                 crate::win32::update_run_at_startup();
             }
         }
@@ -2205,7 +2198,7 @@ impl App {
         // option says whether the entry is on and starts this very program (#1484).
         #[cfg(unix)]
         {
-            if mdm_ipc::portable_dir().is_none() {
+            if cdo_ipc::portable_dir().is_none() {
                 crate::unix::update_run_at_startup();
             }
             settings.launch_on_startup = crate::unix::run_at_startup();
@@ -2459,7 +2452,7 @@ impl App {
             netwatch: Default::default(),
             debrid: Default::default(),
             debrid_from: 0,
-            route: mdm_engine::Route::Any,
+            route: cdo_engine::Route::Any,
             adapter_paused: Vec::new(),
             helper_rates: HashMap::new(),
             helper_started: HashMap::new(),
@@ -2478,7 +2471,7 @@ impl App {
             rename_checks: Vec::new(),
             deferred_torrent_queue,
             turn_off: None,
-            global: std::sync::Arc::new(mdm_engine::limiter::Limiter::new(None)),
+            global: std::sync::Arc::new(cdo_engine::limiter::Limiter::new(None)),
             host_limits: Default::default(),
             quota: Default::default(),
             limit_notice: None,
@@ -3316,7 +3309,7 @@ impl App {
             return;
         }
         self.debrid_from = from;
-        let accounts: Vec<mdm_debrid::Account> = self
+        let accounts: Vec<cdo_debrid::Account> = self
             .settings
             .debrid_accounts
             .iter()
@@ -3350,7 +3343,7 @@ impl App {
             let before = std::mem::replace(&mut self.route, route.clone());
             self.route_changed(&before);
         }
-        if matches!(self.route, mdm_engine::Route::Down { .. }) || self.adapter_paused.is_empty() {
+        if matches!(self.route, cdo_engine::Route::Down { .. }) || self.adapter_paused.is_empty() {
             return;
         }
         // Started again once their jobs have ended.
@@ -3367,9 +3360,9 @@ impl App {
         }
     }
 
-    fn route_changed(&mut self, before: &mdm_engine::Route) {
+    fn route_changed(&mut self, before: &cdo_engine::Route) {
         let note = match &self.route {
-            mdm_engine::Route::Down { label } => crate::i18n::fmt(
+            cdo_engine::Route::Down { label } => crate::i18n::fmt(
                 // i18n: event log entry: the download stopped because the chosen network adapter (a VPN's, usually) went away; {adapter} its name
                 crate::i18n::t("Stopped: {adapter} is not connected; it goes on when it is back"),
                 &[("adapter", label)],
@@ -3439,7 +3432,7 @@ impl App {
             };
             // Keep the session's in-memory checking progress visible for stopped/complete
             // torrents too; normal download progress is restored when initialization ends.
-            i.torrent_check = (st.phase == mdm_torrent::Phase::Checking)
+            i.torrent_check = (st.phase == cdo_torrent::Phase::Checking)
                 .then_some((st.checked.unwrap_or(st.done), st.total));
             let sent = self.accountant.sent(&spec.hash, st.uploaded);
             if sent > 0 {
@@ -3450,14 +3443,14 @@ impl App {
             // it changes as peers come and go, and the next tick brings the list up to date.
             spec.peers = st.peers_live;
             spec.up_speed = st.up_speed;
-            if st.phase == mdm_torrent::Phase::Finished && dt > 0 {
+            if st.phase == cdo_torrent::Phase::Finished && dt > 0 {
                 spec.seeded_secs += dt;
                 changed = true;
             }
             // Torrent settings' seeding limits: a finished torrent over one stops being shared
             // (paused; it stays so after a restart, `complete_torrents`), with or without a Run.
             let mut stopped = None;
-            if st.phase == mdm_torrent::Phase::Finished
+            if st.phase == cdo_torrent::Phase::Finished
                 && let Some(why) = crate::torrents::sharing_limit_reached(spec, st.done, limits)
             {
                 let (t2, hash) = (t.clone(), spec.hash.clone());
@@ -3480,7 +3473,7 @@ impl App {
             // checked it: the list's numbers are the session's. One not running in the list
             // takes its standing from them; one no longer complete is held paused (shared, it
             // would fetch what is missing out of sight).
-            if st.phase != mdm_torrent::Phase::Checking
+            if st.phase != cdo_torrent::Phase::Checking
                 && !self.torrent_host.busy(&hash)
                 && let Some(report) = self.torrent_resync.remove(&hash)
             {
@@ -3577,10 +3570,10 @@ impl App {
         }
     }
 
-    /// `/show <window>` (mdm_ipc::Command::show): open one of the windows by name, as its menu
+    /// `/show <window>` (cdo_ipc::Command::show): open one of the windows by name, as its menu
     /// command does. Unknown names do nothing.
     fn show_named(&mut self, name: &str, ctx: &egui::Context) {
-        // MDM_CRASH_TEST=1 only (crash.rs): a stall in a later tick of the window hidden in the
+        // CDO_CRASH_TEST=1 only (crash.rs): a stall in a later tick of the window hidden in the
         // notification area (#1126), which this hides rather than shows; or of the window
         // minimized to the taskbar (#1481), which this minimizes (as its title bar's button does).
         if crate::crash::testing()
@@ -3605,11 +3598,11 @@ impl App {
             "addurl" => self.run(Cmd::AddUrl, None, ctx),
             // Zip preview (#1775) from the newest Download File Info, as its Preview opens it.
             "zip-preview" => self.zip_preview_asked = Some(tab.parse().unwrap_or(0)),
-            // MDM_CRASH_TEST=1 only (crash.rs): the crash reports' own check.
+            // CDO_CRASH_TEST=1 only (crash.rs): the crash reports' own check.
             "crash-test" => crate::crash::test(tab),
             "batch" => self.run(Cmd::Batch, None, ctx),
             // Tasks → Add batch download from clipboard (#709's checks: off-screen, the
-            // clipboard is MDM_TEST_CLIPBOARD's file).
+            // clipboard is CDO_TEST_CLIPBOARD's file).
             "batch-clipboard" => self.run(Cmd::BatchClipboard, None, ctx),
             "find" => self.run(Cmd::Find, None, ctx),
             "columns" => self.run(Cmd::ColumnsDialog, None, ctx),
@@ -3627,7 +3620,7 @@ impl App {
             #[cfg(windows)]
             "software-renderer" => self.run(Cmd::SoftwareRenderer, None, ctx),
             // Update now's end-to-end tests (feature `test-update`, never in a release): Update
-            // now pressed in the window `/show updates` opened (against MDM_UPDATE_FEED).
+            // now pressed in the window `/show updates` opened (against CDO_UPDATE_FEED).
             #[cfg(feature = "test-update")]
             "update-now" => {
                 if let Some(u) = &mut self.updates {
@@ -3756,7 +3749,7 @@ impl App {
             "category" | "category-delete" | "category-remove" => {
                 if let Some(c) = Category::all()
                     .into_iter()
-                    // `/show` arrives in lower case (mdm_ipc::parse_args).
+                    // `/show` arrives in lower case (cdo_ipc::parse_args).
                     .find(|c| c.key().eq_ignore_ascii_case(tab) || c.shown().to_lowercase() == tab)
                 {
                     let cmd = if window == "category" {
@@ -3890,10 +3883,8 @@ impl App {
                 self.open_menu = None;
                 self.run(Cmd::MoveRename, None, ctx);
             }
-            "shortcuts" => self.run(Cmd::Shortcuts, None, ctx),
-            // The Help menu's windows and Download a gallery, for screenshots (#192). updates
-            // asks GitHub, as Help → Check for updates does.
-            "tell-friend" => self.run(Cmd::TellFriend, None, ctx),
+            // The menu's windows, for screenshots (#192): updates asks GitHub for the
+            // running copy's update (Updates menu).
             "updates" => self.run(Cmd::CheckUpdates, None, ctx),
             "checksum" if first.is_some() => self.run(Cmd::VerifyChecksum, first, ctx),
             // Right-click → Test archive on the first download (#1661), for screenshots and
@@ -4033,7 +4024,7 @@ impl App {
                     .find(|i| {
                         i.status == Status::Complete
                             && crate::extractq::archive_name(&i.file_name)
-                            && mdm_extract::volume_key(&i.file_name).is_none_or(|v| v.is_first())
+                            && cdo_extract::volume_key(&i.file_name).is_none_or(|v| v.is_first())
                     })
                     .or(self.items.last())
                     .map(|i| i.id);
@@ -4159,14 +4150,14 @@ impl App {
         // Its menu: never on this site.
         if let Some(host) = cmd.panel_hide_site.as_deref() {
             self.settings.video_panel_sites =
-                mdm_ipc::capture::add_site(&self.settings.video_panel_sites, host);
+                cdo_ipc::capture::add_site(&self.settings.video_panel_sites, host);
             self.dirty = true;
             return;
         }
         // Its "Turn on": on this site again.
         if let Some(host) = cmd.panel_show_site.as_deref() {
             self.settings.video_panel_sites =
-                mdm_ipc::capture::remove_site(&self.settings.video_panel_sites, host);
+                cdo_ipc::capture::remove_site(&self.settings.video_panel_sites, host);
             self.dirty = true;
             return;
         }
@@ -4226,14 +4217,14 @@ impl App {
         // The browser's toolbar button: this site's downloads stay with the browser.
         if let Some(host) = cmd.exclude_site.as_deref() {
             self.settings.excluded_sites =
-                mdm_ipc::capture::add_site(&self.settings.excluded_sites, host);
+                cdo_ipc::capture::add_site(&self.settings.excluded_sites, host);
             self.dirty = true;
             return;
         }
         // Its Undo (#404): that site's downloads come to MDM again.
         if let Some(host) = cmd.include_site.as_deref() {
             self.settings.excluded_sites =
-                mdm_ipc::capture::unlist_site(&self.settings.excluded_sites, host);
+                cdo_ipc::capture::unlist_site(&self.settings.excluded_sites, host);
             self.dirty = true;
             return;
         }
@@ -4245,7 +4236,7 @@ impl App {
         if let Some(m) = cmd
             .url
             .as_deref()
-            .filter(|u| mdm_torrent::Source::magnet(u).is_some() || torrent_file_path(u))
+            .filter(|u| cdo_torrent::Source::magnet(u).is_some() || torrent_file_path(u))
         {
             let m = m.trim().to_owned();
             self.show_for_dialog(ctx);
@@ -4256,7 +4247,7 @@ impl App {
             .url
             .as_deref()
             .and_then(|u| url::Url::parse(u.trim()).ok())
-            .filter(mdm_engine::supported);
+            .filter(cdo_engine::supported);
         let Some(url) = url else {
             if !cmd.start_queue {
                 // A plain second launch brings the window to the front, as IDM does.
@@ -4292,7 +4283,7 @@ impl App {
         if !cmd.silent
             && cmd.name.is_none()
             && cmd.post.is_none()
-            && mdm_engine::hub::Source::of(&url).is_some()
+            && cdo_engine::hub::Source::of(&url).is_some()
         {
             self.show_for_dialog(ctx);
             let found = crate::transfer::Imported {
@@ -4322,7 +4313,7 @@ impl App {
                 .name
                 .clone()
                 .unwrap_or_else(|| crate::model::browser_guess(&url, &cmd));
-            let name = mdm_engine::naming::sanitize(&name);
+            let name = cdo_engine::naming::sanitize(&name);
             // The automation API's `category` (by its key) and `queue` (by name), when given.
             let category = cmd
                 .category
@@ -4342,7 +4333,7 @@ impl App {
             // Its name as given, numbered on as it starts if it is taken then (#743): the window
             // doesn't wait for the folder, and a duplicate overwritten just before leaves its name
             // to it once its files are gone (`naming::clear`).
-            let dest = mdm_engine::naming::guess(&dir, &name);
+            let dest = cdo_engine::naming::guess(&dir, &name);
             let later = cmd.later || (skip_dialog && self.settings.only_add_to_queue);
             let source = if cmd.referer.is_some() || cmd.cookies.is_some() {
                 crate::i18n::mark("from the browser")
@@ -4378,13 +4369,13 @@ impl App {
         direct: bool,
     ) -> RequestParts {
         let site_login = self.settings.site_login(url);
-        let url_login = mdm_engine::ftp::is_ftp(url)
+        let url_login = cdo_engine::ftp::is_ftp(url)
             .then(|| url_login(url))
             .flatten();
         let login = login.or(site_login.as_ref()).or(url_login.as_ref());
         // Hugging Face (#1772): Sites Logins' password for it is an access token, sent as one,
         // to its own hosts only (a redirect to its file servers drops it).
-        let mut headers = if mdm_engine::hub::takes_token(url) {
+        let mut headers = if cdo_engine::hub::takes_token(url) {
             token_headers(login)
         } else {
             auth_headers(login)
@@ -4429,7 +4420,7 @@ impl App {
             ignore_mtime: self.settings.ignore_mtime,
             server_time: self.settings.set_creation_date,
             ftp_passive: self.settings.ftp_passive,
-            user_agent: given.map_or_else(mdm_engine::agent::automatic, str::to_owned),
+            user_agent: given.map_or_else(cdo_engine::agent::automatic, str::to_owned),
             automatic_agent: given.is_none(),
             // A browser's User-Agent (handed over, or the automatic one) may be refused on this
             // connection (#372): the one set in Options, else MDM's former one (Internet
@@ -4437,7 +4428,7 @@ impl App {
             // user set is the user's choice: no other.
             agent_fallback: match (context.user_agent.is_some(), own) {
                 (true, Some(own)) => Some(own.to_owned()),
-                (_, None) => Some(mdm_engine::agent::IE11_USER_AGENT.to_owned()),
+                (_, None) => Some(cdo_engine::agent::IE11_USER_AGENT.to_owned()),
                 (false, Some(_)) => None,
             },
             // A site whose bot check refuses the browser's User-Agent and the browser-like
@@ -4446,7 +4437,7 @@ impl App {
             // user set for every download is the user's choice: no other.
             own_agent: match (context.user_agent.is_some(), own) {
                 (true, Some(own)) => Some(own.to_owned()),
-                (_, None) => Some(mdm_engine::agent::OWN_USER_AGENT.to_owned()),
+                (_, None) => Some(cdo_engine::agent::OWN_USER_AGENT.to_owned()),
                 (false, Some(_)) => None,
             },
             // Where the browser's own download of it ended: asked when the link itself is
@@ -4455,7 +4446,7 @@ impl App {
                 .final_url
                 .as_deref()
                 .and_then(|u| url::Url::parse(u).ok())
-                .filter(|f| f != url && mdm_engine::supported(f)),
+                .filter(|f| f != url && cdo_engine::supported(f)),
             post: context.post.clone().map(|body| body.into_bytes().into()),
             on_file_created: Some(mark_hook(url, context.referer.as_deref())),
             // The browser's own download's type: a web page instead is an error (#533).
@@ -4467,7 +4458,7 @@ impl App {
             // (a script, a bare id) is named by its title when the engine names it.
             page_title: context.video_title.clone(),
             // The page it was started from (#607): a site whose links expire gives a fresh one
-            // there (Rapidgator's file page, `mdm_engine` `sites::origin`).
+            // there (Rapidgator's file page, `cdo_engine` `sites::origin`).
             page: context
                 .page_url
                 .as_deref()
@@ -5544,10 +5535,10 @@ impl App {
 
     /// The tray icon: created once, its commands run, and closing the window hides it there.
     fn tray(&mut self, ctx: &egui::Context) {
-        // Off-screen test copies have none, but for MDM_TEST_TRAY=1 (#226's check: a start with
+        // Off-screen test copies have none, but for CDO_TEST_TRAY=1 (#226's check: a start with
         // the session shows the icon, and no window).
         let wanted =
-            !crate::offscreen() || std::env::var_os("MDM_TEST_TRAY").is_some_and(|v| v == "1");
+            !crate::offscreen() || std::env::var_os("CDO_TEST_TRAY").is_some_and(|v| v == "1");
         if self.tray.is_none() && self.tray_limiter.is_none() && wanted {
             // Linux: made beside the window, which never waits for the session bus (#828); until
             // it is, the window behaves as with no tray host.
@@ -5882,8 +5873,8 @@ impl App {
         let Some((text, url)) = copied_address(text) else {
             return;
         };
-        let name = mdm_engine::naming::file_name(None, &url);
-        if mdm_engine::supported(&url) && self.settings.clipboard_type(&name) {
+        let name = cdo_engine::naming::file_name(None, &url);
+        if cdo_engine::supported(&url) && self.settings.clipboard_type(&name) {
             // Where a Download File Info came from, without the address (#1157).
             tracing::info!("clipboard: a newly copied link, offered for download");
             // Its Download File Info waits during a full-screen app, as every window that comes
@@ -5964,7 +5955,7 @@ impl App {
         let move_to = c
             .move_to
             .filter(|dir| item.dest.parent() != Some(dir.as_path()))
-            .map(|dir| mdm_engine::naming::destination(&dir, &item.file_name));
+            .map(|dir| cdo_engine::naming::destination(&dir, &item.file_name));
         if rerouted || readdressed.is_some() {
             self.rewrite_state(c.id, rerouted, readdressed);
         }
@@ -5988,9 +5979,9 @@ impl App {
         else {
             return;
         };
-        let state = mdm_engine::state::state_path(&place);
+        let state = cdo_engine::state::state_path(&place);
         self.deleter.rewrite(&place, move || {
-            if let Ok(mut saved) = mdm_engine::state::ResumeState::load(&state) {
+            if let Ok(mut saved) = cdo_engine::state::ResumeState::load(&state) {
                 if rerouted {
                     saved.final_url = saved.url.clone();
                 }
@@ -6013,7 +6004,7 @@ impl App {
     /// download (nor a private row's: its cookies stay its own), a form's, or a paired device's.
     fn take_fresh_address(&mut self, url: &url::Url, cmd: &ipc::Command) -> bool {
         // The browser's own hand-off (the native host's command), not what a command carries: a
-        // script's add (`mdm add --cookie`, MCP `add_download`) is a download of its own.
+        // script's add (`cdo add --cookie`, MCP `add_download`) is a download of its own.
         let from_browser = cmd.browser_handoff && !cmd.remote && !cmd.private && cmd.post.is_none();
         if !from_browser {
             return false;
@@ -6022,7 +6013,7 @@ impl App {
             .name
             .clone()
             .unwrap_or_else(|| crate::model::browser_guess(url, cmd));
-        let name = mdm_engine::naming::sanitize(&name);
+        let name = cdo_engine::naming::sanitize(&name);
         let page = cmd.page_url.as_deref().filter(|p| !p.is_empty());
         let offer = crate::freshlink::Offer {
             url,
@@ -6188,17 +6179,17 @@ impl App {
         let (Some(dir), Some(name)) = (target.parent(), target.file_name()) else {
             return;
         };
-        let target = mdm_engine::naming::destination(dir, &name.to_string_lossy());
+        let target = cdo_engine::naming::destination(dir, &name.to_string_lossy());
         let old = item.dest.clone();
         if target == old {
             return;
         }
         // Both names held while it moves: nothing of this process takes either meanwhile (its
         // old one may still be held by its run letting go: then that run holds it).
-        let Some(hold_new) = mdm_engine::naming::reserve(&target) else {
+        let Some(hold_new) = cdo_engine::naming::reserve(&target) else {
             return;
         };
-        let hold_old = mdm_engine::naming::reserve(&old);
+        let hold_old = cdo_engine::naming::reserve(&old);
         // It ran once (its folder was made then), or has bytes in: a folder of it that isn't
         // there now is a drive away, not one still to be made.
         let had_data = item.downloaded > 0 || item.last_try.is_some();
@@ -6240,9 +6231,9 @@ impl App {
             let moved = written.wait().and_then(|()| {
                 // Paused a moment before and still writing (#1328), or its state being
                 // rewritten (File Properties' new address): after those.
-                mdm_engine::naming::wait_settled(&old);
+                cdo_engine::naming::wait_settled(&old);
                 if let Some(dir) = old.parent() {
-                    mdm_engine::naming::wait_cleared(dir);
+                    cdo_engine::naming::wait_cleared(dir);
                 }
                 crate::relocate::move_unfinished(
                     &old,
@@ -6718,7 +6709,7 @@ impl App {
     /// Download video from a page, opened for a page (looked up at once) or from the menu: Save
     /// to is the Video category's folder, the Music category's while a sound-only choice is
     /// chosen (#611; not when the user deleted Music).
-    fn video_dialog(&self, page: Option<(&str, mdm_ipc::Command)>) -> crate::videodlg::VideoDialog {
+    fn video_dialog(&self, page: Option<(&str, cdo_ipc::Command)>) -> crate::videodlg::VideoDialog {
         let dir = self.settings.save_dir(Category::Video, &self.downloads);
         let music = (!Category::Music.deleted())
             .then(|| self.settings.save_dir(Category::Music, &self.downloads));
@@ -6752,7 +6743,7 @@ impl App {
         // fit the path limits with the files the video has beside it; a name the user typed is
         // kept as typed (#1102). The folder is read beside the window (`video_place`): the row
         // shows the name as given until then, and a start waits for it.
-        let dest = mdm_engine::naming::stem_guess(&folder, &name, add.named);
+        let dest = cdo_engine::naming::stem_guess(&folder, &name, add.named);
         let id = self.push_item(
             add.page,
             dest,
@@ -6795,7 +6786,7 @@ impl App {
     /// selected and scrolled to, in All Downloads when the view shown hides it (the button's
     /// "Show", #703).
     fn select_download_of(&mut self, address: &str) {
-        let looked = mdm_tools::pages::video_address(address.trim());
+        let looked = cdo_tools::pages::video_address(address.trim());
         let found = self
             .items
             .iter()
@@ -6824,9 +6815,9 @@ impl App {
         }
         let now = Instant::now();
         if let Some(ask) = &cmd.video_lookup {
-            let Some(tool) = mdm_tools::tools_dir()
+            let Some(tool) = cdo_tools::tools_dir()
                 .as_deref()
-                .and_then(mdm_tools::installed)
+                .and_then(cdo_tools::installed)
             else {
                 return VideoLookupAnswer::failed(lookup::NO_YTDLP, None);
             };
@@ -6883,11 +6874,11 @@ impl App {
             .filter_map(|i| i.dest.file_stem())
             .map(|s| s.to_string_lossy().into_owned())
             .collect::<Vec<_>>();
-        let mut stems = mdm_engine::naming::Stems::listed(&folder, in_use);
+        let mut stems = cdo_engine::naming::Stems::listed(&folder, in_use);
         self.items.reserve(add.entries.len());
         let mut ids = Vec::with_capacity(add.entries.len());
         for (page, title) in add.entries {
-            let stem = mdm_engine::naming::sanitize(&title);
+            let stem = cdo_engine::naming::sanitize(&title);
             let dest = stems.pick(&format!("{stem}.{}", add.ext));
             let id = self.push_item(
                 page,
@@ -6960,17 +6951,17 @@ impl App {
             self.video_places.wait(id, show);
             return;
         }
-        let tools = mdm_tools::tools_dir();
+        let tools = cdo_tools::tools_dir();
         // Tried again for a newer yt-dlp (#1544): that one, even while other downloads keep the
         // switch to it waiting.
         let retry = self.heal_retry.contains(&id);
         let tool = tools.as_deref().and_then(|d| {
             retry
-                .then(|| mdm_tools::autoupdate::ready(d, mdm_tools::autoupdate::Tool::YtDlp))
+                .then(|| cdo_tools::autoupdate::ready(d, cdo_tools::autoupdate::Tool::YtDlp))
                 .flatten()
-                .or_else(|| mdm_tools::installed(d))
+                .or_else(|| cdo_tools::installed(d))
         });
-        let ffmpeg = tools.as_deref().and_then(mdm_tools::ffmpeg::installed);
+        let ffmpeg = tools.as_deref().and_then(cdo_tools::ffmpeg::installed);
         let rate = self.helper_starts(id);
         // The engine downloads the streams with what a file from the page gets (#769): Options'
         // connections, proxy, network adapter and DNS, the limit for all downloads (shared with
@@ -6981,7 +6972,7 @@ impl App {
         let engine = self.items.iter().find(|i| i.id == id).map(|i| {
             let mut opts = self.request_parts(&i.url, None, &i.context, true).opts;
             opts.speed_limit = one_file;
-            mdm_tools::streams::Engine {
+            cdo_tools::streams::Engine {
                 handle: self.rt.clone(),
                 opts,
             }
@@ -7014,7 +7005,7 @@ impl App {
             .preloaded
             .take()
             .filter(|p| p.slot.born().elapsed() < crate::videolookup::TTL);
-        let started = mdm_tools::video::VideoJob::start_with(
+        let started = cdo_tools::video::VideoJob::start_with(
             &tool.exe,
             item.url.as_str(),
             &spec.selector,
@@ -7050,8 +7041,8 @@ impl App {
                 item.error = Some(match e {
                     // Its files would pass the path limits (#1102): said in the interface's
                     // language, with the video's path.
-                    mdm_tools::proc::ProcError::PathTooLong(_) => {
-                        crate::errors::describe(&mdm_engine::Error::PathTooLong(item.dest.clone()))
+                    cdo_tools::proc::ProcError::PathTooLong(_) => {
+                        crate::errors::describe(&cdo_engine::Error::PathTooLong(item.dest.clone()))
                     }
                     e => e.to_string(),
                 });
@@ -7100,11 +7091,11 @@ impl App {
     fn start_gallery(&mut self, id: u64, show: bool) {
         // Tried again for a newer gallery-dl (#1544): that one.
         let retry = self.heal_retry.contains(&id);
-        let tool = mdm_tools::tools_dir().as_deref().and_then(|d| {
+        let tool = cdo_tools::tools_dir().as_deref().and_then(|d| {
             retry
-                .then(|| mdm_tools::autoupdate::ready(d, mdm_tools::autoupdate::Tool::GalleryDl))
+                .then(|| cdo_tools::autoupdate::ready(d, cdo_tools::autoupdate::Tool::GalleryDl))
                 .flatten()
-                .or_else(|| mdm_tools::gallery::installed(d))
+                .or_else(|| cdo_tools::gallery::installed(d))
         });
         let rate = self.helper_starts(id);
         // The engine downloads the files gallery-dl lists (#769), as a file from the page would
@@ -7114,7 +7105,7 @@ impl App {
         let engine = self.items.iter().find(|i| i.id == id).map(|i| {
             let mut opts = self.request_parts(&i.url, None, &i.context, true).opts;
             opts.speed_limit = one_file;
-            mdm_tools::streams::Engine {
+            cdo_tools::streams::Engine {
                 handle: self.rt.clone(),
                 opts,
             }
@@ -7135,11 +7126,11 @@ impl App {
             self.dirty = true;
             return;
         };
-        let ask = mdm_tools::gallery::Ask {
+        let ask = cdo_tools::gallery::Ask {
             limit: spec.limit,
             rate,
         };
-        let started = mdm_tools::gallery::GalleryJob::start(
+        let started = cdo_tools::gallery::GalleryJob::start(
             &tool,
             item.url.as_str(),
             &item.dest,
@@ -7191,11 +7182,11 @@ impl App {
     /// .torrent files with another program (a choice in Default apps, which no program may
     /// change), say which and open Settings at MDM's Default apps page, where the user picks it.
     /// An instance off the screens (a test's) never asks this computer: it takes the names in
-    /// MDM_TEST_TORRENT_DEFAULTS (`;` between them), and its log says what would have opened.
+    /// CDO_TEST_TORRENT_DEFAULTS (`;` between them), and its log says what would have opened.
     #[cfg(windows)]
     fn tell_torrent_defaults(&mut self) {
         let others = if crate::offscreen() {
-            std::env::var("MDM_TEST_TORRENT_DEFAULTS")
+            std::env::var("CDO_TEST_TORRENT_DEFAULTS")
                 .unwrap_or_default()
                 .split(';')
                 .map(str::trim)
@@ -7215,9 +7206,9 @@ impl App {
         self.notice = Some((
             crate::i18n::mark("Torrent settings"),
             crate::i18n::fmt(
-                // i18n: after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
+                // i18n: after ticking "Open magnet links and .torrent files with Chief Download Officer", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
                 crate::i18n::t(
-                    "Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.",
+                    "Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Chief Download Officer for MAGNET and .torrent.",
                 ),
                 &[("apps", &crate::i18n::isolate(&others.join(", ")))],
             ),
@@ -7290,10 +7281,10 @@ impl App {
             && self.torrent_account().is_some()
             && let Some(magnet) = source
                 .as_deref()
-                .and_then(mdm_torrent::Source::magnet)
+                .and_then(cdo_torrent::Source::magnet)
                 .and_then(|s| match s {
-                    mdm_torrent::Source::Magnet(m) => url::Url::parse(&m).ok(),
-                    mdm_torrent::Source::File(_) => None,
+                    cdo_torrent::Source::Magnet(m) => url::Url::parse(&m).ok(),
+                    cdo_torrent::Source::File(_) => None,
                 })
         {
             let dir = self.settings.save_dir(Category::Torrents, &self.downloads);
@@ -7333,7 +7324,7 @@ impl App {
 
     /// The debrid account torrents go to (#44): Options → Accounts' "Torrents and magnet links
     /// through the first account", with an account there.
-    fn torrent_account(&self) -> Option<(u64, mdm_debrid::ServiceKind)> {
+    fn torrent_account(&self) -> Option<(u64, cdo_debrid::ServiceKind)> {
         (self.settings.debrid_on && self.settings.debrid_torrents)
             .then(|| self.debrid.torrent_account())
             .flatten()
@@ -7358,13 +7349,13 @@ impl App {
         };
         let name = renamed
             .as_deref()
-            .map(mdm_engine::naming::sanitize)
+            .map(cdo_engine::naming::sanitize)
             .filter(|n| !n.is_empty())
             .or_else(|| {
                 magnet
                     .query_pairs()
                     .find(|(k, _)| k == "dn")
-                    .map(|(_, v)| mdm_engine::naming::sanitize(&v))
+                    .map(|(_, v)| cdo_engine::naming::sanitize(&v))
                     .filter(|n| !n.is_empty())
             })
             .unwrap_or_else(|| "torrent".to_owned());
@@ -7430,9 +7421,9 @@ impl App {
         net.speed_limit = own.or(limit);
         let rt = self.rt.clone();
         let _guard = rt.enter();
-        let job = mdm_debrid::torrents::RemoteTorrent::start(
+        let job = cdo_debrid::torrents::RemoteTorrent::start(
             &self.debrid,
-            mdm_debrid::torrents::Order {
+            cdo_debrid::torrents::Order {
                 account: spec.account,
                 magnet: url,
                 transfer: spec.transfer.clone(),
@@ -7462,7 +7453,7 @@ impl App {
     /// Files picked out of a ZIP on its server (#1775, Zip preview): the archive's table read
     /// again, then each file not out yet fetched alone, unpacked, checked against its CRC-32 and
     /// written under the download's folder, keeping its path there, by the extraction's own
-    /// writer (`mdm_extract::put_file`). The download's own request (its referer, cookies,
+    /// writer (`cdo_extract::put_file`). The download's own request (its referer, cookies,
     /// login), speed limit and Options' network.
     fn start_zip(&mut self, id: u64, show: bool) {
         let limit = self.settings.speed_limit();
@@ -7483,13 +7474,13 @@ impl App {
             self.request_parts(&url, login.as_ref(), &context, direct);
         opts.speed_limit = own.or(limit);
         let into = folder.clone();
-        let sink: mdm_engine::remotezip::Sink = Box::new(move |e, data| {
-            mdm_extract::put_file(&into, &e.name, e.size, data).map_err(|e| match e {
-                mdm_extract::Error::Io(e) => e,
+        let sink: cdo_engine::remotezip::Sink = Box::new(move |e, data| {
+            cdo_extract::put_file(&into, &e.name, e.size, data).map_err(|e| match e {
+                cdo_extract::Error::Io(e) => e,
                 other => std::io::Error::other(other.to_string()),
             })
         });
-        let pick = mdm_engine::remotezip::Pick {
+        let pick = cdo_engine::remotezip::Pick {
             files: spec.files,
             done: spec.done,
             size: spec.archive_size,
@@ -7497,7 +7488,7 @@ impl App {
         };
         let rt = self.rt.clone();
         let _guard = rt.enter();
-        let job = mdm_engine::remotezip::Fetch::start(url, headers, opts, pick, sink);
+        let job = cdo_engine::remotezip::Fetch::start(url, headers, opts, pick, sink);
         let Some(item) = self.item(id) else { return };
         item.note(if item.downloaded > 0 {
             crate::i18n::t("Resumed")
@@ -7569,7 +7560,7 @@ impl App {
         }
         if self.torrent_account().is_some()
             && let Some(magnet) =
-                mdm_torrent::magnet_link(&meta.torrent).and_then(|m| url::Url::parse(&m).ok())
+                cdo_torrent::magnet_link(&meta.torrent).and_then(|m| url::Url::parse(&m).ok())
         {
             let renamed = crate::torrent_rename::renamed_target(meta);
             // Only the files ticked go to the service's list of files to download, matched
@@ -7869,7 +7860,7 @@ impl App {
         );
         self.rt.spawn(async move {
             let res = async {
-                let src = match mdm_torrent::Source::magnet(&article.torrent) {
+                let src = match cdo_torrent::Source::magnet(&article.torrent) {
                     Some(m) => m,
                     None => {
                         let url =
@@ -7881,7 +7872,7 @@ impl App {
                                 opts: crate::settings::own_net(),
                             },
                         };
-                        mdm_torrent::Source::File(crate::torrents::fetch_torrent(remote).await?)
+                        cdo_torrent::Source::File(crate::torrents::fetch_torrent(remote).await?)
                     }
                 };
                 let t = host.session(known).await?;
@@ -7907,7 +7898,7 @@ impl App {
         rule: u64,
         feed: u64,
         title: &str,
-        res: Result<mdm_torrent::Meta, String>,
+        res: Result<cdo_torrent::Meta, String>,
     ) {
         let Some(r) = self.rss.rules.iter().find(|r| r.id == rule).cloned() else {
             return;
@@ -8236,14 +8227,14 @@ impl App {
     fn add_batch(&mut self, added: crate::batch::Added) {
         let mut ids = Vec::new();
         for url in added.urls {
-            let name = mdm_engine::naming::file_name(None, &url);
+            let name = cdo_engine::naming::file_name(None, &url);
             let category = Category::of(&name);
             let dir = match &added.folder {
                 Some(folder) => folder.clone(),
                 None => self.settings.save_dir(category, &self.downloads),
             };
             // Numbered on as it starts if the name is taken then (#743): no disk here.
-            let dest = mdm_engine::naming::guess(&dir, &name);
+            let dest = cdo_engine::naming::guess(&dir, &name);
             let id = self.push_item(
                 url,
                 dest,
@@ -8320,7 +8311,7 @@ impl App {
         }
         if !cmd.remote && cmd.api.is_none() && !self.settings.automation_api {
             return line(&ErrorAnswer {
-                error: "the automation API is off (misterdownloadmanager-cli api on)".into(),
+                error: "the automation API is off (chiefdownloadofficer-cli api on)".into(),
                 code: Some(ipc::api::API_OFF.into()),
             });
         }
@@ -8533,7 +8524,7 @@ impl App {
         }
     }
 
-    /// `{"pair": true}` (`misterdownloadmanager-cli pair`, #157): a new pairing code, the
+    /// `{"pair": true}` (`chiefdownloadofficer-cli pair`, #157): a new pairing code, the
     /// page's addresses and a QR code for a terminal; an error while the remote control is off
     /// or not listening.
     pub fn pair_answer(&mut self) -> String {
@@ -8555,7 +8546,7 @@ impl App {
         line(&PairAnswer {
             qr: crate::remote::qr_text(&format!("{first}#pair={code}")),
             code,
-            minutes: (mdm_remote::pairing::VALID.as_secs() / 60) as u32,
+            minutes: (cdo_remote::pairing::VALID.as_secs() / 60) as u32,
             urls,
         })
     }
@@ -8577,7 +8568,7 @@ impl App {
                     .find(|d| d.is_dir())
                     .map(std::path::Path::to_owned);
                 let free = at
-                    .and_then(|d| mdm_engine::disk::volume_of(&d))
+                    .and_then(|d| cdo_engine::disk::volume_of(&d))
                     .map(|v| v.free);
                 slot.lock().unwrap().1 = free;
             });
@@ -8634,8 +8625,8 @@ impl App {
         let queue = cmd.later.then(|| queue.unwrap_or(0));
         let text = cmd.url.clone().unwrap_or_default();
         let torrent = match cmd.torrent_file.take() {
-            Some(bytes) => Some((mdm_torrent::Source::File(bytes), false)),
-            None => mdm_torrent::Source::magnet(text.trim()).map(|m| (m, true)),
+            Some(bytes) => Some((cdo_torrent::Source::File(bytes), false)),
+            None => cdo_torrent::Source::magnet(text.trim()).map(|m| (m, true)),
         };
         if let Some((source, from_magnet)) = torrent {
             let slot = self.look_up_torrent(source);
@@ -8655,7 +8646,7 @@ impl App {
         }
         let Some(url) = url::Url::parse(text.trim())
             .ok()
-            .filter(mdm_engine::supported)
+            .filter(cdo_engine::supported)
         else {
             return fail("unsupported", "not an address MDM downloads");
         };
@@ -8673,11 +8664,11 @@ impl App {
                 _ => {}
             }
         }
-        let name = mdm_engine::naming::sanitize(&mdm_engine::naming::file_name(None, &url));
+        let name = cdo_engine::naming::sanitize(&cdo_engine::naming::file_name(None, &url));
         let category = category.unwrap_or_else(|| Category::of(&name));
         let dir = self.settings.save_dir(category, &self.downloads);
         // Numbered on as it starts if the name is taken then (#743): no disk here.
-        let dest = mdm_engine::naming::guess(&dir, &name);
+        let dest = cdo_engine::naming::guess(&dir, &name);
         cmd.remote = false;
         let id = self.push_item(
             url,
@@ -8705,7 +8696,7 @@ impl App {
 
     /// A torrent's files looked up on the runtime (a magnet link asks the swarm); the answer
     /// comes in the slot.
-    fn look_up_torrent(&self, source: mdm_torrent::Source) -> crate::remote::Slot {
+    fn look_up_torrent(&self, source: cdo_torrent::Source) -> crate::remote::Slot {
         let slot: crate::remote::Slot = Default::default();
         let (out, host, known) = (
             slot.clone(),
@@ -8871,7 +8862,7 @@ impl App {
         new.publish_categories();
         // Portable mode writes nothing outside its folder (the option is off there).
         if new.launch_on_startup != self.settings.launch_on_startup
-            && mdm_ipc::portable_dir().is_none()
+            && cdo_ipc::portable_dir().is_none()
         {
             #[cfg(windows)]
             crate::win32::set_run_at_startup(new.launch_on_startup);
@@ -9591,9 +9582,6 @@ impl App {
                 }
             }
             Cmd::AddMagnet => self.open_torrent_dialog(None, ctx),
-            Cmd::HelpPage(page) => crate::help::open_page(page),
-            Cmd::Shortcuts => self.shortcuts = Some(crate::help::Shortcuts),
-            Cmd::ReportProblem => crate::help::report_problem(),
             Cmd::CheckUpdates => {
                 if self.updates.is_none() {
                     self.updates = Some(crate::help::Updates::check(&self.rt, ctx));
@@ -9602,12 +9590,6 @@ impl App {
                 self.updates_auto = false;
             }
             Cmd::About => self.about = Some(crate::help::About),
-            Cmd::Support => crate::help::support(),
-            Cmd::TellFriend => {
-                if self.tell_friend.is_none() {
-                    self.tell_friend = Some(crate::help::TellFriend::new());
-                }
-            }
             Cmd::TorrentSettings => {
                 if self.torrent_settings.is_none() {
                     self.torrent_settings =
@@ -9844,7 +9826,7 @@ impl App {
         for id in &failed {
             if self.interactive_starts.remove(id)
                 && let Some(item) = self.items.iter().find(|i| i.id == *id)
-                && let Some(mdm_engine::Error::Certificate(refusal)) =
+                && let Some(cdo_engine::Error::Certificate(refusal)) =
                     item.snap.as_ref().and_then(|s| s.failure.as_ref())
                 && refusal.problem.can_allow()
                 && let Some(info) = &refusal.info
@@ -10028,7 +10010,7 @@ impl App {
                     let (tx, rx) = std::sync::mpsc::channel();
                     let wake = ctx.clone();
                     crate::launch::spawn("refetch", move || {
-                        let _ = tx.send(mdm_engine::repair::reopen(&state, &ranges, modified));
+                        let _ = tx.send(cdo_engine::repair::reopen(&state, &ranges, modified));
                         wake.request_repaint();
                     });
                     self.refetching.push((id, rx));
@@ -10065,7 +10047,7 @@ impl App {
                 }
                 Err(e) => {
                     tracing::warn!("archive test: download {id}: no re-fetch: {e}");
-                    let why = crate::errors::describe(&mdm_engine::Error::Io(Arc::new(e)));
+                    let why = crate::errors::describe(&cdo_engine::Error::Io(Arc::new(e)));
                     if let Some(id) = self.tests.refetch_failed(id, &why, &mut self.items) {
                         finished.push(id);
                     }
@@ -10078,16 +10060,16 @@ impl App {
     }
 
     /// A video or gallery that just failed with words that usually mean its helper (MDM's own
-    /// yt-dlp or gallery-dl) is out of date (#1544, `mdm_tools::autoupdate::outdated`): a newer one
+    /// yt-dlp or gallery-dl) is out of date (#1544, `cdo_tools::autoupdate::outdated`): a newer one
     /// is looked for at once, in the background, the download waiting as running meanwhile, its
     /// log saying so ([`App::healed`] goes on). Once per start: the start that follows fails as
     /// any other. Returns whether it waits.
     fn heal_if_outdated(&mut self, id: u64, ctx: &egui::Context) -> bool {
-        use mdm_tools::autoupdate::{self as au, Tool};
+        use cdo_tools::autoupdate::{self as au, Tool};
         if self.heal_retry.remove(&id) || self.healing.contains_key(&id) {
             return false;
         }
-        let Some(dir) = mdm_tools::tools_dir() else {
+        let Some(dir) = cdo_tools::tools_dir() else {
             return false;
         };
         let Some(item) = self.items.iter().find(|i| i.id == id) else {
@@ -10148,7 +10130,7 @@ impl App {
     /// was found, else failed as they did (returned, for the failures' bookkeeping). A download
     /// stopped or removed meanwhile is left as it is.
     fn healed(&mut self, ctx: &egui::Context) -> Vec<u64> {
-        let done: Vec<(u64, Result<Option<mdm_tools::Installed>, String>)> = self
+        let done: Vec<(u64, Result<Option<cdo_tools::Installed>, String>)> = self
             .healing
             .iter()
             .filter_map(|(id, h)| h.slot.lock().unwrap().take().map(|r| (*id, r)))
@@ -10376,7 +10358,7 @@ impl App {
                 Err(e) => {
                     if self.save_failed.as_ref() != Some(&e) {
                         self.notice = Some((
-                            crate::i18n::mark("Mister Download Manager"),
+                            crate::i18n::mark("Chief Download Officer"),
                             crate::i18n::fmt(
                                 crate::i18n::t(
                                     "The download list could not be saved: {error}. Changes are kept while MDM runs.",
@@ -10583,41 +10565,12 @@ impl App {
                 // would make taller than the screen (langpick.rs).
                 I("&Language...", Cmd::ChooseLanguage, true, false),
             ],
-            // IDM's Help menu, ours (D-020): pages of the user guide (docs/); "Video downloads" stands
-            // where IDM has "Grabber Help"; "Report a problem" where "Contact IDM Support";
-            // Keyboard shortcuts added; no Tip of the Day.
-            _ => vec![
-                I("H&elp contents", Cmd::HelpPage("README.md"), true, false),
-                I(
-                    "&Tutorials",
-                    Cmd::HelpPage("README.md#tutorials"),
-                    true,
-                    false,
-                ),
-                I(
-                    "&Scheduler and queues",
-                    Cmd::HelpPage("queues-and-scheduler.md"),
-                    true,
-                    false,
-                ),
-                I("&Video downloads", Cmd::HelpPage("video.md"), true, false),
-                I("&Keyboard shortcuts", Cmd::Shortcuts, true, false),
-                Sep,
-                I(
-                    "Mister Download Manager &Home Page",
-                    Cmd::HelpPage(""),
-                    true,
-                    false,
-                ),
-                I("&Report a problem", Cmd::ReportProblem, true, false),
-                Sep,
-                I("Check for &updates...", Cmd::CheckUpdates, true, false),
-                Sep,
-                I("&About Mister Download Manager", Cmd::About, true, false),
-                I("Tell a &friend", Cmd::TellFriend, true, false),
-                // MDM's, not IDM's: the creator's GitHub Sponsors page, asked for only.
-                I("Support &MDM", Cmd::Support, true, false),
-            ],
+            // CDO (v0.9.0): the upstream Help menu is gone; its two kept items stand to the
+            // right of View, each a menu of one (check for the running copy's update; the
+            // About window).
+            4 => vec![I("Check for &updates...", Cmd::CheckUpdates, true, false)],
+            5 => vec![I("&About Chief Download Officer", Cmd::About, true, false)],
+            i => panic!("menu {i}"),
         };
         // View → Theme (MDM's, #45), after Always dark; then Draw with (#89, #206), where wgpu is
         // built (Windows, Linux, macOS: renderer.rs).
@@ -10669,12 +10622,6 @@ impl App {
         items.push(Radio("Adwaita", Cmd::Theme("adwaita"), true, on("adwaita")));
         // i18n: View → Theme: a style theme's name (KDE Plasma's look, the Linux desktop), a name: keep "Breeze" as written
         items.push(Radio("Breeze", Cmd::Theme("breeze"), true, on("breeze")));
-        // i18n: View → Theme: a style theme's name (Windows XP's look), a name: keep "Luna" as written
-        items.push(Radio("Luna", Cmd::Theme("luna"), true, on("luna")));
-        // i18n: View → Theme: a style theme's name (Windows 7's glassy look), a name: keep "Aero" as written
-        items.push(Radio("Aero", Cmd::Theme("aero"), true, on("aero")));
-        // i18n: View → Theme: a style theme's name (Mac OS X's look), a name: keep "Aqua" as written
-        items.push(Radio("Aqua", Cmd::Theme("aqua"), true, on("aqua")));
         // i18n: View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
         items.push(Radio("Emerald", Cmd::Theme("emerald"), true, on("emerald")));
         let wal = crate::themefile::PYWAL;
@@ -10703,7 +10650,7 @@ impl App {
     }
 
     /// View → Interface size (#262): every window larger, as a browser zooms (Ctrl + / Ctrl − /
-    /// Ctrl 0 too). The size shown is the zoom drawn now, a test run's MDM_ZOOM too.
+    /// Ctrl 0 too). The size shown is the zoom drawn now, a test run's CDO_ZOOM too.
     fn interface_size_menu(&self) -> MenuEntry<Cmd> {
         let now = crate::scale::of_zoom(self.zoom);
         let items = crate::scale::STEPS
@@ -11136,7 +11083,7 @@ impl App {
             Popup::Node(node) => (self.node_entries(node), None),
             Popup::DropTarget => (
                 vec![
-                    MenuEntry::Item("Show Mister Download Manager", Cmd::ShowMain, true, false),
+                    MenuEntry::Item("Show Chief Download Officer", Cmd::ShowMain, true, false),
                     MenuEntry::Item("&Add new download", Cmd::AddUrl, true, false),
                     MenuEntry::Sep,
                     MenuEntry::Item("Hide drop target", Cmd::ToggleDropTarget, true, false),
@@ -11301,7 +11248,7 @@ impl App {
                 .is_some_and(|s| {
                     matches!(
                         s.phase,
-                        mdm_torrent::Phase::Downloading | mdm_torrent::Phase::Finished
+                        cdo_torrent::Phase::Downloading | cdo_torrent::Phase::Finished
                     )
                 });
             let at = entries
@@ -12828,7 +12775,7 @@ impl App {
         let dt = self
             .drop_target
             .get_or_insert_with(|| crate::droptarget::DropTarget::new(pos));
-        let icon = egui::include_image!("../assets/icons/app/mdm-48.png");
+        let icon = egui::include_image!("../assets/icons/app/cdo-48.png");
         for ev in dt.show(ctx, &icon) {
             use crate::droptarget::Event;
             match ev {
@@ -12915,7 +12862,7 @@ impl App {
             (s.show_categories, s.branches, s.view) = pane;
             self.dirty = true;
         }
-        // Not a test instance's off-screen window, nor one zoomed for screenshots (MDM_ZOOM).
+        // Not a test instance's off-screen window, nor one zoomed for screenshots (CDO_ZOOM).
         if crate::offscreen() || crate::scale::test_zoom().is_some() {
             return;
         }
@@ -13030,7 +12977,7 @@ impl App {
         }
         let (links, other): (Vec<String>, Vec<String>) = items
             .into_iter()
-            .partition(|s| url::Url::parse(s.trim()).is_ok_and(|u| mdm_engine::supported(&u)));
+            .partition(|s| url::Url::parse(s.trim()).is_ok_and(|u| cdo_engine::supported(&u)));
         if links.len() > 1 {
             self.show_window(ctx);
             let found = links
@@ -13059,7 +13006,7 @@ impl App {
             }
         }
         for s in other {
-            let torrent = mdm_torrent::Source::magnet(&s).is_some() || torrent_file_path(&s);
+            let torrent = cdo_torrent::Source::magnet(&s).is_some() || torrent_file_path(&s);
             if torrent {
                 self.handle_command(
                     ipc::Command {
@@ -13071,7 +13018,7 @@ impl App {
             } else {
                 // A file MDM can't download or import (a picture, a program).
                 self.notice = Some((
-                    crate::i18n::mark("Mister Download Manager"),
+                    crate::i18n::mark("Chief Download Officer"),
                     crate::i18n::fmt(
                         crate::i18n::t(
                             "Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).",
@@ -13318,7 +13265,7 @@ impl App {
                 password: pk.password.clone(),
             };
             for (d, name, size) in pk.links {
-                if let Some(magnet) = mdm_torrent::Source::magnet(&d.url) {
+                if let Some(magnet) = cdo_torrent::Source::magnet(&d.url) {
                     let dir = (!pk.folder.as_os_str().is_empty()).then(|| pk.folder.clone());
                     magnets.push((magnet, dir));
                     continue;
@@ -13335,13 +13282,13 @@ impl App {
                 // A package's file (#1772) in the folders it is in inside the package's, each a
                 // plain name again, as a folder's tree's are.
                 let dir = d.within.iter().fold(dir, |dir, name| {
-                    dir.join(mdm_engine::naming::sanitize(name))
+                    dir.join(cdo_engine::naming::sanitize(name))
                 });
                 let checksum = d.checksum.clone();
                 let explicit_name = d.name.is_some();
                 // Numbered on as it starts if the name is taken then (#743): no disk here, for
                 // each of thousands of links.
-                let dest = mdm_engine::naming::guess(&dir, &name);
+                let dest = cdo_engine::naming::guess(&dir, &name);
                 let context = ipc::Command {
                     referer: d.referer,
                     cookies: d.cookies,
@@ -13438,7 +13385,7 @@ impl App {
             let slot: std::sync::Arc<std::sync::Mutex<Option<_>>> = Default::default();
             let (out, ctx) = (slot.clone(), ctx.clone());
             self.rt.spawn(async move {
-                let res = mdm_engine::probe(url, parts.headers, &parts.opts)
+                let res = cdo_engine::probe(url, parts.headers, &parts.opts)
                     .await
                     .map_err(|e| crate::grabber::state_of(&e));
                 *out.lock().unwrap() = Some(res);
@@ -13471,11 +13418,11 @@ impl App {
             let parts = self.request_parts(&url, None, &context, false);
             let slot: crate::grabber::Read = Default::default();
             // A Hugging Face repository or a GitHub release (#1772): its site's API lists it.
-            if let Some(source) = mdm_engine::hub::Source::of(&url) {
+            if let Some(source) = cdo_engine::hub::Source::of(&url) {
                 let token = self.settings.site_login(&url).is_some();
                 let (out, ctx) = (slot.clone(), ctx.clone());
                 self.rt.spawn(async move {
-                    let listed = mdm_engine::hub::list(&source, parts.headers, &parts.opts).await;
+                    let listed = cdo_engine::hub::list(&source, parts.headers, &parts.opts).await;
                     *out.lock().unwrap() = Some(crate::grabber::package_read(listed, &d, token));
                     ctx.request_repaint();
                 });
@@ -13487,10 +13434,10 @@ impl App {
             let (out, ctx, types) = (slot.clone(), ctx.clone(), types.clone());
             self.rt.spawn(async move {
                 let keep =
-                    |name: &str| types.is_empty() || mdm_ipc::capture::type_listed(&types, name);
-                let read = mdm_engine::folder::read(url, parts.headers, &parts.opts, depth, keep);
+                    |name: &str| types.is_empty() || cdo_ipc::capture::type_listed(&types, name);
+                let read = cdo_engine::folder::read(url, parts.headers, &parts.opts, depth, keep);
                 let found = match read.await {
-                    Ok(mdm_engine::folder::Read::Page(at, links)) => {
+                    Ok(cdo_engine::folder::Read::Page(at, links)) => {
                         tracing::info!("link grabber: {} links on a page", links.len());
                         let links = links
                             .into_iter()
@@ -13507,7 +13454,7 @@ impl App {
                             ..Default::default()
                         }
                     }
-                    Ok(mdm_engine::folder::Read::Folder(f)) => {
+                    Ok(cdo_engine::folder::Read::Folder(f)) => {
                         tracing::info!(
                             "link grabber: {} files in a folder{}",
                             f.files.len(),
@@ -13629,7 +13576,7 @@ impl App {
         }
         if !texts.is_empty() {
             self.notice = Some((
-                crate::i18n::mark("Mister Download Manager"),
+                crate::i18n::mark("Chief Download Officer"),
                 texts.join("\n\n"),
             ));
         }
@@ -13657,7 +13604,7 @@ impl App {
         self.move_rename_for = Some(id);
         winui::start_pick(&self.ui_ctx, "app-move-rename", move || {
             // Off-screen test runs have no Save As box to answer: that folder, the same name.
-            if let Some(dir) = std::env::var_os("MDM_TEST_MOVE_TO") {
+            if let Some(dir) = std::env::var_os("CDO_TEST_MOVE_TO") {
                 return Some(PathBuf::from(dir).join(&name));
             }
             crate::winui::file_dialog(&title)
@@ -13689,7 +13636,7 @@ impl App {
         self.move_many_for = ids;
         winui::start_pick(&self.ui_ctx, "app-move-many", move || {
             // Off-screen test runs have no folder dialog to answer.
-            if let Some(dir) = std::env::var_os("MDM_TEST_MOVE_TO") {
+            if let Some(dir) = std::env::var_os("CDO_TEST_MOVE_TO") {
                 return Some(PathBuf::from(dir));
             }
             crate::winui::file_dialog(&title)
@@ -13754,8 +13701,8 @@ impl App {
             .is_some_and(|t| now - t >= crate::help::CHECK_EVERY);
         if self.auto_update.is_none()
             && self.settings.update_check
-            // Off-screen test runs check only when told where (MDM_UPDATE_FEED: their own feed).
-            && (!crate::offscreen() || std::env::var_os("MDM_UPDATE_FEED").is_some())
+            // Off-screen test runs check only when told where (CDO_UPDATE_FEED: their own feed).
+            && (!crate::offscreen() || std::env::var_os("CDO_UPDATE_FEED").is_some())
             && (first || again)
         {
             self.update_checked_this_run = Some(now);
@@ -13975,16 +13922,6 @@ impl App {
         if weekly != self.settings.update_check {
             self.settings.update_check = weekly;
             self.dirty = true;
-        }
-        if let Some(d) = &mut self.shortcuts
-            && !matches!(d.show(ctx), Outcome::Open)
-        {
-            self.shortcuts = None;
-        }
-        if let Some(d) = &mut self.tell_friend
-            && !matches!(d.show(ctx), Outcome::Open)
-        {
-            self.tell_friend = None;
         }
     }
 
@@ -14232,7 +14169,7 @@ impl App {
                 }
                 // A Hugging Face repository or folder, a GitHub release or tag (#1772): its files
                 // in Link grabber, to tick those wanted.
-                Outcome::Done(new) if mdm_engine::hub::Source::of(&new.url).is_some() => {
+                Outcome::Done(new) if cdo_engine::hub::Source::of(&new.url).is_some() => {
                     self.add_url = None;
                     let found = crate::transfer::Imported {
                         url: new.url.to_string(),
@@ -14241,13 +14178,13 @@ impl App {
                     self.grab_package(found, ctx);
                 }
                 // A video's page, not a file (YouTube, Vimeo…): the video window looks it up.
-                Outcome::Done(new) if mdm_tools::pages::is_video_page(&new.url) => {
+                Outcome::Done(new) if cdo_tools::pages::is_video_page(&new.url) => {
                     self.add_url = None;
                     self.video_dlg =
                         Some(self.video_dialog(Some((new.url.as_str(), Default::default()))));
                 }
                 // An image gallery's page (Wikimedia Commons, Flickr…): gallery-dl (#58).
-                Outcome::Done(new) if mdm_tools::pages::is_gallery_page(&new.url) => {
+                Outcome::Done(new) if cdo_tools::pages::is_gallery_page(&new.url) => {
                     self.add_url = None;
                     let dir = self
                         .settings
@@ -14410,12 +14347,12 @@ impl App {
             // Torrent settings' switch never decided (a list from before #1058, a new one):
             // settled once, as the user chose (the installer's task, an earlier tick, or what the
             // system opens .torrent files with now), and saved for the browser integration. An
-            // instance off the screens (a test's, MDM_OFFSCREEN) never reads this computer's
+            // instance off the screens (a test's, CDO_OFFSCREEN) never reads this computer's
             // installer value or associations: off, unless its list ticked it before.
             if self.settings.torrent_associations.is_none() {
                 let system = !crate::offscreen();
                 #[cfg(windows)]
-                let installer = (system && mdm_ipc::portable_dir().is_none())
+                let installer = (system && cdo_ipc::portable_dir().is_none())
                     .then(crate::win32::install_torrents)
                     .flatten();
                 #[cfg(not(windows))]
@@ -14848,7 +14785,7 @@ impl App {
                     self.once_certs
                         .entry(id)
                         .or_default()
-                        .push(mdm_engine::AllowedCert {
+                        .push(cdo_engine::AllowedCert {
                             host: info.host.to_ascii_lowercase(),
                             port: info.port,
                             sha256: info.sha256,
@@ -15255,7 +15192,7 @@ impl App {
         }
         crate::settings::share_proxy(self.settings.proxy());
         // The site rules' proxies for the helpers' runs (#1960), as the pages' downloads get them.
-        mdm_tools::proc::set_site_rules(&self.settings.site_rules);
+        cdo_tools::proc::set_site_rules(&self.settings.site_rules);
         crate::settings::share_dns(self.settings.dns());
         crate::settings::share_video_settings(&self.settings);
         crate::extractq::share_chosen_7zip(&self.settings.seven_zip_path);
@@ -15495,7 +15432,7 @@ impl App {
                     .url
                     .as_deref()
                     .and_then(|u| url::Url::parse(u.trim()).ok())
-                    .filter(mdm_engine::supported)
+                    .filter(cdo_engine::supported)
             {
                 unseen.push((url, None, inc.cmd));
             }
@@ -15506,11 +15443,11 @@ impl App {
                 .name
                 .clone()
                 .unwrap_or_else(|| crate::model::browser_guess(&url, &context));
-            let name = mdm_engine::naming::sanitize(&name);
+            let name = cdo_engine::naming::sanitize(&name);
             let category = Category::of(&name);
             let dir = self.settings.save_dir(category, &self.downloads);
             // Numbered on as it starts if the name is taken then (#743): no disk here.
-            let dest = mdm_engine::naming::guess(&dir, &name);
+            let dest = cdo_engine::naming::guess(&dir, &name);
             let size = context.size;
             let id = self.push_item(
                 url,
@@ -15594,7 +15531,7 @@ impl App {
         let stopping = self.stop_for_the_end();
         // yt-dlp, gallery-dl and all they started end, and none starts any more (#1301: on
         // Linux and macOS nothing else ends them with MDM).
-        mdm_tools::proc::end_all();
+        cdo_tools::proc::end_all();
         let left = |cap: Duration| {
             deadline.map_or(cap, |d| {
                 d.saturating_duration_since(Instant::now()).min(cap)
@@ -15628,7 +15565,7 @@ impl App {
         let unsaved = self.wait_stopped(&stopping, until);
         // Those paused a moment before, still writing to a slow disk (#1328): their rows say
         // they are stopped already.
-        let settling = mdm_engine::naming::wait_all_settled(until);
+        let settling = cdo_engine::naming::wait_all_settled(until);
         if settling > 0 {
             tracing::warn!(
                 "{settling} paused download(s) still saving after {} ms: those resume from their \
@@ -15676,7 +15613,7 @@ impl App {
     /// The end ([`App::finish`]): the file downloads that run are stopped as Stop stops them,
     /// which flushes what they received and saves their resume state; their ids. Torrents keep
     /// their own resume data as they go, and a video's or a gallery's helpers end with MDM
-    /// (`mdm_tools::proc::end_all`).
+    /// (`cdo_tools::proc::end_all`).
     fn stop_for_the_end(&self) -> Vec<u64> {
         self.items
             .iter()
@@ -15719,8 +15656,8 @@ fn saves_by(began: Instant, deadline: Option<Instant>) -> Instant {
 }
 
 /// A download's run is over, its last state saved: done, failed or stopped.
-fn ended(state: &mdm_engine::download::State) -> bool {
-    use mdm_engine::download::State;
+fn ended(state: &cdo_engine::download::State) -> bool {
+    use cdo_engine::download::State;
     matches!(state, State::Done | State::Failed | State::Cancelled)
 }
 
@@ -15981,10 +15918,10 @@ mod same_name_tests {
 
         // A crash left the list's count at nothing, but the resume state says whose the pieces
         // are: that row stays and resumes, the other leaves.
-        let state = mdm_engine::state::state_path(&at);
+        let state = cdo_engine::state::state_path(&at);
         let mut items = [waiting(1), waiting(2)];
         let url = items[0].url.clone();
-        mdm_engine::state::ResumeState::new(url.clone(), url, at.clone(), 9, Default::default())
+        cdo_engine::state::ResumeState::new(url.clone(), url, at.clone(), 9, Default::default())
             .write(&state)
             .unwrap();
         assert_eq!(place_to_take(&items[0], &items), None);
@@ -16277,7 +16214,7 @@ mod video_goes_tests {
 #[cfg(test)]
 mod duplicate_tests {
     use super::*;
-    use mdm_tools::video::{InfoSlot, Preloaded};
+    use cdo_tools::video::{InfoSlot, Preloaded};
 
     const SELECTOR: &str = "bv*[height=720]+ba/b[height=720]";
 
@@ -16785,7 +16722,7 @@ mod duplicate_tests {
             "Clip.f137.mp4.part",
             "Clip.f137.mp4.ytdl",
             "CLIP.F137.mp4.part-Frag2",
-            "Clip.v2.zip.mdm.part",
+            "Clip.v2.zip.cdo.part",
         ] {
             std::fs::write(d.join(f), b"x").unwrap();
         }
@@ -16869,7 +16806,7 @@ mod duplicate_tests {
         }
         let mut running = video_row(1, d, "Clip.mp4", Status::Downloading);
         // A run of a yt-dlp that isn't there: it fails at once, on its own thread (no network).
-        let job = mdm_tools::video::VideoJob::start(
+        let job = cdo_tools::video::VideoJob::start(
             &d.join("no-yt-dlp.exe"),
             page().as_str(),
             SELECTOR,
@@ -16893,7 +16830,7 @@ mod duplicate_tests {
             files,
             [
                 state_path(&d.join("Clip.mp4")),
-                mdm_engine::naming::part_path(&d.join("Clip.mp4")),
+                cdo_engine::naming::part_path(&d.join("Clip.mp4")),
                 d.join("Clip.mp4"),
             ]
         );
@@ -16959,7 +16896,7 @@ mod add_batch_tests {
             "a picture and an archive: two categories' folders"
         );
 
-        let folder = std::env::temp_dir().join("mdm-batch-1403");
+        let folder = std::env::temp_dir().join("cdo-batch-1403");
         let mut one = app();
         one.add_batch(added(Some(&folder)));
         let dests: Vec<_> = one.items.iter().map(|i| i.dest.clone()).collect();
@@ -17083,7 +17020,7 @@ mod add_checksum_tests {
         assert_eq!(first.items.len(), 1);
         assert_eq!(
             first.items[0].checksum,
-            mdm_engine::verify::Hash::parse(sha256)
+            cdo_engine::verify::Hash::parse(sha256)
         );
         // Unreadable: refused as `bad-request`, not as the API being off.
         let mut again = app();
@@ -17118,7 +17055,7 @@ mod add_checksum_tests {
         assert_eq!(app.items.len(), 1);
         assert_eq!(
             app.items[0].checksum,
-            mdm_engine::verify::Hash::parse(sha256)
+            cdo_engine::verify::Hash::parse(sha256)
         );
     }
 }
@@ -17985,7 +17922,7 @@ mod stop_all_tests {
 #[cfg(test)]
 mod live_save_tests {
     use super::*;
-    use mdm_tools::video::LiveState;
+    use cdo_tools::video::LiveState;
 
     /// A recording being saved is left alone by every stop of MDM's own (none would stop it, and
     /// a start after would record over it); a recording is left alone by a new speed limit only
@@ -18208,7 +18145,7 @@ mod pane_tests {
 mod start_disk_tests {
     use super::*;
     use crate::resumeread::Loader;
-    use mdm_engine::state::ResumeState;
+    use cdo_engine::state::ResumeState;
     use std::path::Path;
     use std::sync::{Arc, Mutex};
 
@@ -18259,7 +18196,7 @@ mod start_disk_tests {
 
     fn state_of(url: url::Url, dest: &Path, done: u64) -> ResumeState {
         let mut s = ResumeState::new(url.clone(), url, dest.to_owned(), 100, Default::default());
-        s.segments = vec![mdm_engine::planner::SavedSegment {
+        s.segments = vec![cdo_engine::planner::SavedSegment {
             start: 0,
             cursor: done,
             end: 100,
@@ -18654,7 +18591,7 @@ mod start_disk_tests {
         let (a, b) = (dir.path().join("a.bin"), dir.path().join("b.bin"));
         for dest in [&a, &b] {
             std::fs::write(state_path(dest), b"not a state").unwrap();
-            std::fs::write(mdm_engine::naming::part_path(dest), b"old part").unwrap();
+            std::fs::write(cdo_engine::naming::part_path(dest), b"old part").unwrap();
         }
         std::fs::write(&a, b"the finished file").unwrap();
         let mut app = app_running(vec![
@@ -18688,9 +18625,9 @@ mod start_disk_tests {
             *seen.lock().unwrap(),
             [
                 state_path(&a),
-                mdm_engine::naming::part_path(&a),
+                cdo_engine::naming::part_path(&a),
                 state_path(&b),
-                mdm_engine::naming::part_path(&b),
+                cdo_engine::naming::part_path(&b),
             ],
             "in order, the finished file of a Redownload kept"
         );
@@ -18699,7 +18636,7 @@ mod start_disk_tests {
         for id in [1, 2] {
             let run = get(&app, id).live.as_ref().unwrap().dl.snapshot();
             assert!(
-                !matches!(run.failure, Some(mdm_engine::Error::BadState(_))),
+                !matches!(run.failure, Some(cdo_engine::Error::BadState(_))),
                 "{id}: {:?}",
                 run.failure
             );
@@ -18870,7 +18807,7 @@ mod start_disk_tests {
         assert!(at.elapsed() < AT_ONCE, "the window doesn't wait");
         assert_eq!(get(&app, 1).url, new);
         assert!(
-            mdm_engine::naming::being_cleared(dir.path()),
+            cdo_engine::naming::being_cleared(dir.path()),
             "its start would wait"
         );
         let saved = || ResumeState::load(&state_path(&a)).unwrap();
@@ -19037,7 +18974,7 @@ mod start_disk_tests {
         let mut app = app_with(vec![]);
         app.hidden = true;
         let ctx = egui::Context::default();
-        let cmd = mdm_ipc::Command {
+        let cmd = cdo_ipc::Command {
             hidden: true,
             ..Default::default()
         };
@@ -19056,7 +18993,7 @@ mod start_disk_tests {
 #[cfg(test)]
 mod redownload_tests {
     use super::*;
-    use mdm_labserver::{Config, Faults, LabServer, content};
+    use cdo_labserver::{Config, Faults, LabServer, content};
 
     const SIZE: u64 = 1 << 20;
     /// What the finished file held before its Redownload.
@@ -19174,7 +19111,7 @@ mod redownload_tests {
         until(&mut app, |i| i.downloaded > 0);
         // Mid-way: the finished file as it was, the new copy in its part file.
         assert_eq!(std::fs::read(&dest).unwrap(), OLD);
-        assert!(mdm_engine::naming::part_path(&dest).exists());
+        assert!(cdo_engine::naming::part_path(&dest).exists());
         s.set_faults(Faults::default());
         until(&mut app, |i| i.status == Status::Complete);
         assert_eq!(names(dir.path()), ["data.bin"]);
@@ -19197,10 +19134,10 @@ mod redownload_tests {
         let dir = tempfile::tempdir().unwrap();
         let dest = dir.path().join("data.bin");
         let mut row = finished(&s, dir.path(), 32);
-        row.checksum = Some(mdm_engine::verify::Hash {
-            algo: mdm_engine::verify::Algo::Sha256,
+        row.checksum = Some(cdo_engine::verify::Hash {
+            algo: cdo_engine::verify::Algo::Sha256,
             value: vec![0; 32],
-            origin: mdm_engine::verify::Origin::User,
+            origin: cdo_engine::verify::Origin::User,
         });
         let mut app = app_with(rt, vec![row]);
         app.redownload(1);
@@ -19331,7 +19268,7 @@ mod redownload_tests {
 #[cfg(test)]
 mod fresh_address_tests {
     use super::*;
-    use mdm_labserver::{Config, Faults, LabServer, content};
+    use cdo_labserver::{Config, Faults, LabServer, content};
 
     const SIZE: u64 = 2 << 20;
     const SEED: u64 = 7;
@@ -19408,7 +19345,7 @@ mod fresh_address_tests {
         rt: &tokio::runtime::Runtime,
         s: &LabServer,
         dest: &std::path::Path,
-    ) -> (Item, mdm_engine::state::ResumeState) {
+    ) -> (Item, cdo_engine::state::ResumeState) {
         let port = s.addr().port();
         let expires = now_ms() + 1500;
         let old = url::Url::parse(&format!(
@@ -19450,7 +19387,7 @@ mod fresh_address_tests {
         while now_ms() <= expires {
             std::thread::sleep(Duration::from_millis(20));
         }
-        let saved = mdm_engine::state::ResumeState::load(&state_path(dest)).unwrap();
+        let saved = cdo_engine::state::ResumeState::load(&state_path(dest)).unwrap();
         let mut item = Item::new(1, old, dest.to_owned(), Category::General);
         item.size = Some(SIZE);
         item.downloaded = saved.downloaded();
@@ -19462,7 +19399,7 @@ mod fresh_address_tests {
     }
 
     /// Bytes of `range` (`bytes=a-b`; none: the whole file) that `saved` says were on disk.
-    pub(super) fn on_disk(range: Option<&str>, saved: &mdm_engine::state::ResumeState) -> u64 {
+    pub(super) fn on_disk(range: Option<&str>, saved: &cdo_engine::state::ResumeState) -> u64 {
         let (from, to) = match range.and_then(|r| r.strip_prefix("bytes=")?.split_once('-')) {
             Some((a, b)) => (
                 a.parse::<u64>().unwrap(),
@@ -19740,7 +19677,7 @@ mod fresh_address_tests {
 mod killed_tests {
     use super::fresh_address_tests::{app_with, get, on_disk, runtime};
     use super::*;
-    use mdm_labserver::{Config, Faults, LabServer, content};
+    use cdo_labserver::{Config, Faults, LabServer, content};
 
     const SIZE: u64 = 4 << 20;
     const SEED: u64 = 1705;
@@ -19762,7 +19699,7 @@ mod killed_tests {
         s: &LabServer,
         url: &url::Url,
         dest: &std::path::Path,
-    ) -> mdm_engine::state::ResumeState {
+    ) -> cdo_engine::state::ResumeState {
         let faults = s.faults();
         s.set_faults(Faults {
             stall_at: Some(1 << 20),
@@ -19791,7 +19728,7 @@ mod killed_tests {
         assert!(rt.block_on(dl.wait()).is_err());
         s.set_faults(faults);
         settled(rt, s);
-        let saved = mdm_engine::state::ResumeState::load(&state_path(dest)).unwrap();
+        let saved = cdo_engine::state::ResumeState::load(&state_path(dest)).unwrap();
         assert!(saved.downloaded() > 0 && saved.downloaded() < SIZE);
         saved
     }
@@ -19879,7 +19816,7 @@ mod killed_tests {
         finish(&mut app, 1);
         assert_eq!(get(&app, 1).dest, dir.path().join("data (1).bin"));
         assert_eq!(std::fs::metadata(&get(&app, 1).dest).unwrap().len(), SIZE);
-        let untouched = mdm_engine::state::ResumeState::load(&state_path(&dest)).unwrap();
+        let untouched = cdo_engine::state::ResumeState::load(&state_path(&dest)).unwrap();
         assert_eq!(untouched, saved, "the first row's state is as it was");
     }
 }
@@ -20088,18 +20025,18 @@ mod delete_tests {
 mod move_unfinished_tests {
     use super::start_disk_tests::app_with;
     use super::*;
-    use mdm_engine::naming::part_path;
-    use mdm_engine::state::{ResumeState, state_path};
+    use cdo_engine::naming::part_path;
+    use cdo_engine::state::{ResumeState, state_path};
     use std::path::Path;
 
     /// The tests' own data folder (the list a move saves goes there, never a real one's).
     fn data_dir() -> PathBuf {
         static DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
         DIR.get_or_init(|| {
-            let dir = std::env::temp_dir().join(format!("mdm-move-tests-{}", std::process::id()));
+            let dir = std::env::temp_dir().join(format!("cdo-move-tests-{}", std::process::id()));
             std::fs::create_dir_all(&dir).unwrap();
-            mdm_ipc::set_data_dir(dir);
-            mdm_ipc::data_dir().unwrap()
+            cdo_ipc::set_data_dir(dir);
+            cdo_ipc::data_dir().unwrap()
         })
         .clone()
     }
@@ -20113,12 +20050,12 @@ mod move_unfinished_tests {
         std::fs::write(part_path(dest), [7u8; 100]).unwrap();
         let mut s = ResumeState::new(url.clone(), url, dest.to_owned(), 100, Default::default());
         s.segments = vec![
-            mdm_engine::planner::SavedSegment {
+            cdo_engine::planner::SavedSegment {
                 start: 0,
                 cursor: 20,
                 end: 50,
             },
-            mdm_engine::planner::SavedSegment {
+            cdo_engine::planner::SavedSegment {
                 start: 50,
                 cursor: 70,
                 end: 100,
@@ -20285,7 +20222,7 @@ mod move_unfinished_tests {
 #[cfg(test)]
 mod stop_and_keep_tests {
     use super::*;
-    use mdm_labserver::{Config, LabServer};
+    use cdo_labserver::{Config, LabServer};
 
     fn runtime() -> &'static tokio::runtime::Runtime {
         Box::leak(Box::new(

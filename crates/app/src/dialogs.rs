@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use egui::{Pos2, Ui, ViewportId, vec2};
-use mdm_engine::ProbeInfo;
+use cdo_engine::ProbeInfo;
 use url::Url;
 
 use crate::model::{self, Category};
@@ -18,8 +18,8 @@ pub enum Outcome<T> {
     Closed,
 }
 
-const MAIN_RECT: &str = "mdm-main-rect";
-const MAIN_RECT_PX: &str = "mdm-main-rect-px";
+const MAIN_RECT: &str = "cdo-main-rect";
+const MAIN_RECT_PX: &str = "cdo-main-rect-px";
 
 /// The main window publishes its outer rect each frame so dialogs can centre on it, with the
 /// zoom it is measured at (not in the frame the interface size changes: its rect is still
@@ -1044,7 +1044,7 @@ impl AddUrl {
             _ => clip,
         };
         if let Ok(u) = Url::parse(clip)
-            && (mdm_engine::supported(&u) || u.scheme() == "magnet")
+            && (cdo_engine::supported(&u) || u.scheme() == "magnet")
         {
             self.address = clip.to_owned();
         }
@@ -1248,7 +1248,7 @@ impl AddUrl {
                 }
                 if ok || (enter && !list_was_open) {
                     match crate::model::parse_address(&self.address) {
-                        Ok(url) if mdm_engine::supported(&url) || url.scheme() == "magnet" => {
+                        Ok(url) if cdo_engine::supported(&url) || url.scheme() == "magnet" => {
                             return Outcome::Done(NewUrl {
                                 url,
                                 login: self.typed_login(),
@@ -1292,14 +1292,14 @@ pub(crate) type Look = Arc<dyn Fn(&PlaceAsk) -> Found + Send + Sync>;
 /// Once the old files being deleted in that folder for a new start are gone (a duplicate
 /// overwritten: its new copy takes its name, `naming::clear`).
 fn look(ask: &PlaceAsk) -> Found {
-    mdm_engine::naming::wait_cleared(&ask.dir);
+    cdo_engine::naming::wait_cleared(&ask.dir);
     Found {
         dest: if ask.number {
             match &ask.own {
                 // The download that started early is already writing here: its own part and
                 // state files must not number it (#597).
-                Some(own) if mdm_engine::naming::guess(&ask.dir, &ask.name) == *own => own.clone(),
-                _ => mdm_engine::naming::destination(&ask.dir, &ask.name),
+                Some(own) if cdo_engine::naming::guess(&ask.dir, &ask.name) == *own => own.clone(),
+                _ => cdo_engine::naming::destination(&ask.dir, &ask.name),
             }
         } else {
             ask.dir.join(&ask.name)
@@ -1318,7 +1318,7 @@ pub(crate) struct SaveAsPlace {
     look: Look,
     repaint: Option<egui::Context>,
     /// The early download's own place (#597), if the dialog started one: Save As keeps that
-    /// name even though its `.mdm.part` and `.mdm.json` sit beside it.
+    /// name even though its `.cdo.part` and `.cdo.json` sit beside it.
     own: Option<PathBuf>,
     /// The last question, Save As's text it is for (as the answer set it, once taken), and its
     /// answer to come. A new question asks on a thread of its own: one that hangs on a dead
@@ -1350,7 +1350,7 @@ impl SaveAsPlace {
     /// `name` in `dir` as MDM names it: Save As's text for now (fitted, not numbered: no wait
     /// for the disk), its free numbered name asked for.
     pub fn name_in(&mut self, dir: &Path, name: &str) -> String {
-        let shown = display_path(&mdm_engine::naming::guess(dir, name));
+        let shown = display_path(&cdo_engine::naming::guess(dir, name));
         let ask = PlaceAsk {
             dir: dir.to_owned(),
             name: name.to_owned(),
@@ -1450,7 +1450,7 @@ pub struct FileInfo {
     probe: Arc<Mutex<Option<Probed>>>,
     info: Option<Result<ProbeInfo, ProbeError>>,
     /// The look's open answer, for the download to read instead of asking again (#28).
-    kept: Option<mdm_engine::KeptAnswer>,
+    kept: Option<cdo_engine::KeptAnswer>,
     edited: bool,
     downloads: PathBuf,
     /// Options → Save to folders per category (label, folder).
@@ -1460,7 +1460,7 @@ pub struct FileInfo {
     one_folder: bool,
     category_open: bool,
     /// Browser request context for the download this dialog adds.
-    pub context: mdm_ipc::Command,
+    pub context: cdo_ipc::Command,
     /// Start or Later held while the folder is looked at, and asked to be created when missing.
     asking: FolderGate<Start>,
     /// Save As's name was typed by the user (its keys), not given by MDM or the Save dialog
@@ -1517,18 +1517,18 @@ pub struct FileInfo {
     /// The files ticked in Zip preview: Start (or Later) adds only them, as one download.
     pub zip_pick: Option<crate::zippreview::Chosen>,
     /// Certificates allowed for this download only ("Continue once", #1964).
-    pub once_certs: Vec<mdm_engine::AllowedCert>,
+    pub once_certs: Vec<cdo_engine::AllowedCert>,
     /// Certificates the user chose "Always for this site" for while this dialog was open (#1964).
-    pub new_allowed_certs: Vec<mdm_engine::AllowedCert>,
+    pub new_allowed_certs: Vec<cdo_engine::AllowedCert>,
     /// Certificate warning prompt open over this Download File Info window (#1964).
-    cert_ask: Option<(String, mdm_engine::CertInfo)>,
+    cert_ask: Option<(String, cdo_engine::CertInfo)>,
 }
 
 /// How `FileInfo`'s background probe failed (#1964).
 #[derive(Clone, Debug)]
 enum ProbeError {
     Text(String),
-    Cert(String, mdm_engine::CertInfo),
+    Cert(String, cdo_engine::CertInfo),
 }
 
 impl ProbeError {
@@ -1541,7 +1541,7 @@ impl ProbeError {
 
 /// [`FileInfo::zip_look`]'s answer, once it came.
 type ZipLook =
-    Arc<Mutex<Option<Result<Option<mdm_engine::remotezip::Listing>, mdm_engine::Error>>>>;
+    Arc<Mutex<Option<Result<Option<cdo_engine::remotezip::Listing>, cdo_engine::Error>>>>;
 
 pub enum Start {
     Now,
@@ -1556,7 +1556,7 @@ impl FileInfo {
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         new: NewUrl,
-        context: mdm_ipc::Command,
+        context: cdo_ipc::Command,
         request: crate::app::RequestParts,
         route: crate::debrid::Route,
         downloads: PathBuf,
@@ -1569,7 +1569,7 @@ impl FileInfo {
         let from_browser = context
             .name
             .as_deref()
-            .map(mdm_engine::naming::sanitize)
+            .map(cdo_engine::naming::sanitize)
             .filter(|n| !n.is_empty());
         let name = from_browser
             .clone()
@@ -1681,14 +1681,14 @@ impl FileInfo {
     /// Later back.
     fn url_edited(&mut self, ctx: &egui::Context) {
         match crate::model::parse_address(&self.url_text) {
-            Ok(url) if mdm_engine::supported(&url) => {
+            Ok(url) if cdo_engine::supported(&url) => {
                 self.url_bad = false;
                 if url == self.url {
                     return;
                 }
                 let from_browser = crate::debrid::browser_started(&self.context);
                 if !self.edited {
-                    let name = mdm_engine::naming::file_name(None, &url);
+                    let name = cdo_engine::naming::file_name(None, &url);
                     self.category = Category::of(&name);
                     let dir = self.folder_of(self.category);
                     self.save_as = self.place.name_in(&dir, &name);
@@ -1778,7 +1778,7 @@ impl FileInfo {
 
     /// The look's open answer, for the download of this address to start from (#28); taken
     /// once.
-    pub fn take_kept(&mut self) -> Option<mdm_engine::KeptAnswer> {
+    pub fn take_kept(&mut self) -> Option<cdo_engine::KeptAnswer> {
         self.kept.take()
     }
 
@@ -1823,7 +1823,7 @@ impl FileInfo {
             self.size(),
         );
         self.rt.spawn(async move {
-            let got = mdm_engine::remotezip::look(&url, &headers, &opts, size).await;
+            let got = cdo_engine::remotezip::look(&url, &headers, &opts, size).await;
             if let Err(e) = &got {
                 tracing::info!("zip preview: no look inside: {e}");
             }
@@ -1903,7 +1903,7 @@ impl FileInfo {
     /// folder (each file keeps its path in the archive there).
     pub fn zip_folder(&self) -> PathBuf {
         let dest = self.dest();
-        let name = mdm_engine::naming::sanitize(&mdm_extract::base_name(&dest));
+        let name = cdo_engine::naming::sanitize(&cdo_extract::base_name(&dest));
         let name = if name.is_empty() {
             "zip".to_owned()
         } else {
@@ -2580,7 +2580,7 @@ impl FileInfo {
             match cert_warning(ctx, &info, &reason, Some(self.nth)) {
                 Outcome::Open => {}
                 Outcome::Done(CertChoice::Once) => {
-                    let cert = mdm_engine::AllowedCert {
+                    let cert = cdo_engine::AllowedCert {
                         host: info.host.to_ascii_lowercase(),
                         port: info.port,
                         sha256: info.sha256,
@@ -2592,7 +2592,7 @@ impl FileInfo {
                     self.look_again(ctx);
                 }
                 Outcome::Done(CertChoice::Always) => {
-                    let cert = mdm_engine::AllowedCert {
+                    let cert = cdo_engine::AllowedCert {
                         host: info.host.to_ascii_lowercase(),
                         port: info.port,
                         sha256: info.sha256,
@@ -2621,7 +2621,7 @@ fn cancel_waiting(ctx: &egui::Context, n: usize, nth: Nth) -> Outcome<bool> {
     question_nth(
         ctx,
         "cancel-waiting",
-        "Mister Download Manager",
+        "Chief Download Officer",
         [374.0, 100.0 + extra],
         false,
         winui::BG(),
@@ -2680,7 +2680,7 @@ fn cancel_waiting(ctx: &egui::Context, n: usize, nth: Nth) -> Outcome<bool> {
 /// Look `url` up in the background (name, size) as the download will ask it (`request`), the
 /// answer landing in the slot returned.
 /// A look's result: what it learned, and its open answer when the download can read it.
-type Probed = Result<(ProbeInfo, Option<mdm_engine::KeptAnswer>), ProbeError>;
+type Probed = Result<(ProbeInfo, Option<cdo_engine::KeptAnswer>), ProbeError>;
 
 fn start_probe(
     rt: &tokio::runtime::Handle,
@@ -2693,12 +2693,12 @@ fn start_probe(
     let (headers, opts) = (request.headers.clone(), request.opts.clone());
     rt.spawn(async move {
         // In the interface language (the engine's own words are English).
-        let res = mdm_engine::probe_kept(url, headers, &opts)
+        let res = cdo_engine::probe_kept(url, headers, &opts)
             .await
             .map_err(|e| {
                 let text = crate::errors::describe(&e);
                 match e {
-                    mdm_engine::Error::Certificate(refusal)
+                    cdo_engine::Error::Certificate(refusal)
                         if refusal.problem.can_allow() && refusal.info.is_some() =>
                     {
                         ProbeError::Cert(text, *refusal.info.unwrap())
@@ -2746,7 +2746,7 @@ pub fn site_label(host: &str, port: u16) -> String {
 /// **Continue once**, **Always for this site**, or **Cancel**.
 pub fn cert_warning(
     ctx: &egui::Context,
-    info: &mdm_engine::CertInfo,
+    info: &cdo_engine::CertInfo,
     reason: &str,
     nth: Option<Nth>,
 ) -> Outcome<CertChoice> {
@@ -3532,7 +3532,7 @@ impl SpeedSettings {
                     ui,
                     o + vec2(11.0, 86.0),
                     &mut self.on_startup,
-                    "Always turn on Speed Limiter on Mister Download Manager startup",
+                    "Always turn on Speed Limiter on Chief Download Officer startup",
                     true,
                 );
                 // Beyond IDM: a limit for all downloads together.
@@ -3800,7 +3800,7 @@ impl TurnOffCountdown {
         question(
             ctx,
             "turn-off",
-            "Mister Download Manager",
+            "Chief Download Officer",
             [374.0, 100.0],
             false,
             winui::LIGHT_BG(),
@@ -3982,7 +3982,7 @@ impl ConfirmDelete {
                 let text = if n == 1 && self.unfinished {
                     crate::i18n::t(
                         "The selected download is not complete. Are you sure you want to delete
-it from Mister Download Manager list of downloads?",
+it from Chief Download Officer list of downloads?",
                     )
                     .to_owned()
                 } else if n == 1 {
@@ -3990,7 +3990,7 @@ it from Mister Download Manager list of downloads?",
                     let name = self.name.clone();
                     crate::i18n::fmt(
                         crate::i18n::t(
-                            "Are you sure you want to delete \"{name}\" from Mister Download Manager list of downloads?",
+                            "Are you sure you want to delete \"{name}\" from Chief Download Officer list of downloads?",
                         ),
                         // A file name keeps its own direction (an Arabic one reads right to left).
                         &[("name", &crate::i18n::isolate(&name))],
@@ -4002,8 +4002,8 @@ it from Mister Download Manager list of downloads?",
                         // i18n: never shown for a single download
                         &crate::i18n::tn(
                             n,
-                            "Are you sure you want to delete {n} download from Mister Download Manager list of downloads?",
-                            "Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?",
+                            "Are you sure you want to delete {n} download from Chief Download Officer list of downloads?",
+                            "Are you sure you want to delete these {n} downloads from Chief Download Officer list of downloads?",
                         ),
                         &[("n", &crate::i18n::integer(n))],
                     )
@@ -5716,7 +5716,7 @@ pub fn ensure_replace_asked<T>(
         || {
             move |d: &PathBuf| {
                 if let Some(dir) = d.parent().filter(|p| !p.as_os_str().is_empty()) {
-                    mdm_engine::naming::wait_cleared(dir);
+                    cdo_engine::naming::wait_cleared(dir);
                 }
                 exists(d)
             }
@@ -6261,7 +6261,7 @@ mod tests {
                         ui.painter().text(
                             origin + vec2(10.0, 10.0),
                             egui::Align2::LEFT_TOP,
-                            "Mister Download Manager",
+                            "Chief Download Officer",
                             egui::FontId::proportional(12.0),
                             egui::Color32::BLACK,
                         );
@@ -6334,7 +6334,7 @@ mod tests {
     /// answer comes at last.
     #[test]
     fn a_disk_that_never_answers_holds_up_no_frame() {
-        let dir = std::env::temp_dir().join("mdm-743-slow");
+        let dir = std::env::temp_dir().join("cdo-743-slow");
         let (look, release) = slow_look(&["a.zip"]);
         let mut place = SaveAsPlace::with(look, None);
         let started = std::time::Instant::now();
@@ -6363,7 +6363,7 @@ mod tests {
     /// what was typed, and a new name asked for (another folder) drops the old question's.
     #[test]
     fn a_late_answer_never_replaces_what_was_typed_or_picked_since() {
-        let dir = std::env::temp_dir().join("mdm-743-typed");
+        let dir = std::env::temp_dir().join("cdo-743-typed");
         let (look, release) = slow_look(&["a.zip", "b.zip"]);
         let mut place = SaveAsPlace::with(look, None);
         let _guess = place.name_in(&dir, "a.zip");
@@ -6396,7 +6396,7 @@ mod tests {
         let d = tempfile::tempdir().unwrap();
         std::fs::write(d.path().join("a.zip"), b"x").unwrap();
         std::fs::write(
-            mdm_engine::naming::part_path(&d.path().join("a (1).zip")),
+            cdo_engine::naming::part_path(&d.path().join("a (1).zip")),
             b"x",
         )
         .unwrap();
@@ -6406,7 +6406,7 @@ mod tests {
         assert_eq!(save_as, display_path(&d.path().join("a (2).zip")));
         assert_eq!(
             resolve_path(&save_as),
-            mdm_engine::naming::destination(d.path(), "a.zip")
+            cdo_engine::naming::destination(d.path(), "a.zip")
         );
         let gone = d.path().join("not-there");
         let mut save_as = place.name_in(&gone, "a.zip");
@@ -6414,15 +6414,15 @@ mod tests {
         assert_eq!(save_as, display_path(&gone.join("a.zip")));
     }
 
-    /// #597: with Start immediately on, the early download's own `.mdm.part` and `.mdm.json`
+    /// #597: with Start immediately on, the early download's own `.cdo.part` and `.cdo.json`
     /// sit beside its name. Picking the same folder in Save As keeps that name, so `adopt_early`
     /// sees no move and the download is not restarted.
     #[test]
     fn the_early_downloads_own_part_and_state_keep_its_name() {
         let d = tempfile::tempdir().unwrap();
         let own = d.path().join("song.mp3");
-        std::fs::write(mdm_engine::naming::part_path(&own), b"x").unwrap();
-        std::fs::write(mdm_engine::state::state_path(&own), b"{}").unwrap();
+        std::fs::write(cdo_engine::naming::part_path(&own), b"x").unwrap();
+        std::fs::write(cdo_engine::state::state_path(&own), b"{}").unwrap();
         let mut place = SaveAsPlace::new(None);
         place.own(Some(own.clone()));
         let mut save_as = place.name_in(d.path(), "song.mp3");
@@ -6432,7 +6432,7 @@ mod tests {
         assert_eq!(resolve_path(&save_as), own);
         // Another download's part beside another name still counts.
         std::fs::write(
-            mdm_engine::naming::part_path(&d.path().join("other.mp3")),
+            cdo_engine::naming::part_path(&d.path().join("other.mp3")),
             b"x",
         )
         .unwrap();
@@ -6462,7 +6462,7 @@ mod tests {
         assert_eq!(resolve_path(&save_as), d.path().join("testName.7z"));
         // Where the download goes as it starts: the next free name.
         assert_eq!(
-            mdm_engine::naming::destination(d.path(), "testName.7z"),
+            cdo_engine::naming::destination(d.path(), "testName.7z"),
             d.path().join("testName (1).7z")
         );
     }
@@ -6478,7 +6478,7 @@ mod tests {
                 url: Url::parse(&format!("http://127.0.0.1:9/{name}")).unwrap(),
                 login: None,
             },
-            mdm_ipc::Command {
+            cdo_ipc::Command {
                 name: Some(name.to_owned()),
                 ..Default::default()
             },
@@ -6666,7 +6666,7 @@ mod tests {
     /// by now (numbered as it starts, as before, and let go in the same frame: no look at the
     /// disk); the name of the download started early behind the dialog (#597: its own file).
     #[test]
-    fn a_name_mdm_gave_or_a_free_one_is_not_asked_about() {
+    fn a_name_cdo_gave_or_a_free_one_is_not_asked_about() {
         let d = tempfile::tempdir().unwrap();
         let taken = d.path().join("taken.7z");
         std::fs::write(&taken, b"the old file").unwrap();
@@ -6734,7 +6734,7 @@ mod tests {
         let ctx = egui::Context::default();
         let (release, stuck) = std::sync::mpsc::channel::<()>();
         let mut gate = FolderGate::<u32>::default();
-        let folder = std::env::temp_dir().join("mdm-743-gate");
+        let folder = std::env::temp_dir().join("cdo-743-gate");
         let started = std::time::Instant::now();
         let is_dir = move |_: &Path| {
             let _ = stuck.recv();

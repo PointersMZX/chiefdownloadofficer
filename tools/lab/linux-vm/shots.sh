@@ -6,14 +6,14 @@
 #   shots.sh <label> <main|fileinfo|show name> <lang> <light|dark>   e.g. shots.sh base extension de dark
 . ~/lab/env.sh
 label=$1; show=$2; lang=$3; mode=$4
-app=$HOME/lab/bin/$label/misterdownloadmanager
-data=$HOME/.local/share/misterdownloadmanager
+app=$HOME/lab/bin/$label/chiefdownloadofficer
+data=$HOME/.local/share/chiefdownloadofficer
 pkill -x misterdownloadm; sleep 2
-# MDM_STATE: a saved list and settings put back first, so builds compared see the same list.
-[ -n "${MDM_STATE:-}" ] && cp "$MDM_STATE" "$data/downloads.json"
-# MDM_SEEN: the browsers whose extension reached MDM, "Name<TAB>version" lines with "\n"
+# CDO_STATE: a saved list and settings put back first, so builds compared see the same list.
+[ -n "${CDO_STATE:-}" ] && cp "$CDO_STATE" "$data/downloads.json"
+# CDO_SEEN: the browsers whose extension reached MDM, "Name<TAB>version" lines with "\n"
 # between (printf's %b turns them into real tabs and newlines).
-[ -n "${MDM_SEEN:-}" ] && printf '%b\n' "$MDM_SEEN" > "$data/extension-seen"
+[ -n "${CDO_SEEN:-}" ] && printf '%b\n' "$CDO_SEEN" > "$data/extension-seen"
 python3 - "$data/downloads.json" "$lang" "$mode" <<'PY'
 import json, sys
 p, lang, mode = sys.argv[1:4]

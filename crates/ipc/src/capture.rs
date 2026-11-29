@@ -1,4 +1,4 @@
-//! What the browser extension may hand to Mister Download Manager: Options → General ("Use
+//! What the browser extension may hand to Chief Download Officer: Options → General ("Use
 //! advanced browser integration", the browsers to capture from) and Options → File types (the
 //! types to take, the sites and addresses to leave alone). One implementation for the app and
 //! the native messaging host: the host reads the app's saved settings at every hand-off (so a
@@ -71,7 +71,7 @@ pub struct CaptureRules {
     /// Options → File types: files smaller than this (KB) stay with the browser (a receipt, an
     /// icon); 0 takes any size. Only when the browser knows the size.
     pub capture_min_kb: u64,
-    /// Torrent settings → "Open magnet links and .torrent files with Mister Download Manager"
+    /// Torrent settings → "Open magnet links and .torrent files with Chief Download Officer"
     /// as the app settled it (`Settings::torrent_associations`, saved under this name). Off, a
     /// .torrent the browser downloads stays with the browser too, which opens it in the user's
     /// own torrent client (#1058), though TORRENT is in File types. None (not decided yet: an
@@ -173,7 +173,7 @@ impl Declined {
                 "it is smaller than Options > File types > Don't take files smaller than"
             }
             Declined::Torrents => {
-                "it is a .torrent and Tasks > Torrent settings > Open magnet links and .torrent files with Mister Download Manager is off"
+                "it is a .torrent and Tasks > Torrent settings > Open magnet links and .torrent files with Chief Download Officer is off"
             }
         }
     }
@@ -888,7 +888,7 @@ mod tests {
     }
 
     #[test]
-    fn a_torrent_goes_to_mdm_only_while_torrent_settings_open_torrents_with_it() {
+    fn a_torrent_goes_to_cdo_only_while_torrent_settings_open_torrents_with_it() {
         // #1058: a tracker's `download.php?id=…` serving a .torrent (its name from
         // Content-Disposition), and a plain .torrent link.
         let off = CaptureRules {
@@ -1091,7 +1091,7 @@ mod tests {
         .upgraded();
         for name in [
             "MDM.dmg",
-            "mdm_0.3.0_amd64.deb",
+            "cdo_0.3.0_amd64.deb",
             "a.AppImage",
             "clip.webm",
             "x.tar.zst",

@@ -73,7 +73,7 @@ page = "getting-started.md"
 under = "Themes"
 take = "@menu:menu:3:theme"
 crop = [145, 28, 366, 424]
-alt = "View → Theme open: Classic, Native, High contrast, Metro, Adwaita, Breeze, Luna, Aero, Aqua and Emerald, and Open themes folder"
+alt = "View → Theme open: Classic, Native, High contrast, Metro, Adwaita, Breeze and Emerald, and Open themes folder"
 caption = "View → Theme switches at once, keeping the layout."
 
 [[shot]]
@@ -166,7 +166,7 @@ id = "browser-offer"
 page = "browser-integration.md"
 under = "Set it up"
 take = "extension"
-alt = "Add Mister Download Manager to your browser: each browser found, with a button to its store page"
+alt = "Add Chief Download Officer to your browser: each browser found, with a button to its store page"
 caption = "MDM's own window opens each browser's store page for you."
 
 [[shot]]
@@ -412,7 +412,7 @@ id = "about-updates"
 page = "troubleshooting.md"
 under = "Updates"
 take = "about"
-alt = "About Mister Download Manager: its version, licence and links"
+alt = "About Chief Download Officer: its version, licence and links"
 caption = "Help → About: the version you have."
 
 # ---- Options -------------------------------------------------------------------------------------
@@ -643,7 +643,7 @@ ring = ["Test browser integration..."]
 alt = "Options, General with Test browser integration..."
 caption = "Test browser integration... says whether the browser reaches MDM."
 
-# ---- The website (misterdownloadmanager.com) ------------------------------------------------------
+# ---- The website (chiefdownloadofficer.com) ------------------------------------------------------
 # Pictures the site's own pages show (tools/website/build.py), not a help page: `page` names the
 # website file that lists them, where `make.py check` looks for "images/help/<id>.webp".
 
@@ -700,33 +700,6 @@ take = "theme:breeze+@main"
 crop = [0, 0, 930, 300]
 alt = "The main window in the Breeze theme"
 caption = "Breeze"
-
-[[shot]]
-id = "site-theme-luna"
-page = "website/content/themes.toml"
-take = "theme:luna+@main"
-# The title bar, the menus, the toolbar, the categories and the list's rows: the theme's look.
-crop = [0, 0, 930, 300]
-alt = "The main window in the Luna theme"
-caption = "Luna"
-
-[[shot]]
-id = "site-theme-aero"
-page = "website/content/themes.toml"
-take = "theme:aero+@main"
-# The title bar, the menus, the toolbar, the categories and the list's rows: the theme's look.
-crop = [0, 0, 930, 300]
-alt = "The main window in the Aero theme"
-caption = "Aero"
-
-[[shot]]
-id = "site-theme-aqua"
-page = "website/content/themes.toml"
-take = "theme:aqua+@main"
-# The title bar, the menus, the toolbar, the categories and the list's rows: the theme's look.
-crop = [0, 0, 930, 300]
-alt = "The main window in the Aqua theme"
-caption = "Aqua"
 
 [[shot]]
 id = "site-theme-emerald"

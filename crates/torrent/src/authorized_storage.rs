@@ -1025,7 +1025,7 @@ impl TorrentStorage for Storage {
             file_id,
             true,
             || (),
-            |file| mdm_engine::disk::resize_download_file(file, length),
+            |file| cdo_engine::disk::resize_download_file(file, length),
         )
     }
     fn remove_file(&self, _: usize, _: &Path) -> anyhow::Result<()> {

@@ -2,11 +2,11 @@
 //! TMPDIR naming that folder.
 //!
 //! A helper used to inherit MDM's own working folder, which is the install folder when MDM is
-//! opened from the Start menu (`C:\Program Files\Mister Download Manager`). yt-dlp writes there:
+//! opened from the Start menu (`C:\Program Files\Chief Download Officer`). yt-dlp writes there:
 //! before it chooses a format a site marks as needing a check (YouTube's streams in pieces of a
 //! video put online in the last two days), it tries the format with a small file of its own in
 //! its working folder (its `temp` path, which MDM doesn't set), and Windows refused it: "[Errno
-//! 13] Permission denied: 'C:\\Program Files\\Mister Download Manager\\tmp….tmp'".
+//! 13] Permission denied: 'C:\\Program Files\\Chief Download Officer\\tmp….tmp'".
 //!
 //! The folder is the person's temporary folder when a file can be made in it, else a `work`
 //! folder in MDM's data folder (said once in the log): Python, yt-dlp's and gallery-dl's
@@ -46,7 +46,7 @@ pub fn writable(dir: &Path) -> bool {
         return false;
     }
     let probe = dir.join(format!(
-        ".mdm-probe-{}-{}",
+        ".cdo-probe-{}-{}",
         std::process::id(),
         N.fetch_add(1, Ordering::Relaxed)
     ));
@@ -76,7 +76,7 @@ pub fn choose(user: &Path, data: Option<&Path>) -> Folders {
     }
     let own = data
         .map(|d| absolute(&d.join("work")))
-        .filter(|w| mdm_ipc::private_dir(w).is_ok() && writable(w));
+        .filter(|w| cdo_ipc::private_dir(w).is_ok() && writable(w));
     Folders {
         replaced: own.as_ref().map(|_| user),
         dir: own,
@@ -88,7 +88,7 @@ pub fn choose(user: &Path, data: Option<&Path>) -> Folders {
 pub fn folders() -> &'static Folders {
     static FOLDERS: std::sync::OnceLock<Folders> = std::sync::OnceLock::new();
     FOLDERS.get_or_init(|| {
-        let chosen = choose(&std::env::temp_dir(), mdm_ipc::data_dir().as_deref());
+        let chosen = choose(&std::env::temp_dir(), cdo_ipc::data_dir().as_deref());
         match (&chosen.dir, &chosen.replaced) {
             (Some(dir), Some(user)) => tracing::warn!(
                 "helpers: the temporary folder {} can't be written; yt-dlp, gallery-dl and \
@@ -260,12 +260,12 @@ mod tests {
     #[test]
     fn the_folder_and_variables_a_helper_gets() {
         let f = Folders {
-            dir: Some(PathBuf::from("/mdm/work")),
+            dir: Some(PathBuf::from("/cdo/work")),
             replaced: None,
         };
         let mut cmd = Command::new("x");
         apply(&mut cmd, &f);
-        assert_eq!(cmd.get_current_dir(), Some(Path::new("/mdm/work")));
+        assert_eq!(cmd.get_current_dir(), Some(Path::new("/cdo/work")));
         let mut envs: Vec<_> = cmd
             .get_envs()
             .map(|(k, v)| (k.to_owned(), v.map(ToOwned::to_owned)))
@@ -273,7 +273,7 @@ mod tests {
         envs.sort();
         assert_eq!(
             envs,
-            ["TEMP", "TMP", "TMPDIR"].map(|k| (k.into(), Some("/mdm/work".into())))
+            ["TEMP", "TMP", "TMPDIR"].map(|k| (k.into(), Some("/cdo/work".into())))
         );
         // What a caller gave stays.
         let mut cmd = Command::new("x");

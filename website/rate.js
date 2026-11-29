@@ -1,4 +1,4 @@
-// Mister Download Manager — the site's own star ratings (build.py rate_sheet; the Worker that
+// Chief Download Officer — the site's own star ratings (build.py rate_sheet; the Worker that
 // keeps them is website/ratings/). The sheet shows this build's numbers; once it comes near, they
 // are read again, with the visitor's own rating. A visitor picks one to five stars: a click sends
 // at once, the keyboard moves along the stars (a radio group) and Enter or Space sends. Sending
@@ -16,13 +16,13 @@
   var sheet = document.querySelector("[data-rate]");
   if (!sheet || !window.fetch || !window.Promise) return;
   var root = document.documentElement;
-  var I18N = window.MDM_I18N || {};
+  var I18N = window.CDO_I18N || {};
   function t(s) { return I18N[s] || s; }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lang = root.getAttribute("lang") || "en";
   var api = sheet.getAttribute("data-api");
   var WORDS = [t("Poor"), t("Fair"), t("Good"), t("Very good"), t("Excellent")];
-  var KEY = "mdm-rating";
+  var KEY = "cdo-rating";
 
   var pick = sheet.querySelector("[data-rate-pick]");
   var stars = pick.querySelectorAll(".rate-star");

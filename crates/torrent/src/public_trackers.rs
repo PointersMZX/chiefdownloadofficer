@@ -220,24 +220,24 @@ impl Cache {
 /// Fetch the list at `url` with MDM's engine (`opts`: the proxy, DNS and network adapter the
 /// caller uses for its own downloads), into memory, through a temporary file in `dir` that is
 /// removed after (with its resume state). Stopped, and an error, past [`MAX_LIST_BYTES`].
-pub async fn download(url: &str, dir: &Path, opts: mdm_engine::Options) -> Result<Vec<u8>, String> {
-    use mdm_engine::download::State;
+pub async fn download(url: &str, dir: &Path, opts: cdo_engine::Options) -> Result<Vec<u8>, String> {
+    use cdo_engine::download::State;
     let url = url::Url::parse(url.trim()).map_err(|e| e.to_string())?;
     if !matches!(url.scheme(), "http" | "https") {
         return Err(format!("{url}: not a web address"));
     }
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let path = dir.join(format!(
-        "public-trackers-{}.part-of-mdm",
+        "public-trackers-{}.part-of-cdo",
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| d.as_nanos())
     ));
-    let dl = mdm_engine::Download::start(
-        mdm_engine::Request {
+    let dl = cdo_engine::Download::start(
+        cdo_engine::Request {
             url,
             headers: Default::default(),
-            dest: mdm_engine::Destination::File(path.clone()),
+            dest: cdo_engine::Destination::File(path.clone()),
         },
         opts,
     );
@@ -262,8 +262,8 @@ pub async fn download(url: &str, dir: &Path, opts: mdm_engine::Options) -> Resul
         }
     };
     let _ = std::fs::remove_file(&path);
-    let _ = std::fs::remove_file(mdm_engine::state::state_path(&path));
-    let _ = std::fs::remove_file(mdm_engine::naming::part_path(&path));
+    let _ = std::fs::remove_file(cdo_engine::state::state_path(&path));
+    let _ = std::fs::remove_file(cdo_engine::naming::part_path(&path));
     body.and_then(|b| {
         if b.len() as u64 > MAX_LIST_BYTES {
             Err(format!("larger than {MAX_LIST_BYTES} bytes: not a list"))
@@ -345,7 +345,7 @@ mod tests {
 
     /// Only trackers MDM may contact are read from a list, each once.
     #[test]
-    fn a_list_keeps_only_trackers_mdm_may_contact() {
+    fn a_list_keeps_only_trackers_cdo_may_contact() {
         assert_eq!(parse(FIXTURE.as_bytes()), KEPT);
         // An error page or a captive portal's is no list.
         assert!(parse(b"<html><body>Sign in to the Wi-Fi</body></html>").is_empty());

@@ -2,7 +2,7 @@
 //! commands and the clock run in the app's `logic`, which egui calls every frame (and alone while
 //! the main window is minimized); the freeze watchdog timed only `ui`, so a command that hung
 //! never opened the crash report window nor wrote a freeze report. The real app, off the screens
-//! (MDM_OFFSCREEN), with a data folder of its own: MDM_CRASH_TEST=1, then `/show crash-test:…`
+//! (CDO_OFFSCREEN), with a data folder of its own: CDO_CRASH_TEST=1, then `/show crash-test:…`
 //! (a deadlock, or 12 s of a busy window thread) with the main window visible or minimized. The
 //! crash monitor must open its window and write the freeze report, which names the kind of freeze.
 //! #1126: with every window hidden in the notification area, a stall whose thread runs nothing
@@ -10,13 +10,13 @@
 //! goes on once a window is asked for.
 //!
 //! It opens windows, which needs OpenGL or Direct3D, so it runs on request:
-//! `cargo test -p mdm-app --test freeze_report -- --ignored`.
+//! `cargo test -p cdo-app --test freeze_report -- --ignored`.
 
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
 
 /// The app's and its monitor's logs so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -61,9 +61,9 @@ fn wait_until(app: &mut Child, data: &Path, what: &str, wait: Duration, done: im
 fn second_launch(data: &Path, args: &[&str]) {
     let status = Command::new(APP)
         .args(args)
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_CRASH_TEST", "1")
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_CRASH_TEST", "1")
         .status()
         .unwrap();
     assert!(status.success(), "second launch {args:?}: {status}");
@@ -110,9 +110,9 @@ fn start(data: &Path) -> Child {
     )
     .unwrap();
     Command::new(APP)
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_CRASH_TEST", "1")
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_CRASH_TEST", "1")
         .spawn()
         .unwrap()
 }
@@ -280,8 +280,8 @@ fn out_of_sight_stall(test: &str, ask: Option<Duration>) -> (Option<Duration>, O
         // It answers: asked to quit as File → Exit does.
         let _ = Command::new(APP)
             .arg("/exit")
-            .env("MDM_DATA_DIR", data)
-            .env("MDM_OFFSCREEN", "1")
+            .env("CDO_DATA_DIR", data)
+            .env("CDO_OFFSCREEN", "1")
             .status();
         let until = Instant::now() + Duration::from_secs(30);
         while app.try_wait().unwrap().is_none() && Instant::now() < until {

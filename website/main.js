@@ -1,11 +1,11 @@
-// Mister Download Manager — site behaviour: light/dark, the download for your system, the
+// Chief Download Officer — site behaviour: light/dark, the download for your system, the
 // split button's menu, the "What do you download?" chips and the rotating hello.
 (function () {
   "use strict";
   var root = document.documentElement;
-  // Words for people in the page's language: a translated page carries its own (MDM_I18N,
+  // Words for people in the page's language: a translated page carries its own (CDO_I18N,
   // tools/website/sitei18n.py); English otherwise. Every such string goes through t().
-  var I18N = window.MDM_I18N || {};
+  var I18N = window.CDO_I18N || {};
   function t(s) { return I18N[s] || s; }
   // Visitors who asked for less motion get every moving part at rest: the race at its finish,
   // the tour still, the hello on its first word.
@@ -311,12 +311,12 @@
   (function () {
     var links = document.querySelectorAll(".lang-pick a[hreflang]");
     if (!links.length) return;
-    function remember(code) { try { localStorage.setItem("mdm-lang", code); } catch (e) { /* asked again */ } }
+    function remember(code) { try { localStorage.setItem("cdo-lang", code); } catch (e) { /* asked again */ } }
     for (var i = 0; i < links.length; i++) {
       links[i].addEventListener("click", function () { remember(this.getAttribute("hreflang")); });
     }
     var chosen = null;
-    try { chosen = localStorage.getItem("mdm-lang"); } catch (e) { /* none */ }
+    try { chosen = localStorage.getItem("cdo-lang"); } catch (e) { /* none */ }
     if (chosen || (root.getAttribute("lang") || "en").toLowerCase() !== "en") return;
     var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     var match = null;
@@ -389,7 +389,7 @@
     button.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("mdm-theme", next); } catch (e) { /* not remembered */ }
+      try { localStorage.setItem("cdo-theme", next); } catch (e) { /* not remembered */ }
     });
   });
 

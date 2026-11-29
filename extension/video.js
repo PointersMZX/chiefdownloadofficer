@@ -1,4 +1,4 @@
-// Mister Download Manager's download button over videos (a content script, in every page and
+// Chief Download Officer's download button over videos (a content script, in every page and
 // frame). Our own design: a pill of dark frosted glass at the video's edge that appears while
 // the pointer moves over the video (or it has the keyboard's focus) and fades when the pointer
 // rests or leaves. As it appears the app looks the video up (an embedded player's own address,
@@ -22,7 +22,7 @@
   const prev = globalThis.__mdmVideoButton;
   if (prev && typeof prev === "object" && prev.alive()) return;
   if (prev && typeof prev.teardown === "function") prev.teardown();
-  for (const old of document.querySelectorAll("mdm-video-button")) old.remove();
+  for (const old of document.querySelectorAll("cdo-video-button")) old.remove();
   const ext = globalThis.browser ?? globalThis.chrome;
 
   // A video worth a button: big enough to be content, not a short muted looping clip (an
@@ -51,7 +51,7 @@
     video_more: "More options",
     video_hide_here: "Hide on this video",
     video_settings: "Button settings...",
-    video_sent: "Sent to Mister Download Manager",
+    video_sent: "Sent to Chief Download Officer",
     video_off: "Off on this site",
     video_drm: "Protected video",
     video_cant_save: "can't be saved",
@@ -76,10 +76,10 @@
     video_part: "Download a part from here...",
     video_looking: "Looking up the qualities…",
     video_no_choices: "No video to download here",
-    video_playlist: "A list of videos: choose them in Mister Download Manager",
-    video_no_ytdlp: "Mister Download Manager needs yt-dlp for this video",
+    video_playlist: "A list of videos: choose them in Chief Download Officer",
+    video_no_ytdlp: "Chief Download Officer needs yt-dlp for this video",
     video_too_long: "Looking up took too long",
-    video_busy: "Mister Download Manager is busy with other videos",
+    video_busy: "Chief Download Officer is busy with other videos",
     video_queued: "Added to the queue",
     video_failed_lookup: "Could not look it up",
     video_tab_video: "Video",
@@ -302,7 +302,7 @@
   function noticeOf(s) {
     const n = s && typeof s === "object" ? s.notice : null;
     if (!n || typeof n !== "object" || typeof n.text !== "string" || !n.text.trim()) return null;
-    const ok = typeof n.url === "string" && /^https:\/\/misterdownloadmanager\.com\//.test(n.url);
+    const ok = typeof n.url === "string" && /^https:\/\/chiefdownloadofficer\.com\//.test(n.url);
     const link = ok && typeof n.link === "string" && n.link.trim() ? n.link.slice(0, 100) : "";
     return { text: n.text.slice(0, 400), link, url: link ? n.url : "" };
   }
@@ -1242,7 +1242,7 @@
       focusedPlayer.contains(video) && focusedPlayer.matches(":focus-visible"));
 
   // ---- the button: a closed shadow tree the page's styles and scripts can't reach ----------
-  const root = document.createElement("mdm-video-button");
+  const root = document.createElement("cdo-video-button");
   // Each with !important: a page's own rules can't hide or move it.
   for (const [k, v] of Object.entries({
     all: "initial", position: "fixed", "z-index": "2147483647", left: "0", top: "0", display: "none",

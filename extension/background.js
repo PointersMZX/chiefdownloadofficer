@@ -1,8 +1,8 @@
-// Mister Download Manager's browser extension: the background part (Chrome, Edge, Brave, Opera
+// Chief Download Officer's browser extension: the background part (Chrome, Edge, Brave, Opera
 // and Vivaldi run it as a service worker, Firefox as a background script; one file for both, see
 // manifest.json and manifest.firefox.json).
 //
-// Downloads of the file types Mister Download Manager takes are handed to it: the browser's own
+// Downloads of the file types Chief Download Officer takes are handed to it: the browser's own
 // download is cancelled, and the address, referrer, cookies, User-Agent, file name, size, type
 // and (for a form) the posted body go to the app through the native messaging host
 // (crates/nmhost). When it can't be reached the download stays with the browser, so nothing is
@@ -11,9 +11,9 @@
 // (the rules, the status, the pause) is kept in storage, not in memory.
 
 const ext = globalThis.browser ?? globalThis.chrome;
-const HOST = "com.misterdownloadmanager.host";
+const HOST = "com.chiefdownloadofficer.host";
 const VERSION = ext.runtime.getManifest().version;
-const HELP = "https://misterdownloadmanager.com/help/browser-help.html";
+const HELP = "https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html";
 const action = ext.action ?? ext.browserAction;
 // Safari has no downloads API at all (nor proxy): it can't take a download from the browser, so
 // the links clicked in a page are handed over instead (`link`, below; page.js).
@@ -32,7 +32,7 @@ const t = (key, ...subs) => ext.i18n.getMessage(key, subs) || key;
 
 // ---- the native host ---------------------------------------------------------------------
 
-// How long an answer may take: the host starts Mister Download Manager when it isn't running
+// How long an answer may take: the host starts Chief Download Officer when it isn't running
 // and waits for it (crates/nmhost START_WAIT); the browser's download waits meanwhile.
 const HOST_WAIT = 30000;
 
@@ -279,7 +279,7 @@ async function remoteSend(target, message) {
   return { ok: false, why };
 }
 
-// The file types the app takes by default (mdm_ipc::capture::DEFAULT_AUTO_TYPES; a test keeps
+// The file types the app takes by default (cdo_ipc::capture::DEFAULT_AUTO_TYPES; a test keeps
 // them the same): what is caught for another MDM when this computer has none to ask.
 const DEFAULT_TYPES =
   "00* 3DM 3DS 3GP 3MF 7Z AAB AAC ABC ACE AFDESIGN AFPHOTO AI AIF AIFF APE APK APKM APKS APPIMAGE APPX APPXBUNDLE ARJ ARROW ARW ASF AU AVI AVRO AZW AZW3 BAK BAM BIN BLEND BZ BZ2 C4D CAB CAF CBR CBZ CCD CHD CKPT CPIO CR2 CR3 CRAM CSO DAE DAT DCM DDS DEB DFF DIVX DJVU DMG DNG DOC DOCX DSF DWG DXF EPS EPUB EXE EXR F3D F4V FASTA FASTQ FB2 FBX FEATHER FIG FITS FLAC FLATPAK FQ GCODE GCZ GEM GGML GGUF GLB GLTF GPKG GRIB GRIB2 GZ GZIP H5 HDF5 HDR IGES IGS IMG INDD IPA ISO ISZ JAR JOBLIB JSONL KERAS KRA LAS LAZ LLAMAFILE LWO LZ LZ4 LZH LZMA M2T M2TS M2V M4A M4B M4V MA MAT MAX MB MBTILES MDF MDS MID MIDI MKA MKV MLMODEL MOBI MOV MP3 MP4 MPA MPE MPEG MPG MSI MSIX MSIXBUNDLE MSP MSU MTS MXF NC NDJSON NEF NEMO NII NPY NPZ NRG NSP NSZ NUPKG OBJ ODP ODS ODT OGG OGM OGV ONNX OPUS ORC ORF OTF OVA OVF PAK PARQUET PB PBF PDF PICKLE PK3 PK4 PKG PKL PLJ PLY POTX PPS PPSX PPT PPTX PSB PSD PT PTH QCOW QCOW2 QT R0* R1* R2* R3* R4* R5* R6* R7* R8* R9* RA RAF RAR RDS RM RMVB RPM RTF RUN RVZ RW2 SAFETENSORS SEA SF2 SFZ SHP SIT SITX SKETCH SKP SLDASM SLDPRT SNAP SQLITE SQLITE3 STEP STL STP TAR TBZ TBZ2 TFLITE TGA TGZ TIF TIFF TLZ TORRENT TTA TTC TTF TXZ TZST UNITYPACKAGE USD USDA USDC USDZ VDB VDI VHD VHDX VMDK VOB VPK VSIX WAV WBFS WEBM WHL WIM WMA WMV WRL WTV WUA WV X3D XAPK XCF XCI XLS XLSB XLSM XLSX XZ Z Z0* ZIP ZIPX ZPR ZST ZTL";
@@ -369,7 +369,7 @@ const BADGE_EVERY = 3000;
 // How long one answer through the native port may take (the app answers within 3 s, or says it
 // is busy).
 const RECENT_WAIT = 6000;
-// The most rows the popup asks for (the app's limit is mdm_ipc::RECENT_MAX).
+// The most rows the popup asks for (the app's limit is cdo_ipc::RECENT_MAX).
 const RECENT_MAX = 200;
 
 let nativePort = null;
@@ -455,13 +455,13 @@ function closeHostPort() {
   }
 }
 
-// A download's place in the popup's filters (mdm_ipc::api::recent_filter).
+// A download's place in the popup's filters (cdo_ipc::api::recent_filter).
 function recentFilterOf(status) {
   return { Downloading: "running", Complete: "done", Error: "failed" }[status] || null;
 }
 
 // The popup's view of a whole list (another MDM's, whose remote control lists every download):
-// the same as the app's (mdm_ipc::api::RecentAnswer::of; a test keeps them alike): every word
+// the same as the app's (cdo_ipc::api::RecentAnswer::of; a test keeps them alike): every word
 // of the search in the file's name or its address, the filter, newest first, the limit; the
 // counts of each filter for the search, the running ones whatever the search.
 function recentView(downloads, ask, speed = 0) {
@@ -782,7 +782,7 @@ function typePatterns(list) {
     .map((t) => new RegExp("^" + t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i"));
 }
 
-// A .torrent, as the app tells one (mdm_ipc::capture::is_torrent): its name or an address's
+// A .torrent, as the app tells one (cdo_ipc::capture::is_torrent): its name or an address's
 // path ends in .torrent, or its type is application/x-bittorrent.
 function isTorrent(name, urls, mime) {
   const ends = (s) => /\.torrent$/i.test(s || "");
@@ -802,7 +802,7 @@ function extensionOf(name) {
   return dot > 0 ? base.slice(dot + 1) : "";
 }
 
-// As the app matches them (mdm_ipc::capture): a pattern's `*` is any run of characters.
+// As the app matches them (cdo_ipc::capture): a pattern's `*` is any run of characters.
 function wildcard(pattern, text) {
   const re = new RegExp("^" + pattern.toLowerCase().split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
   return re.test(text.toLowerCase());
@@ -815,7 +815,7 @@ function addressMatches(pattern, url) {
   return wildcard(p, p.includes("://") ? url : url.replace(/^[a-z][a-z0-9+.-]*:\/\//i, ""));
 }
 
-// A site pattern against `host`, as the app reads one (mdm_ipc::capture::panel_site_matches):
+// A site pattern against `host`, as the app reads one (cdo_ipc::capture::panel_site_matches):
 // `*` matches anything (#759), and `*.example.com` the domain too; `example.com.` (the root's
 // dot) is `example.com`.
 function siteMatches(host, pattern) {
@@ -825,7 +825,7 @@ function siteMatches(host, pattern) {
   return (p.startsWith("*.") && wildcard(p.slice(2), host)) || wildcard(p, host);
 }
 
-// Whether `host` is on a site of Options' list (mdm_ipc::capture::site_listed): a name without
+// Whether `host` is on a site of Options' list (cdo_ipc::capture::site_listed): a name without
 // `*` takes its subdomains too, as the Download panels' list does (#1049).
 function siteListed(r, host) {
   return r.excludedSites.split(/\s+/).some((p) => p && (siteMatches(host, p) || (!p.startsWith("*") && siteMatches(host, `*.${p}`))));
@@ -859,7 +859,7 @@ function pageListed(r, page) {
 // ---- downloads left to the browser: why, for the popup and MDM's log (#208) ----------------
 
 // A host's refusal by Options names the rule (`declined`); one before #208 says it only in its
-// error text, by the rule's Rust name (mdm_ipc::capture::Declined).
+// error text, by the rule's Rust name (cdo_ipc::capture::Declined).
 const DECLINED_NAMES = {
   IntegrationOff: "integration-off",
   Browser: "browser",
@@ -3206,9 +3206,9 @@ function createMenus() {
   ext.contextMenus.removeAll(() => {
     const add = (id, contexts, key) =>
       ext.contextMenus.create({ id, title: t(key), contexts }, () => void ext.runtime.lastError);
-    add("mdm-link", ["link", "video", "audio", "image"], "menu");
-    add("mdm-selected", ["selection"], "menu_selected");
-    add("mdm-all", ["page"], "menu_all");
+    add("cdo-link", ["link", "video", "audio", "image"], "menu");
+    add("cdo-selected", ["selection"], "menu_selected");
+    add("cdo-all", ["page"], "menu_all");
   });
 }
 
@@ -3516,7 +3516,7 @@ function explain(why) {
 async function menuClicked(info, tab) {
   const incognito = Boolean(tab && tab.incognito);
   const storeId = tab && tab.cookieStoreId;
-  if (info.menuItemId === "mdm-link") {
+  if (info.menuItemId === "cdo-link") {
     const url = info.linkUrl || info.srcUrl;
     // The tab's title, as the button's click sends it: the app names a video yt-dlp knows only
     // by its address (a stream's `master`, a long hash) after it (#345).
@@ -3558,13 +3558,13 @@ async function menuClicked(info, tab) {
     if (!reply.ok) explain(reply.why);
     return;
   }
-  if ((info.menuItemId === "mdm-selected" || info.menuItemId === "mdm-all") && tab) {
+  if ((info.menuItemId === "cdo-selected" || info.menuItemId === "cdo-all") && tab) {
     let links = [];
     try {
       const [res] = await ext.scripting.executeScript({
         target: { tabId: tab.id, frameIds: [info.frameId || 0] },
         func: pageLinks,
-        args: [info.menuItemId === "mdm-selected"],
+        args: [info.menuItemId === "cdo-selected"],
       });
       links = (res && res.result) || [];
     } catch {
@@ -3585,7 +3585,7 @@ async function menuClicked(info, tab) {
       }
     };
     const listed = new Set(links.map(bare));
-    const found = await tabImages(tab.id, info.menuItemId === "mdm-selected" ? info.frameId || 0 : null);
+    const found = await tabImages(tab.id, info.menuItemId === "cdo-selected" ? info.frameId || 0 : null);
     const images = found.images.filter((i) => !i.link && !listed.has(i.url)).map((i) => i.url);
     if (!links.length && !images.length) return;
     const cookies = (await remoteTarget()) ? "" : await cookieHeader(info.pageUrl, { incognito, storeId });
@@ -3919,7 +3919,7 @@ async function videoPick(m, sender) {
 
 const isWeb = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
 // Where the button's "Get MDM" goes.
-const GET_MDM = "https://misterdownloadmanager.com/download";
+const GET_MDM = "https://github.com/PointersMZX/chiefdownloadofficer/download";
 // A new tab next to `tab`, opened from it.
 const beside = (tab) => ({
   ...(Number.isInteger(tab.id) ? { openerTabId: tab.id } : {}),

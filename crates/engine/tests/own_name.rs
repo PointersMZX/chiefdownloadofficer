@@ -8,11 +8,11 @@
 
 use std::time::{Duration, Instant};
 
-use mdm_engine::agent::OWN_USER_AGENT;
-use mdm_engine::browserlike::AVAILABLE;
-use mdm_engine::download::State;
-use mdm_engine::{Destination, Download, Error, Options, Request};
-use mdm_labserver::{Config, Faults, LabServer, LogEntry, content};
+use cdo_engine::agent::OWN_USER_AGENT;
+use cdo_engine::browserlike::AVAILABLE;
+use cdo_engine::download::State;
+use cdo_engine::{Destination, Download, Error, Options, Request};
+use cdo_labserver::{Config, Faults, LabServer, LogEntry, content};
 use reqwest::header::{COOKIE, HeaderMap, REFERER, USER_AGENT};
 
 const SETTLE: Duration = Duration::from_secs(20);
@@ -67,7 +67,7 @@ async fn settled_log(s: &LabServer) -> Vec<LogEntry> {
 }
 
 /// A download to its end, with its event log's lines.
-async fn to_the_end(dl: Download) -> (Result<mdm_engine::Outcome, Error>, Vec<String>) {
+async fn to_the_end(dl: Download) -> (Result<cdo_engine::Outcome, Error>, Vec<String>) {
     let deadline = Instant::now() + Duration::from_secs(60);
     let events = loop {
         let snap = dl.snapshot();
@@ -140,7 +140,7 @@ async fn refused_as_a_browser_it_gets_through_under_its_own_name() {
     assert!(
         events
             .iter()
-            .any(|e| e.contains("asking once more as Mister Download Manager itself")),
+            .any(|e| e.contains("asking once more as Chief Download Officer itself")),
         "{events:?}"
     );
 }
@@ -163,7 +163,7 @@ async fn refused_under_every_name_it_tells_the_bot_check() {
     assert!(
         events
             .iter()
-            .any(|e| e.contains("asked as Mister Download Manager")),
+            .any(|e| e.contains("asked as Chief Download Officer")),
         "{events:?}"
     );
 }
@@ -193,7 +193,7 @@ async fn the_site_is_remembered_for_the_next_download() {
     );
     // A look there too.
     s.clear_log();
-    let info = mdm_engine::probe(
+    let info = cdo_engine::probe(
         s.url("/gen/1M/c.zip?seed=4").parse().unwrap(),
         handed_over(),
         &opts(),
@@ -235,12 +235,12 @@ async fn a_resume_goes_on_under_its_own_name() {
     assert!(matches!(dl.wait().await, Err(Error::Cancelled)));
     s.set_faults(Faults::parse(&format!("{SITE}&rate=4M")).unwrap());
     tokio::time::timeout(SETTLE, s.settled()).await.unwrap();
-    let state = mdm_engine::state::state_path(&file);
-    let saved = mdm_engine::state::ResumeState::load(&state).unwrap();
+    let state = cdo_engine::state::state_path(&file);
+    let saved = cdo_engine::state::ResumeState::load(&state).unwrap();
     assert!(saved.asked_as_own, "the state says how it got through");
     assert!(!saved.browser_like);
     // As after a restart: the session's memory is gone, the state still knows.
-    mdm_engine::agent::forget_own(&url);
+    cdo_engine::agent::forget_own(&url);
     s.clear_log();
     let (out, events) = to_the_end(Download::resume(state, handed_over(), opts()).unwrap()).await;
     same_content(&out.expect("the resume goes on").path, 7, 3 << 20);
@@ -260,7 +260,7 @@ async fn a_resume_goes_on_under_its_own_name() {
 async fn a_look_and_its_download_go_on_under_its_own_name() {
     let s = server(SITE).await;
     let url: url::Url = s.url("/gen/1M/kept.zip?seed=5").parse().unwrap();
-    let (info, kept) = mdm_engine::probe_kept(url.clone(), handed_over(), &opts())
+    let (info, kept) = cdo_engine::probe_kept(url.clone(), handed_over(), &opts())
         .await
         .expect("the look gets through");
     assert_eq!(info.size, Some(1 << 20));

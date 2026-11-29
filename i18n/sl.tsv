@@ -1,4 +1,4 @@
-# Mister Download Manager in Slovenian (Slovenščina): tools/i18n/translate.py
+# Chief Download Officer in Slovenian (Slovenščina): tools/i18n/translate.py
 # writes the rows marked '#, machine'; a native speaker deletes that line after checking.
 # context	source	translation (craft-i18n format, rows as in en.tsv)
 @id	language.name	Slovenščina
@@ -26,7 +26,7 @@
 #. never shown for a single download
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	Are you sure you want to delete {n} download from Mister Download Manager list of downloads?|Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?	Ali ste prepričani, da želite izbrisati {n} prenos s seznama prenosov programa Mister Download Manager?|Ali ste prepričani, da želite izbrisati ta {n} prenosa s seznama prenosov programa Mister Download Manager?|Ali ste prepričani, da želite izbrisati te {n} prenose s seznama prenosov programa Mister Download Manager?|Ali ste prepričani, da želite izbrisati te {n} prenosov s seznama prenosov programa Mister Download Manager?
+@plural	Are you sure you want to delete {n} download from Chief Download Officer list of downloads?|Are you sure you want to delete these {n} downloads from Chief Download Officer list of downloads?	Ali ste prepričani, da želite izbrisati {n} prenos s seznama prenosov programa Chief Download Officer?|Ali ste prepričani, da želite izbrisati ta {n} prenosa s seznama prenosov programa Chief Download Officer?|Ali ste prepričani, da želite izbrisati te {n} prenose s seznama prenosov programa Chief Download Officer?|Ali ste prepričani, da želite izbrisati te {n} prenosov s seznama prenosov programa Chief Download Officer?
 #. count in the Add torrent window
 #. while a magnet link's file list is fetched; {n} = peers that answered
 #. {n} = a number (keep the braces as they are)
@@ -403,7 +403,7 @@
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	Datoteka WebM ne more vsebovati naslovnice: izberite M4A, MP3, Opus ali FLAC
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	About Mister Download Manager	O programu Mister Download Manager
+	About Chief Download Officer	O programu Chief Download Officer
 #. text in whereis.rs
 #. a download's server's round trip: {ms} a number of milliseconds, {reach} near, medium or far
 #, machine
@@ -471,7 +471,7 @@
 #. window title in extension.rs
 #. title of the window that offers the browser extension
 #, machine
-	Add Mister Download Manager to your browser	Dodaj Mister Download Manager v brskalnik
+	Add Chief Download Officer to your browser	Dodaj Chief Download Officer v brskalnik
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
 #, machine
@@ -680,7 +680,7 @@
 	Always into a folder named after it	Vedno v mapo z istim imenom
 #. checkbox in a dialog box
 #, machine
-	Always turn on Speed Limiter on Mister Download Manager startup	Ob zagonu programa Mister Download Manager vedno vklopi omejevalnik hitrosti
+	Always turn on Speed Limiter on Chief Download Officer startup	Ob zagonu programa Chief Download Officer vedno vklopi omejevalnik hitrosti
 #. text in regional.rs; text in the Scheduler window
 #. before noon, after a time of day (12-hour clock). Its pair is "PM": write both the same way (this language's own short marks, or both kept as AM and PM)
 #, machine
@@ -783,7 +783,7 @@
 #. text in a dialog box
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	Ali ste prepričani, da želite izbrisati »{name}« s seznama prenosov programa Mister Download Manager?
+	Are you sure you want to delete "{name}" from Chief Download Officer list of downloads?	Ali ste prepričani, da želite izbrisati »{name}« s seznama prenosov programa Chief Download Officer?
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -978,7 +978,7 @@
 	Browser extension	Razširitev brskalnika
 #. text in extension.rs
 #, machine
-	Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.	Integracija brskalnika v tem računalniku ni nastavljena, zato noben brskalnik še ne more doseči Mister Download Manager.
+	Browser integration isn't set up on this computer, so no browser can reach Chief Download Officer yet.	Integracija brskalnika v tem računalniku ni nastavljena, zato noben brskalnik še ne more doseči Chief Download Officer.
 #. page title in the Options window
 #, machine
 	Browser/System Integration	Integracija brskalnika/sistema
@@ -1233,7 +1233,7 @@
 	Choose columns to show	Izberite stolpce za prikaz
 #. text in langpick.rs
 #, machine
-	Choose the language Mister Download Manager shows its windows in:	Izberite jezik, v katerem naj Mister Download Manager prikazuje svoja okna:
+	Choose the language Chief Download Officer shows its windows in:	Izberite jezik, v katerem naj Chief Download Officer prikazuje svoja okna:
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the title of the window, and the tooltip of the button, that pick a browser profile's folder
 #, machine
@@ -1865,7 +1865,7 @@
 #, machine
 	Downloads complete	Prenosi končani
 #. text in win32.rs
-#. Windows' Settings → Default apps: what Mister Download Manager is
+#. Windows' Settings → Default apps: what Chief Download Officer is
 #, machine
 	Downloads files, videos and torrents	Prenaša datoteke, videoposnetke in torrente
 #. message or event log entry in the main window
@@ -2077,7 +2077,7 @@
 	Exit	Izhod
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
-	Exit Mister Download Manager when done	Zapri Mister Download Manager, ko je končano
+	Exit Chief Download Officer when done	Zapri Chief Download Officer, ko je končano
 #. text in the Checksum window
 #, machine
 	Expected checksum (MD5, SHA-1, SHA-256, SHA-512 or CRC32):	Pričakovana kontrolna vsota (MD5, SHA-1, SHA-256, SHA-512 ali CRC32):
@@ -2642,7 +2642,7 @@
 	Hide web pages	Skrij spletne strani
 #. text in the Options window
 #, machine
-	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Držite Alt med klikanjem povezave, da jo namesto Mister Download Manager prenese brskalnik.
+	Hold Alt while clicking a link to let the browser download it instead of Chief Download Officer.	Držite Alt med klikanjem povezave, da jo namesto Chief Download Officer prenese brskalnik.
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Home page	Domača stran
@@ -2683,7 +2683,7 @@
 	Hungary	Madžarska
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}	Z Mister Download Manager prenašam: hitro, brezplačno, poleg tega pa je videti kot upravitelj prenosov, ki ga že poznate. {link}
+	I download with Chief Download Officer: fast, free, and it looks like the download manager you already know. {link}	Z Chief Download Officer prenašam: hitro, brezplačno, poleg tega pa je videti kot upravitelj prenosov, ki ga že poznate. {link}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3031,7 +3031,7 @@
 	Latvia	Latvija
 #. text in the Options window
 #, machine
-	Launch Mister Download Manager on startup	Zaženi Mister Download Manager ob zagonu
+	Launch Chief Download Officer on startup	Zaženi Chief Download Officer ob zagonu
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3086,7 +3086,7 @@
 #. Site rule / a download's Connection settings: a header MDM sets itself for each request (Range, Host…) can't be typed; {line} is the line's number, {name} the header's name
 #. {name} = a file name (keep the braces as they are)
 #, machine
-	Line {line}: Mister Download Manager sets {name} itself	Vrstica {line}: Mister Download Manager sam nastavi {name}
+	Line {line}: Chief Download Officer sets {name} itself	Vrstica {line}: Chief Download Officer sam nastavi {name}
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: a header's value (or the User-Agent) holds a control character; {line} is the line's number
 #, machine
@@ -3223,11 +3223,11 @@
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write a browser's folder (where the browser finds MDM's helper)
 #, machine
-	macOS keeps Mister Download Manager out of a browser's folder.	macOS aplikaciji Mister Download Manager ne dovoli dostopa do mape brskalnika.
+	macOS keeps Chief Download Officer out of a browser's folder.	macOS aplikaciji Chief Download Officer ne dovoli dostopa do mape brskalnika.
 #. text in extension.rs
 #. a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
 #, machine
-	macOS keeps Mister Download Manager out of {browser}'s folder.	macOS aplikaciji Mister Download Manager ne dovoli dostopa do mape brskalnika {browser}.
+	macOS keeps Chief Download Officer out of {browser}'s folder.	macOS aplikaciji Chief Download Officer ne dovoli dostopa do mape brskalnika {browser}.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3475,62 +3475,62 @@
 	Missing	Manjkajoči
 #. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
-	Mister Download Manager	Mister Download Manager
+	Chief Download Officer	Chief Download Officer
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
 #, machine
-	Mister Download Manager can't open its window: this system lacks {libraries}.	Aplikacija Mister Download Manager ne more odpreti okna: v sistemu manjkajo knjižnice {libraries}.
+	Chief Download Officer can't open its window: this system lacks {libraries}.	Aplikacija Chief Download Officer ne more odpreti okna: v sistemu manjkajo knjižnice {libraries}.
 #. text in crashui.rs
 #. crash report window heading: MDM crashed and is gone
 #, machine
-	Mister Download Manager closed unexpectedly	Mister Download Manager se je nepričakovano zaprl
+	Chief Download Officer closed unexpectedly	Chief Download Officer se je nepričakovano zaprl
 #. window title in the Options window
 #, machine
-	Mister Download Manager Configuration	Konfiguracija programa Mister Download Manager
+	Chief Download Officer Configuration	Konfiguracija programa Chief Download Officer
 #. text in crashui.rs
 #, machine
-	Mister Download Manager crash report	Poročilo o zrušitvi programa Mister Download Manager
+	Chief Download Officer crash report	Poročilo o zrušitvi programa Chief Download Officer
 #. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. crash report window heading: an internal error, MDM still running
 #, machine
-	Mister Download Manager hit an internal error	V programu Mister Download Manager je prišlo do notranje napake
+	Chief Download Officer hit an internal error	V programu Chief Download Officer je prišlo do notranje napake
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
 #, machine
-	Mister Download Manager is downloading	Mister Download Manager prenaša
+	Chief Download Officer is downloading	Chief Download Officer prenaša
 #. text in wake.rs
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 #, machine
-	Mister Download Manager is running the queue "{queue}"	Mister Download Manager izvaja čakalno vrsto »{queue}«
+	Chief Download Officer is running the queue "{queue}"	Chief Download Officer izvaja čakalno vrsto »{queue}«
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 #, machine
-	Mister Download Manager shows every window in it. View → Language changes it later.	Mister Download Manager prikazuje vsa okna v tem jeziku. Pozneje ga lahko spremenite v meniju Pogled → Jezik.
+	Chief Download Officer shows every window in it. View → Language changes it later.	Chief Download Officer prikazuje vsa okna v tem jeziku. Pozneje ga lahko spremenite v meniju Pogled → Jezik.
 #. text in crashui.rs
 #. crash report window heading: MDM's window doesn't answer (frozen)
 #, machine
-	Mister Download Manager stopped responding	Mister Download Manager se je prenehal odzivati
+	Chief Download Officer stopped responding	Chief Download Officer se je prenehal odzivati
 #. text in crashui.rs
 #, machine
-	Mister Download Manager stopped responding for a while	Mister Download Manager se nekaj časa ni odzival
+	Chief Download Officer stopped responding for a while	Chief Download Officer se nekaj časa ni odzival
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Mister Download Manager vsako povezavo zapiše neposredno v končno\ndatoteko (redka datoteka dela poleg nje), zato ni potreben začasni imenik in ni\npotreben korak sestavljanja.
+	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Chief Download Officer vsako povezavo zapiše neposredno v končno\ndatoteko (redka datoteka dela poleg nje), zato ni potreben začasni imenik in ni\npotreben korak sestavljanja.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager {version} is available (released {date}).	Na voljo je Mister Download Manager {version} (izdan {date}).
+	Chief Download Officer {version} is available (released {date}).	Na voljo je Chief Download Officer {version} (izdan {date}).
 #. text in helpers.rs
 #. Video helpers: {version} = the version of MDM's own copy
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	Mister Download Manager's own copy, version {version}	Lastna kopija programa Mister Download Manager, različica {version}
+	Chief Download Officer's own copy, version {version}	Lastna kopija programa Chief Download Officer, različica {version}
 #. text in unix.rs
 #. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
 #, machine
-	Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Okno X11 aplikacije Mister Download Manager potrebuje knjižnice {libraries}, ki jih ta sistem nima: namesto tega se odpre v Waylandu, kjer se meniji lahko odprejo stran od svojih naslovov.
+	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Okno X11 aplikacije Chief Download Officer potrebuje knjižnice {libraries}, ki jih ta sistem nima: namesto tega se odpre v Waylandu, kjer se meniji lahko odprejo stran od svojih naslovov.
 #. text in the Scheduler window
 #. Monday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -4223,11 +4223,11 @@
 	Open in browser	Odpri v brskalniku
 #. checkbox in the Add torrent window
 #, machine
-	Open magnet links and .torrent files with Mister Download Manager	Odpri magnetne povezave in datoteke .torrent z Mister Download Managerjem
+	Open magnet links and .torrent files with Chief Download Officer	Odpri magnetne povezave in datoteke .torrent z Chief Download Officerjem
 #. text in the tray icon's menu; text in traypanel.rs
 #. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
 #, machine
-	Open Mister Download Manager	Odpri Mister Download Manager
+	Open Chief Download Officer	Odpri Chief Download Officer
 #. text in extension.rs
 #. step 2 of turning on the Safari extension; Cmd is the Command key
 #, machine
@@ -4309,7 +4309,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): title of the pairing screen
 #, machine
-	Pair with Mister Download Manager	Poveži z Mister Download Manager
+	Pair with Chief Download Officer	Poveži z Chief Download Officer
 #. text in the Options window
 #. column title: when the device was paired
 #, machine
@@ -4907,7 +4907,7 @@
 	Select or unselect the download with the dotted outline	Izberi ali prekliči izbiro prenosa s pikčasto obrobo
 #. group box title in the Options window
 #, machine
-	Select sounds for Mister Download Manager events	Izberi zvoke za dogodke programa Mister Download Manager
+	Select sounds for Chief Download Officer events	Izberi zvoke za dogodke programa Chief Download Officer
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Select the downloads in the box	Izberi prenose v polju
@@ -5380,7 +5380,7 @@
 	Start download at	Začni prenos ob
 #. checkbox in the Scheduler window
 #, machine
-	Start download on Mister Download Manager startup	Začni prenos ob zagonu programa Mister Download Manager
+	Start download on Chief Download Officer startup	Začni prenos ob zagonu programa Chief Download Officer
 #. checkbox in the Options window
 #, machine
 	Start downloading immediately while displaying "Download File Info" dialog	Takoj začni prenašati, medtem ko je prikazano pogovorno okno »Podatki o datoteki za prenos«
@@ -5420,7 +5420,7 @@
 #, machine
 	Started with the computer, it starts minimized: no notification area shows its icon here	Zažene se ob zagonu računalnika, pomanjšan: v tem primeru v območju za obvestila ni ikone
 #. text in the Options window
-#. tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
+#. tooltip of "Launch Chief Download Officer on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
 #, machine
 	Started with the computer, it waits in the notification area	Zažene se ob zagonu računalnika in čaka v območju za obvestila
 #. message or event log entry in the main window
@@ -5708,11 +5708,11 @@
 #. text in extension.rs
 #. a check of Test browser integration: the browsers find MDM's helper program
 #, machine
-	The browsers can find Mister Download Manager	Brskalniki lahko najdejo Mister Download Manager
+	The browsers can find Chief Download Officer	Brskalniki lahko najdejo Chief Download Officer
 #. text in extension.rs
 #. under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
 #, machine
-	The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	Brskalniki ga preberejo pred pravilnim, in vodi do druge kopije Mister Download Manager ali do tiste, ki je izginila. Nastavi ustvari vnos za vaš račun, ki ga brskalniki preberejo najprej.
+	The browsers read it before the right one, and it leads to another copy of Chief Download Officer or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	Brskalniki ga preberejo pred pravilnim, in vodi do druge kopije Chief Download Officer ali do tiste, ki je izginila. Nastavi ustvari vnos za vaš račun, ki ga brskalniki preberejo najprej.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -5739,7 +5739,7 @@
 #. text in the Scheduler window
 #. tooltip on the Scheduler's "Wake the computer to run this queue"
 #, machine
-	The computer is woken a minute before the start time and kept awake while the queue runs. Mister Download Manager has to be running (it can wait in the notification area).	Računalnik se prebudi minuto pred začetkom in ostane buden, dokler se izvaja čakalna vrsta. Mister Download Manager mora biti zagnan (lahko čaka v območju za obvestila).
+	The computer is woken a minute before the start time and kept awake while the queue runs. Chief Download Officer has to be running (it can wait in the notification area).	Računalnik se prebudi minuto pred začetkom in ostane buden, dokler se izvaja čakalna vrsta. Chief Download Officer mora biti zagnan (lahko čaka v območju za obvestila).
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue": when it will happen; {date} = e.g. 06/11/2026, {time} = e.g. 22:59:00
 #. {time} = a time of day (keep the braces as they are)
@@ -5911,7 +5911,7 @@
 #, machine
 	the FTP server answered {code} {reply}	strežnik FTP je odgovoril {code} {reply}
 #. text in extension.rs
-#. a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
+#. a check of Test browser integration: the browsers are set up, but the small helper program they start (chiefdownloadofficer-nmhost) is gone
 #, machine
 	The helper program the browsers start is missing	Pomožni program, ki ga brskalniki zaženejo, manjka
 #. message or event log entry in the main window; text in the Options window
@@ -5991,7 +5991,7 @@
 #. text in a dialog box
 #. \\n starts a new line: break lines where they fit the translation
 #, machine
-	The selected download is not complete. Are you sure you want to delete\nit from Mister Download Manager list of downloads?	Izbrani prenos ni dokončan. Ali ste prepričani, da ga želite izbrisati\ns seznama prenosov programa Mister Download Manager?
+	The selected download is not complete. Are you sure you want to delete\nit from Chief Download Officer list of downloads?	Izbrani prenos ni dokončan. Ali ste prepričani, da ga želite izbrisati\ns seznama prenosov programa Chief Download Officer?
 #. text in errors.rs
 #, machine
 	the server answered {status}	strežnik je odgovoril {status}
@@ -6286,7 +6286,7 @@
 #. text in the Link grabber window
 #. Link grabber, the hover tip of a Google Drive folder's status: the folder isn't shared with everyone; how to send it with the browser's sign-in (the browser's right-click command, keep its name as the browser extension shows it)
 #, machine
-	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.	Ta mapa Google Drive zahteva, da se prijavite: prijavite se v Google v brskalniku, nato z desno tipko miške kliknite povezavo do mape in izberite Prenesi z Mister Download Manager.
+	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Chief Download Officer.	Ta mapa Google Drive zahteva, da se prijavite: prijavite se v Google v brskalniku, nato z desno tipko miške kliknite povezavo do mape in izberite Prenesi z Chief Download Officer.
 #. text in errors.rs
 #. a download's error: the address is a Google Drive folder, which isn't one file
 #, machine
@@ -6590,7 +6590,7 @@
 #. text in extension.rs
 #. step 8 of turning on the Safari extension
 #, machine
-	Turn on "Mister Download Manager" and allow it on all websites.	Vklopite »Mister Download Manager« in jo dovolite na vseh spletnih mestih.
+	Turn on "Chief Download Officer" and allow it on all websites.	Vklopite »Chief Download Officer« in jo dovolite na vseh spletnih mestih.
 #. text in extension.rs
 #. step 4 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 #, machine
@@ -7038,7 +7038,7 @@
 #. text in setup.rs
 #. title of the first start's setup window (the language, the video helpers, the browser extension)
 #, machine
-	Welcome to Mister Download Manager	Dobrodošli v Mister Download Manager
+	Welcome to Chief Download Officer	Dobrodošli v Chief Download Officer
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7085,9 +7085,9 @@
 #, machine
 	Windows refused	Sistem Windows je zavrnil
 #. message or event log entry in the main window
-#. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
+#. after ticking "Open magnet links and .torrent files with Chief Download Officer", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
-	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows še vedno odpira magnetne povezave ali datoteke .torrent z aplikacijo {apps}, izbrano v privzetih aplikacijah sistema Windows, kjer lahko to spremenite samo vi. Nastavitve se zdaj odprejo tam: izberite Mister Download Manager za MAGNET in .torrent.
+	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Chief Download Officer for MAGNET and .torrent.	Windows še vedno odpira magnetne povezave ali datoteke .torrent z aplikacijo {apps}, izbrano v privzetih aplikacijah sistema Windows, kjer lahko to spremenite samo vi. Nastavitve se zdaj odprejo tam: izberite Chief Download Officer za MAGNET in .torrent.
 #. text in langpick.rs
 #, machine
 	Windows' language	Jezik sistema Windows
@@ -7151,7 +7151,7 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
-	You have the latest version of Mister Download Manager ({version}).	Imate najnovejšo različico programa Mister Download Manager ({version}).
+	You have the latest version of Chief Download Officer ({version}).	Imate najnovejšo različico programa Chief Download Officer ({version}).
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
 #. {version} = a version number (keep the braces as they are)
@@ -7569,7 +7569,7 @@
 #. text in helpers.rs
 #. Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
 #, machine
-	{runtime}, Mister Download Manager's own copy	{runtime}, lastna kopija Mister Download Manager
+	{runtime}, Chief Download Officer's own copy	{runtime}, lastna kopija Chief Download Officer
 #. text in helpers.rs
 #. Video helpers: the JavaScript runtime the person chose; {runtime} = its name and version ("Node.js 24.11.0"), {path} = where it is
 #, machine
@@ -7789,9 +7789,9 @@ column	Transfer rate	Hitrost prenosa
 #, machine
 column	Upload speed	Hitrost pošiljanja
 #. text in the browser extension
-#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the page is a list of videos (a playlist), whose videos are chosen in the app's window; keep the name Chief Download Officer as it is
 #, machine
-extension	A list of videos: choose them in Mister Download Manager	Seznam videoposnetkov: izberite jih v programu Mister Download Manager
+extension	A list of videos: choose them in Chief Download Officer	Seznam videoposnetkov: izberite jih v programu Chief Download Officer
 #. text in the browser extension
 #. link after popup_by_hand_firefox in the toolbar button's popup: opens the add-on's page on addons.mozilla.org (Firefox's add-ons store), whose copy Firefox keeps and updates; keep addons.mozilla.org as it is
 #, machine
@@ -7809,7 +7809,7 @@ extension	Added to MDM	Dodano v MDM
 #, machine
 extension	Added to the queue	Dodano v čakalno vrsto
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): every download; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): every download; short
 #. chip in the menu of the download button over a video, filtering the list of qualities: show every quality (or any file type, any codec); short, one word
 #, machine
 extension	All	Vsi
@@ -7819,9 +7819,9 @@ extension	All	Vsi
 #, machine
 extension	All qualities and subtitles...	Vse kakovosti in podnapisi...
 #. text in the browser extension
-#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Mister Download Manager as it is
+#. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name Chief Download Officer as it is
 #, machine
-extension	Another Mister Download Manager (a server)	Drugi Mister Download Manager (strežnik)
+extension	Another Chief Download Officer (a server)	Drugi Chief Download Officer (strežnik)
 #. text in the browser extension
 #. tab above the list of qualities in the menu under the download button over a video: the choices that are sound only (MP3, Opus and the like); short, one word
 #, machine
@@ -7843,7 +7843,7 @@ extension	best	najboljše
 #, machine
 extension	Browser extension	Razširitev brskalnika
 #. text in the browser extension
-#. menu command of the download button over a video: opens its settings in Mister Download Manager
+#. menu command of the download button over a video: opens its settings in Chief Download Officer
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Button settings...	Nastavitve gumba...
@@ -7852,13 +7852,13 @@ extension	Button settings...	Nastavitve gumba...
 #, machine
 extension	can't be saved	ni mogoče shraniti
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the browser can't reach the app (why is said below it); keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the browser can't reach the app (why is said below it); keep the name Chief Download Officer as it is
 #, machine
-extension	Can't reach Mister Download Manager	Povezava z aplikacijo Mister Download Manager ni mogoča
+extension	Can't reach Chief Download Officer	Povezava z aplikacijo Chief Download Officer ni mogoča
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; keep the name Chief Download Officer as it is
 #, machine
-extension	Can't reach the Mister Download Manager at {server}	Povezava z aplikacijo Mister Download Manager na strežniku {server} ni mogoča
+extension	Can't reach the Chief Download Officer at {server}	Povezava z aplikacijo Chief Download Officer na strežniku {server} ni mogoča
 #. text in the browser extension
 #. shown briefly on the download button when nothing on the page says which video the player is playing, so nothing was sent
 #, machine
@@ -7868,19 +7868,19 @@ extension	Can't tell which video this is: open its own page and try there	Ni mog
 #, machine
 extension	Cancel	Prekliči
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 #, machine
 extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	Preverite, ali se izvaja in ali ta brskalnik sprejema njegovo potrdilo (Nastavitve → Pošlji prenose v → Odpri).
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
 #, machine
 extension	Clear	Počisti
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list (their files stay); short
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list (their files stay); short
 #, machine
 extension	Clear finished	Počisti končane
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before the finished downloads are taken off the list
 #, machine
 extension	Clear finished downloads?	Ali želite počistiti končane prenose?
 #. text in the browser extension
@@ -7892,29 +7892,29 @@ extension	Codec	Kodek
 #, machine
 extension	Connected	Povezano
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app; keep the name Chief Download Officer as it is
 #, machine
-extension	Connected to Mister Download Manager	Povezano z Mister Download Manager
+extension	Connected to Chief Download Officer	Povezano z Chief Download Officer
 #. text in the browser extension
-#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Mister Download Manager as it is
+#. the toolbar button's status when the browser reaches the app, with the app's version number; keep the name Chief Download Officer as it is
 #. {version} = a version number (keep the braces as they are)
 #, machine
-extension	Connected to Mister Download Manager {version}	Povezano z Mister Download Manager {version}
+extension	Connected to Chief Download Officer {version}	Povezano z Chief Download Officer {version}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: the browser reaches the app; its version follows; short
 #. {version} = a version number (keep the braces as they are)
 #, machine
 extension	Connected · {version}	Povezano · {version}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Copy file
 #, machine
 extension	Copied {file}. Paste it into a folder, a chat or a message.	Datoteka {file} je kopirana. Prilepite jo v mapo, klepet ali sporočilo.
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): puts the file itself on the clipboard, to paste it into a folder, a chat or a message
 #, machine
 extension	Copy file	Kopiraj datoteko
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): copies the download's address
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): copies the download's address
 #, machine
 extension	Copy link	Kopiraj povezavo
 #. text in the browser extension
@@ -7922,21 +7922,21 @@ extension	Copy link	Kopiraj povezavo
 #, machine
 extension	Could not look it up	Iskanje ni uspelo
 #. text in the browser extension
-#. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): deletes the file; verb
+#. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): deletes the file; verb
 #, machine
 extension	Delete	Izbriši
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the download off the list and deletes its file from the disk (it asks first)
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Delete file...	Izbriši datoteko...
 #. text in the browser extension
-#. title of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. title of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before a download's file is deleted
 #, machine
 extension	Delete the file?	Ali želite izbrisati datoteko?
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the finished downloads; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it has just finished; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the finished downloads; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it has just finished; short
 #, machine
 extension	Done	Končano
 #. text in the browser extension
@@ -7949,13 +7949,13 @@ extension	Download	Prenesi
 #, machine
 extension	Download a part from here...	Prenesi del od tukaj...
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): downloads the file again from the start
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): downloads the file again from the start
 #, machine
 extension	Download again	Prenesi znova
 #. text in the browser extension
-#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a page: download the links of the whole page; keep the name Chief Download Officer as it is
 #, machine
-extension	Download all links with Mister Download Manager	Prenesi vse povezave z Mister Download Manager
+extension	Download all links with Chief Download Officer	Prenesi vse povezave z Chief Download Officer
 #. text in the browser extension
 #. first line of the list under the download button over a video: downloads the best quality at once; the quality, its file type and size follow on the same line; short
 #, machine
@@ -7965,9 +7965,9 @@ extension	Download best	Prenesi najboljšo kakovost
 #, machine
 extension	Download button over videos	Gumb za prenos nad videoposnetki
 #. text in the browser extension
-#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on selected text: download the links in the selection; keep the name Chief Download Officer as it is
 #, machine
-extension	Download selected links with Mister Download Manager	Prenesi izbrane povezave z Mister Download Manager
+extension	Download selected links with Chief Download Officer	Prenesi izbrane povezave z Chief Download Officer
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video while the app is still finding its qualities
 #, machine
@@ -7977,15 +7977,15 @@ extension	Download the best quality	Prenesi najboljšo kakovost
 #, machine
 extension	Download video	Prenesi video
 #. text in the browser extension
-#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Mister Download Manager as it is
+#. command in the browser's right-click menu on a link, picture, video or sound; keep the name Chief Download Officer as it is
 #, machine
-extension	Download with Mister Download Manager	Prenesi z Mister Download Manager
+extension	Download with Chief Download Officer	Prenesi z Chief Download Officer
 #. text in the browser extension
 #. first line of the tooltip of the download button over a video: what one click downloads; $what$ is a quality, a file type and a size, e.g. '1080p MP4 · 412 MB'
 #, machine
 extension	Download {what}	Prenesi {what}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Download again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Download again
 #, machine
 extension	Downloading {file} again	Znova se prenaša {file}
 #. text in the browser extension
@@ -7994,7 +7994,7 @@ extension	Downloading {file} again	Znova se prenaša {file}
 #, machine
 extension	Downloading: {count}	Prenašanje: {count}
 #. text in the browser extension
-#. tab in the toolbar button's popup: the list of Mister Download Manager's newest downloads; noun, short
+#. tab in the toolbar button's popup: the list of Chief Download Officer's newest downloads; noun, short
 #, machine
 extension	Downloads	Prenosi
 #. text in the browser extension
@@ -8015,16 +8015,16 @@ extension	Drag the dots to move it to another corner, or outside the video	Povle
 #, machine
 extension	Enter its https:// address.	Vnesite naslov https://.
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads that failed; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the downloads that failed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it failed; short
 #, machine
 extension	Failed	Neuspešno
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it failed, and why (the app's words)
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it failed, and why (the app's words)
 #, machine
 extension	Failed: {why}	Neuspešno: {why}
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when its file is no longer where it was saved
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when its file is no longer where it was saved
 #, machine
 extension	File deleted or moved	Datoteka izbrisana ali premaknjena
 #. text in the browser extension
@@ -8040,7 +8040,7 @@ extension	Find images	Poišči slike
 #, machine
 extension	Find this page's pictures at the largest size it lists, then send the ones you want to Link grabber.	Poiščite slike te strani v največji navedeni velikosti, nato pa želene pošljite v Grabilec povezav.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Clear finished
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Clear finished
 #, machine
 extension	Finished downloads cleared	Končani prenosi so bili počiščeni
 #. text in the browser extension
@@ -8052,9 +8052,9 @@ extension	Forget	Pozabi
 #, machine
 extension	Get MDM	Pridobi MDM
 #. text in the browser extension
-#. the extension's description in the browser's list of extensions; keep the name Mister Download Manager as it is
+#. the extension's description in the browser's list of extensions; keep the name Chief Download Officer as it is
 #, machine
-extension	Hands downloads from the browser to Mister Download Manager.	Prenose iz brskalnika preda programu Mister Download Manager.
+extension	Hands downloads from the browser to Chief Download Officer.	Prenose iz brskalnika preda programu Chief Download Officer.
 #. text in the browser extension
 #. link in the toolbar button's popup to the help page
 #, machine
@@ -8092,9 +8092,9 @@ extension	It didn't work. Try again.	Ni delovalo. Poskusite znova.
 #, machine
 extension	It shows no code now: click Pair a device there first.	Trenutno ne prikazuje kode: najprej kliknite Seznani napravo.
 #. text in the browser extension
-#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Mister Download Manager, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
+#. why a download stayed with the browser: it is a .torrent file and the app's Torrent settings don't open torrents with Chief Download Officer, so the browser keeps it for the user's own torrent program; keep the setting's name as the app shows it
 #, machine
-extension	It's a torrent, and Open magnet links and .torrent files with Mister Download Manager is off in Torrent settings.	To je torrent, možnost »Odpri magnetne povezave in datoteke .torrent z Mister Download Manager« pa je v nastavitvah torrentov izklopljena.
+extension	It's a torrent, and Open magnet links and .torrent files with Chief Download Officer is off in Torrent settings.	To je torrent, možnost »Odpri magnetne povezave in datoteke .torrent z Chief Download Officer« pa je v nastavitvah torrentov izklopljena.
 #. text in the browser extension
 #. why a download stayed with the browser: the file is smaller than the app's minimum size setting
 #, machine
@@ -8104,7 +8104,7 @@ extension	It's smaller than the minimum size in Options → File types.	Manjša 
 #, machine
 extension	Its address is in Options → File types, addresses left to the browser.	Njen naslov je v Možnosti → Vrste datotek, naslovi, prepuščeni brskalniku.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a download's file can't be opened, copied or shared
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a download's file can't be opened, copied or shared
 #, machine
 extension	Its file is no longer where it was saved (moved or deleted).	Datoteka ni več shranjena na prejšnji lokaciji (premaknjena ali izbrisana).
 #. text in the browser extension
@@ -8116,11 +8116,11 @@ extension	Its site is in Options → File types, sites left to the browser.	Njen
 #, machine
 extension	Its type isn't in Options → File types.	Njena vrsta ni v Možnosti → Vrste datotek.
 #. text in the browser extension
-#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): it finished less than a minute ago; lower case where the language allows
+#. a finished download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): it finished less than a minute ago; lower case where the language allows
 #, machine
 extension	just now	pravkar
 #. text in the browser extension
-#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Mister Download Manager's Options excludes the site (the switch can't be turned off here)
+#. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Chief Download Officer's Options excludes the site (the switch can't be turned off here)
 #, machine
 extension	Left to the browser by a rule in Options	Brskalniku prepuščeno s pravilom v možnostih
 #. text in the browser extension
@@ -8129,7 +8129,7 @@ extension	Left to the browser by a rule in Options	Brskalniku prepuščeno s pra
 #, machine
 extension	Left to the browser: {name}	Prepuščeno brskalniku: {name}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Copy link
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Copy link
 #, machine
 extension	Link copied	Povezava kopirana
 #. text in the browser extension
@@ -8159,7 +8159,7 @@ extension	Links sent: {sent}, {left} left out	Poslane povezave: {sent}, {left} i
 #, machine
 extension	Live	V živo
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads), while it asks the app for them
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads), while it asks the app for them
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Looking for downloads...	Iskanje prenosov...
@@ -8180,64 +8180,64 @@ extension	MDM didn't answer	MDM se ni odzval
 #, machine
 extension	Media on this page	Predstavnost na tej strani
 #. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Mister Download Manager as it is
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager	Mister Download Manager
+extension	Chief Download Officer	Chief Download Officer
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager didn't answer in time. Try again.	Mister Download Manager ni odgovoril pravočasno. Poskusite znova.
+extension	Chief Download Officer didn't answer in time. Try again.	Chief Download Officer ni odgovoril pravočasno. Poskusite znova.
 #. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Mister Download Manager as it is
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager didn't start in time	Mister Download Manager se ni zagnal pravočasno
+extension	Chief Download Officer didn't start in time	Chief Download Officer se ni zagnal pravočasno
 #. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Mister Download Manager as it is
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager doesn't accept this copy of the extension	Mister Download Manager ne sprejema te kopije razširitve
+extension	Chief Download Officer doesn't accept this copy of the extension	Chief Download Officer ne sprejema te kopije razširitve
 #. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager is busy with other videos	Mister Download Manager je zaseden z drugimi videoposnetki
+extension	Chief Download Officer is busy with other videos	Chief Download Officer je zaseden z drugimi videoposnetki
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app didn't answer in time; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
 #. the trailing ... means it is still going on: keep it
 #, machine
-extension	Mister Download Manager is busy. Trying again...	Mister Download Manager je zaseden. Ponovni poskus...
+extension	Chief Download Officer is busy. Trying again...	Chief Download Officer je zaseden. Ponovni poskus...
 #. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Mister Download Manager as it is
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't installed or didn't start	Mister Download Manager ni nameščen ali se ni zagnal
+extension	Chief Download Officer isn't installed or didn't start	Chief Download Officer ni nameščen ali se ni zagnal
 #. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Mister Download Manager as it is
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't installed, or its browser integration isn't set up	Mister Download Manager ni nameščen ali njegova integracija brskalnika ni nastavljena
+extension	Chief Download Officer isn't installed, or its browser integration isn't set up	Chief Download Officer ni nameščen ali njegova integracija brskalnika ni nastavljena
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't running	Mister Download Manager se ne izvaja
+extension	Chief Download Officer isn't running	Chief Download Officer se ne izvaja
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager isn't running.	Mister Download Manager se ne izvaja.
+extension	Chief Download Officer isn't running.	Chief Download Officer se ne izvaja.
 #. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Mister Download Manager as it is
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager needs yt-dlp for this video	Mister Download Manager potrebuje yt-dlp za ta videoposnetek
+extension	Chief Download Officer needs yt-dlp for this video	Chief Download Officer potrebuje yt-dlp za ta videoposnetek
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Mister Download Manager nato prenaša prek istega posrednika kot ta brskalnik. Brskalnik vas enkrat vpraša, ali to dovolite; če to izklopite, se dovoljenje prekliče.
+extension	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Chief Download Officer nato prenaša prek istega posrednika kot ta brskalnik. Brskalnik vas enkrat vpraša, ali to dovolite; če to izklopite, se dovoljenje prekliče.
 #. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Mister Download Manager as it is
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
 #, machine
-extension	Mister Download Manager then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Mister Download Manager nato prenaša prek istega posrednika kot ta brskalnik. Ko je to izklopljeno, razširitev ne bere brskalnikovega posrednika.
+extension	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Chief Download Officer nato prenaša prek istega posrednika kot ta brskalnik. Ko je to izklopljeno, razširitev ne bere brskalnikovega posrednika.
 #. text in the browser extension
-#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens its menu
+#. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
 #, machine
 extension	More actions	Več dejanj
 #. text in the browser extension
-#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	More actions for {file}	Več dejanj za {file}
 #. text in the browser extension
@@ -8263,11 +8263,11 @@ extension	Never take downloads from {site}	Nikoli ne prevzemi prenosov s spletne
 #, machine
 extension	No capturable links ({left} left out)	Ni povezav za zajemanje ({left} izpuščenih)
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search; the words searched for follow
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when no download matches the search; the words searched for follow
 #, machine
 extension	No download's name or address has “{words}”.	Nobeno ime ali naslov prenosa ne vsebuje »{words}«.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app has no downloads
 #, machine
 extension	No downloads yet	Še ni prenosov
 #. text in the browser extension
@@ -8291,7 +8291,7 @@ extension	Not connected	Ni povezano
 #, machine
 extension	Not reached. Open its address once in this browser and accept its certificate, then try again.	Ni dosegljivo. Enkrat odprite njegov naslov v tem brskalniku in sprejmite njegovo potrdilo, nato poskusite znova.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search or the filter
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when no download matches the search or the filter
 #, machine
 extension	Nothing matches	Nič se ne ujema
 #. text in the browser extension
@@ -8299,7 +8299,7 @@ extension	Nothing matches	Nič se ne ujema
 #, machine
 extension	Off on this site	Izklopljeno na tem spletnem mestu
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the downloaded file; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the downloaded file; verb
 #, machine
 extension	Open	Odpri
 #. text in the browser extension
@@ -8307,17 +8307,17 @@ extension	Open	Odpri
 #, machine
 extension	Open it	Odpri
 #. text in the browser extension
-#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep misterdownloadmanager-cli pair as it is
+#. help under the pairing boxes; Options, Remote and Pair a device are the app's window, tab and button; keep chiefdownloadofficer-cli pair as it is
 #, machine
-extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or misterdownloadmanager-cli pair).	Enkrat odprite njegov naslov in sprejmite njegovo potrdilo, nato vnesite kodo iz možnosti, oddaljeno, seznani napravo (ali misterdownloadmanager-cli pair).
+extension	Open its address once and accept its certificate, then enter a code from its Options, Remote, Pair a device (or chiefdownloadofficer-cli pair).	Enkrat odprite njegov naslov in sprejmite njegovo potrdilo, nato vnesite kodo iz možnosti, oddaljeno, seznani napravo (ali chiefdownloadofficer-cli pair).
 #. text in the browser extension
-#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Mister Download Manager (a server): opens that server's own web page
+#. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Chief Download Officer (a server): opens that server's own web page
 #, machine
 extension	Open its page	Odpri njegovo stran
 #. text in the browser extension
-#. button in the toolbar button's popup; keep the name Mister Download Manager as it is
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
 #, machine
-extension	Open Mister Download Manager	Odpri Mister Download Manager
+extension	Open Chief Download Officer	Odpri Chief Download Officer
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
 #, machine
@@ -8327,13 +8327,13 @@ extension	Open post	Odpri objavo
 #, machine
 extension	Open the post to download it	Za prenos odprite objavo
 #. text in the browser extension
-#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clicking it opens the file
+#. screen readers' name of a finished download's name in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): clicking it opens the file
 #, machine
 extension	Open {file}	Odpri {file}
 #. text in the browser extension
-#. the gear button at the top of in the toolbar button's popup: opens Mister Download Manager's Options window; keep the name Mister Download Manager as it is
+#. the gear button at the top of in the toolbar button's popup: opens Chief Download Officer's Options window; keep the name Chief Download Officer as it is
 #, machine
-extension	Options in Mister Download Manager	Možnosti v Mister Download Manager
+extension	Options in Chief Download Officer	Možnosti v Chief Download Officer
 #. text in the browser extension
 #. button in the toolbar button's popup: open the app's Options
 #. the trailing ... means it is still going on: keep it
@@ -8356,20 +8356,20 @@ extension	Pair	Seznani
 #, machine
 extension	Pairing code	Koda za seznanjanje
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stops a running download, to resume it later; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): stops a running download, to resume it later; verb
 #, machine
 extension	Pause	Začasno ustavi
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a running download can't be removed or downloaded again
 #, machine
 extension	Pause it first.	Najprej ga začasno ustavite.
 #. text in the browser extension
-#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Pause {file}	Začasno ustavi {file}
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: taking downloads from this browser is paused; short
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): stopped by the user, can be resumed; short
 #, machine
 extension	Paused	Začasno ustavljeno
 #. text in the browser extension
@@ -8397,7 +8397,7 @@ extension	Protected video	Zaščiten video
 #, machine
 extension	Put the button back in its corner	Postavite gumb nazaj v kot
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the download off the list, its file stays
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the download off the list, its file stays
 #, machine
 extension	Remove from list	Odstrani s seznama
 #. text in the browser extension
@@ -8405,11 +8405,11 @@ extension	Remove from list	Odstrani s seznama
 #, machine
 extension	Reset	Ponastavi
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): goes on with a paused, waiting or failed download; verb
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): goes on with a paused, waiting or failed download; verb
 #, machine
 extension	Resume	Nadaljuj
 #. text in the browser extension
-#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Resume button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Resume {file}	Nadaljuj {file}
 #. text in the browser extension
@@ -8417,11 +8417,11 @@ extension	Resume {file}	Nadaljuj {file}
 #, machine
 extension	Retry	Poskusi znova
 #. text in the browser extension
-#. filter in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the downloads downloading now; short
+#. filter in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the downloads downloading now; short
 #, machine
 extension	Running	V teku
 #. text in the browser extension
-#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads); it finds downloads by their name or address
+#. placeholder of the search box in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads); it finds downloads by their name or address
 #, machine
 extension	Search downloads	Iskanje prenosov
 #. text in the browser extension
@@ -8437,12 +8437,12 @@ extension	Send downloads to	Pošlji prenose v
 #, machine
 extension	Send to Link grabber	Pošlji v Grabilec povezav
 #. text in the browser extension
-#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Mister Download Manager's short name, keep it as it is; short
+#. on the download button over a video right after it was clicked, while the download goes to the app; MDM is Chief Download Officer's short name, keep it as it is; short
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Sending to MDM...	Pošiljanje v MDM...
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: downloads go to another Mister Download Manager, a server, at this address; short
+#. under the extension's name in the toolbar button's popup: downloads go to another Chief Download Officer, a server, at this address; short
 #, machine
 extension	Sending to {server}	Pošiljanje v {server}
 #. text in the browser extension
@@ -8450,9 +8450,9 @@ extension	Sending to {server}	Pošiljanje v {server}
 #, machine
 extension	Sent to Link grabber: tick the ones to download there.	Poslano v Grabilec povezav: tam označite tiste, ki jih želite prenesti.
 #. text in the browser extension
-#. shown briefly on the download button after it was clicked; keep the name Mister Download Manager as it is
+#. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 #, machine
-extension	Sent to Mister Download Manager	Poslano v Mister Download Manager
+extension	Sent to Chief Download Officer	Poslano v Chief Download Officer
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
 #, machine
@@ -8462,26 +8462,26 @@ extension	Server not reached	Strežnik ni dosegljiv
 #, machine
 extension	Settings	Nastavitve
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the system's share sheet for the file
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the system's share sheet for the file
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Share...	Deli...
 #. text in the browser extension
 #. button on the download button over a video after a download was added: shows that download in the app's window; verb; very short
-#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
+#. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
 #. label read by screen readers for the row of chips (All, Video, Audio only) that filters the list of qualities in the menu of the download button over a video; a verb, short
 #, machine
 extension	Show	Pokaži
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): clears the search and the filter
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): clears the search and the filter
 #, machine
 extension	Show all downloads	Prikaži vse prenose
 #. text in the browser extension
-#. command in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): opens the file's folder with the file selected
+#. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the file's folder with the file selected
 #, machine
 extension	Show in folder	Prikaži v mapi
 #. text in the browser extension
-#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
+#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads)
 #, machine
 extension	Show {file} in folder	Prikaži {file} v mapi
 #. text in the browser extension
@@ -8502,15 +8502,15 @@ extension	Smallest size, in pixels	Najmanjša velikost v slikovnih pikah
 #, machine
 extension	Smallest width, in pixels	Najmanjša širina v slikovnih pikah
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
 #, machine
 extension	Start it to see your downloads here.	Zaženite ga, da si ogledate svoje prenose tukaj.
 #. text in the browser extension
-#. button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app isn't running; keep the name Mister Download Manager as it is
+#. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 #, machine
-extension	Start Mister Download Manager	Zaženi Mister Download Manager
+extension	Start Chief Download Officer	Zaženi Chief Download Officer
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when it has just started and nothing has come yet
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
 #, machine
 extension	Starting...	Zagon...
@@ -8523,15 +8523,15 @@ extension	Support MDM	Podprite MDM
 #, machine
 extension	Take downloads from this browser	Prevzemi prenose iz tega brskalnika
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button can't act on the download
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button can't act on the download
 #, machine
 extension	That can't be done to this download now.	Tega trenutno ni mogoče narediti s tem prenosom.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's action failed
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button's action failed
 #, machine
 extension	That didn't work. Try again.	To ni delovalo. Poskusite znova.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button's download was removed meanwhile
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when a button's download was removed meanwhile
 #, machine
 extension	That download is no longer in the list.	Ta prenos ni več na seznamu.
 #. text in the browser extension
@@ -8543,9 +8543,9 @@ extension	The browser doesn't let add-ons read this page.	Brskalnik ne dovoljuje
 #, machine
 extension	The Chrome Web Store's rules keep this copy of the add-on away from this site's videos. Help says what you can do.	Pravila Spletne trgovine Chrome držijo to kopijo dodatka stran od videov na tem spletnem mestu. V Pomoči piše, kaj lahko storite.
 #. text in the browser extension
-#. status when the connection to the app broke off (often security software blocking it); keep the name Mister Download Manager as it is
+#. status when the connection to the app broke off (often security software blocking it); keep the name Chief Download Officer as it is
 #, machine
-extension	The connection to Mister Download Manager failed	Povezava z Mister Download Manager ni uspela
+extension	The connection to Chief Download Officer failed	Povezava z Chief Download Officer ni uspela
 #. text in the browser extension
 #. why a download stayed with the browser: the user limited the extension's access to web sites in the browser, so it can't pass the sign-in on
 #, machine
@@ -8555,24 +8555,24 @@ extension	The extension isn't allowed to read this site (the browser's site acce
 #, machine
 extension	The last download was left to the browser.	Zadnja prenesena datoteka je bila prepuščena brskalniku.
 #. text in the browser extension
-#. under the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when there are more downloads than it shows; keep the name Mister Download Manager as it is
+#. under the list in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when there are more downloads than it shows; keep the name Chief Download Officer as it is
 #, machine
-extension	The newest {shown} of {total}. Mister Download Manager lists them all.	Najnovejših {shown} od {total}. Mister Download Manager jih vse navaja.
+extension	The newest {shown} of {total}. Chief Download Officer lists them all.	Najnovejših {shown} od {total}. Chief Download Officer jih vse navaja.
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before the finished downloads are taken off the list
+#. question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before the finished downloads are taken off the list
 #. {count} = a number (keep the braces as they are)
 #, machine
 extension	The {count} finished downloads go off the list. Their files stay where they are.	{count} končanih prenosov bo odstranjenih s seznama. Njihove datoteke ostanejo tam, kjer so.
 #. text in the browser extension
-#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when downloads go to another Mister Download Manager (a server): the buttons that need the file on this computer are not offered; keep the name Mister Download Manager as it is
+#. note at the top of the list in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when downloads go to another Chief Download Officer (a server): the buttons that need the file on this computer are not offered; keep the name Chief Download Officer as it is
 #, machine
-extension	These are the downloads of the Mister Download Manager at {server}. Open their files there.	To so prenosi aplikacije Mister Download Manager na strežniku {server}. Odprite njihove datoteke tam.
+extension	These are the downloads of the Chief Download Officer at {server}. Open their files there.	To so prenosi aplikacije Chief Download Officer na strežniku {server}. Odprite njihove datoteke tam.
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
 #, machine
 extension	This browser isn't ticked in Options → General.	Ta brskalnik ni označen v Možnosti → Splošno.
 #. text in the browser extension
-#. choice under Send downloads to: the Mister Download Manager on this computer
+#. choice under Send downloads to: the Chief Download Officer on this computer
 #, machine
 extension	This computer	Ta računalnik
 #. text in the browser extension
@@ -8600,11 +8600,11 @@ extension	This page	Ta stran
 #, machine
 extension	This page's player streams its video in pieces, so there's no file to list. Point at the video and use its Download video button.	Predvajalnik na tej strani pretaka video po delih, zato ni datoteke za prikaz. Pokažite na video in uporabite njegov gumb »Prenesi video«.
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the system has no way to do it
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the system has no way to do it
 #, machine
 extension	This system can't do that.	Ta sistem tega ne more storiti.
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app is too old to list its downloads here
 #, machine
 extension	This version can't list its downloads here yet.	Ta različica še ne more prikazati svojih prenosov tukaj.
 #. text in the browser extension
@@ -8612,14 +8612,14 @@ extension	This version can't list its downloads here yet.	Ta različica še ne m
 #, machine
 extension	Turn on	Vklopi
 #. text in the browser extension
-#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Mister Download Manager as it is; short
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app is too old to list its downloads here; keep the name Mister Download Manager as it is
+#. under the extension's name in the toolbar button's popup: the app is older than the extension; keep the name Chief Download Officer as it is; short
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app is too old to list its downloads here; keep the name Chief Download Officer as it is
 #, machine
-extension	Update Mister Download Manager	Posodobi Mister Download Manager
+extension	Update Chief Download Officer	Posodobi Chief Download Officer
 #. text in the browser extension
-#. status when the app is older than the extension; keep the name Mister Download Manager as it is
+#. status when the app is older than the extension; keep the name Chief Download Officer as it is
 #, machine
-extension	Update Mister Download Manager to use everything this extension offers	Posodobite Mister Download Manager, da boste lahko uporabljali vse, kar ponuja ta razširitev
+extension	Update Chief Download Officer to use everything this extension offers	Posodobite Chief Download Officer, da boste lahko uporabljali vse, kar ponuja ta razširitev
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
 #, machine
@@ -8633,13 +8633,13 @@ extension	Video	Video
 #, machine
 extension	Wait a moment, then try again.	Počakajte trenutek, nato poskusite znova.
 #. text in the browser extension
-#. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): waiting in a queue, never started; short
+#. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): waiting in a queue, never started; short
 #, machine
 extension	Waiting	Čakanje
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the app has no downloads; keep the name Mister Download Manager as it is
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app has no downloads; keep the name Chief Download Officer as it is
 #, machine
-extension	What you download with Mister Download Manager shows up here.	Kar prenesete z Mister Download Manager, se prikaže tukaj.
+extension	What you download with Chief Download Officer shows up here.	Kar prenesete z Chief Download Officer, se prikaže tukaj.
 #. text in the browser extension
 #. toolbar button's popup, Settings: second line under 'Download button over videos', saying what Reset puts back: the places the user dragged the button to, and the filters chosen in its menu, remembered per web site
 #, machine
@@ -8658,20 +8658,20 @@ extension	Wrong code.	Napačna koda.
 #, machine
 extension	{count} downloading now	{count} prenosov v teku
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): how much has come of its size
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): how much has come of its size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 extension	{done} of {size}	{done} od {size}
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Delete file
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Delete file
 #, machine
 extension	{file} deleted	Datoteka {file} je izbrisana
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) after Remove from list
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) after Remove from list
 #, machine
 extension	{file} removed from the list	Datoteka {file} je odstranjena s seznama
 #. text in the browser extension
-#. question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) before a download's file is deleted
+#. question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) before a download's file is deleted
 #, machine
 extension	{file} will be deleted from your computer, and the download taken off the list. This can't be undone.	{file} bo izbrisana iz vašega računalnika, prenos pa odstranjen s seznama. Tega ni mogoče razveljaviti.
 #. text in the browser extension
@@ -8679,7 +8679,7 @@ extension	{file} will be deleted from your computer, and the download taken off 
 #, machine
 extension	{shown} of {total} selected	{shown} od {total} izbranih
 #. text in the browser extension
-#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): the time left, as a clock (minutes:seconds)
+#. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the time left, as a clock (minutes:seconds)
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 extension	{time} left	{time} preostalo
@@ -8806,7 +8806,7 @@ key	Up / Down	Gor / Dol
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&About Mister Download Manager	O &Mister Download Managerju
+menu	&About Chief Download Officer	O &Chief Download Officerju
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9245,7 +9245,7 @@ menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	Mister Download Manager &Home Page	&Domača stran programa Mister Download Manager
+menu	Chief Download Officer &Home Page	&Domača stran programa Chief Download Officer
 #. menu command in the main window
 #, machine
 menu	Move/Rename (Ctrl-M)	Premakni/preimenuj (Ctrl+M)
@@ -9382,7 +9382,7 @@ menu	Select &all	Izberi &vse
 menu	Show &drop target	Prikaži &cilj spuščanja
 #. menu command in the main window
 #, machine
-menu	Show Mister Download Manager	Prikaži Mister Download Manager
+menu	Show Chief Download Officer	Prikaži Chief Download Officer
 #. menu command in the main window
 #. View → Draw with: a greyed note; Mesa's software renderer (llvmpipe, keep the name) failed on this computer, so Windows' own software renderer (WARP, keep the name) draws
 #, machine

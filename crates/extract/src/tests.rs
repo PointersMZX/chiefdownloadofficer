@@ -94,7 +94,7 @@ fn no_staging(dest: &Path) {
     let left: Vec<_> = std::fs::read_dir(dest)
         .unwrap()
         .filter_map(|e| e.ok())
-        .filter(|e| e.file_name().to_string_lossy().starts_with(".mdm-extract-"))
+        .filter(|e| e.file_name().to_string_lossy().starts_with(".cdo-extract-"))
         .collect();
     assert!(left.is_empty(), "staging left behind: {left:?}");
 }
@@ -1062,7 +1062,7 @@ fn a_stop_partway_in_place_keeps_what_came_out() {
 
 #[cfg(unix)]
 #[test]
-fn a_run_mdm_started_is_finished_by_hatchzip() {
+fn a_run_cdo_started_is_finished_by_hatchzip() {
     let t = tempfile::tempdir().unwrap();
     let runs = tempfile::tempdir().unwrap();
     let a = t.path().join("half.zip");
@@ -1104,7 +1104,7 @@ fn a_run_mdm_started_is_finished_by_hatchzip() {
 
 #[cfg(unix)]
 #[test]
-fn a_progress_file_mdm_didnt_write_starts_nothing() {
+fn a_progress_file_cdo_didnt_write_starts_nothing() {
     // A download (or a torrent) that comes with HatchZip's progress file beside the archive.
     for in_place in [false, true] {
         let t = tempfile::tempdir().unwrap();

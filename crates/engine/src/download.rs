@@ -1253,7 +1253,7 @@ pub fn http_client(opts: &Options, url: &Url) -> Result<Client, Error> {
 /// A client for one request to `url`'s server, as [`http_client`]'s, that follows no redirect
 /// and adds no `Referer` of its own: its caller follows each hop itself, with a client for that
 /// hop's server (its proxy and adapter checks are that server's), and decides which of its
-/// headers go there (the browser's quality menu reading a stream's manifest, mdm-tools'
+/// headers go there (the browser's quality menu reading a stream's manifest, cdo-tools'
 /// `manifest`: the browser's cookie never reaches another server).
 pub fn hop_client(opts: &Options, url: &Url) -> Result<Client, Error> {
     client_with(opts, url, &AsGet::default(), &Default::default(), false)
@@ -2453,7 +2453,7 @@ async fn run_fresh(
             let own = own_agent(&opts, &asked).filter(|_| unlocked.is_none());
             if let Some(own) = own.clone().filter(|_| crate::agent::own_for(&target)) {
                 shared.event(format!(
-                    "{}: its bot check let only Mister Download Manager's own name through \
+                    "{}: its bot check let only Chief Download Officer's own name through \
                      earlier; asking so",
                     target.host_str().unwrap_or("?"),
                 ));
@@ -3020,7 +3020,7 @@ async fn run_resume(
         && let Some(own) = own_agent(&opts, &headers)
     {
         shared.event(
-            "Going on under Mister Download Manager's own name, as the site's bot check asked",
+            "Going on under Chief Download Officer's own name, as the site's bot check asked",
         );
         opts = speaking_own(&opts, own);
     }
@@ -3975,7 +3975,7 @@ impl FirstAsk<'_> {
                 // #372: the rest of the download goes as MDM too.
                 opts.user_agent = opts.agent_fallback.take().unwrap_or_default();
                 shared.event(
-                    "The server refused the browser's User-Agent; asking as Mister Download Manager",
+                    "The server refused the browser's User-Agent; asking as Chief Download Officer",
                 );
                 let client1 = client(opts, url, self.as_get, self.seen)?;
                 let (first, by) = noting_refuser(first_get(
@@ -4058,14 +4058,14 @@ impl FirstAsk<'_> {
             Ok(answer) => {
                 crate::agent::remember_own(url);
                 shared.event(format!(
-                    "{host}: let Mister Download Manager through under its own name; \
+                    "{host}: let Chief Download Officer through under its own name; \
                      downloading so (remembered for this session)"
                 ));
                 Ok((opts, client, answer))
             }
             Err(e @ (Error::Cancelled | Error::Adapter(_))) => Err(e),
             Err(e) => {
-                shared.event(format!("{host}, asked as Mister Download Manager: {e}"));
+                shared.event(format!("{host}, asked as Chief Download Officer: {e}"));
                 Err(refused)
             }
         }
@@ -4189,7 +4189,7 @@ async fn browser_at_once(
         Err(e @ (Error::Cancelled | Error::Adapter(_))) => Err(e),
         Err(e) => {
             event(format!(
-                "{host}, asked the way a browser connects as its site rule says: {e}; asking on                  Mister Download Manager's own connection"
+                "{host}, asked the way a browser connects as its site rule says: {e}; asking on                  Chief Download Officer's own connection"
             ));
             Ok(None)
         }

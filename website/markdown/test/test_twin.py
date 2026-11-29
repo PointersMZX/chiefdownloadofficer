@@ -32,14 +32,14 @@ class Twin(unittest.TestCase):
 <pre><code>cargo  build
 run</code></pre><img src="/a.webp" alt="A window"><img src="/b.webp" alt=""></main>
 <footer>Footer text</footer></body></html>"""
-        md = pagemd.to_markdown(page, "https://misterdownloadmanager.com/download.html")
+        md = pagemd.to_markdown(page, "https://github.com/PointersMZX/chiefdownloadofficer/download.html")
         self.assertTrue(md.startswith("# Download it\n"), md)
-        self.assertIn("Free [What's new](https://misterdownloadmanager.com/news.html) A B", md)
+        self.assertIn("Free [What's new](https://github.com/PointersMZX/chiefdownloadofficer/news.html) A B", md)
         self.assertIn("- one\n- [two](https://example.com/x)", md)
         self.assertIn("- File: What it is", md)
         self.assertIn("| A | B |\n|---|---|\n| 1 | 2\\|3 |", md)
         self.assertIn("```\ncargo  build\nrun\n```", md)
-        self.assertIn("![A window](https://misterdownloadmanager.com/a.webp)", md)
+        self.assertIn("![A window](https://github.com/PointersMZX/chiefdownloadofficer/a.webp)", md)
         self.assertIn("for readers", md)
         for gone in ("Home", "icon", "x()", "secret", "deco", "Click", "Footer", "b.webp"):
             self.assertNotIn(gone, md)

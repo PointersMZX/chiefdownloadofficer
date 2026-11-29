@@ -3,7 +3,7 @@
 //! processor far busier than llvmpipe does for the same windows. MDM doesn't ship llvmpipe; this
 //! window offers it, with its size, and downloads it only on Download (the owner's rule: nothing
 //! downloads without a click). It comes once at a start that draws with WARP, and from View →
-//! Draw with at any time; it is installed by `mdm_tools::mesa` (checked against MDM's signed
+//! Draw with at any time; it is installed by `cdo_tools::mesa` (checked against MDM's signed
 //! list), and draws from MDM's next start (renderer.rs).
 //!
 //! The start's offer first reads that signed list (two small files, for the download's size), and
@@ -56,8 +56,8 @@ pub fn look_up(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Lookup {
     let (out, ctx) = (slot.clone(), ctx.clone());
     let net = crate::settings::own_net();
     rt.spawn(async move {
-        let got = match mdm_tools::tools_dir() {
-            Some(dir) => mdm_tools::mesa::offer(&dir, &net)
+        let got = match cdo_tools::tools_dir() {
+            Some(dir) => cdo_tools::mesa::offer(&dir, &net)
                 .await
                 .map(|b| Offered {
                     version: b.version.clone(),
@@ -83,7 +83,7 @@ enum State {
     Offered(Offered),
     Downloading {
         offered: Offered,
-        progress: Arc<mdm_tools::update::Progress>,
+        progress: Arc<cdo_tools::update::Progress>,
         slot: Slot<Result<(), String>>,
         task: tokio::task::JoinHandle<()>,
     },
@@ -125,7 +125,7 @@ impl Offer {
     }
 
     fn download(&mut self, offered: Offered, ctx: &egui::Context) {
-        let progress = Arc::new(mdm_tools::update::Progress::default());
+        let progress = Arc::new(cdo_tools::update::Progress::default());
         let slot: Slot<Result<(), String>> = Arc::new(Mutex::new(None));
         let (out, counted, ctx2) = (slot.clone(), progress.clone(), ctx.clone());
         let net = crate::settings::own_net();
@@ -135,8 +135,8 @@ impl Offer {
             offered.size
         );
         let task = self.rt.spawn(async move {
-            let got = match mdm_tools::tools_dir() {
-                Some(dir) => mdm_tools::mesa::install(&dir, &net, Some(&*counted))
+            let got = match cdo_tools::tools_dir() {
+                Some(dir) => cdo_tools::mesa::install(&dir, &net, Some(&*counted))
                     .await
                     .map(|i| {
                         tracing::info!("Mesa {} installed: {}", i.version, i.exe.display());

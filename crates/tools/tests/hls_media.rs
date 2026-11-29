@@ -3,7 +3,7 @@
 //! the MP4 a player opens, checked with ffprobe and a full decode.
 //!
 //! They need yt-dlp and ffmpeg (with ffprobe beside it), so they're ignored by default:
-//! `MDM_MEDIA_YTDLP=<yt-dlp> MDM_MEDIA_FFMPEG=<ffmpeg> cargo test -p mdm-tools --test hls_media
+//! `CDO_MEDIA_YTDLP=<yt-dlp> CDO_MEDIA_FFMPEG=<ffmpeg> cargo test -p cdo-tools --test hls_media
 //! -- --ignored --test-threads 2`. The media is made by that ffmpeg from its own test sources,
 //! served by the lab server on 127.0.0.1.
 
@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use mdm_tools::video::{State, VideoJob};
+use cdo_tools::video::{State, VideoJob};
 
 struct Tools {
     ytdlp: PathBuf,
@@ -21,14 +21,14 @@ struct Tools {
 
 fn tools() -> Tools {
     let var = |k: &str| PathBuf::from(std::env::var(k).unwrap_or_else(|_| panic!("{k}")));
-    let ffmpeg = var("MDM_MEDIA_FFMPEG");
+    let ffmpeg = var("CDO_MEDIA_FFMPEG");
     let name = ffmpeg
         .file_name()
         .unwrap()
         .to_string_lossy()
         .replace("ffmpeg", "ffprobe");
     Tools {
-        ytdlp: var("MDM_MEDIA_YTDLP"),
+        ytdlp: var("CDO_MEDIA_YTDLP"),
         ffprobe: ffmpeg.with_file_name(name),
         ffmpeg,
     }
@@ -94,8 +94,8 @@ fn stream(t: &Tools, dir: &Path, name: &str, video: &[&str], audio: &[&str], hls
 }
 
 /// The lab server, serving `media` under `/files/`.
-fn lab(rt: &tokio::runtime::Runtime, media: &Path) -> mdm_labserver::LabServer {
-    rt.block_on(mdm_labserver::LabServer::start(mdm_labserver::Config {
+fn lab(rt: &tokio::runtime::Runtime, media: &Path) -> cdo_labserver::LabServer {
+    rt.block_on(cdo_labserver::LabServer::start(cdo_labserver::Config {
         files: Some(media.to_owned()),
         ..Default::default()
     }))
@@ -109,7 +109,7 @@ fn start(
     out: &Path,
     limit: Option<u64>,
 ) -> VideoJob {
-    let opts = mdm_engine::Options {
+    let opts = cdo_engine::Options {
         max_connections: 3,
         speed_limit: limit,
         retry_delay: Duration::from_millis(200),
@@ -126,7 +126,7 @@ fn start(
         None,
         &Default::default(),
         &Default::default(),
-        Some(mdm_tools::streams::Engine {
+        Some(cdo_tools::streams::Engine {
             handle: rt.handle().clone(),
             opts,
         }),
@@ -135,7 +135,7 @@ fn start(
 }
 
 /// The job to its end (or Stop once `stop_at` bytes came): its last progress.
-fn follow(job: &VideoJob, stop_at: Option<u64>) -> mdm_tools::video::Progress {
+fn follow(job: &VideoJob, stop_at: Option<u64>) -> cdo_tools::video::Progress {
     let end = Instant::now() + Duration::from_secs(100);
     let mut stopped = false;
     loop {
@@ -156,7 +156,7 @@ fn follow(job: &VideoJob, stop_at: Option<u64>) -> mdm_tools::video::Progress {
     }
 }
 
-fn log_of(p: &mdm_tools::video::Progress) -> Vec<String> {
+fn log_of(p: &cdo_tools::video::Progress) -> Vec<String> {
     p.events.iter().map(|(_, e)| e.clone()).collect()
 }
 
@@ -233,7 +233,7 @@ fn plays_through(t: &Tools, file: &Path) {
     }
 }
 
-fn done(p: &mdm_tools::video::Progress) -> PathBuf {
+fn done(p: &cdo_tools::video::Progress) -> PathBuf {
     match &p.state {
         State::Done(f) => f.clone(),
         other => panic!("{other:?}: {:#?}", log_of(p)),

@@ -257,13 +257,13 @@ fn ask_now(kind: Kind, exe: &Path) -> Option<Option<String>> {
     PROBES.fetch_add(1, Ordering::Relaxed);
     let mut cmd = crate::proc::program(exe);
     match kind {
-        Kind::QuickJs => cmd.args(["-e", "print('mdm-js-ok')"]),
+        Kind::QuickJs => cmd.args(["-e", "print('cdo-js-ok')"]),
         _ => cmd.arg("--version"),
     };
     let out = crate::proc::output(cmd, kind.ytdlp_name(), Duration::from_secs(20)).ok()?;
     let out = String::from_utf8_lossy(&out);
     match kind {
-        Kind::QuickJs => out.contains("mdm-js-ok").then_some(None),
+        Kind::QuickJs => out.contains("cdo-js-ok").then_some(None),
         _ => parse_version(kind, &out).map(Some),
     }
 }
@@ -410,7 +410,7 @@ pub fn available() -> bool {
 /// installed, which it replaces.
 pub async fn install_latest(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     let node = crate::node::install_latest(dir, net, progress).await?;
@@ -499,7 +499,7 @@ mod tests {
         let r = Runtime {
             kind: Kind::Node,
             exe: PathBuf::from(
-                r"C:\Users\A B\AppData\Roaming\misterdownloadmanager\tools\node\26.13.1\node.exe",
+                r"C:\Users\A B\AppData\Roaming\chiefdownloadofficer\tools\node\26.13.1\node.exe",
             ),
             version: Some("26.13.1".into()),
             from: Origin::Own,

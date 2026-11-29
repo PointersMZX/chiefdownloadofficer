@@ -38,9 +38,9 @@ const RELEASES: &str = "https://codeberg.org/api/v1/repos/mikf/gallery-dl/releas
 /// MDM as sites see it: gallery-dl's own name is refused by some (Wikimedia's servers answer
 /// 429 to unnamed tools); this one says who asks and where to read about it.
 pub const USER_AGENT: &str = concat!(
-    "MisterDownloadManager/",
+    "ChiefDownloadOfficer/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://misterdownloadmanager.com) gallery-dl"
+    " (+https://github.com/PointersMZX/chiefdownloadofficer) gallery-dl"
 );
 
 /// gallery-dl's program for this system and processor in its releases: see [`asset_for`].
@@ -74,7 +74,7 @@ pub const OLDEST: &str = "1.20.0";
 
 /// What a gallery-dl release accepts of the options MDM passes, past those every release from
 /// [`OLDEST`] has (`--extractor-info`, `--sleep`, `--range`, `--limit-rate`, `--cookies`,
-/// `--proxy`, `--ignore-config`). Each release from 1.17 to 1.30 was asked in mdm-lab (#236):
+/// `--proxy`, `--ignore-config`). Each release from 1.17 to 1.30 was asked in cdo-lab (#236):
 /// argparse refuses an option it doesn't know, so one too many fails the whole download, as
 /// `--no-input` did with Ubuntu 24.04's 1.26.9.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -169,7 +169,7 @@ struct Asset {
 /// #571), which then wins ([`installed`]).
 pub async fn install_latest(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     if let Some(mine) = chosen::chosen(dir, chosen::Helper::GalleryDl) {
@@ -184,7 +184,7 @@ pub async fn install_latest(
 /// the runs using gallery-dl end.
 pub(crate) async fn install_with(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
 ) -> Result<crate::autoupdate::Got, Error> {
@@ -306,7 +306,7 @@ pub fn name_of(page: &url::Url) -> String {
         Some(l) => format!("{host} - {l}"),
         None => host.to_owned(),
     };
-    mdm_engine::naming::sanitize(&name)
+    cdo_engine::naming::sanitize(&name)
 }
 
 /// What a gallery download is asked for.
@@ -565,7 +565,7 @@ impl GalleryJob {
         ask: &Ask,
         browser: &FromBrowser,
         engine: Option<crate::streams::Engine>,
-        saved: Option<mdm_engine::FileHook>,
+        saved: Option<cdo_engine::FileHook>,
     ) -> Result<GalleryJob, ProcError> {
         // gallery-dl runs in a folder of its own (#834) and prints absolute paths: compare and
         // download into the same absolute folder, or nothing it lists counts as inside it.
@@ -828,7 +828,7 @@ fn finish(
     shared: &Mutex<Shared>,
     child: &Mutex<Option<Spawned>>,
     folder: PathBuf,
-    saved: Option<&mdm_engine::FileHook>,
+    saved: Option<&cdo_engine::FileHook>,
 ) {
     // Polled with the lock free in between, so `stop` never waits on it.
     let (code, failure) = loop {
@@ -910,7 +910,7 @@ mod tests {
             }
             text.into_bytes()
         };
-        mdm_labserver::growth::assert_linear(2_000, lines, |text| {
+        cdo_labserver::growth::assert_linear(2_000, lines, |text| {
             let shared = Mutex::new(Shared::default());
             read_text(text, &shared);
             let sh = shared.into_inner().unwrap();
@@ -919,7 +919,7 @@ mod tests {
         });
         // Each path listed once, in the order reported, a file saved as well as there included.
         let shared = Mutex::new(Shared::default());
-        let saved = std::env::temp_dir().join("mdm-gallery-known-once.jpg");
+        let saved = std::env::temp_dir().join("cdo-gallery-known-once.jpg");
         let text = format!(
             "# /g/a.jpg
 # /g/b.jpg
@@ -943,7 +943,7 @@ mod tests {
     /// part of its path a name.
     #[test]
     fn a_listed_file_is_one_of_the_folders_own() {
-        let folder = std::env::temp_dir().join("mdm-gallery-listed");
+        let folder = std::env::temp_dir().join("cdo-gallery-listed");
         let line = |p: &Path| format!("MDMG https://img.test/a.jpg\t{}\n", p.display());
         for p in [folder.join("a.jpg"), folder.join("sub").join("a.jpg")] {
             let (url, path) = listed(&line(&p), &folder).expect("inside");

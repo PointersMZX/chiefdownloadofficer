@@ -149,7 +149,7 @@ pub struct Imported {
     pub within: Vec<String>,
     /// The digest its site publishes for it (#1772: Hugging Face's SHA-256 of a large file,
     /// GitHub's of a release file): the finished file is checked against it.
-    pub checksum: Option<mdm_engine::verify::Hash>,
+    pub checksum: Option<cdo_engine::verify::Hash>,
     /// Comes unticked (#1772: a package's files, of which only those wanted are ticked).
     pub unticked: bool,
     /// A picture located on the browser's page (#1781: shown in it, not a link to it), sent by
@@ -224,7 +224,7 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
                         "referer" => d.referer = Some(v),
                         "cookie" => d.cookies = Some(v),
                         "user-agent" => d.user_agent = Some(v),
-                        "filename" => d.name = mdm_engine::naming::single_file_name(&v),
+                        "filename" => d.name = cdo_engine::naming::single_file_name(&v),
                         _ => {}
                     }
                 }
@@ -235,7 +235,7 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
 }
 
 fn downloadable(url: &str) -> bool {
-    url::Url::parse(url).is_ok_and(|u| mdm_engine::supported(&u))
+    url::Url::parse(url).is_ok_and(|u| cdo_engine::supported(&u))
 }
 
 /// Every download address in free text (a page saved as text, a list, a mail, a forum post):
@@ -367,14 +367,14 @@ fn web_address(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
     url::Url::parse(&cand)
         .ok()
-        .filter(|u| mdm_engine::supported(u) && u.host_str().is_some_and(|h| !h.is_empty()))
+        .filter(|u| cdo_engine::supported(u) && u.host_str().is_some_and(|h| !h.is_empty()))
         .map(String::from)
 }
 
 /// A magnet link to a torrent (one with its BitTorrent hash, `xt=urn:btih:` or `urn:btmh:`).
 fn magnet_link(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
-    (mdm_torrent::Source::magnet(&cand).is_some() && magnet_hash(&cand).is_some()).then_some(cand)
+    (cdo_torrent::Source::magnet(&cand).is_some() && magnet_hash(&cand).is_some()).then_some(cand)
 }
 
 /// What [`unwrapped`] made of a link.
@@ -683,7 +683,7 @@ mod tests {
     /// #1782: a wrapper with nothing MDM downloads inside is not a download, and is not read
     /// as some other address either.
     #[test]
-    fn a_wrapped_link_mdm_cannot_download_is_not_supported() {
+    fn a_wrapped_link_cdo_cannot_download_is_not_supported() {
         let address = "https://dl.example.org/pack/a.zip";
         let mut not: Vec<String> = Vec::new();
         // Another kind of address inside.
@@ -764,7 +764,7 @@ mod tests {
     }
 
     fn temp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("mdm-transfer-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("cdo-transfer-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
@@ -870,6 +870,6 @@ mod tests {
             text
         };
         assert_eq!(import(&list(1_000)).len(), 1_000);
-        mdm_labserver::growth::assert_linear(2_500, list, |text| import(&text));
+        cdo_labserver::growth::assert_linear(2_500, list, |text| import(&text));
     }
 }

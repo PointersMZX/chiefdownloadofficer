@@ -41,7 +41,7 @@ const candidates = [
 ].filter(Boolean);
 const browser = candidates.find((p) => fs.existsSync(p));
 if (!browser) throw new Error("no Chromium found (--browser)");
-const profile = opt("keep-profile") || fs.mkdtempSync(path.join(os.tmpdir(), "mdm-remote-page-"));
+const profile = opt("keep-profile") || fs.mkdtempSync(path.join(os.tmpdir(), "cdo-remote-page-"));
 
 const proc = spawn(
   browser,
@@ -132,7 +132,7 @@ try {
   // Pairing, in the first language and theme.
   await look(langs[0], themes[0]);
   await open(code ? `${base}#pair=${code}` : base);
-  const paired = await js("!!localStorage.getItem('mdm-token')");
+  const paired = await js("!!localStorage.getItem('cdo-token')");
   if (!paired) {
     check(await js("!document.getElementById('pair').hidden"), "the pairing screen shows");
     check((await js("document.getElementById('code').value.replace(/ /g, '')")) === code, "the QR code's code is filled in");
@@ -140,7 +140,7 @@ try {
     await shot(`pair-${langs[0]}-${themes[0]}`);
     await js("document.getElementById('name').value = 'Test phone'; document.querySelector('#pair-form button').click(); true");
     await until("!document.getElementById('main').hidden", "the list after pairing");
-    check(await js("!!localStorage.getItem('mdm-token')"), "paired: the token is kept");
+    check(await js("!!localStorage.getItem('cdo-token')"), "paired: the token is kept");
   }
   // Adding.
   for (const url of adds) {

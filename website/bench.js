@@ -1,8 +1,8 @@
 // Benchmarks section: draws bench/results.json (tools/bench/report.py) with Apache ECharts.
 (function () {
   "use strict";
-  // Words for people in the page's language (main.js has the same; sitei18n.py fills MDM_I18N).
-  function t(s) { return (window.MDM_I18N || {})[s] || s; }
+  // Words for people in the page's language (main.js has the same; sitei18n.py fills CDO_I18N).
+  function t(s) { return (window.CDO_I18N || {})[s] || s; }
   var root = document.getElementById("bench");
   if (!root || !window.fetch) return;
   var data = null;
@@ -299,7 +299,7 @@
     var env = data.environment;
     root.querySelector("[data-bench-env]").textContent =
       env.cpu + " · " + env.ram_gb + " GB RAM · " + env.os + " · IDM " + env.idm_version +
-      " · MDM " + env.mdm_commit + " · " + env.date.replace("T", " ");
+      " · MDM " + env.cdo_commit + " · " + env.date.replace("T", " ");
   }
 
   function drawStatus() {

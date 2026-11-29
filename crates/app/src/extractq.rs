@@ -1,7 +1,7 @@
 //! Extracting archives when their download completes (#37): a Link grabber package's that says
 //! so, or every archive with Options → Archives → "Extract archives when their download
 //! completes"; and right-click → Extract on a finished one. A split archive waits for its last
-//! volume. One archive at a time, on a thread of its own (mdm-extract does the work, into a
+//! volume. One archive at a time, on a thread of its own (cdo-extract does the work, into a
 //! staging folder, so a failure leaves only the archive); each extracted file is marked as
 //! downloaded from the archive's site, as the archive is. Afterwards the archive goes to the
 //! Recycle Bin (the Trash) only when its package or Options says so.
@@ -10,14 +10,14 @@
 //! tried with its package's password, then with each of Options → Archives → Archive passwords
 //! in turn, and only then is its password asked. A password that opened it moves to the top of
 //! that list, as does one typed with "Remember it" (unticked at first). 7-Zip gets each one on
-//! its standard input, never on its command line (mdm-extract).
+//! its standard input, never on its command line (cdo-extract).
 
 use std::collections::{HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use mdm_extract::{Error, Report, volume_key};
+use cdo_extract::{Error, Report, volume_key};
 
 use egui::vec2;
 
@@ -58,7 +58,7 @@ struct Job {
     in_place: bool,
     /// Right-click → Extract (said again, a missing 7-Zip, each time).
     by_hand: bool,
-    subfolder: mdm_extract::Subfolder,
+    subfolder: cdo_extract::Subfolder,
     /// Where the archive came from, for the mark on what it holds.
     url: url::Url,
     referer: Option<String>,
@@ -431,7 +431,7 @@ impl Extracts {
 
 /// Tests only: the 7-Zip program to use instead of the one installed; empty or `none`: as if
 /// 7-Zip weren't installed (the "needs 7-Zip" message). Never set for users.
-const TEST_7ZIP: &str = "MDM_TEST_7ZIP";
+const TEST_7ZIP: &str = "CDO_TEST_7ZIP";
 
 /// The 7-Zip program chosen in Options → Archives (`Settings::seven_zip_path`, #1525; empty:
 /// none), kept here for the extractions, which run beside the window.
@@ -445,7 +445,7 @@ pub fn share_chosen_7zip(path: &str) {
 }
 
 /// 7-Zip's program, which extracts 7z and RAR archives: the one chosen in Options → Archives,
-/// else the installed one (Options → Archives says which), or a test's `MDM_TEST_7ZIP`.
+/// else the installed one (Options → Archives says which), or a test's `CDO_TEST_7ZIP`.
 pub fn seven_zip() -> Option<PathBuf> {
     let chosen = CHOSEN_7ZIP.read().unwrap().clone();
     seven_zip_for(&chosen)
@@ -459,7 +459,7 @@ pub fn seven_zip_for(chosen: &str) -> Option<PathBuf> {
         Some(v) => Some(PathBuf::from(v)),
         None => Some(PathBuf::from(chosen))
             .filter(|p| !chosen.is_empty() && p.is_file())
-            .or_else(mdm_extract::find_7zip),
+            .or_else(cdo_extract::find_7zip),
     }
 }
 
@@ -469,7 +469,7 @@ pub fn seven_zip_for(chosen: &str) -> Option<PathBuf> {
 /// window's thread.
 pub fn is_7zip(exe: &Path) -> bool {
     let run = std::process::Command::new(exe);
-    mdm_tools::proc::output(run, "7-Zip", std::time::Duration::from_secs(5))
+    cdo_tools::proc::output(run, "7-Zip", std::time::Duration::from_secs(5))
         .is_ok_and(|out| lists_extract(&String::from_utf8_lossy(&out)))
 }
 
@@ -481,23 +481,23 @@ fn lists_extract(usage: &str) -> bool {
 
 /// Tests only: the HatchZip program to use instead of the one installed; empty or `none`: as
 /// if it weren't installed. Never set for users.
-const TEST_HATCHZIP: &str = "MDM_TEST_HATCHZIP";
+const TEST_HATCHZIP: &str = "CDO_TEST_HATCHZIP";
 
 /// HatchZip's command line program (hatchzip.dev), optional: the installed one, or a test's
-/// `MDM_TEST_HATCHZIP`.
+/// `CDO_TEST_HATCHZIP`.
 pub fn hatch_zip() -> Option<PathBuf> {
     match std::env::var_os(TEST_HATCHZIP) {
         Some(v) if v.is_empty() || v.eq_ignore_ascii_case("none") => None,
         Some(v) => Some(PathBuf::from(v)),
-        None => mdm_extract::find_hatchzip(),
+        None => cdo_extract::find_hatchzip(),
     }
 }
 
 /// Tests only: archives "moved to the Recycle Bin" go into this folder instead, so a test never
 /// fills the real (per-user, shared) Recycle Bin or Trash. Never set for users.
-const TEST_TRASH: &str = "MDM_TEST_TRASH_DIR";
+const TEST_TRASH: &str = "CDO_TEST_TRASH_DIR";
 
-/// Move `files` to the Recycle Bin (the Trash), or into `MDM_TEST_TRASH_DIR` when a test set it.
+/// Move `files` to the Recycle Bin (the Trash), or into `CDO_TEST_TRASH_DIR` when a test set it.
 fn to_trash(files: &[PathBuf]) -> bool {
     if let Some(dir) = std::env::var_os(TEST_TRASH).filter(|d| !d.is_empty()) {
         let dir = PathBuf::from(dir);
@@ -590,7 +590,7 @@ pub(crate) fn reason(name: &str, e: &Error) -> String {
         Error::Unsupported => crate::i18n::t("it is not an archive MDM extracts").to_owned(),
         // i18n: why an archive wasn't extracted (after "Couldn't extract {name}: ")
         Error::Cancelled => crate::i18n::t("it was stopped").to_owned(),
-        Error::Io(e) => crate::errors::describe(&mdm_engine::Error::Io(Arc::new(
+        Error::Io(e) => crate::errors::describe(&cdo_engine::Error::Io(Arc::new(
             std::io::Error::new(e.kind(), e.to_string()),
         ))),
     }
@@ -638,16 +638,16 @@ fn run(job: &Job, cancel: &AtomicBool) -> Result<Report, Error> {
         .filter_map(|f| f.metadata().ok())
         .map(|m| m.len())
         .sum();
-    let mut limits = mdm_extract::Limits::for_archive(size);
+    let mut limits = cdo_extract::Limits::for_archive(size);
     // No more than the disk has room for (keeping the engine's margin free).
-    if let Some(v) = mdm_engine::disk::volume_of(&dest) {
+    if let Some(v) = cdo_engine::disk::volume_of(&dest) {
         limits.total = limits
             .total
-            .min(v.free.saturating_sub(mdm_engine::disk::MARGIN));
+            .min(v.free.saturating_sub(cdo_engine::disk::MARGIN));
     }
     let hook = crate::app::mark_hook(&job.url, job.referer.as_deref());
     let mut on_file = |p: &Path| (hook.0)(p);
-    let mut policy = mdm_extract::Policy {
+    let mut policy = cdo_extract::Policy {
         dest,
         subfolder: job.subfolder,
         password: job.password.clone(),
@@ -655,11 +655,11 @@ fn run(job: &Job, cancel: &AtomicBool) -> Result<Report, Error> {
         tool: seven_zip(),
         hatchzip: hatch_zip(),
         in_place: job.in_place,
-        runs: mdm_ipc::data_dir().map(|d| d.join("hatchzip-runs")),
+        runs: cdo_ipc::data_dir().map(|d| d.join("hatchzip-runs")),
         on_file: &mut on_file,
         cancel: Some(cancel),
     };
-    mdm_extract::extract(&job.archive, &mut policy)
+    cdo_extract::extract(&job.archive, &mut policy)
 }
 
 /// "7-Zip needed": a 7z or RAR archive, and 7-Zip isn't installed. Get 7-Zip opens its site.
@@ -881,7 +881,7 @@ impl PasswordDialog {
 mod tests {
     use super::*;
     use crate::model::{Category, PackageTag};
-    use mdm_extract::VolumeKind;
+    use cdo_extract::VolumeKind;
 
     /// #1525: a program chosen in Options → Archives is 7-Zip's command line when it lists the
     /// command MDM extracts with, as 7z, 7zz and NanaZipC do; anything else isn't.
@@ -900,7 +900,7 @@ mod tests {
     /// (the real program, run as Options → Archives runs a chosen one).
     #[test]
     fn the_7zip_found_here_answers_as_7zip() {
-        if let Some(exe) = mdm_extract::find_7zip() {
+        if let Some(exe) = cdo_extract::find_7zip() {
             assert!(is_7zip(&exe), "{}", exe.display());
         }
     }
@@ -913,7 +913,7 @@ mod tests {
         let own = dir.path().join("7z.exe");
         std::fs::write(&own, b"").unwrap();
         assert_eq!(seven_zip_for(&own.display().to_string()), Some(own.clone()));
-        let found = mdm_extract::find_7zip();
+        let found = cdo_extract::find_7zip();
         assert_eq!(seven_zip_for(""), found);
         std::fs::remove_file(&own).unwrap();
         assert_eq!(seven_zip_for(&own.display().to_string()), found);

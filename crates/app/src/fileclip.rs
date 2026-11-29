@@ -14,7 +14,7 @@
 //!   while it owns the clipboard (unix.rs). There is no share sheet: no standard one exists
 //!   (xdg-desktop-portal has none; KDE's Purpose is KDE's alone), so Share isn't offered.
 //!
-//! An off-screen run (MDM_OFFSCREEN, the tests) touches neither: it logs what it would do.
+//! An off-screen run (CDO_OFFSCREEN, the tests) touches neither: it logs what it would do.
 
 use std::path::Path;
 

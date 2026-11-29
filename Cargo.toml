@@ -5,7 +5,7 @@ members = ["crates/*"]
 exclude = ["fuzz"]
 
 [workspace.package]
-version = "0.5.2"
+version = "0.9.0-beta"
 edition = "2024"
 rust-version = "1.98"
 license = "GPL-3.0-or-later"
@@ -13,20 +13,20 @@ authors = ["Ahmed Nefzaoui"]
 publish = false
 
 [workspace.dependencies]
-mdm-cli = { path = "crates/cli" }
-mdm-cnl = { path = "crates/cnl" }
-mdm-crash = { path = "crates/crash", default-features = false }
-mdm-debrid = { path = "crates/debrid" }
+cdo-cli = { path = "crates/cli" }
+cdo-cnl = { path = "crates/cnl" }
+cdo-crash = { path = "crates/crash", default-features = false }
+cdo-debrid = { path = "crates/debrid" }
 # Without its browser-like connection unless asked (the app asks: its `browser-connection`).
-mdm-engine = { path = "crates/engine", default-features = false }
-mdm-extract = { path = "crates/extract" }
-mdm-geo = { path = "crates/geo" }
-mdm-ipc = { path = "crates/ipc" }
-mdm-labserver = { path = "crates/labserver" }
-mdm-mcp = { path = "crates/mcp" }
-mdm-remote = { path = "crates/remote" }
-mdm-tools = { path = "crates/tools" }
-mdm-torrent = { path = "crates/torrent" }
+cdo-engine = { path = "crates/engine", default-features = false }
+cdo-extract = { path = "crates/extract" }
+cdo-geo = { path = "crates/geo" }
+cdo-ipc = { path = "crates/ipc" }
+cdo-labserver = { path = "crates/labserver" }
+cdo-mcp = { path = "crates/mcp" }
+cdo-remote = { path = "crates/remote" }
+cdo-tools = { path = "crates/tools" }
+cdo-torrent = { path = "crates/torrent" }
 
 # storytold craft-libs (D-003), pinned by commit.
 craft-atomic = { git = "https://github.com/storytold/craft-libs", rev = "3eb5b528b08211844bc5c95c5a4fd169894d52ff" }
@@ -223,7 +223,7 @@ overflow-checks = false
 
 # storytold's egui fork at the commit craft-libs pins (storytold/egui `next`, 932a73b2, D-003)
 # plus MDM's commits on anefzaoui/egui (branch mdm/next-2026-11-27; the earlier stack on 6d518fc7,
-# branches mdm-accesskit-windows to mdm-shared-texture-deltas, stays as it was). storytold's own
+# branches cdo-accesskit-windows to cdo-shared-texture-deltas, stays as it was). storytold's own
 # now give every window its AccessKit adapter before it is first shown, so screen readers read
 # the dialogs and menus (#89), and keep every window's texture changes in one queue for whichever
 # window paints first (#1639); MDM's: a dialog opened while the main window is minimized no
@@ -292,7 +292,7 @@ winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457
 # wgpu-hal 30.0.1 (the v30.0.1 release commit) with one change: a window's Direct3D 12 swap chain
 # is made with DXGI_SCALING_NONE instead of STRETCH, so while a dialog resizes, Windows shows the
 # last frame unscaled until one of the new size comes, instead of stretching it (#471, by
-# aniyow07; branch mdm-dxgi-scaling-none). Every crate of that repository MDM uses comes from
+# aniyow07; branch cdo-dxgi-scaling-none). Every crate of that repository MDM uses comes from
 # the same commit, so there is one copy of each (wgpu-hal's own dependencies are paths in it).
 # Drop them when wgpu offers the scaling mode on SurfaceConfiguration (gfx-rs/wgpu#10196) and
 # MDM asks for it there; moving to a wgpu other than 30.0.1 needs the change on that release.

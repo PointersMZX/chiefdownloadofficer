@@ -1,4 +1,4 @@
-//! `misterdownloadmanager --headless` (#157): MDM on a server (a NAS, Docker, Unraid), without a
+//! `chiefdownloadofficer --headless` (#157): MDM on a server (a NAS, Docker, Unraid), without a
 //! window. The same app runs (its list, queues, Scheduler, limits, torrents, the automation API
 //! and the remote control), driven by a loop instead of the window's frames; downloads come from
 //! the remote control's page, the browser extension pointed at it, or the command line.
@@ -8,15 +8,15 @@
 //!
 //! | Flag | Environment | |
 //! |---|---|---|
-//! | `--data <dir>` | `MDM_DATA_DIR` | the data folder (list, settings, certificate, devices) |
-//! | `--downloads <dir>` | `MDM_DOWNLOADS` | where downloads go (each category's folder inside) |
-//! | `--port <n>` | `MDM_REMOTE_PORT` | the remote control's port (8463) |
-//! | `--listen <addr>` | `MDM_REMOTE_LISTEN` | where it listens: "" every local network address |
-//! | `--hosts <names>` | `MDM_REMOTE_HOSTS` | names besides addresses it answers to (a NAS's) |
-//! | | `MDM_REMOTE_URL` | the page's address as people open it (a container's isn't) |
+//! | `--data <dir>` | `CDO_DATA_DIR` | the data folder (list, settings, certificate, devices) |
+//! | `--downloads <dir>` | `CDO_DOWNLOADS` | where downloads go (each category's folder inside) |
+//! | `--port <n>` | `CDO_REMOTE_PORT` | the remote control's port (8463) |
+//! | `--listen <addr>` | `CDO_REMOTE_LISTEN` | where it listens: "" every local network address |
+//! | `--hosts <names>` | `CDO_REMOTE_HOSTS` | names besides addresses it answers to (a NAS's) |
+//! | | `CDO_REMOTE_URL` | the page's address as people open it (a container's isn't) |
 //!
-//! The remote control is on (that is the point); `MDM_REMOTE=off` turns it off. With no device
-//! paired yet, a pairing code is printed at start; `misterdownloadmanager-cli pair` prints
+//! The remote control is on (that is the point); `CDO_REMOTE=off` turns it off. With no device
+//! paired yet, a pairing code is printed at start; `chiefdownloadofficer-cli pair` prints
 //! another.
 
 use std::path::PathBuf;
@@ -49,14 +49,14 @@ pub fn main(args: Vec<String>) -> ExitCode {
     // A Windows server has no console for a windowed program: the one it was started from.
     #[cfg(windows)]
     crate::win32::cli_console(None);
-    if let Some(dir) = setting(&args, "data", "MDM_DATA_DIR") {
-        mdm_ipc::set_data_dir(PathBuf::from(dir));
+    if let Some(dir) = setting(&args, "data", "CDO_DATA_DIR") {
+        cdo_ipc::set_data_dir(PathBuf::from(dir));
     }
-    let Some(data) = mdm_ipc::data_dir() else {
+    let Some(data) = cdo_ipc::data_dir() else {
         eprintln!("No data folder: give one with --data <folder>.");
         return ExitCode::FAILURE;
     };
-    if let Err(e) = mdm_ipc::private_dir(&data) {
+    if let Err(e) = cdo_ipc::private_dir(&data) {
         eprintln!(
             "The data folder {} can't be used: {e}{}",
             data.display(),
@@ -64,19 +64,19 @@ pub fn main(args: Vec<String>) -> ExitCode {
         );
         return ExitCode::FAILURE;
     }
-    let Some(_instance) = mdm_ipc::instance_lock() else {
+    let Some(_instance) = cdo_ipc::instance_lock() else {
         eprintln!(
-            "Another Mister Download Manager uses the data folder {}.",
+            "Another Chief Download Officer uses the data folder {}.",
             data.display()
         );
         return ExitCode::FAILURE;
     };
-    mdm_crash::logs::init(&data, mdm_crash::logs::APP);
+    cdo_crash::logs::init(&data, cdo_crash::logs::APP);
     // The default browser, looked for once on a thread of its own (logged): its User-Agent is
     // the one links added by hand go with (#668).
     crate::defaultbrowser::start();
     tracing::info!(
-        "Mister Download Manager {} ({}) starting without a window",
+        "Chief Download Officer {} ({}) starting without a window",
         crate::help::VERSION,
         crate::help::COMMIT
     );
@@ -88,17 +88,17 @@ pub fn main(args: Vec<String>) -> ExitCode {
     let wake: Arc<dyn Fn() + Send + Sync> = Arc::new(move || {
         let _ = wake_tx.try_send(());
     });
-    let sink = mdm_ipc::Sink::new(tx.clone(), wake.clone());
+    let sink = cdo_ipc::Sink::new(tx.clone(), wake.clone());
     let to_ipc = wake.clone();
-    if let Err(e) = mdm_ipc::serve(tx, move || to_ipc()) {
+    if let Err(e) = cdo_ipc::serve(tx, move || to_ipc()) {
         eprintln!("The command channel could not open: {e}");
     }
 
     let rt = tokio::runtime::Runtime::new().expect("tokio runtime");
     let mut loaded = crate::store::load();
     let s = &mut loaded.settings;
-    s.remote_on = !std::env::var("MDM_REMOTE").is_ok_and(|v| v.eq_ignore_ascii_case("off"));
-    if let Some(p) = setting(&args, "port", "MDM_REMOTE_PORT") {
+    s.remote_on = !std::env::var("CDO_REMOTE").is_ok_and(|v| v.eq_ignore_ascii_case("off"));
+    if let Some(p) = setting(&args, "port", "CDO_REMOTE_PORT") {
         match p.trim().parse::<u16>() {
             Ok(p) if p > 0 => s.remote_port = p,
             _ => {
@@ -107,16 +107,16 @@ pub fn main(args: Vec<String>) -> ExitCode {
             }
         }
     }
-    if let Some(l) = setting(&args, "listen", "MDM_REMOTE_LISTEN") {
+    if let Some(l) = setting(&args, "listen", "CDO_REMOTE_LISTEN") {
         s.remote_listen = l.trim().to_owned();
     }
     // No one to ask: the language is the system's, and nothing opens a window.
     s.language_asked = true;
     s.show_start_dialog = false;
     s.show_complete = false;
-    let hosts = setting(&args, "hosts", "MDM_REMOTE_HOSTS");
+    let hosts = setting(&args, "hosts", "CDO_REMOTE_HOSTS");
     crate::remote::set_hosts(hosts.as_deref());
-    let downloads = setting(&args, "downloads", "MDM_DOWNLOADS").map(PathBuf::from);
+    let downloads = setting(&args, "downloads", "CDO_DOWNLOADS").map(PathBuf::from);
     if let Some(d) = &downloads
         && let Err(e) = writable(d)
     {
@@ -181,13 +181,13 @@ pub fn main(args: Vec<String>) -> ExitCode {
 /// at start, not at each download.
 fn writable(dir: &std::path::Path) -> std::io::Result<()> {
     std::fs::create_dir_all(dir)?;
-    let probe = dir.join(format!(".mdm-write-test-{}", std::process::id()));
+    let probe = dir.join(format!(".cdo-write-test-{}", std::process::id()));
     std::fs::write(&probe, b"")?;
     std::fs::remove_file(&probe)
 }
 
 /// What to do when a folder belongs to another user: Docker makes a folder it mounts that isn't
-/// there yet (`-v /srv/mdm-config:/config`) as root's, and MDM runs as another user.
+/// there yet (`-v /srv/cdo-config:/config`) as root's, and MDM runs as another user.
 fn not_ours(e: &std::io::Error) -> &'static str {
     if e.kind() == std::io::ErrorKind::PermissionDenied {
         "\nIt belongs to another user: make it before the first start, owned by the user MDM runs \
@@ -201,15 +201,15 @@ fn not_ours(e: &std::io::Error) -> &'static str {
 /// once said (or when it is off).
 fn tell(app: &mut crate::app::App) -> bool {
     let Some(remote) = app.remote.clone() else {
-        println!("The remote control is off (MDM_REMOTE=off).");
+        println!("The remote control is off (CDO_REMOTE=off).");
         return true;
     };
     match remote.status() {
-        mdm_remote::Status::Off => {
-            println!("The remote control is off (MDM_REMOTE=off).");
+        cdo_remote::Status::Off => {
+            println!("The remote control is off (CDO_REMOTE=off).");
             true
         }
-        mdm_remote::Status::Listening(_) => {
+        cdo_remote::Status::Listening(_) => {
             let mut urls = remote.urls();
             if let Some(public) = crate::remote::public_url() {
                 urls.insert(0, public);
@@ -219,11 +219,11 @@ fn tell(app: &mut crate::app::App) -> bool {
                 println!("Its certificate's SHA-256 fingerprint: {fp}");
             }
             if remote.devices().is_empty() {
-                let answer: Result<mdm_ipc::api::PairAnswer, _> =
+                let answer: Result<cdo_ipc::api::PairAnswer, _> =
                     serde_json::from_str(&app.pair_answer());
                 if let Ok(a) = answer {
                     println!(
-                        "No device is paired yet. Open the address (or scan this) and enter the code {} {} (it works for {} minutes; `misterdownloadmanager-cli pair` shows a new one):\n{}",
+                        "No device is paired yet. Open the address (or scan this) and enter the code {} {} (it works for {} minutes; `chiefdownloadofficer-cli pair` shows a new one):\n{}",
                         &a.code[..4],
                         &a.code[4..],
                         a.minutes,
@@ -233,17 +233,17 @@ fn tell(app: &mut crate::app::App) -> bool {
             }
             true
         }
-        mdm_remote::Status::NoAddress => {
+        cdo_remote::Status::NoAddress => {
             println!(
                 "The remote control has no local network address to listen on yet; it starts when one comes (--listen chooses one)."
             );
             true
         }
-        mdm_remote::Status::PortInUse(p) => {
+        cdo_remote::Status::PortInUse(p) => {
             println!("The port {p} is used by another program: choose another with --port.");
             true
         }
-        mdm_remote::Status::Failed(e) => {
+        cdo_remote::Status::Failed(e) => {
             println!("The remote control could not start: {e}");
             true
         }
@@ -263,17 +263,17 @@ mod tests {
         assert!(asked(&args));
         assert!(!asked(&["/d".into(), "x".into()]));
         assert_eq!(
-            setting(&args, "port", "MDM_TEST_UNSET_PORT").as_deref(),
+            setting(&args, "port", "CDO_TEST_UNSET_PORT").as_deref(),
             Some("9000")
         );
         assert_eq!(
-            setting(&args, "listen", "MDM_TEST_UNSET_LISTEN").as_deref(),
+            setting(&args, "listen", "CDO_TEST_UNSET_LISTEN").as_deref(),
             Some("127.0.0.1")
         );
-        assert_eq!(setting(&args, "hosts", "MDM_TEST_UNSET_HOSTS"), None);
+        assert_eq!(setting(&args, "hosts", "CDO_TEST_UNSET_HOSTS"), None);
         // An empty value is no value.
         let empty: Vec<String> = vec!["--downloads".into(), " ".into()];
-        assert_eq!(setting(&empty, "downloads", "MDM_TEST_UNSET_DL"), None);
+        assert_eq!(setting(&empty, "downloads", "CDO_TEST_UNSET_DL"), None);
     }
 
     /// A downloads folder is made and written to at start, leaving nothing behind; a folder of

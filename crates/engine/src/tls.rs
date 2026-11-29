@@ -4,7 +4,7 @@
 //! `ca-certificates` package, #264) still gives every client: plain HTTP and FTP work, and each
 //! secure connection fails with [`NO_ROOTS`], which the engine reports as
 //! `Error::NoCertificates`. The torrent session's HTTP clients take the same setup
-//! (mdm-torrent), so a session still starts there: DHT, peers and plain HTTP trackers work,
+//! (cdo-torrent), so a session still starts there: DHT, peers and plain HTTP trackers work,
 //! HTTPS trackers fail with [`NO_ROOTS`].
 
 use std::collections::HashMap;
@@ -94,7 +94,7 @@ fn mozilla_certificates() -> Vec<reqwest::Certificate> {
 /// [`mozilla_roots`] besides) when the system has certificates, else one whose every secure
 /// connection fails with [`NO_ROOTS`] (reqwest's would refuse to build the client at all, plain
 /// HTTP included). MDM's own clients get it through `net::bind_client`; the torrent session's
-/// (trackers, UPnP) through librqbit's `SessionOptions::configure_http_client` (mdm-torrent).
+/// (trackers, UPnP) through librqbit's `SessionOptions::configure_http_client` (cdo-torrent).
 pub fn configure(builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
     configure_with(builder, system_has_roots(), mozilla_certificates())
 }
@@ -622,7 +622,7 @@ impl ServerCertVerifier for NoRoots {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mdm_labserver::{Config, LabServer, ftp};
+    use cdo_labserver::{Config, LabServer, ftp};
 
     /// A client of a system without certificates.
     fn without_roots() -> reqwest::Client {
@@ -683,7 +683,7 @@ mod tests {
     /// system's own verifier decides (Windows', macOS's, or the CA bundle's on Linux).
     #[tokio::test]
     async fn a_refused_certificate_says_why() {
-        use mdm_labserver::Cert;
+        use cdo_labserver::Cert;
         for (cert, want) in [
             (Cert::Expired, CertProblem::Expired),
             (Cert::SelfSigned, CertProblem::Untrusted),
@@ -747,7 +747,7 @@ mod tests {
     /// chain again with the extra roots, macOS's trust evaluation, webpki on Linux).
     #[tokio::test]
     async fn a_root_only_mozilla_has_is_trusted_and_bad_certificates_still_refused() {
-        use mdm_labserver::Cert;
+        use cdo_labserver::Cert;
         let good = LabServer::start(Config {
             tls: true,
             ..Config::default()
@@ -929,7 +929,7 @@ mod tests {
     /// different port or different certificate is still refused.
     #[tokio::test]
     async fn allowed_cert_pins_site_port_and_fingerprint() {
-        use mdm_labserver::Cert;
+        use cdo_labserver::Cert;
         for (server, want_problem, want_self_signed, want_expired) in [
             (Cert::SelfSigned, CertProblem::Untrusted, true, false),
             (Cert::Expired, CertProblem::Expired, false, true),
@@ -1075,7 +1075,7 @@ mod tests {
     /// to another host with a bad certificate must still be refused, naming the second host.
     #[tokio::test]
     async fn pin_does_not_cross_hosts_or_redirects() {
-        use mdm_labserver::Cert;
+        use cdo_labserver::Cert;
         let lab1 = LabServer::start(Config {
             tls: true,
             cert: Cert::SelfSigned,
@@ -1151,7 +1151,7 @@ mod tests {
     /// so the second port is refused with its own port and the first port stays allowed.
     #[tokio::test]
     async fn redirect_to_same_host_on_another_port_tracks_port_per_connection() {
-        use mdm_labserver::Cert;
+        use cdo_labserver::Cert;
         let lab1 = LabServer::start(Config {
             tls: true,
             cert: Cert::SelfSigned,

@@ -149,13 +149,13 @@ fn spawn(cmd: &mut Command) {
 fn startup_file() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
     if cfg!(target_os = "macos") {
-        Some(home.join("Library/LaunchAgents/io.github.anefzaoui.misterdownloadmanager.plist"))
+        Some(home.join("Library/LaunchAgents/io.github.anefzaoui.chiefdownloadofficer.plist"))
     } else {
         let config = std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .filter(|p| p.is_absolute())
             .unwrap_or_else(|| home.join(".config"));
-        Some(config.join("autostart/misterdownloadmanager.desktop"))
+        Some(config.join("autostart/chiefdownloadofficer.desktop"))
     }
 }
 
@@ -356,7 +356,7 @@ pub fn exit_now(code: i32) -> ! {
 #[cfg(target_os = "linux")]
 fn end_now() -> ! {
     // yt-dlp and gallery-dl end with it (#1301).
-    mdm_tools::proc::end_all();
+    cdo_tools::proc::end_all();
     crate::crash::clean_exit();
     std::process::exit(1);
 }
@@ -469,7 +469,7 @@ unsafe extern "C" fn xlib_lost_display(_display: *mut std::ffi::c_void) -> libc:
         // An older Xlib ends the program once this returns: before it, as it is.
         tracing::warn!("in the middle of a frame: nothing more is saved");
         crate::crash::clean_exit();
-        mdm_crash::logs::flush(std::time::Duration::from_secs(1));
+        cdo_crash::logs::flush(std::time::Duration::from_secs(1));
         // SAFETY: ends the process, as Xlib's own handler would (with exit).
         unsafe { libc::_exit(1) }
     }
@@ -574,7 +574,7 @@ fn startup_state(
     let this = resolve(&exe.to_string_lossy()).unwrap_or_else(|| exe.to_path_buf());
     if found != this {
         StartupState::Other
-    } else if text.contains(mdm_ipc::STARTUP) {
+    } else if text.contains(cdo_ipc::STARTUP) {
         StartupState::Ours
     } else {
         StartupState::Outdated
@@ -632,7 +632,7 @@ fn resolve_program(program: &str) -> Option<PathBuf> {
 /// Linux.
 fn startup_entry(exe: &Path, macos: bool) -> String {
     let exe = exe.display().to_string();
-    let arg = mdm_ipc::STARTUP;
+    let arg = cdo_ipc::STARTUP;
     if macos {
         let exe = exe
             .replace('&', "&amp;")
@@ -643,7 +643,7 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
              <!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
              \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n\
              <plist version=\"1.0\">\n<dict>\n\
-             \x20 <key>Label</key><string>io.github.anefzaoui.misterdownloadmanager</string>\n\
+             \x20 <key>Label</key><string>io.github.anefzaoui.chiefdownloadofficer</string>\n\
              \x20 <key>ProgramArguments</key><array><string>{exe}</string>\
              <string>{arg}</string></array>\n\
              \x20 <key>RunAtLoad</key><true/>\n\
@@ -659,8 +659,8 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
             })
             .collect();
         format!(
-            "[Desktop Entry]\nType=Application\nName=Mister Download Manager\n\
-             Exec=\"{quoted}\" {arg}\nIcon=misterdownloadmanager\nTerminal=false\n\
+            "[Desktop Entry]\nType=Application\nName=Chief Download Officer\n\
+             Exec=\"{quoted}\" {arg}\nIcon=chiefdownloadofficer\nTerminal=false\n\
              X-GNOME-Autostart-enabled=true\n"
         )
     }
@@ -739,9 +739,9 @@ pub fn update_run_at_startup() {
     }
 }
 /// The browsers' helper program (crates/nmhost), beside this one.
-const HOST: &str = "misterdownloadmanager-nmhost";
+const HOST: &str = "chiefdownloadofficer-nmhost";
 /// The manifest it writes in each browser's folder.
-const MANIFEST: &str = "com.misterdownloadmanager.host.json";
+const MANIFEST: &str = "com.chiefdownloadofficer.host.json";
 /// How long the helper's `--repair` has at a start (it writes a few small files).
 const REGISTER_LIMIT: std::time::Duration = std::time::Duration::from_secs(20);
 
@@ -783,7 +783,7 @@ fn host_program() -> Result<PathBuf, String> {
             Err(format!("{}: not found", host.display()))
         };
     };
-    let data = mdm_ipc::data_dir().ok_or("no data folder to copy the helper to")?;
+    let data = cdo_ipc::data_dir().ok_or("no data folder to copy the helper to")?;
     install_host_copy(&host, &data.join("browser-host"), Path::new(&image))
 }
 
@@ -841,7 +841,7 @@ fn runs(path: &Path) -> bool {
 }
 
 /// Where browser integration stands (Options → General → Test browser integration): the
-/// manifests in the folders the browsers here read (mdm_ipc::browsers), for this user, or for
+/// manifests in the folders the browsers here read (cdo_ipc::browsers), for this user, or for
 /// everyone when no browser is there for this user, and the helper each names. A browser that
 /// reads the package's manifest for everyone naming this helper (#266) needs none of its own.
 pub fn host_registration() -> crate::extension::Registration {
@@ -852,10 +852,10 @@ pub fn host_registration() -> crate::extension::Registration {
         .unwrap_or_else(|| home.join(".config"));
     let mac = cfg!(target_os = "macos");
     let host = registered_host();
-    let user = mdm_ipc::browsers::host_dirs(&home, &config, mac, false, host.as_deref());
+    let user = cdo_ipc::browsers::host_dirs(&home, &config, mac, false, host.as_deref());
     if user.is_empty() {
         registration_in(
-            mdm_ipc::browsers::host_dirs(&home, &config, mac, true, None),
+            cdo_ipc::browsers::host_dirs(&home, &config, mac, true, None),
             true,
         )
     } else {
@@ -867,14 +867,14 @@ pub fn host_registration() -> crate::extension::Registration {
 /// from an AppImage its copy in the data folder.
 fn registered_host() -> Option<PathBuf> {
     if std::env::var_os("APPIMAGE").is_some_and(|i| !i.is_empty()) {
-        return mdm_ipc::data_dir().map(|d| d.join("browser-host").join(HOST));
+        return cdo_ipc::data_dir().map(|d| d.join("browser-host").join(HOST));
     }
     std::env::current_exe().ok().map(|e| e.with_file_name(HOST))
 }
 
 /// `host_registration` for the host folders `dirs`, everyone's (`all_users`) or one user's.
 fn registration_in(
-    dirs: Vec<(PathBuf, mdm_ipc::browsers::Family)>,
+    dirs: Vec<(PathBuf, cdo_ipc::browsers::Family)>,
     all_users: bool,
 ) -> crate::extension::Registration {
     registration_with(dirs, all_users, &|dir| {
@@ -896,7 +896,7 @@ fn refused(dir: &Path) -> bool {
 /// `registration_in`, with `refuses` telling a folder whose manifest is missing because the
 /// system refused it.
 fn registration_with(
-    dirs: Vec<(PathBuf, mdm_ipc::browsers::Family)>,
+    dirs: Vec<(PathBuf, cdo_ipc::browsers::Family)>,
     all_users: bool,
     refuses: &dyn Fn(&Path) -> bool,
 ) -> crate::extension::Registration {
@@ -908,10 +908,10 @@ fn registration_with(
     // that runs. Everyone's folders: one that works is enough.
     let (mut ready, mut missing, mut broken, mut refused) = (0, 0, None, None);
     for (dir, _) in dirs {
-        match mdm_ipc::browsers::Holder::of(&dir.join(MANIFEST)) {
-            mdm_ipc::browsers::Holder::Alive(_) => ready += 1,
-            mdm_ipc::browsers::Holder::ProgramGone(p) => broken = broken.or(Some(p)),
-            mdm_ipc::browsers::Holder::ManifestGone(_) => {
+        match cdo_ipc::browsers::Holder::of(&dir.join(MANIFEST)) {
+            cdo_ipc::browsers::Holder::Alive(_) => ready += 1,
+            cdo_ipc::browsers::Holder::ProgramGone(p) => broken = broken.or(Some(p)),
+            cdo_ipc::browsers::Holder::ManifestGone(_) => {
                 missing += 1;
                 if refused.is_none() && refuses(&dir) {
                     refused = Some(dir);
@@ -985,10 +985,10 @@ fn printed_within(cmd: &mut Command, secs: u64) -> Option<String> {
 /// `application.ini` beside it, else its `--version`, on this thread, bounded in time). None when
 /// it isn't a browser MDM knows (MDM then speaks as Chrome).
 #[cfg(target_os = "linux")]
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
     use crate::defaultbrowser::{exec_program, mimeapps_https, version_in};
     use crate::xdgicons::{Dirs, ini_value};
-    use mdm_engine::agent::{Browser, Found};
+    use cdo_engine::agent::{Browser, Found};
     let var = |n: &str| std::env::var(n).ok().filter(|v| !v.is_empty());
     let home = var("HOME");
     let desktop = printed_within(
@@ -1097,8 +1097,8 @@ fn firefox_install(program: &str, plain: bool) -> Option<PathBuf> {
 /// none set is Safari), and its version (its Info.plist's). None when it isn't a browser MDM
 /// knows (MDM then speaks as Chrome).
 #[cfg(target_os = "macos")]
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
-    use mdm_engine::agent::{Browser, Found};
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
+    use cdo_engine::agent::{Browser, Found};
     let handlers = printed_within(
         Command::new("defaults").args([
             "read",
@@ -1203,7 +1203,7 @@ pub fn show_in_folder(path: &Path) {
     });
 }
 
-/// Torrent settings → open magnet links and .torrent files with Mister Download Manager: Linux
+/// Torrent settings → open magnet links and .torrent files with Chief Download Officer: Linux
 /// records it with xdg-mime for the desktop entry the packages install, macOS with Launch
 /// Services for the app (`open_events::make_default`, #698). Turning it off leaves the choice to
 /// the desktop's settings (macOS: Finder's Get Info → Open with).
@@ -1216,7 +1216,7 @@ pub fn set_torrent_handlers(on: bool) {
     #[cfg(not(target_os = "macos"))]
     spawn(Command::new("xdg-mime").args([
         "default",
-        "misterdownloadmanager.desktop",
+        "chiefdownloadofficer.desktop",
         "x-scheme-handler/magnet",
         "application/x-bittorrent",
     ]));
@@ -1235,7 +1235,7 @@ pub fn torrent_handler_is_ours() -> bool {
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
-        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "misterdownloadmanager.desktop")
+        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "chiefdownloadofficer.desktop")
 }
 
 /// `win32::assistive_technology_listening`: Linux's AT-SPI adapter answers a screen reader with
@@ -1994,7 +1994,7 @@ pub struct WindowSystem {
     pub why: &'static str,
 }
 
-/// Who chose the window system for this start, strongest first (#624): `MDM_WAYLAND=1` or `0`,
+/// Who chose the window system for this start, strongest first (#624): `CDO_WAYLAND=1` or `0`,
 /// else View → Window system (saved, so every way MDM starts agrees: its menu entry, the
 /// browser's helper, the session's autostart), else MDM itself (`Pick::Auto`).
 #[cfg(target_os = "linux")]
@@ -2007,15 +2007,15 @@ pub enum Pick {
 
 #[cfg(target_os = "linux")]
 impl Pick {
-    /// From `MDM_WAYLAND`'s value and the saved choice.
+    /// From `CDO_WAYLAND`'s value and the saved choice.
     pub fn of(
         env: Option<&std::ffi::OsStr>,
         saved: Option<crate::settings::WindowSystemPick>,
     ) -> Pick {
         use crate::settings::WindowSystemPick as Saved;
         match env.and_then(|v| v.to_str()).map(str::trim) {
-            Some("1") => return Pick::Wayland("MDM_WAYLAND=1"),
-            Some("0") => return Pick::X11("MDM_WAYLAND=0"),
+            Some("1") => return Pick::Wayland("CDO_WAYLAND=1"),
+            Some("0") => return Pick::X11("CDO_WAYLAND=0"),
             _ => {}
         }
         match saved {
@@ -2151,7 +2151,7 @@ pub fn window_system() -> &'static WindowSystem {
             tracing::warn!("windows: chosen before the settings were read (View → Window system)");
         }
         let pick = Pick::of(
-            std::env::var_os("MDM_WAYLAND").as_deref(),
+            std::env::var_os("CDO_WAYLAND").as_deref(),
             SAVED_PICK.get().copied().flatten(),
         );
         let ws = on_xwayland_server(
@@ -2598,7 +2598,7 @@ pub fn gl_vendor(gl: &eframe::glow::Context) -> String {
 /// fades it, as any X11 menu), where a managed one came down from the top of the screen (#277).
 /// Its type says which menu it is (`menu_window_type`), for the compositors that style each.
 /// Never activated either way: the main window keeps the keyboard, and the menu's keys reach it
-/// (chrome::popup). Native Wayland (`MDM_WAYLAND=1`) ignores both: winit 0.30 has no popup
+/// (chrome::popup). Native Wayland (`CDO_WAYLAND=1`) ignores both: winit 0.30 has no popup
 /// windows (xdg_popup) there, so a menu is a window the compositor places and animates as any.
 #[cfg(target_os = "linux")]
 pub fn menu_window(
@@ -2673,11 +2673,11 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
     let names = ltr(&names.join(", "));
     let what = if opening {
         // i18n: Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-        t("Mister Download Manager can't open its window: this system lacks {libraries}.")
+        t("Chief Download Officer can't open its window: this system lacks {libraries}.")
     } else {
         // i18n: Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
         t(
-            "Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
+            "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
         )
     };
     let what = fmt(what, &[("libraries", &names)]);
@@ -2700,7 +2700,7 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
 pub fn tell_window_failed(text: &str) {
     eprintln!("{text}");
     tracing::error!("{text}");
-    let title = "Mister Download Manager";
+    let title = "Chief Download Officer";
     // A program of the desktop's draws it: without isolates (#919).
     let text = &crate::i18n::os_text(text);
     let boxes: [(&str, Vec<&str>); 2] = [
@@ -2926,7 +2926,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
         .collect();
         conn.emit_signal(
             None::<&str>,
-            "/com/canonical/unity/launcherentry/misterdownloadmanager",
+            "/com/canonical/unity/launcherentry/chiefdownloadofficer",
             "com.canonical.Unity.LauncherEntry",
             "Update",
             &(uri.as_str(), properties),
@@ -2935,7 +2935,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
     }
 }
 
-/// The desktop entry the docks know MDM by: `misterdownloadmanager.desktop`, the one the packages
+/// The desktop entry the docks know MDM by: `chiefdownloadofficer.desktop`, the one the packages
 /// install (tools/installer/build-linux.sh), unless the launcher that started this very process
 /// named another (GLib's launchers, GNOME's among them, say which entry they started: an AppImage
 /// manager's renamed copy, for one). Only for this process: a terminal opened from the dock passes
@@ -3329,9 +3329,9 @@ fn video_frame(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     ) {
         return None;
     }
-    let ffmpeg = mdm_tools::tools_dir()
+    let ffmpeg = cdo_tools::tools_dir()
         .as_deref()
-        .and_then(mdm_tools::ffmpeg::installed)?;
+        .and_then(cdo_tools::ffmpeg::installed)?;
     let scale = format!("scale={px}:{px}:force_original_aspect_ratio=decrease");
     ["3", "0"].iter().find_map(|at| {
         let mut cmd = Command::new(&ffmpeg.exe);
@@ -3373,7 +3373,7 @@ fn rgba_picture(img: image::RgbaImage) -> Option<crate::preview::Picture> {
 /// MDM's icon in the Dock, a magnet link clicked in a browser) as Apple events, not on its
 /// command line, also to an MDM already running (#698). These receive them and send each one
 /// down the command channel, as a .torrent or magnet link on Windows' or Linux's command line
-/// goes (`mdm_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
+/// goes (`cdo_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
 /// (tools/installer/build-macos.sh) tells macOS that MDM opens them.
 ///
 /// The same goes for MDM opened again while it runs (#1125): a click on its icon in the Dock,
@@ -3409,7 +3409,7 @@ pub mod open_events {
     static REOPENS: AtomicBool = AtomicBool::new(false);
 
     pub struct Ivars {
-        tx: Sender<mdm_ipc::Incoming>,
+        tx: Sender<cdo_ipc::Incoming>,
         wake: Arc<dyn Fn() + Send + Sync>,
     }
 
@@ -3470,8 +3470,8 @@ pub mod open_events {
             #[unsafe(method(reopen:withReplyEvent:))]
             fn reopen(&self, _event: &NSAppleEventDescriptor, _reply: &NSAppleEventDescriptor) {
                 tracing::info!("opened again from the system (the Dock): the window comes back");
-                let _ = self.ivars().tx.send(mdm_ipc::Incoming {
-                    cmd: mdm_ipc::Command::default(),
+                let _ = self.ivars().tx.send(cdo_ipc::Incoming {
+                    cmd: cdo_ipc::Command::default(),
                     reply: None,
                 });
                 (self.ivars().wake)();
@@ -3489,10 +3489,10 @@ pub mod open_events {
     impl OpenEvents {
         /// A .torrent's path or a magnet link to the app, as its command line would.
         fn hand(&self, item: String) {
-            match mdm_ipc::parse_args(std::slice::from_ref(&item)) {
+            match cdo_ipc::parse_args(std::slice::from_ref(&item)) {
                 Some(cmd) => {
                     tracing::info!("opened from the system: {item}");
-                    let _ = self.ivars().tx.send(mdm_ipc::Incoming { cmd, reply: None });
+                    let _ = self.ivars().tx.send(cdo_ipc::Incoming { cmd, reply: None });
                     (self.ivars().wake)();
                 }
                 None => tracing::info!("opened from the system, not a torrent: {item}"),
@@ -3502,7 +3502,7 @@ pub mod open_events {
 
     /// Receive the open-documents and get-URL events from now on (`app` calls it on the main
     /// thread, before the window's event loop starts).
-    pub fn start(tx: Sender<mdm_ipc::Incoming>, wake: Arc<dyn Fn() + Send + Sync>) {
+    pub fn start(tx: Sender<cdo_ipc::Incoming>, wake: Arc<dyn Fn() + Send + Sync>) {
         let Some(mtm) = MainThreadMarker::new() else {
             return;
         };
@@ -3526,7 +3526,7 @@ pub mod open_events {
 
     /// The app's identifier and the .torrent file type, as Info.plist names them
     /// (tools/installer/build-macos.sh).
-    pub const BUNDLE_ID: &str = "io.github.anefzaoui.misterdownloadmanager";
+    pub const BUNDLE_ID: &str = "io.github.anefzaoui.chiefdownloadofficer";
     pub const TORRENT_TYPE: &str = "org.bittorrent.torrent";
 
     #[link(name = "CoreServices", kind = "framework")]
@@ -3638,31 +3638,31 @@ pub mod open_events {
                     "/tmp/a b/u\u{308}.torrent"
                 ]
             );
-            let cmd = mdm_ipc::parse_args(&paths[..1]).unwrap();
+            let cmd = cdo_ipc::parse_args(&paths[..1]).unwrap();
             assert_eq!(cmd.url.as_deref(), Some(files[0]));
 
             let magnet = "magnet:?xt=urn:btih:7acf8fb590b2060dd9c3146ef770169d593433b0&dn=x";
             let d = NSAppleEventDescriptor::descriptorWithString(&NSString::from_str(magnet));
             let got = link(&d).unwrap();
             assert_eq!(got, magnet);
-            let cmd = mdm_ipc::parse_args(&[got]).unwrap();
+            let cmd = cdo_ipc::parse_args(&[got]).unwrap();
             assert_eq!(cmd.url.as_deref(), Some(magnet));
             assert!(file_paths(&NSAppleEventDescriptor::listDescriptor()).is_empty());
         }
     }
 }
 
-// ---- Crash reports (crash.rs, mdm-crash) -------------------------------------------------------
+// ---- Crash reports (crash.rs, cdo-crash) -------------------------------------------------------
 
-static CRASH_HANDLER: std::sync::OnceLock<mdm_crash::crash_handler::CrashHandler> =
+static CRASH_HANDLER: std::sync::OnceLock<cdo_crash::crash_handler::CrashHandler> =
     std::sync::OnceLock::new();
 
 /// Catch native crashes (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT on Linux; Mach exceptions on
 /// macOS) and have `reporter`'s monitor dump this process when one comes. On Linux only the
 /// monitor may read this process (ptrace).
 #[allow(unsafe_code)]
-pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter>) -> bool {
-    use mdm_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
+pub fn attach_crash_handler(reporter: std::sync::Arc<cdo_crash::client::Reporter>) -> bool {
+    use cdo_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
     #[cfg(target_os = "linux")]
     let monitor = reporter.monitor_pid();
     // SAFETY: the closure runs in the signal / exception handler; it only sends the dump request
@@ -3693,7 +3693,7 @@ pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter
 // a copy of this module, from this line to the end mark, that crates/crash/tests/in_frame.rs
 // checks is the same.
 /// crash-handler's signal handler, kept inside the signal's frame where the kernel's is smaller
-/// than the context it copies (no XSAVE: mdm_crash::frame says how). Linux only: crash-handler
+/// than the context it copies (no XSAVE: cdo_crash::frame says how). Linux only: crash-handler
 /// takes Mach exceptions on macOS, with no signal frame.
 #[cfg(target_os = "linux")]
 #[allow(unsafe_code)]
@@ -3788,14 +3788,14 @@ pub mod in_frame {
         let on_alt_stack = unsafe { libc::sigaltstack(std::ptr::null(), &mut ss) } == 0
             && ss.ss_flags & libc::SS_ONSTACK != 0;
         let stack = on_alt_stack.then(|| ss.ss_sp as usize..ss.ss_sp as usize + ss.ss_size);
-        let len = mdm_crash::frame::context_len();
-        let readable = mdm_crash::frame::readable(uc as usize, len, stack);
+        let len = cdo_crash::frame::context_len();
+        let readable = cdo_crash::frame::readable(uc as usize, len, stack);
         if readable == len {
             // SAFETY: crash-handler's handler with the kernel's own arguments, as without this.
             unsafe { theirs(sig, info, uc) };
             return;
         }
-        mdm_crash::frame::with_copy(|copy| {
+        cdo_crash::frame::with_copy(|copy| {
             // SAFETY: the first `readable` bytes at `uc` are the kernel's frame, inside the
             // alternate stack; `copy` is a zeroed context of the type crash-handler reads, `len`
             // bytes, more than `readable`.
@@ -3811,7 +3811,7 @@ pub mod in_frame {
 /// Have the monitor dump this process now (a panic, a freeze): every thread, this one asking.
 /// The process goes on.
 pub fn dump_now() -> bool {
-    use mdm_crash::crash_handler::CrashEventResult;
+    use cdo_crash::crash_handler::CrashEventResult;
     CRASH_HANDLER.get().is_some_and(|h| {
         #[cfg(target_os = "linux")]
         return matches!(
@@ -4183,7 +4183,7 @@ pub fn end_process(pid: u32) -> bool {
     unsafe { libc::kill(pid as libc::pid_t, libc::SIGKILL) == 0 }
 }
 
-/// The crash test's segmentation fault (MDM_CRASH_TEST=1, `/show crash-test:crash`).
+/// The crash test's segmentation fault (CDO_CRASH_TEST=1, `/show crash-test:crash`).
 #[allow(unsafe_code)]
 pub fn crash_now() {
     // SAFETY: none: a write through a null pointer, on purpose, to test the crash reports.
@@ -4215,13 +4215,13 @@ pub fn browsers() -> Vec<(String, PathBuf)> {
     // which can't read MDM's data folder (~/.local/share is hidden from Snaps) and so started a
     // second, sandboxed MDM. The Snap Firefox is listed: it starts the host through the desktop
     // portal, outside its sandbox.
-    mdm_ipc::browsers::BROWSERS
+    cdo_ipc::browsers::BROWSERS
         .iter()
         .filter_map(|b| {
             let names = if mac { b.mac_apps } else { b.linux_cmds };
             found(names, &dirs).map(|p| (b, p))
         })
-        .filter(|(b, p)| mac || b.family == mdm_ipc::browsers::Family::Gecko || !is_snap(p))
+        .filter(|(b, p)| mac || b.family == cdo_ipc::browsers::Family::Gecko || !is_snap(p))
         .map(|(b, p)| (b.name.to_owned(), p))
         .collect()
 }
@@ -4261,7 +4261,7 @@ pub fn mark_downloaded(path: &Path, url: &str, referrer: Option<&str>) {
         set_xattr(
             path,
             "com.apple.quarantine",
-            &format!("0081;{now:x};Mister Download Manager;"),
+            &format!("0081;{now:x};Chief Download Officer;"),
         );
         let _ = url;
     }
@@ -4969,10 +4969,10 @@ mod dock_progress_tests {
     /// The entry a launcher named counts only for the process it started (#1777).
     #[test]
     fn the_launched_entry_is_ours_only_when_its_pid_is() {
-        let renamed = OsStr::new("/home/u/.local/share/applications/appimagekit_0f-mdm.desktop");
+        let renamed = OsStr::new("/home/u/.local/share/applications/appimagekit_0f-cdo.desktop");
         assert_eq!(
             launched_entry(Some(renamed), Some("4242"), 4242).as_deref(),
-            Some("appimagekit_0f-mdm.desktop")
+            Some("appimagekit_0f-cdo.desktop")
         );
         // A terminal started from the dock hands its own entry down to what runs in it.
         let terminal = OsStr::new("/usr/share/applications/org.gnome.Terminal.desktop");
@@ -5056,7 +5056,7 @@ mod tests {
         let fine = choose_window_system(true, true, Pick::Auto, CARED, |_| true);
         assert!(!fine.wayland && fine.x11_over_wayland && fine.missing.is_empty());
         let asked =
-            choose_window_system(true, true, Pick::Wayland("MDM_WAYLAND=1"), CARED, |_| true);
+            choose_window_system(true, true, Pick::Wayland("CDO_WAYLAND=1"), CARED, |_| true);
         assert!(asked.wayland && !asked.x11_over_wayland && asked.x11_missing.is_empty());
 
         // Nothing loads: on Wayland, its own libraries are named.
@@ -5065,7 +5065,7 @@ mod tests {
         assert_eq!(none.missing[0].names[0], "libxkbcommon.so.0");
     }
 
-    /// #624: MDM_WAYLAND first (1 or 0), then View → Window system's saved choice, then MDM's
+    /// #624: CDO_WAYLAND first (1 or 0), then View → Window system's saved choice, then MDM's
     /// own: the same however MDM is started, as the saved choice goes with every start.
     #[test]
     fn the_window_system_is_picked_the_same_way_at_every_start() {
@@ -5096,7 +5096,7 @@ mod tests {
     /// to tell X11 programs (Hyprland at 1.5, labwc or sway at 2). A choice made wins either
     /// way; the desktop is only asked when it decides.
     #[test]
-    fn mdm_chooses_wayland_where_x11_windows_would_be_scaled() {
+    fn cdo_chooses_wayland_where_x11_windows_would_be_scaled() {
         let ok = |_: &WindowLib| true;
         let scaled = choose_window_system(true, true, Pick::Auto, || X11Fit::Scaled, ok);
         assert!(scaled.wayland && scaled.both, "{scaled:?}");
@@ -5373,7 +5373,7 @@ ID_LIKE=arch
     }
 
     /// The child of [`show_in_folder_never_waits_for_the_file_manager`]: the file it shows.
-    const SHOW_CHILD: &str = "MDM_TEST_SHOW_IN_FOLDER_CHILD";
+    const SHOW_CHILD: &str = "CDO_TEST_SHOW_IN_FOLDER_CHILD";
 
     /// #222: a file manager that never answers ShowItems (here a `gdbus` that hangs for 30 s)
     /// leaves `show_in_folder` returning at once, and the folder is opened instead after
@@ -5398,7 +5398,7 @@ ID_LIKE=arch
             }
             return;
         }
-        let root = std::env::temp_dir().join(format!("mdm-show-222-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("cdo-show-222-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let (bin, folder) = (root.join("bin"), root.join("Downloads"));
         std::fs::create_dir_all(&bin).unwrap();
@@ -5550,7 +5550,7 @@ mod session_end_tests {
 mod host_copy_tests {
     use super::{HOST, MANIFEST, install_host_copy, registration_in, registration_with, runs};
     use crate::extension::Registration;
-    use mdm_ipc::browsers::Family;
+    use cdo_ipc::browsers::Family;
     use std::path::Path;
 
     fn program(dir: &Path, name: &str, body: &str) -> std::path::PathBuf {
@@ -5579,7 +5579,7 @@ mod host_copy_tests {
         );
         // Moved by an AppImage manager, and the copy deleted: both put right.
         std::fs::remove_file(&copy).unwrap();
-        let moved = Path::new("/home/u/Applications/mdm.appimage");
+        let moved = Path::new("/home/u/Applications/cdo.appimage");
         install_host_copy(&from, &dir, moved).unwrap();
         assert!(runs(&copy));
         assert_eq!(
@@ -5657,7 +5657,7 @@ mod host_copy_tests {
         }
         let write = |dir: &Path, path: &Path| {
             let json =
-                serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": path });
+                serde_json::json!({ "name": "com.chiefdownloadofficer.host", "path": path });
             std::fs::write(dir.join(MANIFEST), json.to_string()).unwrap();
         };
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Gecko)];
@@ -5676,7 +5676,7 @@ mod host_copy_tests {
         );
         write(&b, &helper);
         assert_eq!(registration_in(dirs(), false), Registration::Ready);
-        let gone = t.path().join("gone/misterdownloadmanager-nmhost");
+        let gone = t.path().join("gone/chiefdownloadofficer-nmhost");
         write(&b, &gone);
         assert_eq!(
             registration_in(dirs(), false),
@@ -5694,7 +5694,7 @@ mod host_copy_tests {
         let helper = program(t.path(), HOST, "true");
         let (a, b) = (t.path().join("a"), t.path().join("b"));
         std::fs::create_dir_all(&a).unwrap();
-        let json = serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": helper });
+        let json = serde_json::json!({ "name": "com.chiefdownloadofficer.host", "path": helper });
         std::fs::write(a.join(MANIFEST), json.to_string()).unwrap();
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Chromium)];
         let refuses_b = |d: &Path| d == b;
@@ -5906,11 +5906,11 @@ mod startup_tests {
     /// The autostart entry and the LaunchAgent start MDM with `/startup` (#226), and name the
     /// program as it is, quoting and all.
     #[test]
-    fn the_startup_entries_start_mdm_in_the_tray() {
+    fn the_startup_entries_start_cdo_in_the_tray() {
         for exe in [
-            "/home/ana/Apps/Mister Download Manager.AppImage",
-            "/opt/mdm/misterdownloadmanager",
-            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager",
+            "/home/ana/Apps/Chief Download Officer.AppImage",
+            "/opt/cdo/chiefdownloadofficer",
+            "/Applications/Chief Download Officer.app/Contents/MacOS/chiefdownloadofficer",
             "/home/a\"b$c/m&d<m>",
         ] {
             for macos in [false, true] {
@@ -5920,25 +5920,25 @@ mod startup_tests {
                 assert_eq!(state(&text, exe, macos), StartupState::Ours, "{text}");
             }
         }
-        let desktop = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), false);
-        assert!(desktop.contains("Exec=\"/opt/mdm/misterdownloadmanager\" /startup\n"));
-        let plist = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), true);
+        let desktop = startup_entry(Path::new("/opt/cdo/chiefdownloadofficer"), false);
+        assert!(desktop.contains("Exec=\"/opt/cdo/chiefdownloadofficer\" /startup\n"));
+        let plist = startup_entry(Path::new("/opt/cdo/chiefdownloadofficer"), true);
         assert!(plist.contains(
-            "<array><string>/opt/mdm/misterdownloadmanager</string><string>/startup</string></array>"
+            "<array><string>/opt/cdo/chiefdownloadofficer</string><string>/startup</string></array>"
         ));
     }
 
     /// An entry of a version before 0.5.0 for this program is written again; another copy's is not.
     #[test]
     fn old_startup_entries_are_rewritten() {
-        let exe = "/home/ana/Apps/Mister Download Manager.AppImage";
+        let exe = "/home/ana/Apps/Chief Download Officer.AppImage";
         for macos in [false, true] {
             assert_eq!(
                 state(&old_entry(exe, macos), exe, macos),
                 StartupState::Outdated
             );
             assert_eq!(
-                state(&old_entry("/elsewhere/mdm.AppImage", macos), exe, macos),
+                state(&old_entry("/elsewhere/cdo.AppImage", macos), exe, macos),
                 StartupState::Other
             );
         }
@@ -5949,7 +5949,7 @@ mod startup_tests {
     /// again at the next start, or when Options turns it on); so is one naming no program.
     #[test]
     fn an_entry_naming_a_program_that_is_gone_is_stale() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/chiefdownloadofficer";
         let replaced = format!("{exe}{DELETED}");
         let text = startup_entry(Path::new(&replaced), false);
         assert_eq!(state(&text, exe, false), StartupState::Stale, "{text}");
@@ -5972,10 +5972,10 @@ mod startup_tests {
     /// The program named through a link (/usr/bin to /opt) is this one all the same.
     #[test]
     fn a_link_to_this_program_is_this_program() {
-        let exe = "/opt/mdm/misterdownloadmanager";
-        let text = startup_entry(Path::new("/usr/bin/misterdownloadmanager"), false);
+        let exe = "/opt/cdo/chiefdownloadofficer";
+        let text = startup_entry(Path::new("/usr/bin/chiefdownloadofficer"), false);
         let links = |p: &str| {
-            Some(PathBuf::from(if p == "/usr/bin/misterdownloadmanager" {
+            Some(PathBuf::from(if p == "/usr/bin/chiefdownloadofficer" {
                 exe
             } else {
                 p
@@ -5992,7 +5992,7 @@ mod startup_tests {
     /// off, whatever it starts; only the [Desktop Entry] group counts.
     #[test]
     fn an_entry_turned_off_in_the_desktops_settings_is_off() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/chiefdownloadofficer";
         let on = startup_entry(Path::new(exe), false);
         assert!(on.contains("X-GNOME-Autostart-enabled=true"));
         let off = on.replace(
@@ -6031,12 +6031,12 @@ mod startup_tests {
     #[test]
     fn a_replaced_programs_path_is_where_its_new_file_is() {
         assert_eq!(
-            present(PathBuf::from(format!("/nowhere/mdm-test-program{DELETED}"))),
-            PathBuf::from("/nowhere/mdm-test-program")
+            present(PathBuf::from(format!("/nowhere/cdo-test-program{DELETED}"))),
+            PathBuf::from("/nowhere/cdo-test-program")
         );
         assert_eq!(
-            present(PathBuf::from("/usr/bin/misterdownloadmanager")),
-            PathBuf::from("/usr/bin/misterdownloadmanager")
+            present(PathBuf::from("/usr/bin/chiefdownloadofficer")),
+            PathBuf::from("/usr/bin/chiefdownloadofficer")
         );
         // A file that really is named so stays as it is.
         let dir = tempfile::tempdir().unwrap();
@@ -6088,7 +6088,7 @@ mod secret_service {
     const ITEM: &str = "org.freedesktop.Secret.Item";
     const SESSION: &str = "org.freedesktop.Secret.Session";
     /// Groups MDM's entries in Seahorse and the like.
-    const SCHEMA: &str = "io.github.anefzaoui.misterdownloadmanager.Secret";
+    const SCHEMA: &str = "io.github.anefzaoui.chiefdownloadofficer.Secret";
 
     /// The D-Bus error's kind; its text (the service's own words) is never kept.
     fn fault(e: zbus::Error) -> Fault {
@@ -6411,7 +6411,7 @@ fn rtc_offset() -> i64 {
 pub fn wake_at(at: Option<i64>) -> Result<(), String> {
     // The alarm MDM set (in the chip's time), to tell it from another program's: kept in the
     // data folder, so an alarm left by an MDM that was killed (or signed out of) is still ours.
-    let file = mdm_ipc::data_dir().map(|d| d.join("wake-alarm"));
+    let file = cdo_ipc::data_dir().map(|d| d.join("wake-alarm"));
     let mut ours = file
         .as_ref()
         .and_then(|f| std::fs::read_to_string(f).ok())
@@ -6511,7 +6511,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
         )?;
         logind.call(
             "Inhibit",
-            &("sleep", "Mister Download Manager", reason, "block"),
+            &("sleep", "Chief Download Officer", reason, "block"),
         )
     };
     match take() {
@@ -6639,7 +6639,7 @@ fn serve_copied_files(
     let utf8 = atom("UTF8_STRING")?;
     let gnome_files = atom("x-special/gnome-copied-files")?;
     let uris = atom("text/uri-list")?;
-    let stamp = atom("MDM_CLIPBOARD_TIME")?;
+    let stamp = atom("CDO_CLIPBOARD_TIME")?;
     let window = conn.generate_id()?;
     conn.create_window(
         x11rb::COPY_DEPTH_FROM_PARENT,
