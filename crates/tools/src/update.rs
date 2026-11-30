@@ -1,7 +1,9 @@
 //! Chief Download Officer updating itself: how this copy was installed, the release file that
-//! replaces it, and that file fetched and checked against the release's SHA256SUMS.txt, whose
-//! signature by MDM's release key ([`crate::signed_by_mdm`]) is checked first. Putting the file
-//! in place is the app's (`crates/app/src/update.rs`): it has to close itself to do it.
+//! replaces it, and that file fetched and checked against the release's SHA256SUMS.txt — the
+//! list's signature by MDM's release key ([`crate::signed_by_mdm`]) checked when a release key
+//! is published (a beta's releases are unsigned: HTTPS alone, each file's SHA-256 still held).
+//! Putting the file in place is the app's (`crates/app/src/update.rs`): it has to close itself
+//! to do it.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -248,8 +250,9 @@ impl Progress {
 }
 
 /// Fetch release file `name` from `assets` (name, download address) into `dir` with MDM's own
-/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by MDM's key, and check
-/// the file against it. Returns the file.
+/// engine (`net`), after checking the release's SHA256SUMS.txt (its signature, when a release
+/// key is published — a beta's release is unsigned, HTTPS alone) and the file against it.
+/// Returns the file.
 pub async fn fetch(
     assets: &[(String, String)],
     name: &str,
@@ -265,7 +268,7 @@ pub async fn fetch(
             .ok_or_else(|| Error::Missing(file.to_owned()))
     };
     let client = crate::client(net, &url("SHA256SUMS.txt")?)?;
-    let sums = crate::signed_list(
+    let sums = crate::signed_list_unsigned_ok(
         &client,
         &url("SHA256SUMS.txt")?,
         &url("SHA256SUMS.txt.sig")?,

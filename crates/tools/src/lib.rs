@@ -244,6 +244,28 @@ pub(crate) async fn signed_list(
     Ok(String::from_utf8_lossy(&sums).into_owned())
 }
 
+/// A release's checksum list, without a release key the beta ships without: a signature file
+/// that's absent is taken on HTTPS alone (each file's own SHA-256 still checked); one that's
+/// present but doesn't check is refused, as in [`signed_list`].
+pub(crate) async fn signed_list_unsigned_ok(
+    client: &reqwest::Client,
+    sums_url: &str,
+    sig_url: &str,
+    signed: fn(&[u8], &[u8]) -> bool,
+) -> Result<String, Error> {
+    let sums = get_bytes(client, sums_url).await?;
+    match get_bytes(client, sig_url).await {
+        Ok(sig) => {
+            if !signed(&sums, &sig) {
+                return Err(Error::BadSignature);
+            }
+        }
+        // No signature file: a release published without a key.
+        Err(_) => {}
+    }
+    Ok(String::from_utf8_lossy(&sums).into_owned())
+}
+
 /// MDM's own name, sent when it fetches its helpers and its updates.
 pub const USER_AGENT: &str = concat!("ChiefDownloadOfficer/", env!("CARGO_PKG_VERSION"));
 

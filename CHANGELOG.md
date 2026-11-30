@@ -17,6 +17,7 @@ Download Manager 0.5.2 (the GPL-3.0-or-later project of [anefzaoui/misterdownloa
 - **The app's icon**: CDO's own set (`cdo-*`): a gold crown over a down arrow on a purple-gold-black glass badge, shipped in the app, the installer and the browser extension.
 - **The installer's name**: the setup, the uninstaller and the file's properties say **Pointers**, and the links point at the CDO repository.
 - **The version is a prerelease** (`0.9.0-beta`): the download files keep that name, while the browser extension's manifests use the numeric part (`0.9.0`), which is all the stores take.
+- **Check for updates without a release key**: a release published without a signature still updates — its file's SHA-256 against the release's list is checked over HTTPS, as a download from the page is; a signature, once one's published, is still required to check.
 
 ## [Unreleased]
 
