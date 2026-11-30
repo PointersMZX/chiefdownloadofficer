@@ -306,7 +306,7 @@ Some sites, YouTube among them, send each viewer to a nearby video server, somet
 - Videos protected with DRM (most paid streaming services) can't be downloaded, and CDO doesn't try. The browser extension's [Media on this page](browser-integration.md#media-on-this-page) shows such a stream as **Protected** and doesn't send it.
 - A page whose video the window can't find: play the video in your browser, then use the extension's [Media on this page](browser-integration.md#media-on-this-page) to send the stream the page loaded.
 - Downloading may be against some sites' terms. Checking that is up to you.
-- Still stuck? Use **Help → Report a problem** and include the page address.
+- Still stuck? File an [issue](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose) and include the page address.
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-The same list is in CDO under **Help → Keyboard shortcuts**, and the menus show each command's
+The menus show each command's
 keys beside it. On a Mac, **⌘** (Command) takes the place of **Ctrl**: **⌘N** adds a download.
 
 Everything can be done from the keyboard, and CDO works with screen readers (such as

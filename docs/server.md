@@ -17,9 +17,9 @@ From version 0.6.0, pull the published image from GitHub Container Registry (x86
 only for now):
 
 ```sh
-docker pull ghcr.io/anefzaoui/chiefdownloadofficer:<version>
+docker pull ghcr.io/PointersMZX/chiefdownloadofficer:<version>
 # or the latest release:
-docker pull ghcr.io/anefzaoui/chiefdownloadofficer:latest
+docker pull ghcr.io/PointersMZX/chiefdownloadofficer:latest
 ```
 
 Or build the image yourself from CDO's source:
@@ -45,10 +45,10 @@ docker run -d --name cdo --restart unless-stopped \
   -v /srv/cdo-config:/config \
   -v /srv/downloads:/downloads \
   --user "$(id -u):$(id -g)" \
-  ghcr.io/anefzaoui/chiefdownloadofficer:<version>
+  ghcr.io/PointersMZX/chiefdownloadofficer:<version>
 ```
 
-(Replace `ghcr.io/anefzaoui/chiefdownloadofficer:<version>` with `chiefdownloadofficer` if
+(Replace `ghcr.io/PointersMZX/chiefdownloadofficer:<version>` with `chiefdownloadofficer` if
 you built the image yourself.)
 
 - `/config` keeps the list, the settings, the certificate and the paired devices.

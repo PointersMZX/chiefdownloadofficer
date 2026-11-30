@@ -151,7 +151,7 @@ To back up your list, quit CDO (**Tasks → Exit**) and copy `downloads.json`.
 
 ## Updates
 
-**Help → Check for updates...** tells you whether a newer version is out, and what is new in it. **Check for updates at every start** in that window lets CDO look by itself: a few seconds after it starts, and once a day while it stays open. When there's a new version, its window opens in front.
+**Updates → Check for updates...** tells you whether a newer version is out, and what is new in it. **Check for updates at every start** in that window lets CDO look by itself: a few seconds after it starts, and once a day while it stays open. When there's a new version, its window opens in front.
 
 When there is one, **Update now** downloads it, checks it, puts it in place and restarts CDO; your list, settings and downloads stay as they are:
 
@@ -170,14 +170,18 @@ CDO asks GitHub's API for the newest version (of CDO, and of yt-dlp). GitHub ans
 
 The AppImage can also be updated by AppImage tools (AppImageLauncher, Gear Lever, AppImageUpdate): it carries the address of its updates, and each release has its `.AppImage.zsync` file, so those tools download only the parts that changed. This starts with the AppImage of the version after 0.2.4.
 
-**Help → About Chief Download Officer** shows the version you have.
+**About → About Chief Download Officer** shows the version you have.
 
 ![About Chief Download Officer: its version, licence and links](images/help/about-updates.webp)
-*Help → About: the version you have.*
+*About: the version you have.*
 
 ## Reporting a problem
 
-Choose **Help → Report a problem**. It opens the bug report form on GitHub with your CDO version, your system and its version, how CDO was installed and its interface language already filled in. Describe what happened, what you expected and the steps that make it happen. For a download, include the address if you can share it, and the reason shown under **Status**.
+CDO's old in-app "Report a problem" window is gone: file the report in
+[Issues](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose) instead. Say what
+happened, what you expected and the steps that make it happen, and include your CDO version
+(**About → About Chief Download Officer** shows it) and your system. For a download, include the
+address if you can share it, and the reason shown under **Status**.
 
 You can also [open the form yourself](https://github.com/PointersMZX/chiefdownloadofficer/issues/new?template=bug.yml); it asks for the same details.
 

@@ -63,8 +63,8 @@ These pages explain each part of the program. The tutorials walk through the thi
 - **[Troubleshooting](troubleshooting.md)** — what to check when a download fails, the browser doesn't hand over a download, or a schedule doesn't start.
 - **[The browser and CDO aren't connected](browser-help.md)** — what the extension's red **!** means, reason by reason, and how to fix each.
 - **[Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases)** — download the latest version.
-- **[Rate CDO](https://github.com/PointersMZX/chiefdownloadofficer/#rate)** — one to five stars on the website's home or download page; pick again to change your rating, or remove it.
-- **[Report a problem](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose)** — or use **Help → Report a problem** in CDO, which fills in your version, system and how CDO was installed for you.
+- **[Star CDO](https://github.com/PointersMZX/chiefdownloadofficer/stargazers)** — one star says it works for you; it's how a free tool is found.
+- **[Report a problem](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose)** — file an issue: say what happened, your system, and the CDO version (**About → About Chief Download Officer** shows it).
 
 ---
 

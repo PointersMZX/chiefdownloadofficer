@@ -14,7 +14,9 @@ Download Manager 0.5.2 (the GPL-3.0-or-later project of [anefzaoui/misterdownloa
 - **The menus**: the Help menu is gone. Its two kept items stand to the right of View, each a menu of one: **Updates** (Check for updates..., GitHub's releases) and **About** (About Chief Download Officer).
 - **Themes**: three of the built-in style themes are gone, **Luna**, **Aero** and **Aqua**; the built-ins are now Classic, Native, High contrast, Metro, Adwaita, Breeze and Emerald. Theme files, their own folders and the Base16 and pywal colours are unchanged.
 - **The user guide**: the dialogs' "See help" links open the repository's `docs/` on GitHub's pages instead of a website.
-- **The app's icon**: the icon files are CDO's set (`cdo-*`); the pictures are the upstream's until the final CDO icon ships with the release.
+- **The app's icon**: CDO's own set (`cdo-*`): a gold crown over a down arrow on a purple-gold-black glass badge, shipped in the app, the installer and the browser extension.
+- **The installer's name**: the setup, the uninstaller and the file's properties say **Pointers**, and the links point at the CDO repository.
+- **The version is a prerelease** (`0.9.0-beta`): the download files keep that name, while the browser extension's manifests use the numeric part (`0.9.0`), which is all the stores take.
 
 ## [Unreleased]
 

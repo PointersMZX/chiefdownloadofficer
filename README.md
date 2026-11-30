@@ -6,7 +6,7 @@
 
 <h3 align="center">Downloads faster than IDM. Free, forever.</h3>
 
-<p align="center">🌐 <a href="https://github.com/PointersMZX/chiefdownloadofficer"><b>chiefdownloadofficer.com</b></a>: the official website, with the downloads, help and news. Liked CDO? <a href="https://github.com/PointersMZX/chiefdownloadofficer/#rate">Rate it there</a>, one to five stars.</p>
+<p align="center">🌐 <a href="https://github.com/PointersMZX/chiefdownloadofficer"><b>github.com/PointersMZX/chiefdownloadofficer</b></a>: the downloads, the help and the news, all on the repository. Liked CDO? <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers">Star it</a>, one to five stars.</p>
 
 <p align="center">
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
@@ -15,13 +15,9 @@
 </p>
 
 <p align="center">
-  🧩 <b>Browser extension:</b><br>
-  <a href="https://addons.mozilla.org/firefox/addon/mister-download-manager/"><img src="https://img.shields.io/badge/Add%20to-Firefox-2a78d6?style=flat-square&logo=firefoxbrowser&logoColor=white" alt="Add to Firefox" height="34"></a>
-  <a href="https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"><img src="https://img.shields.io/badge/Add%20to-Chrome-2a78d6?style=flat-square&logo=googlechrome&logoColor=white" alt="Add to Chrome" height="34"></a><br>
-  <sub>The Chrome Web Store's is for
-  <img src="docs/images/browsers/edge.png" width="16" height="16" alt=""> Edge,
-  <img src="docs/images/browsers/brave.png" width="16" height="16" alt=""> Brave,
-  <img src="docs/images/browsers/opera.png" width="16" height="16" alt=""> Opera, Vivaldi and Helium too (<a href="docs/browser-integration.md">how</a>).</sub>
+  🧩 <b>Browser extension:</b> ships in every release — unzip
+  <code>…-extension-chromium.zip</code> to add it to Chrome, Edge, Brave, Opera, Vivaldi or Helium,
+  or load <code>cdo-firefox.xpi</code> in Firefox (<a href="docs/browser-integration.md">how</a>).
 </p>
 
 <p align="center">
@@ -29,11 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/337427" target="_blank"><img src="https://trendshift.io/api/badge/trendshift/repositories/337427/daily?language=Rust" alt="Chief Download Officer on Trendshift: number 1 Rust repository of the day" width="200" height="44"></a>
-  <a href="https://trendshift.io/repositories/337427" target="_blank"><img src="https://trendshift.io/api/badge/trendshift/repositories/337427/weekly?language=Rust" alt="Chief Download Officer on Trendshift: number 1 Rust repository of the week" width="200" height="44"></a><br>
-  <a href="https://trendshift.io/repositories/337427" target="_blank"><img src="https://trendshift.io/api/badge/trendshift/repositories/337427/weekly" alt="Chief Download Officer on Trendshift: number 3 repository of the week, all languages" width="200" height="44"></a>
-  <a href="https://trendshift.io/repositories/337427" target="_blank"><img src="https://trendshift.io/api/badge/trendshift/repositories/337427/daily" alt="Chief Download Officer on Trendshift: number 4 repository of the day, all languages" width="200" height="44"></a><br>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers"><img src="https://img.shields.io/github/stars/anefzaoui/chiefdownloadofficer?style=social&label=Star%20MDM" alt="Star Chief Download Officer on GitHub" height="28"></a><br>
+  <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers"><img src="https://img.shields.io/github/stars/PointersMZX/chiefdownloadofficer?style=social&label=Star%20CDO" alt="Star Chief Download Officer on GitHub" height="28"></a><br>
   <sub>⭐ <b>Like it? Give it a star.</b> CDO has no ads and no marketing budget: stars are how people find it.</sub>
 </p>
 
@@ -59,13 +51,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/github/v/release/anefzaoui/chiefdownloadofficer?logo=github" alt="Latest release"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases"><img src="https://img.shields.io/github/downloads/anefzaoui/chiefdownloadofficer/total?logo=github" alt="Downloads"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/anefzaoui/chiefdownloadofficer/ci.yml?logo=github&label=ci" alt="CI"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers"><img src="https://img.shields.io/github/stars/anefzaoui/chiefdownloadofficer?logo=github" alt="GitHub stars"></a>
-  <a href="https://addons.mozilla.org/firefox/addon/mister-download-manager/"><img src="https://img.shields.io/amo/v/mister-download-manager?logo=firefoxbrowser&label=Firefox%20add-on" alt="Firefox add-on"></a>
-  <a href="https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"><img src="https://img.shields.io/chrome-web-store/v/ejoleppdfgjdndddcjoehopknmlglojp?logo=googlechrome&label=Chrome%20Web%20Store" alt="Chrome Web Store"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/anefzaoui/chiefdownloadofficer" alt="GPL-3.0 license"></a>
+  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/github/v/release/PointersMZX/chiefdownloadofficer?logo=github" alt="Latest release"></a>
+  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases"><img src="https://img.shields.io/github/downloads/PointersMZX/chiefdownloadofficer/total?logo=github" alt="Downloads"></a>
+  <a href="https://github.com/PointersMZX/chiefdownloadofficer/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/PointersMZX/chiefdownloadofficer/ci.yml?logo=github&label=ci" alt="CI"></a>
+  <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers"><img src="https://img.shields.io/github/stars/PointersMZX/chiefdownloadofficer?logo=github" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/PointersMZX/chiefdownloadofficer" alt="GPL-3.0 license"></a>
 </p>
 
 | 🚀 [Download](#download) | ⚡ [Why switch](#why-switch-from-idm) | 🖼️ [Screenshots](#screenshots) | ✨ [Getting started](docs/getting-started.md) | 📜 [Help and tutorials](docs/README.md) |
@@ -117,7 +107,7 @@ one:
 | `...-x64.zip` | You want the plain programs without an installer. |
 | `...-setup-arm64.exe`, `...-portable-arm64.zip`, `...-arm64.zip` | The same three for **Windows on ARM** (Snapdragon and other ARM PCs). |
 | `...-setup-x86.exe`, `...-portable-x86.zip`, `...-x86.zip` | The same three for **32-bit Windows 10**. There, choose your own ffmpeg in **Helpers** for the best video qualities: none is built for it that CDO can check. |
-| `...-extension-chromium.zip` | You want to add the browser extension by hand (Chrome, Edge, Brave, Opera, Vivaldi). From the stores is easier: [Add to Chrome](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp), [Add to Firefox](https://addons.mozilla.org/firefox/addon/mister-download-manager/). |
+| `...-extension-chromium.zip` | You want to add the browser extension by hand: unzip it and **Load unpacked** the folder in Chrome, Edge, Brave, Opera, Vivaldi or Helium; Firefox loads `cdo-firefox.xpi` (in the plain zip's `extension` folder) from `about:debugging` ([how](docs/browser-integration.md)). |
 
 The ARM64 and 32-bit files come with every release from 0.6.0; **Check for updates** keeps each
 copy on its own processor's files.
@@ -129,27 +119,8 @@ copy on its own processor's files.
 > Your antivirus flags it? See [My antivirus flags CDO](https://github.com/PointersMZX/chiefdownloadofficer/help/troubleshooting.html#antivirus): how to check that your copy is ours, and report the false alarm.
 
 Or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), Windows' package
-manager: in a terminal, the first line installs CDO and the second updates it.
-
-```
-winget install AhmedNefzaoui.ChiefDownloadOfficer
-winget upgrade AhmedNefzaoui.ChiefDownloadOfficer
-```
-
-Or from [SourceForge](https://sourceforge.net/projects/mister-download-manager.mirror/), an
-automatic, exact copy of the GitHub releases (SourceForge shows ads around its downloads), where
-CDO has SourceForge's *Users Love Us* award:
-
-<p align="center">
-  <a href="https://sourceforge.net/projects/mister-download-manager.mirror/files/latest/download"><img align="middle" src="https://a.fsdn.com/con/app/sf-download-button" srcset="https://a.fsdn.com/con/app/sf-download-button?button_size=2x 2x" alt="Download Chief Download Officer from SourceForge" width="276" height="48"></a>
-  &nbsp;&nbsp;
-  <a href="https://sourceforge.net/projects/mister-download-manager.mirror/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="website/assets/badges/sourceforge-users-love-us-dark.svg">
-    <img align="middle" src="website/assets/badges/sourceforge-users-love-us.svg" alt="SourceForge's Users Love Us award for Chief Download Officer" width="96" height="96">
-  </picture></a>
-  <br>
-  <a href="https://sourceforge.net/projects/mister-download-manager.mirror/files/"><img src="https://img.shields.io/sourceforge/dt/mister-download-manager?logo=sourceforge&label=downloads%20from%20SourceForge" alt="Downloads from SourceForge"></a>
-</p>
+manager, once CDO is listed there: in a terminal, the first line installs CDO and the second
+updates it.
 
 ### Code signing policy
 
@@ -406,9 +377,9 @@ CDO is an independent, clean-room program. It is a new implementation of a famil
 working, not a copy of anyone's software.
 
 - **No one else's code or assets.** It contains no code, binaries, artwork, icons, sounds or
-  text from Internet Download Manager, nor code from any other download manager. The app icon
-  was made for CDO with ChatGPT (OpenAI's image generation); the other icons come from openly
-  licensed sets ([ATTRIBUTION.md](ATTRIBUTION.md)).
+  text from Internet Download Manager, nor code from any other download manager. The app icon is
+  CDO's own set (a gold crown over a down arrow on a purple-gold-black glass badge); the other
+  icons come from openly licensed sets ([ATTRIBUTION.md](ATTRIBUTION.md)).
 - **Nothing taken apart.** No IDM file was ever disassembled, decompiled, debugged, patched or
   inspected below its user interface, and its licensing, trial and registration were never
   touched or bypassed.
@@ -515,8 +486,8 @@ Linux, and some corners are still "good enough for now".
   Flatpak browsers aren't supported yet.
 
 Bug reports are welcome in
-[Issues](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose): **Help → Report a problem**
-in the app fills in your version and system. Ideas are welcome in
+[Issues](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose): say the version
+(**Updates → About Chief Download Officer** shows it) and your system. Ideas are welcome in
 [Discussions](https://github.com/PointersMZX/chiefdownloadofficer/discussions/categories/ideas). Pull requests are accepted under the same licence: start with [CONTRIBUTING.md](CONTRIBUTING.md).
 How the project is run, from reviews to releases, is in [GOVERNANCE.md](GOVERNANCE.md), and everyone
 who takes part follows the [Code of conduct](CODE_OF_CONDUCT.md).
@@ -565,10 +536,10 @@ shows what each one did.
 If CDO saves you time, a star is the quickest way to say so, and it helps the next person find
 a free download manager. [Star it on GitHub](https://github.com/PointersMZX/chiefdownloadofficer/stargazers).
 
-<a href="https://star-history.com/#anefzaoui/chiefdownloadofficer&Date">
+<a href="https://star-history.com/#PointersMZX/chiefdownloadofficer&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=anefzaoui/chiefdownloadofficer&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=anefzaoui/chiefdownloadofficer&type=Date" alt="Chief Download Officer's GitHub stars over time" width="600">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=PointersMZX/chiefdownloadofficer&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=PointersMZX/chiefdownloadofficer&type=Date" alt="Chief Download Officer's GitHub stars over time" width="600">
   </picture>
 </a>
 

@@ -24,18 +24,7 @@ version 0.6.0, each comes for two more kinds of PC too, with the processor in it
 | `...-setup-arm64.exe`, `...-portable-arm64.zip`, `...-arm64.zip` | **Windows on ARM** (PCs with a Snapdragon or another ARM processor). On Windows 11 the x64 files run there too, translated by Windows, more slowly. The ARM64 setup installed over the x64 one replaces it; your list and settings stay, as they are kept in your profile, not with the program. |
 | `...-setup-x86.exe`, `...-portable-x86.zip`, `...-x86.zip` | **32-bit Windows 10.** Not sure which you have? **Settings → System → About → System type** says it. CDO can't download ffmpeg for you there (none is built for 32-bit Windows that CDO can check): to get the best video qualities, choose an ffmpeg of your own in **Helpers...** ([Video](video.md#yt-dlp-and-ffmpeg)). |
 
-**Help → Check for updates** updates each copy to the files for its own processor.
-
-### With WinGet
-
-CDO is also in [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), Windows' package manager. In a terminal, the first line installs CDO and the second updates it to the latest version:
-
-```
-winget install AhmedNefzaoui.ChiefDownloadOfficer
-winget upgrade AhmedNefzaoui.ChiefDownloadOfficer
-```
-
-WinGet downloads the setup and installs CDO without the setup's questions.
+**Updates → Check for updates...** updates each copy to the files for its own processor.
 
 ### On Linux
 
@@ -51,7 +40,7 @@ builds none for it): install it with your system's packages or pip.
 |---|---|
 | `...-linux-x86_64.deb` | For Ubuntu, Debian, Mint and Pop!_OS: `sudo apt install ./<file>.deb`. It brings the libraries CDO needs. |
 | `...-linux-x86_64.rpm` | For Fedora, openSUSE and RHEL: `sudo dnf install ./<file>.rpm`. It brings the libraries CDO needs. |
-| `...-linux-x86_64.AppImage` | Runs on most distributions: make it executable (`chmod +x`) and run it. It updates itself in place (**Help → Check for updates**). |
+| `...-linux-x86_64.AppImage` | Runs on most distributions: make it executable (`chmod +x`) and run it. It updates itself in place (**Updates → Check for updates...**). |
 | `...-linux-x86_64.tar.gz` | The plain programs, for any distribution. |
 
 ![CDO's main window on Ubuntu 24.04's GNOME desktop: the categories and a list of downloads, each with the desktop's icon for its type](images/main-linux.webp)
@@ -147,7 +136,7 @@ Browser integration is set up by CDO itself at each start (the browsers installe
    - **Create a desktop shortcut** (off unless you tick it)
 5. Click **Install**, then **Finish** to start CDO.
 
-If CDO is already running, the setup asks it to save and close first. To update, use **Help → Check for updates → Update now**, or run the setup of the new version (or update with [WinGet](#with-winget)); your list and settings stay.
+If CDO is already running, the setup asks it to save and close first. To update, use **Updates → Check for updates... → Update now**, or run the setup of the new version; your list and settings stay.
 
 Browser integration needs one more step in each browser: adding the extension. In Firefox, click **Add to Firefox** on [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/); in Chrome, Edge, Brave, Opera and Vivaldi, **Add to Chrome** on [its page in the Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). [Browser integration](browser-integration.md) shows how.
 

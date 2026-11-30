@@ -44,7 +44,7 @@ The browser started CDO's helper, but it stopped before answering. Security soft
 CDO's helper serves only its own extension. The browser says this copy isn't one it knows.
 
 - **CDO 0.2.x with the extension from the Chrome Web Store?** The store's copy needs a newer CDO:
-  0.2.x knows only the copy in its own folder. Update CDO with **Help → Check for updates...**.
+  0.2.x knows only the copy in its own folder. Update CDO with **Updates → Check for updates...**.
   Until then, remove the store's copy
   and load the one in CDO's folder instead (`extension\chromium`, see
   [Browser integration](browser-integration.md#chrome-edge-brave-opera-and-vivaldi)).
@@ -54,7 +54,7 @@ CDO's helper serves only its own extension. The browser says this copy isn't one
 
 ## The extension is newer than CDO {#update-app}
 
-Downloads still work, but some of the extension's features need a newer CDO. Update it with **Help → Check for updates...** in CDO.
+Downloads still work, but some of the extension's features need a newer CDO. Update it with **Updates → Check for updates...** in CDO.
 
 If CDO says it's up to date, there's nothing for you to do. The extension updates by itself through its store and can get ahead of the app for a while. Everything keeps working, and the message goes away with the next version of CDO.
 
