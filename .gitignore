@@ -1,6 +1,10 @@
 # Build output
 /target/
 
+# Local release artifacts the agent assembles (the installer and the other
+# platforms' files are the user's to publish; keep the repo clean of them).
+/release/
+
 # Local, untracked study material (vendor docs extracted for reading)
 /.study/
 
