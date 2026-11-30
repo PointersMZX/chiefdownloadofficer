@@ -17,8 +17,11 @@ $out = Join-Path (Join-Path $root "target") "extension"
 $cargo = Get-Content (Join-Path $root "Cargo.toml") -Raw
 $version = [regex]::Match($cargo, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
 if (-not $version) { throw "no version in Cargo.toml" }
-# The stores take one to four dot-separated numbers only (no "-rc.1").
-if ($version -notmatch '^\d+(\.\d+){0,3}$') { throw "version ${version}: browsers take only numbers like 1.2.3" }
+# The stores take one to four dot-separated numbers only (no "-rc.1"): a prerelease version like
+# `0.9.0-beta` gives the manifest its leading numeric part, while the app's own files keep the
+# full version.
+$manifestVersion = [regex]::Match($version, '^\d+(?:\.\d+){0,3}').Value
+if (-not $manifestVersion) { throw "version ${version}: browsers take only numbers like 1.2.3" }
 foreach ($kind in "chromium", "firefox", "safari") {
   $dir = Join-Path $out $kind
   if (Test-Path $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
@@ -43,7 +46,7 @@ foreach ($kind in "chromium", "firefox", "safari") {
   $manifest = switch ($kind) { "firefox" { "manifest.firefox.json" } "safari" { "manifest.safari.json" } default { "manifest.json" } }
   $json = Get-Content (Join-Path $src $manifest) -Raw
   # The first "version" only (the manifest's own).
-  $json = ([regex]'("version"\s*:\s*)"[^"]*"').Replace($json, "`${1}`"$version`"", 1)
+  $json = ([regex]'("version"\s*:\s*)"[^"]*"').Replace($json, "`${1}`"$manifestVersion`"", 1)
   [IO.File]::WriteAllText((Join-Path $dir "manifest.json"), $json, (New-Object Text.UTF8Encoding $false))
 }
 # The Chrome Web Store's copy of the chromium folder. The store signs it with its own key (it

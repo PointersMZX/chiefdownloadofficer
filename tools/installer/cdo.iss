@@ -31,11 +31,11 @@ AppId={{667DB4D8-32C2-4487-A0E5-5825BF29778C}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Ahmed Nefzaoui
-AppPublisherURL=https://github.com/anefzaoui/chiefdownloadofficer
-AppSupportURL=https://github.com/anefzaoui/chiefdownloadofficer/issues
-AppUpdatesURL=https://github.com/anefzaoui/chiefdownloadofficer/releases
-AppCopyright=Copyright (C) 2026 Ahmed Nefzaoui
+AppPublisher=Pointers
+AppPublisherURL=https://github.com/PointersMZX/chiefdownloadofficer
+AppSupportURL=https://github.com/PointersMZX/chiefdownloadofficer/issues
+AppUpdatesURL=https://github.com/PointersMZX/chiefdownloadofficer/releases
+AppCopyright=Copyright (C) 2026 Pointers
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -79,7 +79,7 @@ ChangesAssociations=yes
 ; fallback for anything else holding the files (a browser running the host).
 CloseApplications=yes
 VersionInfoVersion={#AppVersion}
-VersionInfoCompany=Ahmed Nefzaoui
+VersionInfoCompany=Pointers
 VersionInfoDescription={#AppName} setup
 VersionInfoProductName={#AppName}
 #ifdef Sign
