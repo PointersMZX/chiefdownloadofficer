@@ -189,14 +189,55 @@ pub fn stamp(path: &Path) -> Stamp {
     )
 }
 
+/// The tests share [`PYWAL_READ`]: `select`/`poll_pick` (`theme`) reset it while
+/// `themefile::tests::a_rewritten_pywal_file_is_seen` asserts on it, and the reset mid-assertion
+/// flakes the suite. A reentrant lock serializes them (tests only; production never locks):
+/// every mutation and the test's whole window hold it, one test at a time.
+#[cfg(test)]
+pub(crate) static PYWAL_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(test)]
+thread_local! {
+    /// How many reentrant holds of [`PYWAL_TEST_LOCK`] this thread has (the outermost locks).
+    static PYWAL_TEST_LOCK_DEPTH: std::cell::Cell<u32> = std::cell::Cell::new(0);
+}
+
+/// A hold of [`PYWAL_TEST_LOCK`]: the outermost locks it, the nested ones pass through.
+#[cfg(test)]
+pub(crate) struct PywalTestGuard(Option<std::sync::MutexGuard<'static, ()>>);
+
+#[cfg(test)]
+impl Drop for PywalTestGuard {
+    fn drop(&mut self) {
+        PYWAL_TEST_LOCK_DEPTH.with(|d| d.set(d.get() - 1));
+        // The `Some(MutexGuard)`, held by the outermost guard, releases the lock here, once.
+    }
+}
+
+#[cfg(test)]
+pub(crate) fn pywal_test_lock() -> PywalTestGuard {
+    PYWAL_TEST_LOCK_DEPTH.with(|d| {
+        d.set(d.get() + 1);
+        if d.get() == 1 {
+            PywalTestGuard(Some(PYWAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())))
+        } else {
+            PywalTestGuard(None)
+        }
+    })
+}
+
 /// The active theme stops following pywal's file (a theme is being chosen).
 pub fn forget_pywal() {
+    #[cfg(test)]
+    let _g = pywal_test_lock();
     *PYWAL_READ.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 /// pywal's file taken as seen at `written`: a file that didn't read is read again only once it
 /// is written again.
 pub fn pywal_seen_as(written: Stamp) {
+    #[cfg(test)]
+    let _g = pywal_test_lock();
     if let Some((_, seen)) = PYWAL_READ
         .lock()
         .unwrap_or_else(|e| e.into_inner())
@@ -215,6 +256,8 @@ pub fn following_pywal() -> Option<Followed> {
 
 /// The active theme follows this pywal file from now on (None: none), as [`read`] found it.
 pub fn follow_pywal(followed: Option<Followed>) {
+    #[cfg(test)]
+    let _g = pywal_test_lock();
     *PYWAL_READ.lock().unwrap_or_else(|e| e.into_inner()) = followed;
 }
 
@@ -931,6 +974,9 @@ mod tests {
 
     #[test]
     fn a_rewritten_pywal_file_is_seen() {
+        // Held across the whole window: the parallel theme tests' `select`/`poll_pick` can't
+        // reset `PYWAL_READ` between the follow and the asserts below.
+        let _g = pywal_test_lock();
         let dir = temp_dir("wal-follow");
         let file = dir.join("colors.json");
         std::fs::write(&file, WAL).unwrap();
