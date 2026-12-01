@@ -1,6 +1,6 @@
 # Builds the downloads: Windows (tools/installer/build.ps1: installer, portable zip, plain zip)
-# for x64, ARM64 and 32-bit (x86), the browser extension (tools/extension/pack.ps1: the Chromium
-# zip; Firefox's add-on goes to addons.mozilla.org only), Linux for x86-64 and ARM64
+# for x64, the browser extension (tools/extension/pack.ps1: the Chromium zip; an unsigned Firefox
+# .xpi too, for about:debugging while the add-on is not on a store), Linux for x86-64 and ARM64
 # (build-linux.sh: AppImage, tar.gz, .deb, .rpm) and, experimental and not yet tested by us,
 # macOS (build-macos.sh: a .dmg for Apple Silicon, one for Intel; named "-experimental"). Each
 # build's programs are tried on the machine that built them first (tools/installer/smoke.py): the
@@ -45,12 +45,12 @@ jobs:
           retention-days: 7
 
   windows:
-    # One build per processor, each on a runner of its own: x64 and 32-bit on GitHub's x64 Windows
-    # (32-bit programs run there too, for the tests), ARM64 on its Windows on ARM.
+    # One build per processor, each on a runner of its own: x64 on GitHub's x64 Windows
+    # (CDO's Windows line is x64 only, no 32-bit and no Windows on ARM).
     name: windows-${{ matrix.arch }}
     needs: geo
-    # A cold build with its tests takes about 45 minutes; a stuck or long-queued runner (the ARM
-    # ones) is cut off instead of holding the release for GitHub's 6 hours.
+    # A cold build with its tests takes about 45 minutes; a stuck or long-queued runner is cut off
+    # instead of holding the release for GitHub's 6 hours.
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -59,15 +59,9 @@ jobs:
           - arch: x64
             runner: windows-latest
             target: x86_64-pc-windows-msvc
-          - arch: arm64
-            runner: windows-11-arm
-            target: aarch64-pc-windows-msvc
-          - arch: x86
-            runner: windows-latest
-            target: i686-pc-windows-msvc
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d583807e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -75,21 +69,6 @@ jobs:
         with:
           name: geo-data
           path: crates/geo/data
-
-      # Windows on ARM's runner may come without rustup: rustup's own installer, checked.
-      - name: rustup
-        if: runner.arch == 'ARM64'
-        shell: pwsh
-        run: |
-          if (Get-Command rustup -ErrorAction SilentlyContinue) { exit 0 }
-          $url = "https://static.rust-lang.org/rustup/dist/aarch64-pc-windows-msvc/rustup-init.exe"
-          $exe = "$env:RUNNER_TEMP\rustup-init.exe"
-          Invoke-WebRequest $url -OutFile $exe
-          $want = (Invoke-WebRequest "$url.sha256").Content.Split()[0]
-          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne $want) { throw "rustup-init's checksum doesn't match" }
-          & $exe -y --default-toolchain none --profile minimal
-          if ($LASTEXITCODE) { throw "rustup-init failed" }
-          "$env:USERPROFILE\.cargo\bin" >> $env:GITHUB_PATH
 
       - name: Toolchain
         run: |
@@ -112,24 +91,11 @@ jobs:
           $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
           if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} but Cargo.toml says $v" }
 
-      # BoringSSL, under the browser-like connection (#668, crates/engine/src/browserlike.rs), and
-      # AWS-LC are built with NASM for x64 and 32-bit Windows; the runner has CMake and LLVM's
-      # libclang already.
+      # BoringSSL, under the browser-like connection (#668, crates/engine/src/browserlike.rs), is
+      # built with NASM on the Windows runner; the runner has CMake and LLVM's libclang already.
       - name: NASM
-        if: runner.arch != 'ARM64'
         # nasm.us at a pinned SHA256, Chocolatey's feed only if that download fails.
         uses: ./.github/actions/nasm
-
-      # Windows on ARM: LLVM (clang and libclang) for their assembly and bindings there.
-      - name: LLVM
-        if: runner.arch == 'ARM64'
-        shell: pwsh
-        run: |
-          if (-not (Test-Path "C:\Program Files\LLVM\bin\clang-cl.exe")) {
-            choco install llvm --no-progress -y
-          }
-          "C:\Program Files\LLVM\bin" >> $env:GITHUB_PATH
-          "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
 
       - name: Tests
         run: cargo test --workspace --target ${{ matrix.target }}
@@ -185,10 +151,11 @@ jobs:
           path: target/dist/*
 
   extension:
-    # The extension as its own download for the Chromium browsers that can't use the Chrome Web
-    # Store (unzip, then load the folder unpacked). Firefox's isn't one (#1613): an unsigned .xpi
-    # lasts in Firefox only until it restarts, so Firefox gets it from addons.mozilla.org, and the
-    # app's own extension folder keeps a copy for developers (about:debugging).
+    # The extension as its own download: the Chromium zip unpacks into any Chromium browser's
+    # unpacked extensions. Firefox's copy is the unsigned .xpi: it lasts in Firefox only until
+    # its next restart (#1613), so it is kept for about:debugging while the add-on is not on a
+    # store; once a store key is set, the store's copy (the next steps) updates itself and takes
+    # over, and the app's own extension folder keeps a copy for developers.
     runs-on: ubuntu-latest
     # The store steps below run only for a pushed tag, and only when their key is there: a run by
     # hand never sends anything to a store. Each key is in the environment of its own step only.
@@ -221,6 +188,7 @@ jobs:
           $v = [regex]::Match((Get-Content Cargo.toml -Raw), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
           New-Item -ItemType Directory -Force target/dist | Out-Null
           Copy-Item target/extension/cdo-chromium.zip "target/dist/ChiefDownloadOfficer-$v-extension-chromium.zip"
+          Copy-Item target/extension/cdo-firefox.xpi "target/dist/ChiefDownloadOfficer-$v-extension-firefox.xpi"
           # For the Chrome Web Store (the next step, or its dashboard by hand): kept with the
           # build, not the release.
           New-Item -ItemType Directory -Force target/store | Out-Null
@@ -471,17 +439,20 @@ jobs:
             Write-Warning "CDO_RELEASE_KEY isn't set: this release is unsigned, MDM won't update to it by itself, and MDM can't install ffmpeg until a signed ffmpeg-builds.txt is added to it (tools/release/ffmpeg_list.py)."
           }
           # Notes: the version's section of CHANGELOG.md ("## [X.Y.Z]" up to the next "## "),
-          # else GitHub's list of changes since the last tag. First, the browser add-on's stores
-          # (#1613: the release has no file for Firefox, and the stores' copies update themselves),
+          # else GitHub's list of changes since the last tag. First, the browser add-on (the
+          # release carries both copies: the Chromium zip and the unsigned Firefox .xpi),
           # then the invitation to try the macOS builds when they are there (Linux's files are no
           # longer "-experimental").
           $v = "${{ github.ref_name }}".TrimStart("v")
           $log = Get-Content CHANGELOG.md -Raw -ErrorAction SilentlyContinue
           $m = [regex]::Match("$log", "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## |\z)")
           $title = "Chief Download Officer ${{ github.ref_name }}"
-          $stores = "**The browser add-on:** [Add to Firefox](https://addons.mozilla.org/firefox/addon/mister-download-manager/) " +
-            "(Zen, LibreWolf too) · [Add to Chrome, Edge, Brave, Opera, Vivaldi](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). " +
-            "The stores' copy updates itself; ``-extension-chromium.zip`` is only for a Chromium browser that can't use its store.`n`n"
+          $stores = "**The browser add-on:** the files below carry it: unpack " +
+            "``-extension-chromium.zip`` in any Chromium browser's unpacked extensions " +
+            "(Chrome, Edge, Brave, Opera, Vivaldi), or load ``-extension-firefox.xpi`` in " +
+            "Firefox through about:debugging (unsigned, so it lasts until Firefox's next " +
+            "restart while the add-on is not on a store; once it is, the store's copy updates " +
+            "itself).`n`n"
           $invite = ""
           if ($files.Name -like "*-experimental*") {
             $invite = "**On a Mac?** The ``-experimental`` files are fresh builds for Mac " +
