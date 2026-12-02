@@ -10,8 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-macOS-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for macOS" height="34"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
+  <sub>Windows x64 in this release · the full multi-platform version (Linux, macOS, Windows on ARM) is on the way</sub>
 </p>
 
 <p align="center">
@@ -21,17 +20,13 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/TATDxWuu4Q8"><img src="docs/images/film-thumb.webp" alt="Chief Download Officer film, 1:09, plays on YouTube" width="880"></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers"><img src="https://img.shields.io/github/stars/PointersMZX/chiefdownloadofficer?style=social&label=Star%20CDO" alt="Star Chief Download Officer on GitHub" height="28"></a><br>
   <sub>⭐ <b>Like it? Give it a star.</b> CDO has no ads and no marketing budget: stars are how people find it.</sub>
 </p>
 
 <p align="center">
-  Windows 10 and 11 (x64, ARM64, 32-bit) · Linux (Ubuntu, Debian, Mint, Fedora, openSUSE, Arch and more; x86-64 and ARM64) · macOS (Apple Silicon and Intel, experimental)<br>
-  87 languages · no ads, no trial, no sign-up
+  This release: <b>Windows 10/11 (x64)</b> + the browser extension · no ads, no trial, no sign-up<br>
+  <sub>The full multi-platform version (Linux, macOS, Windows on ARM / 32-bit) is on the way.</sub>
 </p>
 
 <table align="center">
@@ -55,7 +50,6 @@
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases"><img src="https://img.shields.io/github/downloads/PointersMZX/chiefdownloadofficer/total?logo=github" alt="Downloads"></a>
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/PointersMZX/chiefdownloadofficer/ci.yml?logo=github&label=ci" alt="CI"></a>
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/stargazers"><img src="https://img.shields.io/github/stars/PointersMZX/chiefdownloadofficer?logo=github" alt="GitHub stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/PointersMZX/chiefdownloadofficer" alt="GPL-3.0 license"></a>
 </p>
 
 | 🚀 [Download](#download) | ⚡ [Why switch](#why-switch-from-idm) | 🖼️ [Screenshots](#screenshots) | ✨ [Getting started](docs/getting-started.md) | 📜 [Help and tutorials](docs/README.md) |
@@ -81,7 +75,6 @@
 | Wait before a download starts | **instantly** | 3.1 seconds |
 | Price | **Free, forever** | Paid, after a 30-day trial |
 | Ads, nag screens, sign-up | **None** | Registration needed |
-| Open source | **Yes** (GPL) | No |
 <!-- compare:end -->
 
 Nothing new to learn: the toolbar, the categories, the list of downloads, the progress window and
@@ -93,8 +86,7 @@ same files, both programs at their default settings ([how we measured](#the-benc
 
 <p align="center">
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-macOS-2a78d6?style=flat-square&logo=apple&logoColor=white" alt="Download for macOS" height="34"></a>
-  <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Linux-2a78d6?style=flat-square&logo=linux&logoColor=white" alt="Download for Linux" height="34"></a>
+  <sub>Windows x64 in this release · the full multi-platform version (Linux, macOS, Windows on ARM) is on the way</sub>
 </p>
 
 On the [download page](https://github.com/PointersMZX/chiefdownloadofficer/releases/latest), pick
@@ -105,12 +97,10 @@ one:
 | **`...-setup.exe`** | **Not sure? Take this one.** It installs CDO, connects it to your browser and asks your language. |
 | `...-portable.zip` | You want CDO on a USB stick or without installing: unzip and run. Everything stays in its folder. |
 | `...-x64.zip` | You want the plain programs without an installer. |
-| `...-setup-arm64.exe`, `...-portable-arm64.zip`, `...-arm64.zip` | The same three for **Windows on ARM** (Snapdragon and other ARM PCs). |
-| `...-setup-x86.exe`, `...-portable-x86.zip`, `...-x86.zip` | The same three for **32-bit Windows 10**. There, choose your own ffmpeg in **Helpers** for the best video qualities: none is built for it that CDO can check. |
 | `...-extension-chromium.zip` | You want to add the browser extension by hand: unzip it and **Load unpacked** the folder in Chrome, Edge, Brave, Opera, Vivaldi or Helium; Firefox loads `cdo-firefox.xpi` (in the plain zip's `extension` folder) from `about:debugging` ([how](docs/browser-integration.md)). |
 
-The ARM64 and 32-bit files come with every release from 0.6.0; **Check for updates** keeps each
-copy on its own processor's files.
+> **This release is Windows 10/11 (x64) plus the browser extension.** The full multi-platform
+> version (Linux, macOS, and Windows on ARM / 32-bit) is on the way.
 
 > [!NOTE]
 > Windows may say *"Windows protected your PC"* the first time, because this early version isn't
@@ -118,52 +108,11 @@ copy on its own processor's files.
 >
 > Your antivirus flags it? See [My antivirus flags CDO](https://github.com/PointersMZX/chiefdownloadofficer/help/troubleshooting.html#antivirus): how to check that your copy is ours, and report the false alarm.
 
-Or with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), Windows' package
-manager, once CDO is listed there: in a terminal, the first line installs CDO and the second
-updates it.
+### Coming in the full version
 
-### Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-Which Windows files are signed, who reviews and approves them, and what CDO sends over the
-network: [code signing policy](https://github.com/PointersMZX/chiefdownloadofficer/code-signing-policy.html).
-
-### On Linux
-
-CDO runs on Linux too, tested on Ubuntu 24.04, Debian 12 and Fedora with GNOME, KDE Plasma, Xfce
-and Cinnamon, on X11 and in Wayland sessions: the tray, dark mode, browser integration (Ubuntu's
-Snap Firefox included) and the packages' installs. Not there yet: screen readers (Orca) don't
-read its windows, and Flatpak browsers can't reach it ([more](docs/getting-started.md#on-linux)).
-Running downloads show their progress on CDO's icon in the dock (Ubuntu Dock, KDE Plasma and
-other docks that can show it), as they do on the Windows taskbar and in the macOS Dock.
-Up to version 0.2.4, the files' names end in `-experimental`.
-
-| File | For |
-| --- | --- |
-| `...-linux-x86_64.deb` | Ubuntu, Debian, Mint, Pop!_OS: `sudo apt install ./<file>.deb`. |
-| `...-linux-x86_64.rpm` | Fedora, openSUSE, RHEL: `sudo dnf install ./<file>.rpm`. |
-| `...-linux-x86_64.AppImage` | Any Linux. Make it executable and run it. |
-| `...-linux-x86_64.tar.gz` | The plain programs, for any distribution. |
-| `...-linux-arm64.*` | The same four for 64-bit ARM computers, from version 0.6.0 (built and tested on GitHub's ARM machines). |
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-linux-dark.webp">
-    <img src="docs/images/main-linux.webp" alt="Chief Download Officer's main window on Ubuntu's GNOME desktop" width="620">
-  </picture>
-</p>
-
-### On a Mac? Be the first to try it
-
-Fresh builds for **macOS** (Apple Silicon and Intel) are on the same download page, marked
-`-experimental`: we haven't tried them on a Mac ourselves yet. Give them a go and
-[tell us how it went](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose); you'll
-help make them as solid as the Windows and Linux versions.
-
-| File | For |
-| --- | --- |
-| `...-macos-arm64-experimental.dmg` | Mac with Apple Silicon (M1 or later). Open it and drag CDO to Applications. The first time, right-click the app and choose **Open**. |
-| `...-macos-x86_64-experimental.dmg` | Mac with an Intel processor, the same way. |
+This first release ships **Windows 10/11 (x64)** and the browser extension. The full
+multi-platform version — Linux (`.deb`, `.rpm`, AppImage, `.tar.gz`), macOS (Apple Silicon and
+Intel), and Windows on ARM / 32-bit — is on the way and will appear on the same download page.
 
 ## 🌍 In your language
 
@@ -303,7 +252,8 @@ right-to-left window.
   Properties change its own headers, proxy and connections, and CDO checks it is still the same
   file before it goes on ([how](docs/connections-and-speed.md#site-rules)).
 - **Catches downloads from Firefox, Chrome, Edge, Brave, Opera, Vivaldi and Helium** (the
-  extension is on Firefox Add-ons and the Chrome Web Store), and gives them back to the browser
+  browser extension ships in every release — unzip it for Chromium browsers, load the `.xpi` in
+  Firefox), and gives them back to the browser
   when CDO isn't running. Its toolbar button finds **all the images on a page**, at the largest
   size the page lists, filtered by size and type, and sends them to the Link grabber; the
   right-click menu's **Download all links** brings the page's pictures too, hidden until you ask.
@@ -339,12 +289,12 @@ right-to-left window.
 - **Stays out of your game**: while a full-screen game, video or presentation is on, or the screen
   is locked, **Download complete** and CDO's other pop-ups wait, and show when you're back
   ([how](docs/options.md#downloads)).
-- **Day and dark mode, and themes**: Classic, Native, High contrast, Metro, Adwaita, Breeze,
-  Luna, Aero and Aqua, or your own in a text file ([how](docs/themes.md)). Everything larger, up
+- **Day and dark mode, and themes**: Classic, Native, High contrast, Metro, Adwaita, Breeze and
+  Emerald, or your own in a text file ([how](docs/themes.md)). Everything larger, up
   to 200 %, with **View → Interface size**. 87 languages, and a portable version for USB sticks.
 - **Works from the keyboard and with screen readers** (Narrator, NVDA): every window, dialog and
   menu ([the keys](docs/keyboard-shortcuts.md)).
-- **No ads, no trial, no account**. Free and open source.
+- **No ads, no trial, no account**.
 
 Step by step: [your first download](docs/guide-first-download.md) ·
 [catch every browser download](docs/guide-catch-browser-downloads.md) ·
@@ -371,28 +321,15 @@ On a server that allows only two connections, CDO used 2 and still finished firs
 The full table, the machine and the raw data: [docs/bench/run5/REPORT.md](docs/bench/run5/REPORT.md).
 The harness is in [tools/bench](tools/bench), so anyone can run it again.
 
-## Not a reverse-engineering project
+## Based on Mister Download Manager
 
-CDO is an independent, clean-room program. It is a new implementation of a familiar way of
-working, not a copy of anyone's software.
-
-- **No one else's code or assets.** It contains no code, binaries, artwork, icons, sounds or
-  text from Internet Download Manager, nor code from any other download manager. The app icon is
-  CDO's own set (a gold crown over a down arrow on a purple-gold-black glass badge); the other
-  icons come from openly licensed sets ([ATTRIBUTION.md](ATTRIBUTION.md)).
-- **Nothing taken apart.** No IDM file was ever disassembled, decompiled, debugged, patched or
-  inspected below its user interface, and its licensing, trial and registration were never
-  touched or bypassed.
-- **Learned as a user learns.** What CDO does was learned from IDM's public documentation and
-  help pages, its public screenshots, and by using a licensed copy as a black box: downloading
-  test files from our own test server ([labserver](crates/labserver)) and watching what reached
-  the network and the screen.
-- **Built on public standards.** The download engine follows the HTTP specifications (RFC 9110,
-  RFC 9112) and was designed, tested and measured independently. Its speed comes from its own
-  design, which the benchmark shows.
-- **Not affiliated.** CDO isn't affiliated with, endorsed by or connected to Tonec Inc.
-  "Internet Download Manager" and "IDM" are trademarks of their owner, named here only to
-  describe the layout people already know and to compare the two programs.
+CDO is a rebrand of [Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager)
+(open source, GPL-3.0-or-later): the same download engine, rebranded, trimmed and put together
+as CDO. The app icon is CDO's own set (a gold crown over a down arrow on a purple-gold-black
+glass badge). The IDM comparison is about the download engine only. CDO isn't affiliated with,
+endorsed by or connected to Tonec Inc. "Internet Download Manager" and "IDM" are trademarks of
+their owner, named here only to describe the layout people already know and to compare the two
+programs.
 
 ## For developers
 
@@ -476,8 +413,8 @@ pieces fit.
 
 ## Status and helping out
 
-CDO is young: the engine, the main window and the browser integration are solid on Windows and
-Linux, and some corners are still "good enough for now".
+CDO is young: this first release ships Windows (x64) and the browser extension; Linux and macOS
+come with the full multi-platform version. Some corners are still "good enough for now".
 
 - **Translations are machine-made.** Rows marked `#, machine` in [`i18n/`](i18n) wait for a
   native speaker; fixing one is a one-line pull request ([how](docs/languages.md)). Malay's
@@ -487,49 +424,15 @@ Linux, and some corners are still "good enough for now".
 
 Bug reports are welcome in
 [Issues](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose): say the version
-(**Updates → About Chief Download Officer** shows it) and your system. Ideas are welcome in
+(**About → About Chief Download Officer** shows it) and your system. Ideas are welcome in
 [Discussions](https://github.com/PointersMZX/chiefdownloadofficer/discussions/categories/ideas). Pull requests are accepted under the same licence: start with [CONTRIBUTING.md](CONTRIBUTING.md).
 How the project is run, from reviews to releases, is in [GOVERNANCE.md](GOVERNANCE.md), and everyone
 who takes part follows the [Code of conduct](CODE_OF_CONDUCT.md).
 
-## Made possible by these amazing humans
-
-Everyone who sent a pull request, opened an issue or joined a conversation here: thank you. People
-with pull requests first, then issues, then comments; [the website](https://github.com/PointersMZX/chiefdownloadofficer/contributors.html)
-shows what each one did.
-
-<!-- contributors:start (python tools/contributors.py readme) -->
-<p>
-<a href="https://github.com/AzureKnigh7" title="AzureKnigh7"><img src="art/contributors/azureknigh7.png" width="48" height="48" alt="AzureKnigh7"></a>
-<a href="https://github.com/specailm5" title="specailm5"><img src="art/contributors/specailm5.png" width="48" height="48" alt="specailm5"></a>
-<a href="https://github.com/osunday" title="osunday"><img src="art/contributors/osunday.png" width="48" height="48" alt="osunday"></a>
-<a href="https://github.com/SwiftyPop" title="SwiftyPop"><img src="art/contributors/swiftypop.png" width="48" height="48" alt="SwiftyPop"></a>
-<a href="https://github.com/mfat" title="mfat"><img src="art/contributors/mfat.png" width="48" height="48" alt="mfat"></a>
-<a href="https://github.com/praveenkumar2K06" title="praveenkumar2K06"><img src="art/contributors/praveenkumar2k06.png" width="48" height="48" alt="praveenkumar2K06"></a>
-<a href="https://github.com/shreeramncity" title="shreeramncity"><img src="art/contributors/shreeramncity.png" width="48" height="48" alt="shreeramncity"></a>
-<a href="https://github.com/AwesomeIronman" title="AwesomeIronman"><img src="art/contributors/awesomeironman.png" width="48" height="48" alt="AwesomeIronman"></a>
-<a href="https://github.com/Maldo-0750" title="Maldo-0750"><img src="art/contributors/maldo-0750.png" width="48" height="48" alt="Maldo-0750"></a>
-<a href="https://github.com/Twig6943" title="Twig6943"><img src="art/contributors/twig6943.png" width="48" height="48" alt="Twig6943"></a>
-<a href="https://github.com/ADIxxDEV" title="ADIxxDEV"><img src="art/contributors/adixxdev.png" width="48" height="48" alt="ADIxxDEV"></a>
-<a href="https://github.com/crse" title="crse"><img src="art/contributors/crse.png" width="48" height="48" alt="crse"></a>
-<a href="https://github.com/dhrubo11" title="dhrubo11"><img src="art/contributors/dhrubo11.png" width="48" height="48" alt="dhrubo11"></a>
-<a href="https://github.com/Drigva" title="Drigva"><img src="art/contributors/drigva.png" width="48" height="48" alt="Drigva"></a>
-<a href="https://github.com/EnderDobra" title="EnderDobra"><img src="art/contributors/enderdobra.png" width="48" height="48" alt="EnderDobra"></a>
-<a href="https://github.com/farjanatech" title="farjanatech"><img src="art/contributors/farjanatech.png" width="48" height="48" alt="farjanatech"></a>
-<a href="https://github.com/gowzee" title="gowzee"><img src="art/contributors/gowzee.png" width="48" height="48" alt="gowzee"></a>
-<a href="https://github.com/husnainahmedrana" title="husnainahmedrana"><img src="art/contributors/husnainahmedrana.png" width="48" height="48" alt="husnainahmedrana"></a>
-<a href="https://github.com/justnxhom" title="justnxhom"><img src="art/contributors/justnxhom.png" width="48" height="48" alt="justnxhom"></a>
-<a href="https://github.com/mayankmohan1992" title="mayankmohan1992"><img src="art/contributors/mayankmohan1992.png" width="48" height="48" alt="mayankmohan1992"></a>
-<a href="https://github.com/Mpsp4321" title="Mpsp4321"><img src="art/contributors/mpsp4321.png" width="48" height="48" alt="Mpsp4321"></a>
-<a href="https://github.com/sadatdaniel" title="sadatdaniel"><img src="art/contributors/sadatdaniel.png" width="48" height="48" alt="sadatdaniel"></a>
-<a href="https://github.com/SHURmanizer" title="SHURmanizer"><img src="art/contributors/shurmanizer.png" width="48" height="48" alt="SHURmanizer"></a>
-<a href="https://github.com/Uyaii" title="Uyaii"><img src="art/contributors/uyaii.png" width="48" height="48" alt="Uyaii"></a>
-<a href="https://github.com/Volcanify" title="Volcanify"><img src="art/contributors/volcanify.png" width="48" height="48" alt="Volcanify"></a>
-<a href="https://github.com/Zekidt" title="Zekidt"><img src="art/contributors/zekidt.png" width="48" height="48" alt="Zekidt"></a>
-<a href="https://github.com/Stark-0505" title="Stark-0505"><img src="art/contributors/stark-0505.png" width="48" height="48" alt="Stark-0505"></a>
-<a href="https://github.com/dr-strange15" title="dr-strange15"><img src="art/contributors/dr-strange15.png" width="48" height="48" alt="dr-strange15"></a>
-</p>
-<!-- contributors:end -->
+Thanks to [Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager) and
+everyone who built it: CDO is a rebrand of that project, and its engine, the 87 languages
+and the browser integration all come from it. The [licence and credits](#licence-and-credits)
+below name the third-party components CDO ships with.
 
 ## ⭐ Star history
 
@@ -545,13 +448,14 @@ a free download manager. [Star it on GitHub](https://github.com/PointersMZX/chie
 
 ## Support CDO
 
-CDO is free and always will be. If it saves you time, you can support its creator on
-[GitHub Sponsors](https://github.com/sponsors/anefzaoui). It's optional: nothing in the app
-changes or unlocks, and there is no paid edition.
+CDO is free and always will be. Nothing in the app changes or unlocks, and there is no paid
+edition.
 
 ## Licence and credits
 
-Copyright (c) 2026 Ahmed Nefzaoui. Chief Download Officer is free software under the
+Copyright (c) 2026 Pointers. Chief Download Officer is based on
+[Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager)
+(© Ahmed Nefzaoui), and is free software under the
 [GNU General Public License, version 3](LICENSE) or (at your option) any later version.
 
 Built on [egui](https://github.com/emilk/egui) through
