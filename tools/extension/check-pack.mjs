@@ -11,7 +11,9 @@ import assert from "node:assert/strict";
 const root = new URL("../../", import.meta.url);
 const out = new URL("target/extension/", root);
 const cargo = readFileSync(new URL("Cargo.toml", root), "utf8");
-const version = cargo.match(/^version\s*=\s*"([^"]+)"/m)[1];
+// The manifests carry the numeric version only (the stores reject a prerelease suffix); pack.ps1
+// strips it, so check the same thing here.
+const version = cargo.match(/^version\s*=\s*"([^"]+)"/m)[1].replace(/-.*$/, "");
 const ipc = readFileSync(new URL("crates/ipc/src/extension.rs", root), "utf8");
 const unpackedId = ipc.match(/UNPACKED_ID: &str = "([a-p]{32})"/)[1];
 const firefoxId = ipc.match(/FIREFOX_ID: &str = "([^"]+)"/)[1];

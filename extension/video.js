@@ -298,11 +298,12 @@
 
   // The app's word on what the look-up lacked, to show with its qualities (#852: YouTube without
   // a JavaScript runtime lists only some): its text, its link's words and the help page it
-  // opens, on MDM's own site only. Null when there is none (an app older than it) or it isn't one.
+  // opens, on CDO's own site only (the repository's help pages). Null when there is none (an
+  // app older than it) or it isn't one.
   function noticeOf(s) {
     const n = s && typeof s === "object" ? s.notice : null;
     if (!n || typeof n !== "object" || typeof n.text !== "string" || !n.text.trim()) return null;
-    const ok = typeof n.url === "string" && /^https:\/\/chiefdownloadofficer\.com\//.test(n.url);
+    const ok = typeof n.url === "string" && /^https:\/\/github\.com\/PointersMZX\/chiefdownloadofficer\//.test(n.url);
     const link = ok && typeof n.link === "string" && n.link.trim() ? n.link.slice(0, 100) : "";
     return { text: n.text.slice(0, 400), link, url: link ? n.url : "" };
   }
@@ -2627,7 +2628,7 @@ button:focus-visible { outline: none; }
       send({ type: "open-post", url: s.post });
       endStatus(true);
     } else if (name === "get") {
-      send({ type: "get-mdm" });
+      send({ type: "get-cdo" });
     } else if (name === "retry") {
       endStatus(true);
       download(s.again && s.again.row, Boolean(s.again && s.again.toWindow));

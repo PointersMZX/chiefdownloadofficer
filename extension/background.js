@@ -4030,7 +4030,7 @@ async function pageMessage(m, sender) {
     return { ok: Boolean((await native({ showSite: host })).ok) };
   }
   // The button's "Get MDM" (MDM didn't answer): its download page, beside this tab.
-  if (m.type === "get-mdm") {
+  if (m.type === "get-cdo") {
     await ext.tabs.create({ url: GET_MDM, ...beside(tab) });
     return { ok: true };
   }

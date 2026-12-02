@@ -5867,28 +5867,25 @@ const MP4 = (() => {
   const getMessage = (key) => (en[key] ? en[key].message : "");
   const ctx = { chrome: { i18n: { getMessage, getUILanguage: () => "en-US" } }, console: quietConsole, URL };
   vm.runInNewContext(readText("../../extension/popup-ui.js"), ctx);
-  const AMO = "https://addons.mozilla.org/firefox/addon/mister-download-manager/";
-  const CWS = "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp";
+  const RELEASES = "https://github.com/PointersMZX/chiefdownloadofficer/releases";
   const note = (installType, firefox) => JSON.parse(JSON.stringify(ctx.installNote({ installType }, firefox)));
   assert.deepEqual(note("development", false), {
     text: "This copy was loaded by hand and won't update itself.",
-    link: "Add it from the Chrome Web Store",
-    href: CWS,
+    link: "Get the signed copy from GitHub Releases",
+    href: RELEASES,
   });
   assert.deepEqual(note("development", true), {
     text: "This copy was loaded by hand: it won't update itself, and the browser removes it when it restarts.",
-    link: "Add it from addons.mozilla.org",
-    href: AMO,
+    link: "Get the signed copy from GitHub Releases",
+    href: RELEASES,
   });
   for (const type of ["normal", "admin", "sideload", "other", undefined]) {
     for (const firefox of [false, true]) assert.equal(ctx.installNote({ installType: type }, firefox), null, `${type}, firefox ${firefox}`);
   }
   assert.equal(ctx.installNote(null, false), null, "no answer: nothing");
-  // The links are the ones the README and the website use.
+  // The links are the ones the README uses.
   const readme = readText("../../README.md");
-  const site = readText("../website/build.py");
-  assert.ok(readme.includes(AMO) && readme.includes(CWS), "the README's store links");
-  assert.ok(site.includes(`AMO = "${AMO}"`) && site.includes(`CWS = "${CWS}"`), "the website's store links");
+  assert.ok(readme.includes(RELEASES), "the README's download link");
 
   // popup.js' showInstall against a fake popup: what its line shows for each browser and answer.
   const popup = readText("../../extension/popup.js");
@@ -5904,8 +5901,8 @@ const MP4 = (() => {
     await run(ext, firefox, (id) => els[id], ctx.installNote);
     return els["by-hand"].hidden ? null : [els["by-hand-text"].textContent, els["by-hand-store"].textContent, els["by-hand-store"].href];
   };
-  assert.deepEqual(await shown({ firefox: false, self: { installType: "development" } }), [en.popup_by_hand.message, en.popup_store_chrome.message, CWS]);
-  assert.deepEqual(await shown({ firefox: true, self: { installType: "development" } }), [en.popup_by_hand_firefox.message, en.popup_store_firefox.message, AMO]);
+  assert.deepEqual(await shown({ firefox: false, self: { installType: "development" } }), [en.popup_by_hand.message, en.popup_store_chrome.message, RELEASES]);
+  assert.deepEqual(await shown({ firefox: true, self: { installType: "development" } }), [en.popup_by_hand_firefox.message, en.popup_store_firefox.message, RELEASES]);
   for (const installType of ["normal", "admin", "sideload", "other"]) {
     assert.equal(await shown({ firefox: false, self: { installType } }), null, `Chromium ${installType}`);
     assert.equal(await shown({ firefox: true, self: { installType } }), null, `Firefox ${installType}`);
