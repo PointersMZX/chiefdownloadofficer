@@ -45,12 +45,6 @@ pub fn page_url(doc: &str, _lang: &str) -> String {
     format!("{SITE}{path}{anchor}")
 }
 
-/// The About window's **Contributors** link: the repository itself thanks everyone who
-/// sent a pull request or opened an issue (its history), CDO has no site page for it.
-fn contributors_page(_lang: &str) -> String {
-    REPO.to_owned()
-}
-
 /// Open a page of the user guide on the repository's pages (`doc` as page_url takes it:
 /// `"video.md"`, `"README.md#tutorials"`, `""` the home page). Never in an off-screen
 /// test run (CDO_OFFSCREEN), whose clicks come from scripts, not from a person at the
@@ -910,34 +904,9 @@ impl About {
                     x += w + 18.0;
                     at
                 };
-                let (home, source, people, credits) = (
-                    place("Home page"),
-                    place("Source code"),
-                    place("Contributors"),
-                    place("Licenses and credits"),
-                );
+                let home = place("Home page");
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
-                }
-                if winui::link(ui, &p, source.0, source.1, "Source code", "source") {
-                    crate::launch::open(REPO);
-                }
-                // Who sent the pull requests, opened the issues and joined the conversations: the
-                // website builds the list from GitHub at every build, so it is never stale.
-                if winui::link(ui, &p, people.0, people.1, "Contributors", "contributors")
-                    && !crate::offscreen()
-                {
-                    crate::launch::open(contributors_page(crate::i18n::code()));
-                }
-                if winui::link(
-                    ui,
-                    &p,
-                    credits.0,
-                    credits.1,
-                    "Licenses and credits",
-                    "credits",
-                ) {
-                    crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
                 }
                 // The last row ends above OK (at 204 when it fits as planned).
                 crate::dialogs::grow_px(ui.ctx(), "about", y + 12.0 - (o.y + 194.0));
@@ -1288,14 +1257,6 @@ mod tests {
     /// The repository's root.
     fn root() -> std::path::PathBuf {
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
-    }
-
-    #[test]
-    fn the_contributors_page_is_the_repository() {
-        // CDO's site is the repository itself: its history thanks everyone, in every language.
-        for lang in ["en", "de", "es-mx", "zh-hant", ""] {
-            assert_eq!(contributors_page(lang), REPO, "{lang}");
-        }
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
