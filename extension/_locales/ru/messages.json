@@ -111,7 +111,7 @@
     "message": "Справка"
   },
   "popup_support": {
-    "message": "Поддержать MDM"
+    "message": "Поддержать CDO"
   },
   "popup_fix": {
     "message": "Как исправить"
@@ -364,19 +364,19 @@
     "message": "Скачать в лучшем качестве"
   },
   "video_sending": {
-    "message": "Отправка в MDM..."
+    "message": "Отправка в CDO..."
   },
   "video_added": {
-    "message": "Добавлено в MDM"
+    "message": "Добавлено в CDO"
   },
   "video_show": {
     "message": "Показать"
   },
   "video_no_answer": {
-    "message": "MDM не отвечает"
+    "message": "CDO не отвечает"
   },
   "video_get_mdm": {
-    "message": "Получить MDM"
+    "message": "Получить CDO"
   },
   "video_retry": {
     "message": "Повторить"

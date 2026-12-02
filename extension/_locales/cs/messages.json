@@ -111,7 +111,7 @@
     "message": "Nápověda"
   },
   "popup_support": {
-    "message": "Podpořte MDM"
+    "message": "Podpořte CDO"
   },
   "popup_fix": {
     "message": "Jak to opravit"
@@ -364,19 +364,19 @@
     "message": "Stáhnout nejlepší kvalitu"
   },
   "video_sending": {
-    "message": "Odesílání do MDM..."
+    "message": "Odesílání do CDO..."
   },
   "video_added": {
-    "message": "Přidáno do MDM"
+    "message": "Přidáno do CDO"
   },
   "video_show": {
     "message": "Zobrazit"
   },
   "video_no_answer": {
-    "message": "MDM neodpověděl"
+    "message": "CDO neodpověděl"
   },
   "video_get_mdm": {
-    "message": "Získat MDM"
+    "message": "Získat CDO"
   },
   "video_retry": {
     "message": "Zkusit znovu"

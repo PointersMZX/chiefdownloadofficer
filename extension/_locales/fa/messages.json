@@ -111,7 +111,7 @@
     "message": "راهنما"
   },
   "popup_support": {
-    "message": "پشتیبانی از MDM"
+    "message": "پشتیبانی از CDO"
   },
   "popup_fix": {
     "message": "چگونه آن را رفع کنیم"
@@ -364,19 +364,19 @@
     "message": "بارگیری بهترین کیفیت"
   },
   "video_sending": {
-    "message": "در حال ارسال به MDM..."
+    "message": "در حال ارسال به CDO..."
   },
   "video_added": {
-    "message": "به MDM اضافه شد"
+    "message": "به CDO اضافه شد"
   },
   "video_show": {
     "message": "نمایش"
   },
   "video_no_answer": {
-    "message": "MDM پاسخ نداد"
+    "message": "CDO پاسخ نداد"
   },
   "video_get_mdm": {
-    "message": "دریافت MDM"
+    "message": "دریافت CDO"
   },
   "video_retry": {
     "message": "تلاش مجدد"

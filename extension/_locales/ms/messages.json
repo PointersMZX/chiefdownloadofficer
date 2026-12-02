@@ -111,7 +111,7 @@
     "message": "Bantuan"
   },
   "popup_support": {
-    "message": "Sokong MDM"
+    "message": "Sokong CDO"
   },
   "popup_fix": {
     "message": "Cara membetulkannya"
@@ -364,19 +364,19 @@
     "message": "Muat turun kualiti terbaik"
   },
   "video_sending": {
-    "message": "Menghantar ke MDM..."
+    "message": "Menghantar ke CDO..."
   },
   "video_added": {
-    "message": "Ditambah ke MDM"
+    "message": "Ditambah ke CDO"
   },
   "video_show": {
     "message": "Tunjuk"
   },
   "video_no_answer": {
-    "message": "MDM tidak menjawab"
+    "message": "CDO tidak menjawab"
   },
   "video_get_mdm": {
-    "message": "Dapatkan MDM"
+    "message": "Dapatkan CDO"
   },
   "video_retry": {
     "message": "Cuba lagi"

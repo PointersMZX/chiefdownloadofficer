@@ -111,7 +111,7 @@
     "message": "تعليمات"
   },
   "popup_support": {
-    "message": "ادعم MDM"
+    "message": "ادعم CDO"
   },
   "popup_fix": {
     "message": "كيفية إصلاحها"
@@ -364,19 +364,19 @@
     "message": "نزل أفضل جودة"
   },
   "video_sending": {
-    "message": "قيد الإرسال إلى MDM..."
+    "message": "قيد الإرسال إلى CDO..."
   },
   "video_added": {
-    "message": "أضيف إلى MDM"
+    "message": "أضيف إلى CDO"
   },
   "video_show": {
     "message": "إظهار"
   },
   "video_no_answer": {
-    "message": "لم يستجب MDM"
+    "message": "لم يستجب CDO"
   },
   "video_get_mdm": {
-    "message": "احصل على MDM"
+    "message": "احصل على CDO"
   },
   "video_retry": {
     "message": "أعد المحاولة"

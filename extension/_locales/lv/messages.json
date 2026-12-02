@@ -111,7 +111,7 @@
     "message": "Palīdzība"
   },
   "popup_support": {
-    "message": "Atbalstīt MDM"
+    "message": "Atbalstīt CDO"
   },
   "popup_fix": {
     "message": "Kā to labot"
@@ -364,19 +364,19 @@
     "message": "Lejupielādēt labāko kvalitāti"
   },
   "video_sending": {
-    "message": "Sūta uz MDM..."
+    "message": "Sūta uz CDO..."
   },
   "video_added": {
-    "message": "Pievienots MDM"
+    "message": "Pievienots CDO"
   },
   "video_show": {
     "message": "Rādīt"
   },
   "video_no_answer": {
-    "message": "MDM neatbildēja"
+    "message": "CDO neatbildēja"
   },
   "video_get_mdm": {
-    "message": "Iegūt MDM"
+    "message": "Iegūt CDO"
   },
   "video_retry": {
     "message": "Mēģināt vēlreiz"

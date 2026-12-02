@@ -111,7 +111,7 @@
     "message": "Help"
   },
   "popup_support": {
-    "message": "Steun MDM"
+    "message": "Steun CDO"
   },
   "popup_fix": {
     "message": "Oplossen"
@@ -364,19 +364,19 @@
     "message": "De beste kwaliteit downloaden"
   },
   "video_sending": {
-    "message": "Verzenden naar MDM..."
+    "message": "Verzenden naar CDO..."
   },
   "video_added": {
-    "message": "Toegevoegd aan MDM"
+    "message": "Toegevoegd aan CDO"
   },
   "video_show": {
     "message": "Weergeven"
   },
   "video_no_answer": {
-    "message": "MDM reageerde niet"
+    "message": "CDO reageerde niet"
   },
   "video_get_mdm": {
-    "message": "MDM ophalen"
+    "message": "CDO ophalen"
   },
   "video_retry": {
     "message": "Opnieuw proberen"

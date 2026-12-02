@@ -111,7 +111,7 @@
     "message": "Pomoč"
   },
   "popup_support": {
-    "message": "Podprite MDM"
+    "message": "Podprite CDO"
   },
   "popup_fix": {
     "message": "Kako odpraviti težavo"
@@ -364,19 +364,19 @@
     "message": "Prenesi najboljšo kakovost"
   },
   "video_sending": {
-    "message": "Pošiljanje v MDM..."
+    "message": "Pošiljanje v CDO..."
   },
   "video_added": {
-    "message": "Dodano v MDM"
+    "message": "Dodano v CDO"
   },
   "video_show": {
     "message": "Pokaži"
   },
   "video_no_answer": {
-    "message": "MDM se ni odzval"
+    "message": "CDO se ni odzval"
   },
   "video_get_mdm": {
-    "message": "Pridobi MDM"
+    "message": "Pridobi CDO"
   },
   "video_retry": {
     "message": "Poskusi znova"

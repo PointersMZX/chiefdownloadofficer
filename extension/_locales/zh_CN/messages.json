@@ -111,7 +111,7 @@
     "message": "帮助"
   },
   "popup_support": {
-    "message": "赞助 MDM"
+    "message": "赞助 CDO"
   },
   "popup_fix": {
     "message": "如何修复"
@@ -270,7 +270,7 @@
     "message": "配对码错误。"
   },
   "remote_no_code": {
-    "message": "MDM 未显示配对码：请先在 MDM 中点击“配对设备”。"
+    "message": "CDO 未显示配对码：请先在 CDO 中点击“配对设备”。"
   },
   "remote_too_soon": {
     "message": "请稍等片刻后重试。"
@@ -364,19 +364,19 @@
     "message": "下载最佳画质"
   },
   "video_sending": {
-    "message": "正在发送到 MDM..."
+    "message": "正在发送到 CDO..."
   },
   "video_added": {
-    "message": "已添加到 MDM"
+    "message": "已添加到 CDO"
   },
   "video_show": {
     "message": "显示"
   },
   "video_no_answer": {
-    "message": "MDM 未响应"
+    "message": "CDO 未响应"
   },
   "video_get_mdm": {
-    "message": "获取 MDM"
+    "message": "获取 CDO"
   },
   "video_retry": {
     "message": "重试"

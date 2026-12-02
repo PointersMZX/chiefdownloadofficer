@@ -111,7 +111,7 @@
     "message": "Ohje"
   },
   "popup_support": {
-    "message": "Tue MDM:ää"
+    "message": "Tue CDO:ää"
   },
   "popup_fix": {
     "message": "Miten korjata"
@@ -364,19 +364,19 @@
     "message": "Lataa paras laatu"
   },
   "video_sending": {
-    "message": "Lähetetään MDM:ään..."
+    "message": "Lähetetään CDO:ään..."
   },
   "video_added": {
-    "message": "Lisätty MDM:ään"
+    "message": "Lisätty CDO:ään"
   },
   "video_show": {
     "message": "Näytä"
   },
   "video_no_answer": {
-    "message": "MDM ei vastannut"
+    "message": "CDO ei vastannut"
   },
   "video_get_mdm": {
-    "message": "Hanki MDM"
+    "message": "Hanki CDO"
   },
   "video_retry": {
     "message": "Yritä uudelleen"

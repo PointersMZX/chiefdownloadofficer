@@ -111,7 +111,7 @@
     "message": "說明"
   },
   "popup_support": {
-    "message": "支援 MDM"
+    "message": "支援 CDO"
   },
   "popup_fix": {
     "message": "如何修正"
@@ -364,19 +364,19 @@
     "message": "下載最佳品質"
   },
   "video_sending": {
-    "message": "正在傳送至 MDM..."
+    "message": "正在傳送至 CDO..."
   },
   "video_added": {
-    "message": "已新增至 MDM"
+    "message": "已新增至 CDO"
   },
   "video_show": {
     "message": "顯示"
   },
   "video_no_answer": {
-    "message": "MDM 沒有回應"
+    "message": "CDO 沒有回應"
   },
   "video_get_mdm": {
-    "message": "取得 MDM"
+    "message": "取得 CDO"
   },
   "video_retry": {
     "message": "重試"

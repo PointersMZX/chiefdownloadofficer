@@ -111,7 +111,7 @@
     "message": "Súgó"
   },
   "popup_support": {
-    "message": "MDM támogatása"
+    "message": "CDO támogatása"
   },
   "popup_fix": {
     "message": "Hogyan javítható"
@@ -364,19 +364,19 @@
     "message": "A legjobb minőség letöltése"
   },
   "video_sending": {
-    "message": "Küldés az MDM-nek..."
+    "message": "Küldés az CDO-nek..."
   },
   "video_added": {
-    "message": "Hozzáadva az MDM-hez"
+    "message": "Hozzáadva az CDO-hez"
   },
   "video_show": {
     "message": "Megjelenítés"
   },
   "video_no_answer": {
-    "message": "Az MDM nem válaszolt"
+    "message": "Az CDO nem válaszolt"
   },
   "video_get_mdm": {
-    "message": "MDM beszerzése"
+    "message": "CDO beszerzése"
   },
   "video_retry": {
     "message": "Újra"

@@ -111,7 +111,7 @@
     "message": "Hjælp"
   },
   "popup_support": {
-    "message": "Støt MDM"
+    "message": "Støt CDO"
   },
   "popup_fix": {
     "message": "Sådan løser du det"
@@ -364,19 +364,19 @@
     "message": "Download den bedste kvalitet"
   },
   "video_sending": {
-    "message": "Sender til MDM..."
+    "message": "Sender til CDO..."
   },
   "video_added": {
-    "message": "Tilføjet til MDM"
+    "message": "Tilføjet til CDO"
   },
   "video_show": {
     "message": "Vis"
   },
   "video_no_answer": {
-    "message": "MDM svarede ikke"
+    "message": "CDO svarede ikke"
   },
   "video_get_mdm": {
-    "message": "Hent MDM"
+    "message": "Hent CDO"
   },
   "video_retry": {
     "message": "Prøv igen"

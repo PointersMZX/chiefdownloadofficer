@@ -111,7 +111,7 @@
     "message": "సహాయం"
   },
   "popup_support": {
-    "message": "MDMకి మద్దతు ఇవ్వండి"
+    "message": "CDOకి మద్దతు ఇవ్వండి"
   },
   "popup_fix": {
     "message": "దీన్ని ఎలా పరిష్కరించాలి"
@@ -364,19 +364,19 @@
     "message": "ఉత్తమ నాణ్యతను డౌన్‌లోడ్ చేయండి"
   },
   "video_sending": {
-    "message": "MDMకు పంపుతోంది..."
+    "message": "CDOకు పంపుతోంది..."
   },
   "video_added": {
-    "message": "MDMకి జోడించబడింది"
+    "message": "CDOకి జోడించబడింది"
   },
   "video_show": {
     "message": "చూపించు"
   },
   "video_no_answer": {
-    "message": "MDM స్పందించలేదు"
+    "message": "CDO స్పందించలేదు"
   },
   "video_get_mdm": {
-    "message": "MDMని పొందండి"
+    "message": "CDOని పొందండి"
   },
   "video_retry": {
     "message": "మళ్ళీ ప్రయత్నించండి"

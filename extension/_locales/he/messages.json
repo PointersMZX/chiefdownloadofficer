@@ -111,7 +111,7 @@
     "message": "עזרה"
   },
   "popup_support": {
-    "message": "תמוך ב-MDM"
+    "message": "תמוך ב-CDO"
   },
   "popup_fix": {
     "message": "איך לתקן זאת"
@@ -364,19 +364,19 @@
     "message": "הורד את האיכות הטובה ביותר"
   },
   "video_sending": {
-    "message": "שולח ל-MDM..."
+    "message": "שולח ל-CDO..."
   },
   "video_added": {
-    "message": "נוסף ל-MDM"
+    "message": "נוסף ל-CDO"
   },
   "video_show": {
     "message": "הצג"
   },
   "video_no_answer": {
-    "message": "MDM לא הגיב"
+    "message": "CDO לא הגיב"
   },
   "video_get_mdm": {
-    "message": "קבל את MDM"
+    "message": "קבל את CDO"
   },
   "video_retry": {
     "message": "נסה שוב"

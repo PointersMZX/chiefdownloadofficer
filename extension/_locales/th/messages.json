@@ -111,7 +111,7 @@
     "message": "วิธีใช้"
   },
   "popup_support": {
-    "message": "สนับสนุน MDM"
+    "message": "สนับสนุน CDO"
   },
   "popup_fix": {
     "message": "วิธีแก้ไข"
@@ -364,19 +364,19 @@
     "message": "ดาวน์โหลดคุณภาพดีที่สุด"
   },
   "video_sending": {
-    "message": "กำลังส่งไปยัง MDM..."
+    "message": "กำลังส่งไปยัง CDO..."
   },
   "video_added": {
-    "message": "เพิ่มไปยัง MDM แล้ว"
+    "message": "เพิ่มไปยัง CDO แล้ว"
   },
   "video_show": {
     "message": "แสดง"
   },
   "video_no_answer": {
-    "message": "MDM ไม่ตอบสนอง"
+    "message": "CDO ไม่ตอบสนอง"
   },
   "video_get_mdm": {
-    "message": "รับ MDM"
+    "message": "รับ CDO"
   },
   "video_retry": {
     "message": "ลองใหม่"

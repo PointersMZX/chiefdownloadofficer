@@ -111,7 +111,7 @@
     "message": "Ajuda"
   },
   "popup_support": {
-    "message": "Apoiar o MDM"
+    "message": "Apoiar o CDO"
   },
   "popup_fix": {
     "message": "Como corrigir"
@@ -364,19 +364,19 @@
     "message": "Transferir a melhor qualidade"
   },
   "video_sending": {
-    "message": "A enviar para o MDM..."
+    "message": "A enviar para o CDO..."
   },
   "video_added": {
-    "message": "Adicionado ao MDM"
+    "message": "Adicionado ao CDO"
   },
   "video_show": {
     "message": "Mostrar"
   },
   "video_no_answer": {
-    "message": "O MDM não respondeu"
+    "message": "O CDO não respondeu"
   },
   "video_get_mdm": {
-    "message": "Obter MDM"
+    "message": "Obter CDO"
   },
   "video_retry": {
     "message": "Tentar novamente"

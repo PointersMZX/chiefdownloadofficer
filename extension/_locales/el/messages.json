@@ -111,7 +111,7 @@
     "message": "Βοήθεια"
   },
   "popup_support": {
-    "message": "Υποστηρίξτε το MDM"
+    "message": "Υποστηρίξτε το CDO"
   },
   "popup_fix": {
     "message": "Πώς να το διορθώσετε"
@@ -364,19 +364,19 @@
     "message": "Λήψη της καλύτερης ποιότητας"
   },
   "video_sending": {
-    "message": "Αποστολή στο MDM..."
+    "message": "Αποστολή στο CDO..."
   },
   "video_added": {
-    "message": "Προστέθηκε στο MDM"
+    "message": "Προστέθηκε στο CDO"
   },
   "video_show": {
     "message": "Εμφάνιση"
   },
   "video_no_answer": {
-    "message": "Το MDM δεν απάντησε"
+    "message": "Το CDO δεν απάντησε"
   },
   "video_get_mdm": {
-    "message": "Λήψη MDM"
+    "message": "Λήψη CDO"
   },
   "video_retry": {
     "message": "Επανάληψη"

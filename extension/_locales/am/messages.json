@@ -111,7 +111,7 @@
     "message": "እርዳታ"
   },
   "popup_support": {
-    "message": "MDMን ይደግፉ"
+    "message": "CDOን ይደግፉ"
   },
   "popup_fix": {
     "message": "እንዴት ማስተካከል ይቻላል"
@@ -364,19 +364,19 @@
     "message": "ምርጡን ጥራት ያውርዱ"
   },
   "video_sending": {
-    "message": "ወደ MDM በመላክ ላይ..."
+    "message": "ወደ CDO በመላክ ላይ..."
   },
   "video_added": {
-    "message": "ወደ MDM ታክሏል"
+    "message": "ወደ CDO ታክሏል"
   },
   "video_show": {
     "message": "አሳይ"
   },
   "video_no_answer": {
-    "message": "MDM ምላሽ አልሰጠም"
+    "message": "CDO ምላሽ አልሰጠም"
   },
   "video_get_mdm": {
-    "message": "MDM ያግኙ"
+    "message": "CDO ያግኙ"
   },
   "video_retry": {
     "message": "እንደገና ይሞክሩ"
