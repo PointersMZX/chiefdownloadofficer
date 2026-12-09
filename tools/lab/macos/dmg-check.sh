@@ -128,8 +128,8 @@ sleep 2
 } >"$OUT/pluginkit.txt" 2>&1
 # Decided from that one listing (a second query taken right after re-adding it by hand once found
 # none for a moment: a check's race, not the app's).
-if sed -n '1,/^ *(/p' "$OUT/pluginkit.txt" | grep -q "anefzaoui"; then
-  check PASS "Safari's extension is registered ($(grep -m1 anefzaoui "$OUT/pluginkit.txt" | xargs))"
+if sed -n '1,/^ *(/p' "$OUT/pluginkit.txt" | grep -q "chiefdownloadofficer"; then
+  check PASS "Safari's extension is registered ($(grep -m1 chiefdownloadofficer "$OUT/pluginkit.txt" | xargs))"
 else
   check FAIL "Safari's extension is registered (PlugIns: $(tr '\n' ' ' <"$OUT/plugins.txt"))"
 fi
