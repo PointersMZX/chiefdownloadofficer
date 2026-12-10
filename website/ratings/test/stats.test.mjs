@@ -13,22 +13,15 @@ const realFetch = globalThis.fetch;
 const realCaches = globalThis.caches;
 const realNow = Date.now;
 
-// The names releases really carry (0.5.x, and the data release's): every one of them counts.
+// The names a release carries (Windows x64, the extension, the checksums): every one counts.
 const NAMES = [
   "ChiefDownloadOfficer-0.5.3-setup.exe",
   "ChiefDownloadOfficer-0.5.3-portable.zip",
   "ChiefDownloadOfficer-0.5.3-x64.zip",
-  "ChiefDownloadOfficer-0.5.3-macos-arm64-experimental.dmg",
-  "ChiefDownloadOfficer-0.5.3-linux-x86_64.AppImage",
-  "ChiefDownloadOfficer-0.5.3-linux-x86_64.deb",
-  "ChiefDownloadOfficer-0.5.3-linux-x86_64.rpm",
-  "ChiefDownloadOfficer-0.5.3-linux-x86_64.tar.gz",
   "ChiefDownloadOfficer-0.5.3-symbols-windows-x64.zip",
-  "ChiefDownloadOfficer-0.5.3-symbols-linux-x86_64.zip",
   "ChiefDownloadOfficer-0.5.3-extension-chromium.zip",
   "ChiefDownloadOfficer-0.5.3-extension-firefox.xpi",
   "ChiefDownloadOfficer-0.5.3-chrome-web-store.zip",
-  "ChiefDownloadOfficer-0.5.3-linux-x86_64.AppImage.zsync",
   "SHA256SUMS.txt",
   "SHA256SUMS.txt.sig",
   "flags.png",
@@ -66,7 +59,6 @@ beforeEach(() => {
   const releases = [
     { assets: [
       { name: "ChiefDownloadOfficer-0.5.3-setup.exe", download_count: 1000 },
-      { name: "ChiefDownloadOfficer-0.5.3-linux-x86_64.deb", download_count: 20 },
       { name: "ChiefDownloadOfficer-0.5.3-extension-chromium.zip", download_count: 500 },
       { name: "SHA256SUMS.txt", download_count: 300 },
     ] },
@@ -114,7 +106,7 @@ describe("the live figures", () => {
     const t = "2026-11-27T12:00:00.000Z";
     assert.deepEqual(await res.json(), {
       checked: t,
-      downloads: { value: 1825, ...at(t) },
+      downloads: { value: 1805, ...at(t) },
       chrome: { value: 300000, ...at(t) },
       firefox: { value: 11286, ...at(t) },
     });

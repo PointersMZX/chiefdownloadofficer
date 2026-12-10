@@ -14,7 +14,7 @@ priority: 0.3
 A code signature lets Windows show who published a program and check that it wasn't changed after it was built. When a release of Chief Download Officer ("MDM") is signed, its signature covers the Windows files that come from this project:
 
 - the programs: `chiefdownloadofficer.exe`, `chiefdownloadofficer-nmhost.exe` (the browser helper), `chiefdownloadofficer-cli.exe` and `chiefdownloadofficer-mcp.exe`;
-- the installers, `ChiefDownloadOfficer-<version>-setup.exe` and its ARM64 and 32-bit versions, and the uninstaller they put on your computer;
+- the installer, `ChiefDownloadOfficer-<version>-setup.exe`, and the uninstaller it puts on your computer;
 - the same programs in the portable and plain zips.
 
 Every signed file is built from the public source code at [github.com/PointersMZX/chiefdownloadofficer]({{REPO}}) by GitHub Actions, on GitHub's servers, never on a personal computer. Each one says it is Chief Download Officer and which version it is.
