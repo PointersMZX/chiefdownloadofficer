@@ -1,8 +1,8 @@
 # Builds the browser extension for each browser family from extension/ (one background.js):
 #   target/extension/chromium/  - manifest.json (Chrome, Edge, Brave, Opera, Vivaldi; load unpacked)
 #   target/extension/firefox/   - manifest.firefox.json as manifest.json
-#   target/extension/safari/    - manifest.safari.json as manifest.json (a folder only: tools/safari
-#                                 builds it into the app as Safari's extension, macOS)
+#   target/extension/safari/    - manifest.safari.json as manifest.json (a folder only, for Safari;
+#                                 not a release download)
 #   target/extension/cdo-chromium.zip - the chromium folder, zipped (a release download: unzip it
 #                                       and load the folder unpacked)
 #   target/extension/cdo-firefox.xpi  - the firefox folder, zipped (Firefox needs it signed by AMO

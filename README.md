@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
-  <sub>Windows x64 in this release · the full multi-platform version (Linux, macOS, Windows on ARM) is on the way</sub>
+  <sub>Windows x64, plus the browser extension for Chromium and Firefox</sub>
 </p>
 
 <p align="center">
@@ -25,8 +25,7 @@
 </p>
 
 <p align="center">
-  This release: <b>Windows 10/11 (x64)</b> + the browser extension · no ads, no trial, no sign-up<br>
-  <sub>The full multi-platform version (Linux, macOS, Windows on ARM / 32-bit) is on the way.</sub>
+  This release: <b>Windows 10/11 (x64)</b> + the browser extension · no ads, no trial, no sign-up
 </p>
 
 <table align="center">
@@ -86,7 +85,7 @@ same files, both programs at their default settings ([how we measured](#the-benc
 
 <p align="center">
   <a href="https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-2a78d6?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDMuNWw4LjUtMS4ydjguMkgyek0xMS41IDIuMkwyMiAuOHY5LjdIMTEuNXpNMiAxMS41aDguNXY4LjJMMiAxOC41ek0xMS41IDExLjVIMjJ2OS43bC0xMC41LTEuNHoiLz48L3N2Zz4%3D" alt="Download for Windows" height="34"></a>
-  <sub>Windows x64 in this release · the full multi-platform version (Linux, macOS, Windows on ARM) is on the way</sub>
+  <sub>Windows x64, plus the browser extension for Chromium and Firefox</sub>
 </p>
 
 On the [download page](https://github.com/PointersMZX/chiefdownloadofficer/releases/latest), pick
@@ -99,20 +98,13 @@ one:
 | `...-x64.zip` | You want the plain programs without an installer. |
 | `...-extension-chromium.zip` | You want to add the browser extension by hand: unzip it and **Load unpacked** the folder in Chrome, Edge, Brave, Opera, Vivaldi or Helium; Firefox loads `cdo-firefox.xpi` (in the plain zip's `extension` folder) from `about:debugging` ([how](docs/browser-integration.md)). |
 
-> **This release is Windows 10/11 (x64) plus the browser extension.** The full multi-platform
-> version (Linux, macOS, and Windows on ARM / 32-bit) is on the way.
+> **This release is Windows 10/11 (x64) plus the browser extension.**
 
 > [!NOTE]
 > Windows may say *"Windows protected your PC"* the first time, because this early version isn't
 > code-signed yet. Click **More info**, then **Run anyway**.
 >
 > Your antivirus flags it? See [My antivirus flags CDO](https://github.com/PointersMZX/chiefdownloadofficer/help/troubleshooting.html#antivirus): how to check that your copy is ours, and report the false alarm.
-
-### Coming in the full version
-
-This first release ships **Windows 10/11 (x64)** and the browser extension. The full
-multi-platform version — Linux (`.deb`, `.rpm`, AppImage, `.tar.gz`), macOS (Apple Silicon and
-Intel), and Windows on ARM / 32-bit — is on the way and will appear on the same download page.
 
 ## 🌍 In your language
 
@@ -351,12 +343,8 @@ cargo test
 This makes `chiefdownloadofficer.exe` (the app), `chiefdownloadofficer-cli.exe` (headless
 command line), `chiefdownloadofficer-mcp.exe` (the MCP server for AI assistants) and
 `chiefdownloadofficer-nmhost.exe` (the browser host) in `target\release\`.
-`tools\installer\build.ps1` builds the installer and both zips into `target\dist\` (needs
-[Inno Setup 6.3](https://jrsoftware.org/isinfo.php) or later), for x64; `-Arch arm64` or
-`-Arch x86` for Windows on ARM or 32-bit Windows (after `rustup target add
-aarch64-pc-windows-msvc` or `i686-pc-windows-msvc`). `tools/installer/build-linux.sh` builds the
-Linux files for the machine's own processor (x86-64 or ARM64). A `vX.Y.Z` tag does all of them
-on GitHub Actions and publishes the release.
+`tools\installer\build.ps1` builds the installer and the portable zip into `target\dist\` for
+Windows x64 (needs [Inno Setup 6.3](https://jrsoftware.org/isinfo.php) or later).
 
 Browser integration from a build: register the native messaging host with
 `target\release\chiefdownloadofficer-nmhost.exe --register` (undo with `--unregister`), then in
@@ -413,14 +401,13 @@ pieces fit.
 
 ## Status and helping out
 
-CDO is young: this first release ships Windows (x64) and the browser extension; Linux and macOS
-come with the full multi-platform version. Some corners are still "good enough for now".
+CDO is young: this release ships Windows (x64) and the browser extension. Some corners are
+still "good enough for now".
 
 - **Translations are machine-made.** Rows marked `#, machine` in [`i18n/`](i18n) wait for a
   native speaker; fixing one is a one-line pull request ([how](docs/languages.md)). Malay's
   menus, toolbar and download-list columns have been reviewed by a native speaker.
-- Not yet: code signing. The macOS builds are untested; on Linux, screen readers (Orca) and
-  Flatpak browsers aren't supported yet.
+- Not yet: code signing, so Windows asks on the first start.
 
 Bug reports are welcome in
 [Issues](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose): say the version

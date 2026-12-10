@@ -2,8 +2,8 @@
 //   node tools/extension/check-pack.mjs
 // Each package carries the app's version and every file its manifest names; the unpacked copy's
 // key gives the ID the native host serves (crates/ipc/src/extension.rs); the Chrome Web Store's
-// copy has no key; Firefox's has its add-on ID; Safari's (a folder, tools/safari builds it into the
-// app) asks for nothing Safari lacks.
+// copy has no key; Firefox's has its add-on ID; Safari's (a folder, for the app) asks for nothing
+// Safari lacks.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
