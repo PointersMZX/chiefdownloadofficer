@@ -118,7 +118,7 @@ mod zippreview;
 
 /// The application's id: Wayland's app_id and X11's WM_CLASS of every window of ours
 /// ([`window_builder`]). The desktop matches a window to the desktop entry whose
-/// `StartupWMClass=` names it (tools/installer/build-linux.sh, in the AppImage and the packages),
+/// `StartupWMClass=` names it (in the AppImage and the packages),
 /// so a window pinned to the taskbar or the dock is the launcher's, whatever name an AppImage
 /// manager gave the entry (#940). Also the entry's own name and the program's.
 pub const APP_ID: &str = "chiefdownloadofficer";
@@ -138,7 +138,7 @@ pub const MAIN_TITLE: &str = concat!("Chief Download Officer ", env!("CARGO_PKG_
 /// The app icon (art/, made with ChatGPT; sizes by tools/icon/build_icon.py), for windows that
 /// show one as IDM's do: the 256 px size, which the system scales down for the title bar, the
 /// taskbar and Alt+Tab at any display scaling. On macOS none: the Dock keeps the app bundle's own
-/// icon (AppIcon.icns, every size, tools/installer/build-macos.sh), which an icon set at run
+/// icon (AppIcon.icns, every size), which an icon set at run
 /// time would replace.
 pub fn app_icon() -> std::sync::Arc<egui::IconData> {
     if cfg!(target_os = "macos") {
@@ -1045,23 +1045,4 @@ mod tests {
         assert!(found.is_empty(), "windows without the app id: {found:?}");
     }
 
-    /// The desktop entry the AppImage and the packages install names the class the windows
-    /// carry (#940): a taskbar or a dock matches them by it.
-    #[test]
-    fn desktop_entry_names_the_window_class() {
-        let script = include_str!("../../../tools/installer/build-linux.sh").replace(
-            "
-", "
-",
-        );
-        let entry = script
-            .split("[Desktop Entry]")
-            .nth(1)
-            .and_then(|e| e.split("\nEOF\n").next())
-            .expect("the desktop entry in build-linux.sh");
-        let class = entry
-            .lines()
-            .find_map(|l| l.strip_prefix("StartupWMClass="));
-        assert_eq!(class, Some(super::APP_ID));
-    }
 }

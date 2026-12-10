@@ -52,7 +52,7 @@
 //! - Neither registers a copy in a temporary folder (an archive run without extracting it first,
 //!   whose tool deletes the folder afterwards), nor a portable one.
 //! - `chiefdownloadofficer-nmhost --safari` (macOS): the same host for Safari, started by the
-//!   app's Safari extension (tools/safari), which passes each message on; nothing to register.
+//!   app's Safari extension, which passes each message on; nothing to register.
 //! - `chiefdownloadofficer-nmhost --package-manifests <root>` (Linux, the .deb and .rpm build):
 //!   writes the system-wide manifests under `<root>`, naming the packaged helper
 //!   (`/usr/bin/chiefdownloadofficer-nmhost`). Nothing else.
@@ -1867,7 +1867,7 @@ fn unregister(all_users: bool) -> Result<(), String> {
 #[cfg(target_os = "linux")]
 const PACKAGED_HOST: &str = "/usr/bin/chiefdownloadofficer-nmhost";
 
-/// Linux (the .deb and .rpm build, tools/installer/build-linux.sh): the manifests for everyone,
+/// Linux (the .deb and .rpm build): the manifests for everyone,
 /// in each folder the browsers read them from (`cdo_ipc::browsers::LINUX_SYSTEM_HOST_DIRS`),
 /// under `root`, naming the packaged helper. The package owns them, so the package manager
 /// removes them with it (#266).
@@ -1904,7 +1904,7 @@ fn main() {
         "--unregister" => unregister(all_users),
         "--repair" => repair(),
         "--package-manifests" => package_manifests(args.get(1).map(String::as_str)),
-        // Safari's extension has no host manifest: its app extension (tools/safari) starts this
+        // Safari's extension has no host manifest: its app extension starts this
         // program from inside the app, which is the only caller there is.
         "--safari" => {
             SAFARI.store(true, std::sync::atomic::Ordering::Relaxed);

@@ -6,7 +6,7 @@
 //! host also names the store's extension to it (crates/nmhost). "Don't ask again" stops the
 //! offer; `/show extension` brings it back.
 //!
-//! Safari (macOS) has its extension in the app already (tools/safari): its row says "How to
+//! Safari (macOS) has its extension in the app already: its row says "How to
 //! Add", which opens the steps that turn on an extension Apple hasn't notarized.
 //!
 //! Where it stands (the browsers' folders, the extension's notes) is read beside the window,

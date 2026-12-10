@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use crate::github::REPO;
 
 /// This build's system and processor in the zip's name: one zip per download that has programs
-/// of its own (release.yml, the platform tools/installer/symbols.py is given).
+/// of its own (the release process, given the platform, runs tools/installer/symbols.py).
 pub fn platform() -> &'static str {
     let arm = cfg!(target_arch = "aarch64");
     if cfg!(windows) {

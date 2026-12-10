@@ -184,7 +184,7 @@ async fn fetch(
 
 /// The latest release from GitHub's pages, without its API (#1337): its tag from where
 /// `releases/latest` redirects, its date and notes from its section of CHANGELOG.md at that tag
-/// (release.yml's source for them; none when it can't be read), and of its files the signed
+/// (the release process's source for them; none when it can't be read), and of its files the signed
 /// checksum list and the ones this copy updates from (`install`), those the release has (asked
 /// without downloading them). Update now checks them as it checks the API's.
 async fn from_pages(
@@ -250,7 +250,7 @@ async fn changelog(
 }
 
 /// `version`'s date and notes in CHANGELOG.md: its section (`## [X.Y.Z] - YYYY-MM-DD` up to the
-/// next `## `), as release.yml makes a release's notes from it.
+/// next `## `), as the release process makes a release's notes from it.
 fn changelog_section(text: &str, version: &str) -> Option<(String, String)> {
     let head = format!("## [{version}]");
     let mut lines = text.lines();

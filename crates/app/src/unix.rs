@@ -2936,7 +2936,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
 }
 
 /// The desktop entry the docks know MDM by: `chiefdownloadofficer.desktop`, the one the packages
-/// install (tools/installer/build-linux.sh), unless the launcher that started this very process
+/// install, unless the launcher that started this very process
 /// named another (GLib's launchers, GNOME's among them, say which entry they started: an AppImage
 /// manager's renamed copy, for one). Only for this process: a terminal opened from the dock passes
 /// its own entry on to whatever runs in it.
@@ -3373,8 +3373,8 @@ fn rgba_picture(img: image::RgbaImage) -> Option<crate::preview::Picture> {
 /// MDM's icon in the Dock, a magnet link clicked in a browser) as Apple events, not on its
 /// command line, also to an MDM already running (#698). These receive them and send each one
 /// down the command channel, as a .torrent or magnet link on Windows' or Linux's command line
-/// goes (`cdo_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
-/// (tools/installer/build-macos.sh) tells macOS that MDM opens them.
+/// goes (`cdo_ipc::parse_args`): Add torrent opens for it. The app's Info.plist tells
+/// macOS that MDM opens them.
 ///
 /// The same goes for MDM opened again while it runs (#1125): a click on its icon in the Dock,
 /// or MDM.app opened from Finder, Launchpad or Spotlight. macOS starts no second copy for that:
@@ -3524,8 +3524,7 @@ pub mod open_events {
         std::mem::forget(this);
     }
 
-    /// The app's identifier and the .torrent file type, as Info.plist names them
-    /// (tools/installer/build-macos.sh).
+    /// The app's identifier and the .torrent file type, as Info.plist names them.
     pub const BUNDLE_ID: &str = "cc.cd.chiefdownloadofficer.pointers-box";
     pub const TORRENT_TYPE: &str = "org.bittorrent.torrent";
 

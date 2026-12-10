@@ -5,7 +5,7 @@
 //!
 //! Which build, its size and the SHA-256 of the archive and of each file MDM takes from it come
 //! from MDM's signed list of the helper builds its maintainers checked (`ffmpeg-builds.txt`, its
-//! `mesa` lines: `tools/release/ffmpeg_list.py mesa`), as ffmpeg's do ([`crate::ffmpeg`]): the list
+//! `mesa` lines), as ffmpeg's do ([`crate::ffmpeg`]): the list
 //! must carry MDM's release key's signature and be no older than the newest one seen here (kept in
 //! `tools/mesa/builds-list.json`). The archive is pal1000/mesa-dist-win's release (MIT, built from
 //! Mesa's own MIT code and LLVM's); its files are unpacked into `tools/mesa/<version>/` only when
@@ -364,8 +364,8 @@ mod tests {
         }
     }
 
-    /// The list release.yml signs reads with its Mesa line: x64's, from pal1000's releases on
-    /// GitHub, opengl32.dll and the gallium driver beside it.
+    /// The list the release process signs reads with its Mesa line: x64's, from pal1000's
+    /// releases on GitHub, opengl32.dll and the gallium driver beside it.
     #[test]
     fn the_list_a_release_publishes_offers_mesa_on_x64() {
         let list =

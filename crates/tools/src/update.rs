@@ -117,12 +117,12 @@ impl Install {
     }
 
     /// The release files of `version` that replace this kind of copy built for `arch` (the names
-    /// tools/installer/build.ps1, build-linux.sh and build-macos.sh give them), the one to take
+    /// tools/installer/build.ps1 gives them), the one to take
     /// first first. The x64 Windows files keep the names they had before there were others
     /// (`setup.exe`, `portable.zip`, `x64.zip`), so every copy installed before finds its update;
     /// the others name their processor (`setup-arm64.exe`, `portable-x86.zip`, `arm64.zip`). The
-    /// Linux files are named without "-experimental" from the release after 0.2.4
-    /// (build-linux.sh), and the macOS ones may lose it too: the plain name is looked for first,
+    /// Linux files are named without "-experimental" from the release after 0.2.4,
+    /// and the macOS ones may lose it too: the plain name is looked for first,
     /// then the `…-experimental` one of the releases before. None for a build from source, or for
     /// a processor MDM publishes nothing for (32-bit Linux or Mac; `None`, see [`Arch::THIS`]).
     pub fn assets_on(self, arch: Option<Arch>, version: &str) -> Vec<String> {
@@ -142,7 +142,7 @@ impl Install {
             (Install::Installer, _) => (windows("setup"), ".exe"),
             (Install::PortableZip, _) => (windows("portable"), ".zip"),
             (Install::PlainZip, _) => (arch.name().to_owned(), ".zip"),
-            // One app per processor (tools/installer/build-macos.sh, #25). 0.2.4 and older look
+            // One app per processor (#25). 0.2.4 and older look
             // for the universal one, find it missing and offer the release's page instead.
             (Install::Dmg, Arch::Arm64) => ("macos-arm64".to_owned(), ".dmg"),
             (Install::Dmg, Arch::X64) => ("macos-x86_64".to_owned(), ".dmg"),
@@ -623,42 +623,6 @@ Connection: close
         }
     }
 
-    /// The Linux names looked for first are the ones tools/installer/build-linux.sh gives its
-    /// files ("$name" plus the extension), so a release and Update now agree.
-    #[test]
-    fn the_linux_names_are_build_linux_sh_s() {
-        let script = include_str!("../../../tools/installer/build-linux.sh").replace("\r\n", "\n");
-        assert!(
-            script.contains("\nname=\"ChiefDownloadOfficer-$version-linux-$arch\"\n"),
-            "build-linux.sh names its files differently"
-        );
-        // Its processors, as the names say them.
-        for (machine, arch) in [("x86_64", "x86_64"), ("aarch64", "arm64")] {
-            assert!(
-                script.contains(&format!("\n  {machine}) arch={arch} ")),
-                "build-linux.sh builds no {machine}"
-            );
-        }
-        for (install, ext) in [
-            (Install::TarGz, ".tar.gz"),
-            (Install::AppImage, ".AppImage"),
-            (Install::Deb, ".deb"),
-            (Install::Rpm, ".rpm"),
-        ] {
-            assert!(
-                script.contains(&format!("\"$dist/$name{ext}\"")),
-                "build-linux.sh makes no {ext}"
-            );
-            assert_eq!(
-                install.assets_on(Some(Arch::X64), "1.0.0")[0],
-                format!("ChiefDownloadOfficer-1.0.0-linux-x86_64{ext}")
-            );
-            assert_eq!(
-                install.assets_on(Some(Arch::Arm64), "1.0.0")[0],
-                format!("ChiefDownloadOfficer-1.0.0-linux-arm64{ext}")
-            );
-        }
-    }
 
     /// Linux: the package manager that owns the program decides; the plain programs elsewhere.
     #[test]

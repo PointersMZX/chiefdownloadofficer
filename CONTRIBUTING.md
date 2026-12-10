@@ -49,7 +49,8 @@ Keep changes focused and match the code around them. A few rules hold everywhere
   languages.
 - **Windows-only calls live in `crates/app/src/win32.rs`**, their Linux and macOS counterparts
   in `unix.rs`; the rest of the workspace is safe, portable Rust (`unsafe_code = "deny"`).
-  On Windows, `tools\dev\check-cross.ps1` checks that it still builds for Linux and macOS.
+  CDO now ships only the Windows x64 build and the browser extension; the Linux/macOS build
+  scripts and release workflow are gone.
 - **Fix causes, not cases**, and keep producers and consumers of shared data (the download list,
   the browser extension's messages, the catalogs) in step.
 

@@ -4,9 +4,9 @@
 //! unpacked into `tools/ffmpeg/<version>/`, switched to atomically, the previous version kept.
 //!
 //! Which build, and the SHA-256 it must have, come from MDM's own list of the builds its
-//! maintainers checked (`ffmpeg-builds.txt`, made by `tools/release/ffmpeg_list.py`), signed with
-//! MDM's release key ([`crate::signed_by_mdm`]) and published with each release of MDM
-//! (release.yml), as its `SHA256SUMS.txt` is. The list must carry that signature, must be no older
+//! maintainers checked (`ffmpeg-builds.txt`), signed with
+//! MDM's release key ([`crate::signed_by_mdm`]) and published with each release of MDM,
+//! as its `SHA256SUMS.txt` is. The list must carry that signature, must be no older
 //! than the newest one this copy of MDM has seen (its sequence number, kept in
 //! `tools/ffmpeg/builds-list.json`), and the zip is installed only when its SHA-256 is the one the
 //! list gives. Nothing BtbN's release says is trusted on its own (its checksum file, GitHub's
@@ -585,7 +585,7 @@ mod tests {
         text
     }
 
-    /// The list release.yml signs and publishes with each release reads, and names an LGPL
+    /// The list the release process signs and publishes with each release reads, and names an LGPL
     /// shared build for each processor MDM installs ffmpeg on, from a dated release of BtbN's
     /// (whose files stay; its `latest` release's change each day), at an address of GitHub's.
     #[test]
