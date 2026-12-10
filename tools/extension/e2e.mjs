@@ -96,7 +96,7 @@
 // under that test name instead, for the run's browsers only (testHost). Your own browser
 // profiles are never used, nor the clipboard. Every process started here is stopped at the end.
 //
-// Linux (the lab's VM, tools/lab/linux-vm): the host's manifests (files) are written instead, and
+// Linux: the host's manifests (files) are written instead, and
 // put back byte for byte at the end (E2E_REPLACE_HOST=1 lets it replace a copy already
 // registered there); the cases that read the app's windows (UI Automation) are skipped.
 //
@@ -162,7 +162,7 @@ const BROWSERS = WIN
       // Firefox's family: the same driver (E2E_WATERFOX: a copy unpacked elsewhere).
       waterfox: ["firefox", [process.env.E2E_WATERFOX || "", `${pf}\\Waterfox\\waterfox.exe`].filter(Boolean)],
     }
-  : // Linux (the lab's VM: tools/lab/linux-vm).
+  : // Linux.
     {
       chrome: ["chromium", ["/usr/bin/google-chrome", "/opt/google/chrome/chrome"]],
       brave: ["chromium", ["/usr/bin/brave-browser"]],

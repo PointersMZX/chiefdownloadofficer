@@ -3426,7 +3426,7 @@ const PARTS_MAX = 256;
 
 // The most bytes `value` takes as JSON in the message the browser writes to the host: Firefox
 // writes JSON.stringify's text in UTF-8; Chromium also writes < as \u003C, and DEL and the line
-// and paragraph separators (U+2028, U+2029) escaped; Safari's helper (tools/safari) writes / as
+// and paragraph separators (U+2028, U+2029) escaped; Safari's helper writes / as
 // \/. Counted at the most any of them writes, so a part measured within MESSAGE_MAX is within it
 // in every browser.
 function wireSize(value) {

@@ -1,4 +1,4 @@
-"""A release build's programs, run on the machine that built them (release.yml) before they are
+"""A release build's programs, run on the machine that built them, before they are
 packed: each is a program for the processor its files are named for, and the app downloads a file
 and gets it whole.
 
