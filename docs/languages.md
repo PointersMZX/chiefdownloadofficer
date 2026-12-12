@@ -7,7 +7,7 @@ CDO's interface comes in 87 languages: every display language Windows 11 offers,
 ## Choosing the language
 
 - **With the setup:** the setup asks for its language first, with Windows' display language selected. CDO starts in the language you choose there.
-- **Without the setup** (a zip copy, Linux, macOS): the first start's setup window opens at its **Language** step: every language with its flag and its own name. Click yours and the window switches to it at once.
+- **Without the setup** (a portable copy): the first start's setup window opens at its **Language** step: every language with its flag and its own name. Click yours and the window switches to it at once.
 
 ![Choosing a language on first start](images/language-picker.webp)
 

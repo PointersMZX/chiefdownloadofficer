@@ -51,7 +51,7 @@ On the command line, `update-helpers` checks and updates them all and prints the
 
 ### Use your own copies
 
-On Linux and macOS, CDO finds yt-dlp, ffmpeg and gallery-dl on your `PATH` and in the usual package-manager folders, including Homebrew's. A program you selected yourself takes priority, followed by CDO's own installed copy. The system copy is used when neither is present, and your package manager keeps it up to date: CDO never downloads over it on its own. If your distribution's yt-dlp is old, **Use CDO's own copy** in Helpers downloads CDO's, which keeps itself current and is used from then on.
+A yt-dlp, ffmpeg or gallery-dl you installed yourself, on your `PATH` or in its usual install folder, comes first. A program you selected with **Use another program...** takes priority, followed by CDO's own installed copy; your own copy is used when you point CDO at it, and you keep it up to date: CDO never downloads over a program you keep yourself. If the copy you use is old, **Use CDO's own copy** in Helpers downloads CDO's, which keeps itself current and is used from then on.
 
 Already have yt-dlp or ffmpeg for another program? Use those instead of a second copy: in **Download video from a page**, click **Helpers...**, then **Use another program...** beside yt-dlp or ffmpeg, and choose the program. CDO runs it once to check that it is that program, and uses it from then on, the command line too. CDO doesn't update a program you chose: keep it up to date yourself (yt-dlp: `yt-dlp -U`, or your package manager). **Use CDO's own copy** goes back to the one CDO downloads and checks.
 

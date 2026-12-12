@@ -95,7 +95,7 @@ log says a folder belongs to another user, give it to `nobody:users` once:
 
 ## Without Docker
 
-On any Linux machine with CDO installed (the `.deb`, `.rpm`, AppImage or `tar.gz`):
+On a machine where you built CDO from source, run its headless binary:
 
 ```sh
 chiefdownloadofficer --headless --data ~/cdo-server --downloads /srv/downloads
