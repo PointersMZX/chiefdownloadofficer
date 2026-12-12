@@ -3407,8 +3407,8 @@
    "text": "Videonun kalitelerini dosya boyutlarıyla listeleyen video penceresi"
   },
   "2c90837acad968bb": {
-   "source": "© 2026 Ahmed Nefzaoui and contributors",
-   "text": "© 2026 Ahmed Nefzaoui ve katkıda bulunanlar"
+   "source": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
+   "text": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved"
   },
   "2ca3a07bea54f235": {
    "source": "Licence",
@@ -3935,8 +3935,8 @@
    "text": "İndirme listenizi IDM'den içe aktarın"
   },
   "34100b5c1de1a9b1": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
-   "text": "MDM, bağımsız geliştirici Ahmed Nefzaoui tarafından geliştirilmiştir ve <g1>GitHub</g1> üzerinden herkesin katkısına açıktır. Hata bildirimleri, çeviriler ve kod katkıları memnuniyetle karşılanır."
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
+   "text": "MDM, bağımsız geliştirici Pointers tarafından geliştirilmiştir ve <g1>GitHub</g1> üzerinden herkesin katkısına açıktır. Hata bildirimleri, çeviriler ve kod katkıları memnuniyetle karşılanır."
   },
   "34375264f395f109": {
    "source": "Join them: the contributing guide",
@@ -4115,8 +4115,8 @@
    "text": "Daha fazla özellikle IDM'den daha iyi ve ücretsiz."
   },
   "37018c365c78d873": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
-   "text": "MDM, bağımsız bir geliştirici olan Ahmed Nefzaoui tarafından yapılmıştır ve GitHub'da herkesin katkılarına açıktır. Hata raporları, çeviriler ve kodlar hepsi…"
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
+   "text": "MDM, bağımsız bir geliştirici olan Pointers tarafından yapılmıştır ve GitHub'da herkesin katkılarına açıktır. Hata raporları, çeviriler ve kodlar hepsi…"
   },
   "3713622281bf70e6": {
    "source": "<g1>MDM checks for updates every time it starts</g1> (it was once a week), and once a day while it stays open; a new version's window opens in front. <g2>Check for updates at every start</g2> in that window turns it off.",
@@ -11003,8 +11003,8 @@
    "text": "Diğer her şey için biraz hız bırak →"
   },
   "94138b99718bf4a0": {
-   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Ahmed Nefzaoui and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
-   "text": "Chief Download Officer (\"MDM\", \"yazılım\") ve chiefdownloadofficer.com web sitesi (\"site\"), Ahmed Nefzaoui ve katkıda bulunanlar (\"biz\") tarafından hazırlanmıştır. Yazılımı veya siteyi kullanarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen yazılımı veya siteyi kullanmayın."
+   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Pointers and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
+   "text": "Chief Download Officer (\"MDM\", \"yazılım\") ve chiefdownloadofficer.com web sitesi (\"site\"), Pointers ve katkıda bulunanlar (\"biz\") tarafından hazırlanmıştır. Yazılımı veya siteyi kullanarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen yazılımı veya siteyi kullanmayın."
   },
   "941ec1f268db80f9": {
    "source": "<g1>More than 32 connections per download, if you want them</g1> (<g2>#12</g2>): <g3>Options → Connection</g3> now takes any number from 1 to 32, typed or set with the arrows, and <g4>Allow more than 32 connections</g4> raises that to 128, for server exceptions too. Servers that allow fewer are still noticed and asked for fewer. The command line's <x5/> takes 1 to 128.",
@@ -11915,8 +11915,8 @@
    "text": "Eşleştirilmiş cihazlarınız"
   },
   "9f205a2e0f05f0f5": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
-   "text": "MDM, bağımsız bir geliştirici olan Ahmed Nefzaoui tarafından yapılmıştır ve GitHub'da herkesin katkılarına açıktır. Hata raporları, çeviriler ve kodlar memnuniyetle karşılanır."
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
+   "text": "MDM, bağımsız bir geliştirici olan Pointers tarafından yapılmıştır ve GitHub'da herkesin katkılarına açıktır. Hata raporları, çeviriler ve kodlar memnuniyetle karşılanır."
   },
   "9f2bb0aebf9982e8": {
    "source": "87, right to left included",
@@ -16715,8 +16715,8 @@
    "text": "<g1>Yardım → Güncelleştirmeleri denetle...</g1> seçeneği, daha yeni bir sürüm olup olmadığını ve yenilikleri gösterir. Bu penceredeki <g2>Her başlangıçta güncelleştirmeleri denetle</g2> seçeneği, MDM'nin güncelleştirmeleri kendiliğinden denetlemesini sağlar: başladıktan birkaç saniye sonra ve açık kaldığı sürece günde bir kez. Yeni bir sürüm bulunduğunda güncelleştirme penceresi önde açılır."
   },
   "e15c2c420d929eac": {
-   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Ahmed before they are merged.",
-   "text": "<g1>Geliştiriciler ve inceleyenler:</g1> <x2/> (<x3/>). Diğer kişilerin katkıları birleştirilmeden önce Ahmed tarafından incelenir."
+   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Pointers before they are merged.",
+   "text": "<g1>Geliştiriciler ve inceleyenler:</g1> <x2/> (<x3/>). Diğer kişilerin katkıları birleştirilmeden önce Pointers tarafından incelenir."
   },
   "e15d599e6927add3": {
    "source": "Options on its Save to page: a category, its file types and its folder",
@@ -17835,8 +17835,8 @@
    "text": "MDM varsayılan olarak 8 bağlantı açar ve <g1>Seçenekler → Bağlantı</g1> bölümünde 1 ila 32 arasında herhangi bir değer ayarlayabilirsiniz. Bir bağlantı kendi bölümünü bitirdiğinde, kalan en büyük bölümün yarısını devralır, böylece dosya tamamlanana kadar iş tekrar tekrar paylaştırılır. Diğerlerinin çok gerisinde kalan bir bağlantı kesilir ve yeniden açılır."
   },
   "ef47e1ebbb6f563f": {
-   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
-   "text": "Chief Download Officer (\"MDM\"), Ahmed Nefzaoui ve katkıda bulunanlar tarafından yapılmış ücretsiz, açık kaynaklı bir yazılımdır. Tüm kaynak kodu <g1>github.com/PointersMZX/chiefdownloadofficer</g1> adresinde herkese açık olduğundan, bu sayfanın sözüne güvenmek zorunda değilsiniz: burada açıklanan her ağ bağlantısı kodda kontrol edilebilir."
+   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Pointers and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
+   "text": "Chief Download Officer (\"MDM\"), Pointers ve katkıda bulunanlar tarafından yapılmış ücretsiz, açık kaynaklı bir yazılımdır. Tüm kaynak kodu <g1>github.com/PointersMZX/chiefdownloadofficer</g1> adresinde herkese açık olduğundan, bu sayfanın sözüne güvenmek zorunda değilsiniz: burada açıklanan her ağ bağlantısı kodda kontrol edilebilir."
   },
   "ef4a27773ff3aeb9": {
    "source": "The download progress window: a file over eight connections, each one's share drawn as it fills.",

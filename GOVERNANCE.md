@@ -5,9 +5,9 @@ release is made. It describes what happens now, not a plan.
 
 ## Roles
 
-- **Maintainer:** Ahmed Nefzaoui ([@anefzaoui](https://github.com/anefzaoui)) created CDO and
-  maintains it alone. He is the only person who can merge pull requests, push version tags and
-  publish releases, and the one who reviews and approves every change.
+- **Maintainer:** Pointers ([@PointersMZX](https://github.com/PointersMZX)) created CDO and
+  maintains it alone, and is the only person who can merge pull requests, push version tags
+  and publish releases, and the one who reviews and approves every change.
 - **Contributors:** anyone who reports a bug, suggests an idea or sends a pull request. How to
   build CDO and what CI checks are in [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Translators:** contributors who review a language. The catalogs start as machine

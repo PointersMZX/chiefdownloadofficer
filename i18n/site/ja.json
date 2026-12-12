@@ -3407,8 +3407,8 @@
    "text": "動画の画質とサイズを一覧表示する動画ウィンドウ"
   },
   "2c90837acad968bb": {
-   "source": "© 2026 Ahmed Nefzaoui and contributors",
-   "text": "© 2026 Ahmed Nefzaoui および貢献者"
+   "source": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
+   "text": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved"
   },
   "2ca3a07bea54f235": {
    "source": "Licence",
@@ -3935,8 +3935,8 @@
    "text": "IDM からダウンロード リストをインポート"
   },
   "34100b5c1de1a9b1": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
-   "text": "MDM は独立した開発者の Ahmed Nefzaoui が開発しており、<g1>GitHub</g1>で誰でも開発に参加できます。バグ報告、翻訳、コードの貢献を歓迎します。"
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
+   "text": "MDM は独立した開発者の Pointers が開発しており、<g1>GitHub</g1>で誰でも開発に参加できます。バグ報告、翻訳、コードの貢献を歓迎します。"
   },
   "34375264f395f109": {
    "source": "Join them: the contributing guide",
@@ -4115,8 +4115,8 @@
    "text": "IDM より優れていて、機能も多く、しかも無料です。"
   },
   "37018c365c78d873": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
-   "text": "MDMは、独立開発者であるAhmed Nefzaouiによって作成されており、GitHubで誰からの貢献も受け入れています。バグ報告、翻訳、コードはすべて…"
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
+   "text": "MDMは、独立開発者であるPointersによって作成されており、GitHubで誰からの貢献も受け入れています。バグ報告、翻訳、コードはすべて…"
   },
   "3713622281bf70e6": {
    "source": "<g1>MDM checks for updates every time it starts</g1> (it was once a week), and once a day while it stays open; a new version's window opens in front. <g2>Check for updates at every start</g2> in that window turns it off.",
@@ -10999,8 +10999,8 @@
    "text": "他のすべてのために速度を維持する →"
   },
   "94138b99718bf4a0": {
-   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Ahmed Nefzaoui and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
-   "text": "Chief Download Officer（「MDM」、「本ソフトウェア」）およびウェブサイトchiefdownloadofficer.com（「本サイト」）は、Ahmed Nefzaouiおよび貢献者（「当社」）によって作成されています。本ソフトウェアまたは本サイトを使用することにより、お客様はこれらの規約に同意するものとします。同意しない場合は、使用しないでください。"
+   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Pointers and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
+   "text": "Chief Download Officer（「MDM」、「本ソフトウェア」）およびウェブサイトchiefdownloadofficer.com（「本サイト」）は、Pointersおよび貢献者（「当社」）によって作成されています。本ソフトウェアまたは本サイトを使用することにより、お客様はこれらの規約に同意するものとします。同意しない場合は、使用しないでください。"
   },
   "941ec1f268db80f9": {
    "source": "<g1>More than 32 connections per download, if you want them</g1> (<g2>#12</g2>): <g3>Options → Connection</g3> now takes any number from 1 to 32, typed or set with the arrows, and <g4>Allow more than 32 connections</g4> raises that to 128, for server exceptions too. Servers that allow fewer are still noticed and asked for fewer. The command line's <x5/> takes 1 to 128.",
@@ -11911,8 +11911,8 @@
    "text": "ペアリング済みデバイス"
   },
   "9f205a2e0f05f0f5": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
-   "text": "MDMは、独立開発者であるAhmed Nefzaouiによって作成されており、GitHubで誰からの貢献も歓迎しています。バグ報告、翻訳、コードはすべて歓迎します。"
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
+   "text": "MDMは、独立開発者であるPointersによって作成されており、GitHubで誰からの貢献も歓迎しています。バグ報告、翻訳、コードはすべて歓迎します。"
   },
   "9f2bb0aebf9982e8": {
    "source": "87, right to left included",
@@ -16711,8 +16711,8 @@
    "text": "<g1>ヘルプ → 更新プログラムの確認...</g1>は、新しいバージョンがリリースされているかどうか、およびその新機能を示します。そのウィンドウの<g2>起動時に更新を確認する</g2>を有効にすると、MDMが自動的に確認します。起動後数秒後と、開いている間は1日1回です。新しいバージョンがある場合、そのウィンドウが前面に開きます。"
   },
   "e15c2c420d929eac": {
-   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Ahmed before they are merged.",
-   "text": "<g1>コミッターとレビュー担当者:</g1> <x2/> (<x3/>)。その他の貢献は、マージされる前に Ahmed がレビューします。"
+   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Pointers before they are merged.",
+   "text": "<g1>コミッターとレビュー担当者:</g1> <x2/> (<x3/>)。その他の貢献は、マージされる前に Pointers がレビューします。"
   },
   "e15d599e6927add3": {
    "source": "Options on its Save to page: a category, its file types and its folder",
@@ -17831,8 +17831,8 @@
    "text": "MDM はデフォルトで 8 つの接続を開きますが、<g1>オプション → 接続</g1> で 1 から 32 まで設定できます。接続がそのパートを完了すると、残っている最大のパートの半分を引き継ぐため、ファイルが完了するまで作業が繰り返し分担されます。他の接続より大幅に遅れている接続は切断され、再度開かれます。"
   },
   "ef47e1ebbb6f563f": {
-   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
-   "text": "Chief Download Officer（「MDM」）は、Ahmed Nefzaouiと貢献者によって作成された無料のオープンソースソフトウェアです。そのソースコード全体が<g1>github.com/PointersMZX/chiefdownloadofficer</g1>で公開されているため、このページの説明を鵜呑みにする必要はありません。ここに記載されているすべてのネットワーク接続は、コードで確認できます。"
+   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Pointers and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
+   "text": "Chief Download Officer（「MDM」）は、Pointersと貢献者によって作成された無料のオープンソースソフトウェアです。そのソースコード全体が<g1>github.com/PointersMZX/chiefdownloadofficer</g1>で公開されているため、このページの説明を鵜呑みにする必要はありません。ここに記載されているすべてのネットワーク接続は、コードで確認できます。"
   },
   "ef4a27773ff3aeb9": {
    "source": "The download progress window: a file over eight connections, each one's share drawn as it fills.",

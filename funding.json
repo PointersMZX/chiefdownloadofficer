@@ -4,9 +4,9 @@
   "entity": {
     "type": "individual",
     "role": "owner",
-    "name": "Ahmed Nefzaoui",
-    "email": "nefzaoui.a@gmail.com",
-    "description": "I'm Ahmed Nefzaoui, a software developer. I worked at Mozilla and Apple before, and I've cared about a free and open web ever since. Chief Download Officer is the project I put my days and nights into now. I build and maintain it myself, with a growing group of contributors who send fixes and translations.",
+    "name": "Pointers",
+    "email": "466620751@qq.com",
+    "description": "I'm Pointers, a software developer. Chief Download Officer is the project I put my days and nights into now. I build and maintain it myself, with a growing group of contributors who send fixes and translations.",
     "webpageUrl": {
       "url": "https://github.com/PointersMZX/chiefdownloadofficer",
       "wellKnown": "https://github.com/PointersMZX/chiefdownloadofficer/.well-known/funding-manifest-urls"
@@ -43,7 +43,7 @@
       {
         "guid": "paypal",
         "type": "payment-provider",
-        "address": "nefzaoui.a@gmail.com",
+        "address": "466620751@qq.com",
         "description": "PayPal"
       },
       {

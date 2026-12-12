@@ -3407,8 +3407,8 @@
    "text": "Cửa sổ video liệt kê các chất lượng video với kích thước của chúng"
   },
   "2c90837acad968bb": {
-   "source": "© 2026 Ahmed Nefzaoui and contributors",
-   "text": "© 2026 Ahmed Nefzaoui và những người đóng góp"
+   "source": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
+   "text": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved"
   },
   "2ca3a07bea54f235": {
    "source": "Licence",
@@ -3935,8 +3935,8 @@
    "text": "Nhập danh sách tải xuống của bạn từ IDM"
   },
   "34100b5c1de1a9b1": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
-   "text": "MDM được tạo bởi Ahmed Nefzaoui, một nhà phát triển độc lập, và mở cửa cho sự đóng góp từ bất kỳ ai trên <g1>GitHub</g1>. Báo cáo lỗi, bản dịch và mã đều được chào đón."
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
+   "text": "MDM được tạo bởi Pointers, một nhà phát triển độc lập, và mở cửa cho sự đóng góp từ bất kỳ ai trên <g1>GitHub</g1>. Báo cáo lỗi, bản dịch và mã đều được chào đón."
   },
   "34375264f395f109": {
    "source": "Join them: the contributing guide",
@@ -4115,8 +4115,8 @@
    "text": "Tốt hơn IDM với nhiều tính năng hơn và miễn phí."
   },
   "37018c365c78d873": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
-   "text": "MDM do Ahmed Nefzaoui, một nhà phát triển độc lập, phát triển và chào đón mọi đóng góp từ bất kỳ ai trên GitHub. Báo cáo lỗi, bản dịch và mã nguồn đều…"
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
+   "text": "MDM do Pointers, một nhà phát triển độc lập, phát triển và chào đón mọi đóng góp từ bất kỳ ai trên GitHub. Báo cáo lỗi, bản dịch và mã nguồn đều…"
   },
   "3713622281bf70e6": {
    "source": "<g1>MDM checks for updates every time it starts</g1> (it was once a week), and once a day while it stays open; a new version's window opens in front. <g2>Check for updates at every start</g2> in that window turns it off.",
@@ -11003,8 +11003,8 @@
    "text": "Giữ một phần tốc độ cho mọi thứ khác →"
   },
   "94138b99718bf4a0": {
-   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Ahmed Nefzaoui and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
-   "text": "Chief Download Officer (\"MDM\", \"phần mềm\") và trang web chiefdownloadofficer.com (\"trang web\") được tạo bởi Ahmed Nefzaoui và những người đóng góp (\"chúng tôi\"). Bằng cách sử dụng phần mềm hoặc trang web, bạn chấp nhận các điều khoản này. Nếu không, vui lòng không sử dụng chúng."
+   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Pointers and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
+   "text": "Chief Download Officer (\"MDM\", \"phần mềm\") và trang web chiefdownloadofficer.com (\"trang web\") được tạo bởi Pointers và những người đóng góp (\"chúng tôi\"). Bằng cách sử dụng phần mềm hoặc trang web, bạn chấp nhận các điều khoản này. Nếu không, vui lòng không sử dụng chúng."
   },
   "941ec1f268db80f9": {
    "source": "<g1>More than 32 connections per download, if you want them</g1> (<g2>#12</g2>): <g3>Options → Connection</g3> now takes any number from 1 to 32, typed or set with the arrows, and <g4>Allow more than 32 connections</g4> raises that to 128, for server exceptions too. Servers that allow fewer are still noticed and asked for fewer. The command line's <x5/> takes 1 to 128.",
@@ -11915,8 +11915,8 @@
    "text": "Các thiết bị đã ghép nối của bạn"
   },
   "9f205a2e0f05f0f5": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
-   "text": "MDM do Ahmed Nefzaoui, một nhà phát triển độc lập, phát triển và chào đón mọi đóng góp từ bất kỳ ai trên GitHub. Báo cáo lỗi, bản dịch và mã nguồn đều được hoan nghênh."
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
+   "text": "MDM do Pointers, một nhà phát triển độc lập, phát triển và chào đón mọi đóng góp từ bất kỳ ai trên GitHub. Báo cáo lỗi, bản dịch và mã nguồn đều được hoan nghênh."
   },
   "9f2bb0aebf9982e8": {
    "source": "87, right to left included",
@@ -16715,8 +16715,8 @@
    "text": "<g1>Trợ giúp → Kiểm tra bản cập nhật...</g1> cho bạn biết liệu có phiên bản mới hơn hay không và có gì mới trong đó. <g2>Kiểm tra bản cập nhật mỗi khi khởi động</g2> trong cửa sổ đó cho phép MDM tự động kiểm tra: vài giây sau khi khởi động và một lần mỗi ngày khi nó vẫn mở. Khi có phiên bản mới, cửa sổ của nó sẽ mở ra phía trước."
   },
   "e15c2c420d929eac": {
-   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Ahmed before they are merged.",
-   "text": "<g1>Người đóng góp và người duyệt:</g1> <x2/> (<x3/>). Các đóng góp từ người khác sẽ được Ahmed duyệt trước khi hợp nhất."
+   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Pointers before they are merged.",
+   "text": "<g1>Người đóng góp và người duyệt:</g1> <x2/> (<x3/>). Các đóng góp từ người khác sẽ được Pointers duyệt trước khi hợp nhất."
   },
   "e15d599e6927add3": {
    "source": "Options on its Save to page: a category, its file types and its folder",
@@ -17835,8 +17835,8 @@
    "text": "MDM mở 8 kết nối theo mặc định và bạn có thể đặt bất kỳ số nào từ 1 đến 32 trong <g1>Tùy chọn → Kết nối</g1>. Khi một kết nối hoàn thành phần của nó, nó sẽ tiếp quản một nửa phần lớn nhất còn lại, do đó công việc được chia sẻ lại nhiều lần cho đến khi tệp hoàn tất. Một kết nối bị tụt lại quá xa so với các kết nối khác sẽ bị hủy và mở lại."
   },
   "ef47e1ebbb6f563f": {
-   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
-   "text": "Chief Download Officer (\"MDM\") là phần mềm miễn phí, mã nguồn mở do Ahmed Nefzaoui và những người đóng góp tạo ra. Vì toàn bộ mã nguồn của nó được công khai tại <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, bạn không cần phải tin lời trang này: mọi kết nối mạng được mô tả ở đây đều có thể được kiểm tra trong mã nguồn."
+   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Pointers and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
+   "text": "Chief Download Officer (\"MDM\") là phần mềm miễn phí, mã nguồn mở do Pointers và những người đóng góp tạo ra. Vì toàn bộ mã nguồn của nó được công khai tại <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, bạn không cần phải tin lời trang này: mọi kết nối mạng được mô tả ở đây đều có thể được kiểm tra trong mã nguồn."
   },
   "ef4a27773ff3aeb9": {
    "source": "The download progress window: a file over eight connections, each one's share drawn as it fills.",

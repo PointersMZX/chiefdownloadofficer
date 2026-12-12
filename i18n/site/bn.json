@@ -3407,8 +3407,8 @@
    "text": "একটি ভিডিওর গুণমান এবং তাদের আকার তালিকাভুক্ত ভিডিও উইন্ডো"
   },
   "2c90837acad968bb": {
-   "source": "© 2026 Ahmed Nefzaoui and contributors",
-   "text": "© 2026 আহমেদ নেফজাউই এবং অবদানকারীগণ"
+   "source": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
+   "text": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved"
   },
   "2ca3a07bea54f235": {
    "source": "Licence",
@@ -3935,7 +3935,7 @@
    "text": "IDM থেকে আপনার ডাউনলোড তালিকা আমদানি করুন"
   },
   "34100b5c1de1a9b1": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
    "text": "MDM তৈরি করেছেন আহমেদ নেফজাউই, একজন স্বাধীন ডেভেলপার, এবং <g1>GitHub-এ</g1> যে কারো অবদান গ্রহণ করা হয়। বাগ রিপোর্ট, অনুবাদ এবং কোড—সবই স্বাগত জানানো হয়।"
   },
   "34375264f395f109": {
@@ -4115,7 +4115,7 @@
    "text": "IDM-এর চেয়ে ভালো, আরও বেশি ফিচার সহ এবং এটি বিনামূল্যে।"
   },
   "37018c365c78d873": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
    "text": "MDM তৈরি করেছেন আহমেদ নেফজাউই, একজন স্বাধীন ডেভেলপার। GitHub-এ যে কেউ এতে অবদান রাখতে পারেন। বাগ রিপোর্ট, অনুবাদ এবং কোড সবই..."
   },
   "3713622281bf70e6": {
@@ -11003,7 +11003,7 @@
    "text": "অন্য সবকিছুর জন্য কিছু গতি রাখুন →"
   },
   "94138b99718bf4a0": {
-   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Ahmed Nefzaoui and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
+   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Pointers and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
    "text": "Chief Download Officer (\"MDM\", \"সফটওয়্যার\") এবং chiefdownloadofficer.com ওয়েবসাইটটি (\"সাইট\") আহমেদ নেফজাউই ও অন্যান্য অবদানকারী (\"আমরা\") তৈরি করেছেন। সফটওয়্যার বা সাইট ব্যবহার করলে আপনি এই শর্তাবলি মেনে নিচ্ছেন। মেনে না নিলে, অনুগ্রহ করে সফটওয়্যার বা সাইট ব্যবহার করবেন না।"
   },
   "941ec1f268db80f9": {
@@ -11915,7 +11915,7 @@
    "text": "আপনার জোড়া করা ডিভাইসগুলি"
   },
   "9f205a2e0f05f0f5": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
    "text": "MDM তৈরি করেছেন আহমেদ নেফজাউই, একজন স্বাধীন ডেভেলপার। GitHub-এ যে কেউ এতে অবদান রাখতে পারেন। বাগ রিপোর্ট, অনুবাদ এবং কোড সবই স্বাগত।"
   },
   "9f2bb0aebf9982e8": {
@@ -16715,7 +16715,7 @@
    "text": "<g1>সহায়তা → আপডেটের জন্য পরীক্ষা করুন...</g1> আপনাকে জানায় যে একটি নতুন সংস্করণ বেরিয়েছে কিনা এবং এতে কী নতুন আছে। সেই উইন্ডোতে <g2>প্রতিবার চালু করার সময় আপডেটের জন্য পরীক্ষা করুন</g2> MDM-কে নিজে থেকে দেখতে দেয়: এটি চালু হওয়ার কয়েক সেকেন্ড পরে, এবং এটি খোলা থাকা অবস্থায় দিনে একবার। যখন একটি নতুন সংস্করণ থাকে, তখন এর উইন্ডো সামনে খোলে।"
   },
   "e15c2c420d929eac": {
-   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Ahmed before they are merged.",
+   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Pointers before they are merged.",
    "text": "<g1>কমিটার ও পর্যালোচনাকারী:</g1> <x2/> (<x3/>)। অন্য মানুষের অবদান আহমেদ কর্তৃক পর্যালোচনা করা হয় মার্জ করার আগে।"
   },
   "e15d599e6927add3": {
@@ -17835,7 +17835,7 @@
    "text": "MDM ডিফল্টরূপে 8টি সংযোগ খোলে, এবং আপনি <g1>সেটিংস → সংযোগ</g1>-এ 1 থেকে 32 পর্যন্ত যেকোনো সংখ্যা সেট করতে পারেন। যখন একটি সংযোগ তার অংশ শেষ করে, তখন এটি বাকি থাকা সবচেয়ে বড় অংশের অর্ধেক গ্রহণ করে, যাতে ফাইলটি শেষ না হওয়া পর্যন্ত কাজটি বারবার ভাগ করে নেওয়া হয়। যে সংযোগগুলো অন্যদের থেকে অনেক পিছিয়ে পড়ে, সেগুলোকে বাদ দিয়ে আবার খোলা হয়।"
   },
   "ef47e1ebbb6f563f": {
-   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
+   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Pointers and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
    "text": "Chief Download Officer (\"MDM\") হলো আহমেদ নেফজাউই এবং অন্যান্য অবদানকারীদের তৈরি একটি বিনামূল্যের, ওপেন-সোর্স সফটওয়্যার। এর সম্পূর্ণ সোর্স কোড <g1>github.com/PointersMZX/chiefdownloadofficer</g1>-এ সর্বজনীনভাবে উপলব্ধ থাকায়, এই পৃষ্ঠার কথা বিশ্বাস করার প্রয়োজন নেই: এখানে বর্ণিত প্রতিটি নেটওয়ার্ক সংযোগ কোডে যাচাই করা যেতে পারে।"
   },
   "ef4a27773ff3aeb9": {

@@ -20,7 +20,7 @@ priority: 0.4
 
 </div>
 
-Chief Download Officer ("MDM") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at [github.com/PointersMZX/chiefdownloadofficer]({{REPO}}), you don't have to take this page's word for it: every network connection described here can be checked in the code.
+Chief Download Officer ("MDM") is free, open-source software made by Pointers and contributors. Because its whole source code is public at [github.com/PointersMZX/chiefdownloadofficer]({{REPO}}), you don't have to take this page's word for it: every network connection described here can be checked in the code.
 
 ## The app
 

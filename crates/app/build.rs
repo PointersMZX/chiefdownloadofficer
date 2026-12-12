@@ -34,10 +34,10 @@ fn main() {
         res.set_icon("assets/icons/app/cdo.ico")
             .set("ProductName", "Chief Download Officer")
             .set("FileDescription", "Chief Download Officer")
-            .set("CompanyName", "Ahmed Nefzaoui")
+            .set("CompanyName", "Pointers")
             .set(
                 "LegalCopyright",
-                "Copyright (C) 2026 Ahmed Nefzaoui. GPL-3.0-or-later.",
+                "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
             );
         if let Err(e) = res.compile() {
             // A missing resource compiler must not break the build; the window still sets

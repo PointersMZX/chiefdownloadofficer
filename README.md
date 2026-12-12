@@ -439,10 +439,7 @@ edition.
 
 ## Licence and credits
 
-Copyright (c) 2026 Pointers. Chief Download Officer is based on
-[Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager)
-(© Ahmed Nefzaoui), and is free software under the
-[GNU General Public License, version 3](LICENSE) or (at your option) any later version.
+Copyright © 2026 ChiefDownloadOfficer All Rights Reserved
 
 Built on [egui](https://github.com/emilk/egui) through
 [storytold's forks](https://github.com/storytold/egui) and

@@ -3407,8 +3407,8 @@
    "text": "نافذة الفيديو التي تعرض جودات الفيديو مع أحجامها"
   },
   "2c90837acad968bb": {
-   "source": "© 2026 Ahmed Nefzaoui and contributors",
-   "text": "© 2026 أحمد نفزاوي والمساهمون"
+   "source": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
+   "text": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved"
   },
   "2ca3a07bea54f235": {
    "source": "Licence",
@@ -3935,7 +3935,7 @@
    "text": "استورد قائمة التنزيلات من IDM"
   },
   "34100b5c1de1a9b1": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
    "text": "طور أحمد نفزاوي، وهو مطور مستقل، برنامج MDM، ويمكن لأي شخص المساهمة فيه على <g1>GitHub</g1>. نرحب بتقارير الأخطاء والترجمات والشفرة البرمجية."
   },
   "34375264f395f109": {
@@ -4115,7 +4115,7 @@
    "text": "أفضل من IDM بميزات أكثر وهو مجاني."
   },
   "37018c365c78d873": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
    "text": "برنامج MDM من تطوير أحمد نفزاوي، وهو مطور مستقل، ويقبل المساهمات من أي شخص على GitHub. تقارير الأخطاء والترجمات والتعليمات البرمجية كلها..."
   },
   "3713622281bf70e6": {
@@ -11003,7 +11003,7 @@
    "text": "احتفظ ببعض السرعة للباقي →"
   },
   "94138b99718bf4a0": {
-   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Ahmed Nefzaoui and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
+   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Pointers and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
    "text": "برنامج Chief Download Officer (\"MDM\"، \"البرنامج\") وموقع chiefdownloadofficer.com (\"الموقع\") من إنشاء أحمد نفزاوي والمساهمين (\"نحن\"). بستخدام البرنامج أو الموقع، فإنك توافق على هذه الشروط. إذا لم توافق عليها، يرجى عدم استخدام البرنامج أو الموقع."
   },
   "941ec1f268db80f9": {
@@ -11915,7 +11915,7 @@
    "text": "أجهزتك المقترنة"
   },
   "9f205a2e0f05f0f5": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
    "text": "برنامج MDM من تطوير أحمد نفزاوي، وهو مطور مستقل، ويقبل المساهمات من أي شخص على GitHub. نرحب بجميع تقارير الأخطاء والترجمات والتعليمات البرمجية."
   },
   "9f2bb0aebf9982e8": {
@@ -16715,7 +16715,7 @@
    "text": "يخبرك <g1>تعليمات ← التحقق من وجود تحديثات...</g1> ما إذا كان هناك إصدار أحدث، وما هو الجديد فيه. يتيح <g2>التحقق من وجود تحديثات عند كل بدء تشغيل</g2> في تلك النافذة لـ MDM البحث بنفسه: بعد بضع ثوان من بدء تشغيله، ومرة واحدة يوميا أثناء بقائه مفتوحا. عندما يكون هناك إصدار جديد، تفتح نافذته في المقدمة."
   },
   "e15c2c420d929eac": {
-   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Ahmed before they are merged.",
+   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Pointers before they are merged.",
    "text": "<g1>المساهمون والمراجعون:</g1> <x2/> (<x3/>). يراجع أحمد المساهمات من الآخرين قبل دمجها."
   },
   "e15d599e6927add3": {
@@ -17835,7 +17835,7 @@
    "text": "يفتح MDM 8 اتصالات افتراضيا، ويمكنك تعيين أي عدد من 1 إلى 32 في <g1>الخيارات → الاتصال</g1>. عندما ينهي اتصال جزءه، يتولى نصف أكبر جزء متبق، وهكذا يتم توزيع العمل مرارا وتكرارا حتى يكتمل الملف. يتم إسقاط الاتصال الذي يتأخر كثيرا عن الآخرين وإعادة فتحه."
   },
   "ef47e1ebbb6f563f": {
-   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
+   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Pointers and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
    "text": "Chief Download Officer (\"MDM\") برنامج مجاني ومفتوح المصدر، طوره أحمد نفزاوي ومساهمون آخرون. وبما أن شفرته المصدرية كاملة ومتاحة للعامة على <g1>github.com/PointersMZX/chiefdownloadofficer</g1>، فلا داعي لأن تصدق ما تقوله هذه الصفحة: يمكنك التحقق من كل اتصال بالشبكة موصوف هنا في الشفرة."
   },
   "ef4a27773ff3aeb9": {

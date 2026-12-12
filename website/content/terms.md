@@ -19,7 +19,7 @@ priority: 0.3
 
 ## 1. Who we are
 
-Chief Download Officer ("MDM", "the software") and the website chiefdownloadofficer.com ("the site") are made by Ahmed Nefzaoui and contributors ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
+Chief Download Officer ("MDM", "the software") and the website chiefdownloadofficer.com ("the site") are made by Pointers and contributors ("we"). By using the software or the site you accept these terms. If you don't, please don't use them.
 
 ## 2. The software's licence
 

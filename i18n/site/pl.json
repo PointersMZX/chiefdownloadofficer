@@ -3407,8 +3407,8 @@
    "text": "Okno wideo z listą dostępnych jakości i rozmiarów plików"
   },
   "2c90837acad968bb": {
-   "source": "© 2026 Ahmed Nefzaoui and contributors",
-   "text": "© 2026 Ahmed Nefzaoui i współtwórcy"
+   "source": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved",
+   "text": "Copyright © 2026 ChiefDownloadOfficer All Rights Reserved"
   },
   "2ca3a07bea54f235": {
    "source": "Licence",
@@ -3935,8 +3935,8 @@
    "text": "Importuj listę pobierania z IDM"
   },
   "34100b5c1de1a9b1": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
-   "text": "MDM tworzy Ahmed Nefzaoui, niezależny programista. Każdy może wnieść swój wkład w rozwój programu na <g1>GitHubie</g1>. mile widziane są zgłoszenia błędów, tłumaczenia i kod."
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on <g1>GitHub</g1>. Bug reports, translations and code are all welcome.",
+   "text": "MDM tworzy Pointers, niezależny programista. Każdy może wnieść swój wkład w rozwój programu na <g1>GitHubie</g1>. mile widziane są zgłoszenia błędów, tłumaczenia i kod."
   },
   "34375264f395f109": {
    "source": "Join them: the contributing guide",
@@ -4115,8 +4115,8 @@
    "text": "Lepszy niż IDM, z większą liczbą funkcji i jest darmowy."
   },
   "37018c365c78d873": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
-   "text": "MDM jest tworzony przez Ahmeda Nefzaoui, niezależnego dewelopera, i jest otwarty na wkład od każdego na GitHubie. Zgłoszenia błędów, tłumaczenia i kod są zawsze…"
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all…",
+   "text": "MDM jest tworzony przez Pointers, niezależnego dewelopera, i jest otwarty na wkład od każdego na GitHubie. Zgłoszenia błędów, tłumaczenia i kod są zawsze…"
   },
   "3713622281bf70e6": {
    "source": "<g1>MDM checks for updates every time it starts</g1> (it was once a week), and once a day while it stays open; a new version's window opens in front. <g2>Check for updates at every start</g2> in that window turns it off.",
@@ -11003,8 +11003,8 @@
    "text": "Zachowaj część prędkości dla reszty →"
   },
   "94138b99718bf4a0": {
-   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Ahmed Nefzaoui and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
-   "text": "Chief Download Officer („MDM”, „oprogramowanie”) i witryna chiefdownloadofficer.com („witryna”) zostały stworzone przez Ahmed Nefzaoui i współtwórców („my”). Korzystając z oprogramowania lub witryny, akceptujesz te warunki. Jeśli ich nie akceptujesz, nie korzystaj z oprogramowania ani witryny."
+   "source": "Chief Download Officer (\"MDM\", \"the software\") and the website chiefdownloadofficer.com (\"the site\") are made by Pointers and contributors (\"we\"). By using the software or the site you accept these terms. If you don't, please don't use them.",
+   "text": "Chief Download Officer („MDM”, „oprogramowanie”) i witryna chiefdownloadofficer.com („witryna”) zostały stworzone przez Pointers i współtwórców („my”). Korzystając z oprogramowania lub witryny, akceptujesz te warunki. Jeśli ich nie akceptujesz, nie korzystaj z oprogramowania ani witryny."
   },
   "941ec1f268db80f9": {
    "source": "<g1>More than 32 connections per download, if you want them</g1> (<g2>#12</g2>): <g3>Options → Connection</g3> now takes any number from 1 to 32, typed or set with the arrows, and <g4>Allow more than 32 connections</g4> raises that to 128, for server exceptions too. Servers that allow fewer are still noticed and asked for fewer. The command line's <x5/> takes 1 to 128.",
@@ -11915,8 +11915,8 @@
    "text": "Twoje sparowane urządzenia"
   },
   "9f205a2e0f05f0f5": {
-   "source": "MDM is made by Ahmed Nefzaoui, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
-   "text": "MDM jest tworzony przez Ahmeda Nefzaoui, niezależnego dewelopera, i jest otwarty na wkład od każdego na GitHubie. Zgłoszenia błędów, tłumaczenia i kod są zawsze mile widziane."
+   "source": "MDM is made by Pointers, an independent developer, and is open to contributions from anyone on GitHub. Bug reports, translations and code are all welcome.",
+   "text": "MDM jest tworzony przez Pointers, niezależnego dewelopera, i jest otwarty na wkład od każdego na GitHubie. Zgłoszenia błędów, tłumaczenia i kod są zawsze mile widziane."
   },
   "9f2bb0aebf9982e8": {
    "source": "87, right to left included",
@@ -16715,8 +16715,8 @@
    "text": "<g1>Pomoc → Sprawdź aktualizacje...</g1> informuje, czy dostępna jest nowsza wersja i co nowego się w niej znajduje. Opcja <g2>Sprawdzaj aktualizacje przy każdym uruchomieniu</g2> w tym oknie pozwala MDM samodzielnie wyszukiwać aktualizacje: kilka sekund po uruchomieniu i raz dziennie, gdy program jest otwarty. Gdy dostępna jest nowa wersja, jej okno otwiera się na pierwszym planie."
   },
   "e15c2c420d929eac": {
-   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Ahmed before they are merged.",
-   "text": "<g1>Osoby zatwierdzające i recenzujące:</g1> <x2/> (<x3/>). Wkłady innych osób są recenzowane przez Ahmeda przed ich połączeniem."
+   "source": "<g1>Committers and reviewers:</g1> <x2/> (<x3/>). Contributions from other people are reviewed by Pointers before they are merged.",
+   "text": "<g1>Osoby zatwierdzające i recenzujące:</g1> <x2/> (<x3/>). Wkłady innych osób są recenzowane przez Pointers przed ich połączeniem."
   },
   "e15d599e6927add3": {
    "source": "Options on its Save to page: a category, its file types and its folder",
@@ -17835,8 +17835,8 @@
    "text": "MDM domyślnie otwiera 8 połączeń, a w <g1>Opcje → Połączenie</g1> możesz ustawić od 1 do 32. Gdy połączenie zakończy swoją część, przejmuje połowę największej pozostałej części, więc praca jest rozdzielana wielokrotnie, aż plik zostanie pobrany. Połączenie, które znacznie odstaje od innych, jest zamykane i otwierane ponownie."
   },
   "ef47e1ebbb6f563f": {
-   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Ahmed Nefzaoui and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
-   "text": "Chief Download Officer („MDM”) to darmowe oprogramowanie o otwartym kodzie źródłowym, stworzone przez Ahmeda Nefzaoui i współtwórców. Ponieważ cały jego kod źródłowy jest publicznie dostępny pod adresem <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, nie musisz wierzyć na słowo tej stronie: każde połączenie sieciowe opisane tutaj można sprawdzić w kodzie."
+   "source": "Chief Download Officer (\"MDM\") is free, open-source software made by Pointers and contributors. Because its whole source code is public at <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, you don't have to take this page's word for it: every network connection described here can be checked in the code.",
+   "text": "Chief Download Officer („MDM”) to darmowe oprogramowanie o otwartym kodzie źródłowym, stworzone przez Pointers i współtwórców. Ponieważ cały jego kod źródłowy jest publicznie dostępny pod adresem <g1>github.com/PointersMZX/chiefdownloadofficer</g1>, nie musisz wierzyć na słowo tej stronie: każde połączenie sieciowe opisane tutaj można sprawdzić w kodzie."
   },
   "ef4a27773ff3aeb9": {
    "source": "The download progress window: a file over eight connections, each one's share drawn as it fills.",
