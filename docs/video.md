@@ -70,12 +70,7 @@ Earlier versions of CDO installed Deno. That copy keeps working until CDO's Node
 
 If you'd rather install one yourself, any of them works; then look the video up again. If CDO still says so, the new program's folder isn't on the `PATH` CDO started with (Windows' installers add it for programs started after them): quit CDO (**Tasks → Exit**) and start it again.
 
-- **Windows**: `winget install DenoLand.Deno`, or `winget install OpenJS.NodeJS.LTS`. The installers on [deno.com](https://deno.com) and [nodejs.org](https://nodejs.org) work too.
-- **Ubuntu and Debian**: `sudo apt install nodejs`
-- **Fedora**: `sudo dnf install nodejs`
-- **Arch**: `sudo pacman -S nodejs`, or `sudo pacman -S deno`
-- **macOS**: `brew install deno`, or `brew install node`
-- **Any system**, Deno for your user alone: `curl -fsSL https://deno.land/install.sh | sh` (on Windows, in PowerShell: `irm https://deno.land/install.ps1 | iex`)
+- **Windows**: `winget install DenoLand.Deno`, or `winget install OpenJS.NodeJS.LTS`. The installers on [deno.com](https://deno.com) and [nodejs.org](https://nodejs.org) work too. For your user alone, in PowerShell: `irm https://deno.land/install.ps1 | iex`.
 
 A distribution's yt-dlp can also be too old for YouTube: if the list stays short, click **Use CDO's own copy** beside yt-dlp in **Helpers...**. A yt-dlp older than 2025.11.12 can't be told of a runtime at all; CDO then leaves the runtime out rather than stop the look-up.
 

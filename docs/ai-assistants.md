@@ -46,9 +46,6 @@ chiefdownloadofficer-cli api on
 | Windows, for you only (the installer's default) | `%LOCALAPPDATA%\Programs\Chief Download Officer\chiefdownloadofficer-mcp.exe` |
 | Windows, for everyone | `C:\Program Files\Chief Download Officer\chiefdownloadofficer-mcp.exe` |
 | Windows, a zip or [portable copy](portable.md) | `chiefdownloadofficer-mcp.exe` in its folder |
-| macOS | `/Applications/Chief Download Officer.app/Contents/MacOS/chiefdownloadofficer-mcp` |
-| Linux, the .deb or .rpm | `/usr/bin/chiefdownloadofficer-mcp` |
-| Linux, the .tar.gz | `chiefdownloadofficer-mcp` in its folder (the AppImage doesn't expose it: use the .tar.gz) |
 
 A portable copy's server finds the portable copy's CDO by itself, from its own folder.
 

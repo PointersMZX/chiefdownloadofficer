@@ -4,7 +4,7 @@
 
 With the CDO extension, clicking a download link in your browser hands the download to CDO. CDO gets the address together with the page it came from (the referrer), your cookies for the site and the browser's User-Agent, so downloads that need you to be signed in still work. It also gets the address the browser's own download had reached: when a site refuses CDO the link itself (a one-time link the browser has already used, or a site that lets only browsers ask for its links), CDO goes on from there once, without your cookies if it is another site. When a site's bot check (Cloudflare's, for one) or its refusal of programs (FileHippo's *412 Precondition Failed*) turns CDO's own connection away, CDO asks once more connecting the way your browser does (the same handshake, settings and order of headers), with your browser's User-Agent and its cookies for that site only, and downloads on it with as many connections as any download, each asking for its part of the file (on one connection when the site refuses parts there); your proxy, network adapter and speed limits apply as usual. The pieces of a video stream (HLS, DASH) go the same way when the site's check refuses them. Some checks (SourceForge's) refuse anything that calls itself a browser without connecting exactly like one, and let a program that says what it is through: when that connection is refused too, CDO asks once more under its own name (`ChiefDownloadOfficer/` and its version, or the User-Agent you typed in **Options → Downloads**), with the same cookies and referrer, and remembers the site until CDO closes, so its next downloads, and a paused one when it resumes, go that way at once. It solves no challenge: a site that still wants one answered (some Cloudflare checks ask it of every visitor, for the site's pages too) refuses again, and CDO says *this site lets only browsers through*; Alt+click the link to leave the download to the browser, which opens the link, passes the check and keeps the file.
 
-The extension works in **Google Chrome**, **Microsoft Edge**, **Brave**, **Opera** and **Vivaldi**, in **Firefox** 140 or later, and in **Safari** 17 or later on a Mac (see [Safari](#safari-macos)).
+The extension works in **Google Chrome**, **Microsoft Edge**, **Brave**, **Opera** and **Vivaldi**, and in **Firefox** 140 or later.
 
 Browsers built on them work too: Chromium and Helium take the extension as Chrome does, Brave Origin as Brave does, Zen and LibreWolf as Firefox does. On Windows, Zen has a bug of its own (see [The browser and CDO aren't connected](browser-help.md#not-installed)).
 
@@ -12,7 +12,7 @@ Browsers built on them work too: Chromium and Helium take the extension as Chrom
 
 Browser integration has two parts: a small helper program that the browser talks to, and the extension itself.
 
-1. Install CDO with the setup and keep **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. This registers the helper. (The portable copy can't do this; see [Portable mode](portable.md).) On Linux and macOS CDO registers it itself, each time it starts, for the browsers installed then.
+1. Install CDO with the setup and keep **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. This registers the helper. (The portable copy can't do this; see [Portable mode](portable.md).)
 2. Add the extension to each browser you use, as below: Firefox from its add-ons store, the others from the Chrome Web Store. On the first start this is a step of the setup window. Until a browser's extension has reached CDO, CDO's **Add Chief Download Officer to your browser** window opens at each later start: it lists the browsers it found, and **Add the extension** opens the store's page in that browser. **Install it by hand** opens the steps for loading it without the store; **Don't ask again** stops the window.
 
 ![Add Chief Download Officer to your browser: each browser found, with a button to its store page](images/help/browser-offer.webp)
@@ -22,7 +22,7 @@ Browser integration has two parts: a small helper program that the browser talks
 
 Firefox 140 or later is needed. Install the add-on from its page on addons.mozilla.org, [Chief Download Officer](https://addons.mozilla.org/firefox/addon/mister-download-manager/): click **Add to Firefox**. Firefox keeps it updated. Zen and LibreWolf install it from the same page. (CDO's **Add Chief Download Officer to your browser** window opens that page for you.)
 
-For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `cdo-firefox.xpi`, which comes with CDO: in the `extension` folder where it is installed on Windows (as below), in `/usr/share/chiefdownloadofficer` from the Linux packages. Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so. The add-on from addons.mozilla.org is the one to use.
+For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `cdo-firefox.xpi`, which comes with CDO: in the `extension` folder where it is installed (as below). Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so. The add-on from addons.mozilla.org is the one to use.
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
@@ -40,21 +40,7 @@ To load it by hand instead (a browser that can't use the store, or a build of yo
 
 [Helium](https://helium.computer/) installs the extension from the same page in the Chrome Web Store: click **Add to Chrome**. Helium fetches extensions through its own services, so this works only while they're allowed. If Helium says **Extension downloads are disabled**, open `helium://settings/privacy/services` (**Settings → Privacy and security → Helium services**), turn on **Allow connecting to Helium services** and **Proxy extension downloads and updates**, and click **Add to Chrome** again. With those off, load the extension by hand instead, as above (`chrome://extensions` works in Helium too).
 
-CDO's setup registers the helper where Helium looks for it, on Windows, Linux and macOS. On Linux and macOS CDO also offers the extension to Helium, through Helium's own services, so with them allowed it arrives by itself at Helium's next start (on macOS Helium asks first: **New extension added** in its menu, where you turn it on). The Linux packages (.deb, .rpm) leave that to the window below, writing nothing in your home folder. On Windows Helium can't be offered the extension this way: CDO's **Add Chief Download Officer to your browser** window opens the store's page in Helium when Helium was installed with its setup; Helium from its zip isn't found there, so open the store's page in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Capture downloads from the following browsers** it is **Google Chrome**.
-
-### Safari (macOS)
-
-The Mac app carries the Safari extension: there is nothing to download. Safari 17 or later and macOS 14 or later are needed.
-
-1. Drag CDO to Applications and start it once. CDO's **Add Chief Download Officer to your browser** window lists Safari: **How to Add** shows the steps below.
-2. In Safari open **Settings → Extensions** and tick **Chief Download Officer**. Click **Always Allow on Every Website**: the extension needs to read the site to pass your sign-in on.
-3. While the app is not notarized by Apple (the experimental builds are not), Safari lists the extension only with unsigned extensions allowed: **Settings → Advanced** → **Show features for web developers**, then **Settings → Developer** → **Allow unsigned extensions**. Safari forgets that setting each time it quits.
-
-Safari lets an extension neither see nor stop the browser's downloads, so what works differs from the other browsers:
-
-- **Works as in the other browsers:** the right-click items, the button over videos, **Media on this page**, the toolbar button, **Alt**-click, CDO starting by itself, and every rule in Options.
-- **A click on a link to a file type CDO takes** goes to CDO. A download the page starts by itself (a script, or a link with no file name in its address that the server answers with a file) stays with Safari: use right-click → **Download with Chief Download Officer** for those.
-- **Not available:** sharing the browser's proxy or VPN, and a download from a form.
+CDO's setup registers the helper where Helium looks for it. Helium can't be offered the extension this way: CDO's **Add Chief Download Officer to your browser** window opens the store's page in Helium when Helium was installed with its setup; Helium from its zip isn't found there, so open the store's page in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Capture downloads from the following browsers** it is **Google Chrome**.
 
 ### From the plain zip
 
@@ -124,7 +110,7 @@ Point at a download (or reach it with the keyboard) for **Show in folder** and *
 
 - **Open**, **Show in folder**: as in CDO; the program or folder opens in front of the browser.
 - **Copy file**: the file itself goes on the clipboard, as your file manager's Copy puts it. Paste it into a folder, a chat, an e-mail, or a web page's upload box (browsers take pasted files).
-- **Share...**: your system's share sheet with the file (Windows 10 and 11, macOS), at any size. Linux has no standard share sheet, so Share isn't offered there: use **Copy file** or **Show in folder**.
+- **Share...**: your system's share sheet with the file (Windows 10 and 11), at any size.
 - **Copy link**: the download's address.
 - **Download again**: from the start (a file; videos and torrents have their own way in CDO).
 - **Remove from list** (the file stays) and **Delete file...**, which asks first: the file is deleted from your computer, which can't be undone.
@@ -134,8 +120,6 @@ Point at a download (or reach it with the keyboard) for **Show in folder** and *
 A popup can't drag a file out of the browser into another program or a web page (browsers don't let an add-on's popup carry a real file on a drag), so **Copy file** and **Show in folder** do that job.
 
 When downloads go to another CDO (a server), the list is that server's: **Pause**, **Resume**, **Remove from list** and **Copy link** work, and the buttons that need the file on this computer (open it, its folder, copy, share, delete) aren't shown; a line at the top says so.
-
-On Linux, **Copy file** works in X11 sessions and in Wayland sessions with XWayland (GNOME, KDE and most others have it): CDO keeps the file on the clipboard until something else is copied.
 
 ## A VPN or proxy extension
 

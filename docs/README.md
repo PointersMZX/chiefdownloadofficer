@@ -1,6 +1,6 @@
 # Chief Download Officer — documentation
 
-Chief Download Officer (CDO) is a free download manager for Windows and Linux (and, still experimental, macOS). It is laid out the way Internet Download Manager users expect: a toolbar, categories on the left, one list of downloads and a browser extension that hands downloads to it.
+Chief Download Officer (CDO) is a free download manager for Windows. It is laid out the way Internet Download Manager users expect: a toolbar, categories on the left, one list of downloads and a browser extension that hands downloads to it.
 
 These pages explain each part of the program. The tutorials walk through the things people do most, one task each.
 
@@ -8,7 +8,7 @@ These pages explain each part of the program. The tutorials walk through the thi
 
 ## Start here
 
-- **[Getting started](getting-started.md)** — install CDO (setup, portable or zip on Windows; the packages on Linux; the .dmg on a Mac), choose a language and find your way around the main window.
+- **[Getting started](getting-started.md)** — install CDO (the setup, a portable copy or the plain zip), choose a language and find your way around the main window.
 - **[Your first download](guide-first-download.md)** — a two-minute walk-through from copied link to opened file.
 
 ## Downloading

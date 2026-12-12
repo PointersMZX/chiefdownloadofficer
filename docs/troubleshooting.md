@@ -107,8 +107,6 @@ On Windows, CDO draws its windows with Direct3D 12; on Linux and macOS, with Ope
 
 - If Windows says **Windows protected your PC**, click **More info**, check that the file is `ChiefDownloadOfficer-<version>-setup.exe` from the [Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases) page, then click **Run anyway**.
 - CDO runs only once. Starting it again brings the running copy's window to the front. If nothing appears, look for CDO's icon in the notification area.
-- **Linux, from the AppImage or the tar.gz:** if the system lacks a library CDO's window needs (such as `libxkbcommon-x11`), CDO names it on the terminal and in a message box, with the command that installs it (`sudo apt install libxkbcommon-x11-0`, or your distribution's). The .deb and .rpm bring these libraries themselves. In a Wayland session CDO opens its window on Wayland instead.
-- **Linux, the first start is slow:** CDO looks up the system's fonts for every script once, all together, while it starts (fontconfig); a first start on a busy computer can take a few seconds more. Install your distribution's Noto fonts if some scripts or symbols show as boxes.
 
 ## My antivirus or VirusTotal flags CDO {#antivirus}
 
@@ -129,10 +127,6 @@ If they match, it is the file we published. CDO is open source and built in publ
 - If your antivirus quarantined CDO, restore it and add an exception for its folder.
 
 If the checksum doesn't match, or the copy came from anywhere else, don't run it: delete it and [tell us](https://github.com/PointersMZX/chiefdownloadofficer/issues).
-
-## HTTPS downloads fail with "no certificates" (Linux)
-
-A minimal Linux system (often with the AppImage, the tar.gz or a build from source) may have no CA certificates, which CDO needs to check a secure server. Plain `http://` and `ftp://` downloads still work; each `https://` or `ftps://` one stops at once saying the computer has no certificates to check the server with. Install the `ca-certificates` package (`sudo apt install ca-certificates`, `sudo dnf install ca-certificates`), then resume the download. The .deb and .rpm bring it.
 
 ## HTTPS downloads fail with "not trusted" or "unknown issuer"
 
@@ -159,16 +153,10 @@ When there is one, **Update now** downloads it, checks it, puts it in place and 
 |---|---|
 | Windows, the setup | Runs the new setup without its windows. An installation for all users asks for the administrator's permission. |
 | Windows, the portable or plain zip | Replaces the programs in their folder (a portable copy's `data` folder is kept). |
-| Mac | Replaces the app in Applications. |
-| Linux, the AppImage or the .tar.gz | Replaces the AppImage, or the programs in their folder. |
-| Linux, the .deb or .rpm | Opens the checked package in your system's package installer, which asks for your password. |
-| Linux, another package manager's package (pacman, ...) | Nothing: the window says so, and your system's updates bring the new version. |
 
 CDO installs an update only when the release's list of checksums is signed by CDO's release key and the file matches it; anything else is refused, and **Download** opens the [Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases) page instead. Updating this way starts with version 0.2.1: earlier versions open the Releases page.
 
 CDO asks GitHub's API for the newest version (of CDO, and of yt-dlp). GitHub answers 60 such questions an hour for each internet address, so on a network many people share (a mobile or home internet provider that puts many customers behind one address, a campus, an office) others can use them up. CDO then reads GitHub's ordinary release pages instead, with the same checks of what it downloads. If GitHub refuses those too, the window says **api.github.com refused the request (403 Forbidden): too many requests from your network for now**: try again in an hour, or from another network.
-
-The AppImage can also be updated by AppImage tools (AppImageLauncher, Gear Lever, AppImageUpdate): it carries the address of its updates, and each release has its `.AppImage.zsync` file, so those tools download only the parts that changed. This starts with the AppImage of the version after 0.2.4.
 
 **About → About Chief Download Officer** shows the version you have.
 

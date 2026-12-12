@@ -6,7 +6,7 @@ Set up the extension once, and every download link you click in Firefox, Chrome,
 
 ## Before you start
 
-On Windows, CDO must be installed with the setup, with **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. It is ticked by default. If you're not sure, run the setup again. A portable copy can't do this. On Linux and macOS, start CDO once: it sets browser integration up itself.
+On Windows, CDO must be installed with the setup, with **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. It is ticked by default. If you're not sure, run the setup again. A portable copy can't do this.
 
 CDO's **Add Chief Download Officer to your browser** window, which opens at each start until a browser's extension has reached CDO, does the steps below for you: **Add the extension** opens the store's page in that browser.
 

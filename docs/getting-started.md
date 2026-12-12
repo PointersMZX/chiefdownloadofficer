@@ -2,9 +2,7 @@
 
 [← Back to docs index](README.md)
 
-CDO runs on Windows 10 and Windows 11 (x64, ARM64 and 32-bit), and on 64-bit Linux (x86-64 and
-ARM64): see [On Linux](#on-linux). Builds for macOS are new and still experimental: see
-[On a Mac](#on-a-mac).
+CDO runs on Windows 10 and 11 (x64). The browser extension brings it to your browser.
 
 ## Choose a download
 
@@ -16,113 +14,9 @@ Every version is on the [Releases](https://github.com/PointersMZX/chiefdownloado
 | `ChiefDownloadOfficer-<version>-portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
 | `ChiefDownloadOfficer-<version>-x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\chiefdownloadofficer`, like an installed copy. |
 
-These three are for 64-bit Windows on an Intel or AMD processor (x64), the usual PC. From
-version 0.6.0, each comes for two more kinds of PC too, with the processor in its name:
+These three are for 64-bit Windows on an Intel or AMD processor (x64), the usual PC.
 
-| Files | For |
-|---|---|
-| `...-setup-arm64.exe`, `...-portable-arm64.zip`, `...-arm64.zip` | **Windows on ARM** (PCs with a Snapdragon or another ARM processor). On Windows 11 the x64 files run there too, translated by Windows, more slowly. The ARM64 setup installed over the x64 one replaces it; your list and settings stay, as they are kept in your profile, not with the program. |
-| `...-setup-x86.exe`, `...-portable-x86.zip`, `...-x86.zip` | **32-bit Windows 10.** Not sure which you have? **Settings → System → About → System type** says it. CDO can't download ffmpeg for you there (none is built for 32-bit Windows that CDO can check): to get the best video qualities, choose an ffmpeg of your own in **Helpers...** ([Video](video.md#yt-dlp-and-ffmpeg)). |
-
-**Updates → Check for updates...** updates each copy to the files for its own processor.
-
-### On Linux
-
-CDO runs on 64-bit Linux with a desktop session. It is tested on Ubuntu 24.04, Debian 12 and
-Fedora, with GNOME, KDE Plasma, Xfce and Cinnamon, on X11 and in Wayland sessions. Pick one
-of these files (up to version 0.2.4, their names end in `-experimental`, as in
-`...-linux-x86_64-experimental.deb`). From version 0.6.0, each also comes for 64-bit
-ARM computers, with `arm64` in place of `x86_64` (`...-linux-arm64.deb`); they are built and
-tested on GitHub's ARM machines. On ARM, CDO doesn't download gallery-dl itself (its author
-builds none for it): install it with your system's packages or pip.
-
-| File | What it is |
-|---|---|
-| `...-linux-x86_64.deb` | For Ubuntu, Debian, Mint and Pop!_OS: `sudo apt install ./<file>.deb`. It brings the libraries CDO needs. |
-| `...-linux-x86_64.rpm` | For Fedora, openSUSE and RHEL: `sudo dnf install ./<file>.rpm`. It brings the libraries CDO needs. |
-| `...-linux-x86_64.AppImage` | Runs on most distributions: make it executable (`chmod +x`) and run it. It updates itself in place (**Updates → Check for updates...**). |
-| `...-linux-x86_64.tar.gz` | The plain programs, for any distribution. |
-
-![CDO's main window on Ubuntu 24.04's GNOME desktop: the categories and a list of downloads, each with the desktop's icon for its type](images/main-linux.webp)
-*CDO on Ubuntu's GNOME desktop, with the desktop's own file icons.*
-
-Browser integration is set up by CDO itself at each start (the browsers installed then are found); add the extension as in [Browser integration](browser-integration.md). Firefox installed as a Snap (Ubuntu's) reaches CDO once you allow it; other Snap and Flatpak browsers can't (see [Flatpak and Snap browsers](browser-help.md#linux-sandbox)). The tray icon, Dark Mode support and Launch on startup work on GNOME (Ubuntu's), KDE Plasma, Xfce and Cinnamon. Running downloads show their progress on CDO's icon in docks that can show it, such as Ubuntu Dock and KDE Plasma's task manager, as on the Windows taskbar ([more](download-list.md#progress-on-the-taskbar-and-the-dock)).
-
-![The window that offers the browser extension on Linux: Google Chrome and Mozilla Firefox, each with Add the extension](images/browser-offer-linux.webp)
-*CDO finds the browsers installed and offers each one its extension.*
-
-In a Wayland session the windows go through XWayland or Wayland (below). Not there yet on Linux: screen
-readers (Orca) don't read CDO's windows; browsers installed as a Flatpak can't reach CDO (Firefox
-from Flathub may, through the desktop as the Snap does, but that isn't checked yet); and **View →
-Draw with → Vulkan** is a choice, OpenGL stays the default.
-
-In a Wayland session, CDO chooses its windows' system as it starts, the same way however it was started (its menu entry, the browser's helper, the session's autostart). Its windows run through XWayland where X11 programs look right: only X11 lets CDO open its menus and drop-down lists right under what you clicked (on Wayland they open where the compositor puts new windows, often the middle of the screen) and hide its window in the notification area. That is GNOME and KDE Plasma, which tell X11 programs the screen's scale, and any desktop whose screens aren't scaled. On a scaled screen where nothing tells X11 programs the scale (Hyprland, labwc, sway and other wlroots compositors), the compositor would scale CDO's windows up, blurry, so CDO uses Wayland's own windows there. **View → Window system** picks **X11 (XWayland)** or **Wayland** instead, from the next start, for every way CDO starts (**Automatic** goes back to CDO's choice); `CDO_WAYLAND=1` or `CDO_WAYLAND=0` decides for one start. If the system lacks a library X11 windows need (such as libxkbcommon-x11, which the .deb and .rpm bring but the AppImage and the tar.gz can't), CDO opens on Wayland instead; with no window system it can use, it names what's missing and the command that installs it.
-
-The windows are the ones described in this help, with the desktop's fonts, file icons and title
-bars:
-
-<!-- pictures -->
-
-- ![Add URL on Linux, with its address box](images/add-url-linux.webp)
-  *Add URL.*
-- ![A download's progress window on Linux: its speed, time left and connections](images/progress-linux.webp)
-  *A download's progress.*
-- ![Add torrent on Linux, with the torrent's files](images/add-torrent-linux.webp)
-  *Add torrent.*
-- ![The Scheduler on Linux](images/scheduler-linux.webp)
-  *The Scheduler.*
-- ![Options on its Connection page, on Linux](images/options-linux.webp)
-  *Options.*
-
-And on the other desktops it was checked on:
-
-<!-- pictures -->
-
-- ![CDO's main window on KDE Plasma](images/kde-main-linux.webp)
-  *KDE Plasma.*
-- ![CDO's main window on Cinnamon](images/cinnamon-main-linux.webp)
-  *Cinnamon.*
-- ![CDO's main window on Xfce](images/xfce-main-linux.webp)
-  *Xfce.*
-
-#### Uninstall on Linux {#uninstall-linux}
-
-`sudo apt remove chiefdownloadofficer` (or `sudo dnf remove chiefdownloadofficer`) removes the
-programs, and the small files that tell your browsers where CDO's helper is: the .deb and .rpm
-install those for everyone (in `/etc` and `/usr/lib`), for Chrome, Chromium, Edge, Brave, Vivaldi,
-Helium and Firefox (the Snap too), so CDO doesn't write them in your home folder. For the AppImage
-or the tar.gz, delete the file or the folder.
-
-What CDO keeps in your home folder stays, as with any package: your list and settings
-(`~/.local/share/chiefdownloadofficer`), the AppImage's and the tar.gz's browser files, and
-those of the browsers that read them only there (Opera, Helium, Thorium, and Firefox's forks:
-Zen, LibreWolf, Floorp, Waterfox). A package can't remove those: it never touches
-home folders. Without CDO they lead nowhere, so the extension says it can't reach CDO. To remove
-them as well, run this as each user who used CDO, **before** uninstalling:
-
-```sh
-chiefdownloadofficer-nmhost --unregister
-```
-
-(From the AppImage: `~/.local/share/chiefdownloadofficer/browser-host/chiefdownloadofficer-nmhost --unregister`.)
-Already uninstalled? This removes the same files:
-
-```sh
-find ~/.mozilla ~/.librewolf ~/.config -name com.chiefdownloadofficer.host.json -delete 2>/dev/null
-```
-
-### On a Mac
-
-The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet,
-so you'd be among the first. Please
-[tell us how it went](https://github.com/PointersMZX/chiefdownloadofficer/issues/new/choose), good or bad.
-
-| File | What it is |
-|---|---|
-| `...-macos-arm64-experimental.dmg` | For a Mac with Apple Silicon (M1 or later: **Apple menu → About This Mac** shows a *Chip*). Open it and drag Chief Download Officer to Applications. macOS asks before its first start, because the app isn't notarized by Apple: right-click it and choose **Open** (on macOS 15 and later: **System Settings → Privacy & Security → Open Anyway**). |
-| `...-macos-x86_64-experimental.dmg` | The same, for a Mac with an Intel processor (About This Mac shows a *Processor*). |
-
-Browser integration is set up by CDO itself at each start (the browsers installed then are found); add the extension as in [Browser integration](browser-integration.md).
+**Updates → Check for updates...** updates each copy to the newest version.
 
 ## Install with the setup
 
