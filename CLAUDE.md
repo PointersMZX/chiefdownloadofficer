@@ -34,8 +34,7 @@ craft-libs), laid out the way Internet Download Manager users expect. Start by r
 ## Commands
 
 - `cargo build` / `cargo test` / `cargo clippy --all-targets` / `cargo fmt --all` — workspace.
-- `tools/dev/check-cross.ps1` — clippy for Linux and macOS from Windows (needs Zig, see the
-  script); `node tools/extension/e2e.mjs` — the extension in real headless browsers.
+- `node tools/extension/e2e.mjs` — the extension in real headless browsers.
 - `cargo run -p cdo-labserver -- --faults "rate=2M"` — test server (GET / lists the faults).
 - `cargo run -p cdo-app -- --cli get <url> -o <dir>` — headless download with progress (the
   app's program runs the command line; `chiefdownloadofficer-cli` is only its launcher).

@@ -30,10 +30,6 @@ The build must be release mode. A debug build is "built from source", and those 
 # Windows
 cargo build --release -p cdo-app --features test-update -p cdo-labserver
 ```
-```bash
-# Linux (cdo-lab: the vmtest profile)
-cargo build --profile vmtest -p cdo-app --features test-update -p cdo-labserver
-```
 
 ## Windows: the portable zip
 
@@ -48,22 +44,6 @@ Needs Python 3 and gpg (Git for Windows has one). The work folder is `target\upd
 Each copy is portable (`data\` beside its program), so `Install::PortableZip`. The windows open off the screens and nothing is clicked: closing a window is its title bar's `WM_CLOSE`.
 
 `-Shots` also captures Download complete and the "Installing the update..." state in English, German and Arabic, light and dark, with PrintWindow (`tools\lab\cap-own.ps1`).
-
-## Linux: the .tar.gz and the AppImage
-
-```bash
-tools/lab/update/upd-lin.sh ~/src/cdo/target/vmtest                     # every scenario
-tools/lab/update/upd-lin.sh ~/src/cdo/target/vmtest targz-good          # one
-```
-
-Needs Xvfb, dbus-daemon, Metacity (wmctrl needs a window manager), wmctrl, Python 3 and gpg. cdo-lab has them all.
-
-The script runs on a virtual screen of its own (`:96`), never the desktop's or WSLg's. Its work folder is `$CDO_UPDATE_E2E_WORK`, else `/tmp/cdo-update-e2e`.
-
-- A copy run from its folder is `Install::TarGz`.
-- With `APPIMAGE` pointing at the copy, it is `Install::AppImage`. The fake AppImage is the same program with a marker appended, so it can be told apart once replaced.
-
-macOS (the .dmg: `hdiutil`, `ditto`) has no runner yet: build and clippy only.
 
 ## Scenarios and what each must show
 
@@ -81,4 +61,4 @@ Each runner prints `PASS` or `FAIL` per scenario and exits with 1 when any fails
 
 - `mkrel.py`: makes a fake release (the asset, `SHA256SUMS.txt` and its signature, `latest.json`). On its first use in a work folder it also makes the throwaway keys there.
 - `slowserve.py`: serves a folder slowly (the cancel-while-downloading scenario).
-- `upd-win.ps1`, `upd-lin.sh`: the runners.
+- `upd-win.ps1`: the runner.

@@ -79,4 +79,4 @@ from a diff. Items that stop earning their place are removed.
 - **Triggered by:** a PR from outside the maintainers that touches `.github/`, build scripts,
   `Cargo.toml`, a test's expectations, this file or the verify skill.
   - [ ] Read every line; nothing reaches the network, secrets or the release, and no check got
-        looser. Its code runs only in CI or on the Linux test machine.
+        looser. Its code runs only in CI.
