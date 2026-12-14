@@ -1,7 +1,8 @@
 //! The browser extension's offer: at each start, until a browser's extension has reached the
 //! app (the native host notes it: cdo_ipc::extension::seen), a window lists the browsers
-//! installed and opens the extension's page in the one picked (addons.mozilla.org for Firefox
-//! and its family, the Chrome Web Store for Chrome, Edge, Brave, Opera and Vivaldi), with the
+//! installed and opens the extension's page in the one picked (CDO's releases: its
+//! cdo-firefox.xpi for Firefox and its family, the unpacked cdo-chromium.zip for Chrome, Edge,
+//! Brave, Opera and Vivaldi), with the
 //! tutorial that adds it by hand as the fallback. Chrome may ask by itself too: registering the
 //! host also names the store's extension to it (crates/nmhost). "Don't ask again" stops the
 //! offer; `/show extension` brings it back.
@@ -114,7 +115,7 @@ fn is_seen(seen: &[String], row: &str) -> bool {
 }
 
 /// A row for a browser of Firefox's family (Firefox, Zen, LibreWolf …): it gets the add-on's
-/// page on addons.mozilla.org, not the Chrome Web Store.
+/// xpi from CDO's releases, not the unpacked zip.
 fn is_gecko(row: &str) -> bool {
     cdo_ipc::browsers::named(row).is_some_and(|b| b.family == cdo_ipc::browsers::Family::Gecko)
 }
@@ -374,8 +375,8 @@ impl Extension {
         });
 
         // One row per browser: its name, and the button that opens the extension's page in it:
-        // Firefox's on addons.mozilla.org, the Chrome Web Store's for the others (the tutorial
-        // while STORE_ID is a placeholder, as in a build of its own).
+        // CDO's releases (the add-on's xpi for Firefox, the unpacked zip for the others; the
+        // tutorial while STORE_ID is a placeholder, as in a build of its own).
         let store = cdo_ipc::extension::store_page();
         for (k, (name, program)) in self.browsers.iter().enumerate() {
             let y = top + k as f32 * ROW;
@@ -995,8 +996,8 @@ pub fn temporary_copy() -> bool {
 /// At each start, on a thread of its own (not in a portable copy, which registers nothing, nor an
 /// off-screen test run, whose browsers are the person's): a browser's registration that leads
 /// nowhere is repaired for this copy, one that works is left alone, whichever copy it names
-/// (#818). Linux and macOS, which have no installer step, also register with a browser that has
-/// none yet.
+/// (#818); when nothing is registered anywhere, this copy's is registered for this user, so
+/// the extension reaches CDO. Linux and macOS, which have no installer step, do the same.
 pub fn repair_at_start() {
     // An off-screen test copy repairs nothing, unless a test registry stands in for the real
     // one (#1688, `cdo_ipc::browsers::test_registry`: Windows only).

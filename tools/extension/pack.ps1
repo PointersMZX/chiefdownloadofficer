@@ -17,11 +17,14 @@ $out = Join-Path (Join-Path $root "target") "extension"
 $cargo = Get-Content (Join-Path $root "Cargo.toml") -Raw
 $version = [regex]::Match($cargo, '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
 if (-not $version) { throw "no version in Cargo.toml" }
-# The stores take one to four dot-separated numbers only (no "-rc.1"): a prerelease version like
-# `0.9.0-beta` gives the manifest its leading numeric part, while the app's own files keep the
-# full version.
+# The stores take one to four dot-separated numbers only (no letters): the version's leading
+# numeric part is the manifest's version, and a prerelease's last number becomes its fourth
+# part (`0.9.0-beta.2` -> `0.9.0.2`: each beta's add-on is a newer version than the last
+# one's), while the app's own files keep the full version.
 $manifestVersion = [regex]::Match($version, '^\d+(?:\.\d+){0,3}').Value
 if (-not $manifestVersion) { throw "version ${version}: browsers take only numbers like 1.2.3" }
+$pre = [regex]::Match($version, '^\d+(?:\.\d+){0,3}-[a-z0-9.-]*\.?(\d+)$')
+if ($pre.Success) { $manifestVersion += "." + $pre.Groups[1].Value }
 foreach ($kind in "chromium", "firefox", "safari") {
   $dir = Join-Path $out $kind
   if (Test-Path $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }

@@ -104,7 +104,7 @@ one:
 > Windows may say *"Windows protected your PC"* the first time, because this early version isn't
 > code-signed yet. Click **More info**, then **Run anyway**.
 >
-> Your antivirus flags it? See [My antivirus flags CDO](https://github.com/PointersMZX/chiefdownloadofficer/help/troubleshooting.html#antivirus): how to check that your copy is ours, and report the false alarm.
+> Your antivirus flags it? See [My antivirus flags CDO](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/troubleshooting.md#antivirus): how to check that your copy is ours, and report the false alarm.
 
 ## 🌍 In your language
 

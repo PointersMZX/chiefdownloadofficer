@@ -20,13 +20,13 @@ Browser integration has two parts: a small helper program that the browser talks
 
 ### Firefox
 
-Firefox 140 or later is needed. Install the add-on from its page on addons.mozilla.org, [Chief Download Officer](https://addons.mozilla.org/firefox/addon/mister-download-manager/): click **Add to Firefox**. Firefox keeps it updated. Zen and LibreWolf install it from the same page. (CDO's **Add Chief Download Officer to your browser** window opens that page for you.)
+Firefox 140 or later is needed. Download the add-on's `cdo-firefox.xpi` from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases), and load it with **about:debugging → This Firefox → Load Temporary Add-on...**: it lasts until Firefox restarts, and its toolbar button's popup says so. Zen and LibreWolf load the same file. (CDO's **Add Chief Download Officer to your browser** window opens the releases page for you.)
 
-For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `cdo-firefox.xpi`, which comes with CDO: in the `extension` folder where it is installed (as below). Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so. The add-on from addons.mozilla.org is the one to use.
+For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `cdo-firefox.xpi`, which comes with CDO: in the `extension` folder where it is installed (as below). Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so.
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
-Install the extension from its page in the Chrome Web Store, [Chief Download Officer](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp): click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow extensions from other stores** (click **Allow**), then **Add extension**. The browser keeps it updated. CDO's **Add Chief Download Officer to your browser** window opens that page in each browser for you, and Chrome may offer it by itself at its next start once CDO is installed.
+Download the extension's `cdo-chromium.zip` from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases), unzip it, and load its `extension\chromium\` folder with the browser's **Load unpacked** ([from the plain zip](#from-the-plain-zip)). The extension doesn't update itself: load the newer zip again when one is out. CDO's **Add Chief Download Officer to your browser** window opens the releases page in each browser for you.
 
 To load it by hand instead (a browser that can't use the store, or a build of your own): its files are in the `extension` folder where CDO is installed: `%LOCALAPPDATA%\Programs\Chief Download Officer\extension` if you installed it for yourself, or `Program Files\Chief Download Officer\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension-chromium.zip` (unzip it first).
 

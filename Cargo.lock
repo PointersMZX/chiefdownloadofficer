@@ -1189,7 +1189,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-app"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -1258,7 +1258,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-cli"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "anyhow",
  "cdo-engine",
@@ -1277,7 +1277,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-cnl"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "aes",
  "axum",
@@ -1290,7 +1290,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-crash"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
@@ -1316,7 +1316,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-debrid"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "bytes",
  "cdo-engine",
@@ -1336,7 +1336,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-engine"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -1389,7 +1389,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-extract"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "cdo-engine",
  "crc32fast",
@@ -1403,14 +1403,14 @@ dependencies = [
 
 [[package]]
 name = "cdo-filedialog"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
 name = "cdo-geo"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -1419,7 +1419,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-ipc"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -1432,7 +1432,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-labserver"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1463,7 +1463,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-mcp"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "cdo-ipc",
  "rmcp",
@@ -1477,7 +1477,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-nmhost"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "cdo-ipc",
  "chrono",
@@ -1488,7 +1488,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-remote"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1509,7 +1509,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-tools"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1542,7 +1542,7 @@ dependencies = [
 
 [[package]]
 name = "cdo-torrent"
-version = "0.9.0-beta"
+version = "0.9.0-beta.2"
 dependencies = [
  "anyhow",
  "cdo-engine",

@@ -8826,25 +8826,34 @@ pub fn host_registration() -> crate::extension::Registration {
 /// (`cdo_ipc::browsers::windows_repair`: its manifest or helper gone, such as a copy run from
 /// inside a zip whose temporary folder was deleted; the computer's 32-bit entry too, which the
 /// browsers read first, #1688), the native host's `--repair` points it at this copy, for this
-/// user. Nothing runs while every one works or there is none: one that works naming another copy
-/// is that copy's, and none is the setup's box unticked.
+/// user. When nothing is registered anywhere (the setup's box unticked, or a copy without a
+/// setup), the host's `--register` adds this copy's registration for this user, the way Linux
+/// and macOS register at their start: the browser's extension reaches CDO without a setup being
+/// run again. A portable copy or an off-screen test run never gets here (`repair_at_start`).
 pub fn repair_browsers() {
     use cdo_ipc::browsers::{Repair, windows_repair};
     let started = std::thread::Builder::new()
         .name("repair-browsers".into())
         .spawn(|| {
+            let missing = host_registration() == crate::extension::Registration::Missing;
             let needed = host_holders().iter().any(|(_, entries)| {
                 windows_repair(entries.user.as_ref(), entries.machine()) != Repair::Keep
             });
-            if !needed {
+            // Register this copy when nothing is registered anywhere; otherwise repair the
+            // registrations that lead nowhere.
+            let flag = if needed {
+                "--repair"
+            } else if missing {
+                "--register"
+            } else {
                 return;
-            }
+            };
             let result = std::env::current_exe()
                 .map_err(|e| e.to_string())
                 .and_then(|exe| {
                     crate::extension::run_host(
                         &exe.with_file_name("chiefdownloadofficer-nmhost.exe"),
-                        "--repair",
+                        flag,
                         crate::extension::SET_UP_LIMIT,
                     )
                 });

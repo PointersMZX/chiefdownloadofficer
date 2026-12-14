@@ -32,7 +32,7 @@ These three are for 64-bit Windows on an Intel or AMD processor (x64), the usual
 
 If CDO is already running, the setup asks it to save and close first. To update, use **Updates → Check for updates... → Update now**, or run the setup of the new version; your list and settings stay.
 
-Browser integration needs one more step in each browser: adding the extension. In Firefox, click **Add to Firefox** on [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/); in Chrome, Edge, Brave, Opera and Vivaldi, **Add to Chrome** on [its page in the Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). [Browser integration](browser-integration.md) shows how.
+Browser integration needs one more step in each browser: adding the extension. In Firefox, load the add-on's `cdo-firefox.xpi` from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases); in Chrome, Edge, Brave, Opera and Vivaldi, load the unpacked folder of `cdo-chromium.zip`, from the same page. [Browser integration](browser-integration.md) shows how.
 
 ### Uninstall
 

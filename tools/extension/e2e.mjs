@@ -3111,7 +3111,7 @@ const CASES = {
     const log = path.join(data, "logs", "cdo.log");
     const from = fs.existsSync(log) ? fs.statSync(log).size : 0;
     const label = "Download all links with Chief Download Officer";
-    const help = "https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html";
+    const help = "https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/browser-help.md";
     // The tabs open now (the help page's, when the extension explains a failure).
     const tabs = () =>
       t.kind === "chromium"

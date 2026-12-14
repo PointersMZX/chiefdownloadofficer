@@ -10,7 +10,7 @@ To check CDO's side, open **Options → General** in CDO and click **Test browse
 
 The browser can't find the small helper program it talks to. It is registered when CDO is installed.
 
-1. Install CDO with the setup from [the download page](https://github.com/PointersMZX/chiefdownloadofficer/download.html), and keep **Set up browser integration** ticked.
+1. Install CDO with the setup from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases), and keep **Set up browser integration** ticked.
 2. Already installed? Open CDO, then **Options → General → Test browser integration**, and click **Set it up** if it offers to.
 3. The portable copy can't be connected: it writes nothing outside its own folder. Use the installed copy for browser integration. See [Portable mode](portable.md).
 4. **Started CDO from inside a zip?** WinRAR, 7-Zip and Windows itself run a program from inside a zip by unpacking it to a temporary folder, which they delete afterwards. A copy run that way can't be connected (**Test browser integration** says **This copy runs from a temporary folder that will be deleted**): unzip it to a folder of its own first. Older versions of CDO did set browser integration up from there, and left the browsers looking for a copy that was gone (**The browsers are set up for a copy that is gone**). Start your installed CDO, up to date, once: it takes browser integration back by itself.
@@ -91,7 +91,7 @@ A copy loaded with **Load unpacked** (Chrome, Edge, Brave, Opera, Vivaldi) or **
 
 ## Firefox forgets the extension after a restart {#firefox-temporary}
 
-An add-on loaded with **Load Temporary Add-on** (from `about:debugging`) is removed when Firefox closes. Remove it and install the add-on from [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/) instead: Firefox keeps that one, and updates it.
+An add-on loaded with **Load Temporary Add-on** (from `about:debugging`) is removed when Firefox closes. Remove it and load CDO's `cdo-firefox.xpi` from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases) again: until CDO's add-on is listed in a store that installs and updates it, this temporary load is the way.
 
 ## Next steps
 

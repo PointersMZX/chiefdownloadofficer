@@ -23,14 +23,14 @@ Once it is set up, a download link goes like this:
 
 ## In Firefox
 
-1. Open the add-on's page on addons.mozilla.org, [Chief Download Officer](https://addons.mozilla.org/firefox/addon/mister-download-manager/), and click **Add to Firefox**. Zen and LibreWolf use the same page.
-2. Firefox asks to confirm: click **Add**. Firefox keeps the add-on up to date.
+1. Download the add-on's `cdo-firefox.xpi` from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases), and load it in `about:debugging` (**This Firefox → Load Temporary Add-on...**). Zen and LibreWolf load the same file.
+2. The add-on shows in Firefox; it lasts until Firefox restarts, and its toolbar button's popup says so.
 3. Go to a web page and click a download link, for example a ZIP or an EXE: CDO opens **Download File Info**. Click **Start Download**.
 
 ## In Chrome, Edge, Brave, Opera or Vivaldi
 
-1. Open the extension's page in the Chrome Web Store, [Chief Download Officer](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp), and click **Add to Chrome**. In Edge the button is **Get**, and Edge first asks to **Allow extensions from other stores**: click **Allow**.
-2. The browser asks to confirm: click **Add extension**. It keeps the extension up to date.
+1. Download the extension's `cdo-chromium.zip` from [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases), unzip it, and load the `extension\chromium` folder with the browser's **Load unpacked** ([without the store](#without-the-store)).
+2. The extension shows; it doesn't update itself: load the newer zip again when one is out.
 3. Go to a web page and click a download link, for example a ZIP or an EXE: CDO opens **Download File Info**. Click **Start Download**.
 
 Helium installs it from the same page, as long as Helium may download extensions: see [Helium](browser-integration.md#helium).

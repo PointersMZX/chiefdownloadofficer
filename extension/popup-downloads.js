@@ -431,7 +431,7 @@ const Downloads = (() => {
   }
 
   function openHelp(why) {
-    popupExt.tabs.create({ url: `https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html#${why || "not-installed"}` });
+    popupExt.tabs.create({ url: `https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/browser-help.md#${why || "not-installed"}` });
   }
 
   function showAll() {

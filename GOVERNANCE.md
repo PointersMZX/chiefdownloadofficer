@@ -64,9 +64,9 @@ every download from the public source code, on GitHub's servers, never on a pers
 publishes the release with its notes from [CHANGELOG.md](CHANGELOG.md).
 
 Release files are signed: each release's list of checksums is signed with CDO's release key, so
-anyone can check a download ([Check your download](https://github.com/PointersMZX/chiefdownloadofficer/download.html#check-your-download)).
+anyone can check a download on [CDO's releases](https://github.com/PointersMZX/chiefdownloadofficer/releases), where each file's checksums and signature are.
 Which Windows files are code-signed, and who approves each signature, is in the
-[code signing policy](https://github.com/PointersMZX/chiefdownloadofficer/code-signing-policy.html).
+[code signing policy](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/website/content/code-signing-policy.md).
 
 ## Security
 

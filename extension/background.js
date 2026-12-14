@@ -13,7 +13,7 @@
 const ext = globalThis.browser ?? globalThis.chrome;
 const HOST = "com.chiefdownloadofficer.host";
 const VERSION = ext.runtime.getManifest().version;
-const HELP = "https://github.com/PointersMZX/chiefdownloadofficer/help/browser-help.html";
+const HELP = "https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/browser-help.md";
 const action = ext.action ?? ext.browserAction;
 // Safari has no downloads API at all (nor proxy): it can't take a download from the browser, so
 // the links clicked in a page are handed over instead (`link`, below; page.js).
@@ -3918,8 +3918,9 @@ async function videoPick(m, sender) {
 }
 
 const isWeb = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
-// Where the button's "Get MDM" goes.
-const GET_MDM = "https://github.com/PointersMZX/chiefdownloadofficer/download";
+// Where the button's "Get CDO" goes: CDO's releases, where its setup and the extension's
+// packages are.
+const GET_CDO = "https://github.com/PointersMZX/chiefdownloadofficer/releases";
 // A new tab next to `tab`, opened from it.
 const beside = (tab) => ({
   ...(Number.isInteger(tab.id) ? { openerTabId: tab.id } : {}),
@@ -4029,9 +4030,9 @@ async function pageMessage(m, sender) {
     for (const k of [...panelCache.keys()]) if (k.split(" ").includes(host)) panelCache.delete(k);
     return { ok: Boolean((await native({ showSite: host })).ok) };
   }
-  // The button's "Get MDM" (MDM didn't answer): its download page, beside this tab.
+  // The button's "Get CDO" (CDO didn't answer): its releases page, beside this tab.
   if (m.type === "get-cdo") {
-    await ext.tabs.create({ url: GET_MDM, ...beside(tab) });
+    await ext.tabs.create({ url: GET_CDO, ...beside(tab) });
     return { ok: true };
   }
   // The button's "Open post": the post a video in a feed sits in (#689), on this page's site.

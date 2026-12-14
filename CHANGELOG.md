@@ -3,6 +3,26 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [0.9.0-beta.2] - 2026-12-15
+
+### Fixed
+
+- **The extension said CDO wasn't installed, although it was**: a Windows copy whose native
+  host is registered nowhere (the setup's box unticked, or a copy without a setup) is
+  registered for the user at CDO's start now, the way Linux and macOS already were: the
+  extension's next message reaches CDO.
+- **Dead and wrong links in the extension, the app and the guide**: the help page, "Get CDO"
+  and "Add the extension" addresses pointed at repository paths that don't exist (a /help/
+  page, a /download page) or at Mister Download Manager's store pages; they now point at the
+  guide's pages in the repository and at CDO's releases, where the extension's
+  `cdo-chromium.zip` and `cdo-firefox.xpi` are.
+
+### Changed
+
+- **The prerelease's number**: `0.9.0-beta.2`. The browser extension's manifest takes it as
+  its fourth part (`0.9.0.2`), so this beta's add-on is a newer version than the first
+  beta's; the app's own files keep the full version.
+
 ## [0.9.0-beta] - 2026-11-29
 
 Chief Download Officer's (CDO's) first beta: the download engine as it was in Mister
