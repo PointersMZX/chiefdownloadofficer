@@ -1634,9 +1634,8 @@ mod tests {
     fn a_32_bit_entry_read_first_is_found_in_the_way() {
         let ours = Holder::Alive(PathBuf::from(r"I:\MDM\chiefdownloadofficer-nmhost.exe"));
         let other = Holder::Alive(PathBuf::from(r"C:\Old\chiefdownloadofficer-nmhost.exe"));
-        let gone = Holder::ManifestGone(PathBuf::from(
-            r"C:\Gone\com.chiefdownloadofficer.host.json",
-        ));
+        let gone =
+            Holder::ManifestGone(PathBuf::from(r"C:\Gone\com.chiefdownloadofficer.host.json"));
         let entries =
             |user: Option<&Holder>, m32: Option<&Holder>, m64: Option<&Holder>| HostEntries {
                 user: user.cloned(),
@@ -1672,7 +1671,7 @@ mod tests {
         assert_eq!(RegView::Machine64.shown(key), format!(r"HKLM\{key}"));
         assert_eq!(RegView::User.shown(key), format!(r"HKCU\{key}"));
         assert!(names_manifest(
-            r#" "i:\cdo\COM.chiefdownloadofficer.host.json" "#,
+            r#" "i:\mdm\COM.chiefdownloadofficer.host.json" "#,
             Path::new(r"I:\MDM\com.chiefdownloadofficer.host.json")
         ));
         assert!(!names_manifest(

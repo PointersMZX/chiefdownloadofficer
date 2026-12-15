@@ -255,14 +255,11 @@ pub(crate) async fn signed_list_unsigned_ok(
     signed: fn(&[u8], &[u8]) -> bool,
 ) -> Result<String, Error> {
     let sums = get_bytes(client, sums_url).await?;
-    match get_bytes(client, sig_url).await {
-        Ok(sig) => {
-            if !signed(&sums, &sig) {
-                return Err(Error::BadSignature);
-            }
-        }
-        // No signature file: a release published without a key.
-        Err(_) => {}
+    // No signature file: a release published without a key.
+    if let Ok(sig) = get_bytes(client, sig_url).await
+        && !signed(&sums, &sig)
+    {
+        return Err(Error::BadSignature);
     }
     Ok(String::from_utf8_lossy(&sums).into_owned())
 }

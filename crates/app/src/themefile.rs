@@ -199,11 +199,13 @@ pub(crate) static PYWAL_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(
 #[cfg(test)]
 thread_local! {
     /// How many reentrant holds of [`PYWAL_TEST_LOCK`] this thread has (the outermost locks).
-    static PYWAL_TEST_LOCK_DEPTH: std::cell::Cell<u32> = std::cell::Cell::new(0);
+    static PYWAL_TEST_LOCK_DEPTH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
 }
 
 /// A hold of [`PYWAL_TEST_LOCK`]: the outermost locks it, the nested ones pass through.
+/// The field is never read; it is held only so the outermost guard's `Drop` releases the lock.
 #[cfg(test)]
+#[allow(dead_code)]
 pub(crate) struct PywalTestGuard(Option<std::sync::MutexGuard<'static, ()>>);
 
 #[cfg(test)]
@@ -219,7 +221,9 @@ pub(crate) fn pywal_test_lock() -> PywalTestGuard {
     PYWAL_TEST_LOCK_DEPTH.with(|d| {
         d.set(d.get() + 1);
         if d.get() == 1 {
-            PywalTestGuard(Some(PYWAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())))
+            PywalTestGuard(Some(
+                PYWAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner()),
+            ))
         } else {
             PywalTestGuard(None)
         }

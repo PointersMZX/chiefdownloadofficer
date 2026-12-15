@@ -1156,7 +1156,7 @@ mod tests {
     fn github_addresses() {
         let of = |s: &str| Source::of(&url(s));
         let gh = |tag: Option<&str>| Source::GitHub {
-            owner: "anefzaoui".into(),
+            owner: "PointersMZX".into(),
             repo: "chiefdownloadofficer".into(),
             tag: tag.map(str::to_owned),
         };
