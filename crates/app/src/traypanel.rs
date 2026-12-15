@@ -14,8 +14,8 @@
 
 use std::time::Duration;
 
-use egui::{Pos2, Rect, Vec2, ViewportId, pos2, vec2};
 use cdo_tools::video::LiveState;
+use egui::{Pos2, Rect, Vec2, ViewportId, pos2, vec2};
 
 use crate::model::{self, Item, Status};
 use crate::winui::{self, ButtonKind, r};

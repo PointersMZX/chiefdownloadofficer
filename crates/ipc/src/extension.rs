@@ -136,7 +136,10 @@ mod tests {
             ids.contains(&UNPACKED_ID) && ids.contains(&STORE_ID),
             "{ids:?}"
         );
-        assert_eq!(store_page().as_deref(), Some("https://github.com/PointersMZX/chiefdownloadofficer/releases"));
+        assert_eq!(
+            store_page().as_deref(),
+            Some("https://github.com/PointersMZX/chiefdownloadofficer/releases")
+        );
     }
 
     #[test]

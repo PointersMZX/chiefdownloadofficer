@@ -14,7 +14,8 @@ use crate::winui::{self, ButtonKind, r};
 /// The repository: releases, source, and the user guide (its docs/, read straight
 /// from the repository since CDO v0.9.0 has no website of its own).
 pub const REPO: &str = "https://github.com/PointersMZX/chiefdownloadofficer";
-const LATEST: &str = "https://api.github.com/repos/PointersMZX/chiefdownloadofficer/releases/latest";
+const LATEST: &str =
+    "https://api.github.com/repos/PointersMZX/chiefdownloadofficer/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
 const REPO_PATH: &str = "PointersMZX/chiefdownloadofficer";
@@ -40,7 +41,10 @@ pub fn page_url(doc: &str, _lang: &str) -> String {
     };
     let path = match file {
         "" => String::new(),
-        page => format!("/blob/main/docs/{}.md", page.strip_suffix(".md").unwrap_or(file)),
+        page => format!(
+            "/blob/main/docs/{}.md",
+            page.strip_suffix(".md").unwrap_or(file)
+        ),
     };
     format!("{SITE}{path}{anchor}")
 }
@@ -1236,13 +1240,19 @@ mod tests {
     fn help_pages_are_the_repository_docs() {
         let at = |doc, lang| page_url(doc, lang);
         let site = SITE;
-        assert_eq!(at("README.md", "en"), format!("{site}/blob/main/docs/README.md"));
+        assert_eq!(
+            at("README.md", "en"),
+            format!("{site}/blob/main/docs/README.md")
+        );
         assert_eq!(
             at("README.md#tutorials", "en"),
             format!("{site}/blob/main/docs/README.md#tutorials")
         );
         // The guide is the repository's docs/: English for every interface language.
-        assert_eq!(at("video.md", "de"), format!("{site}/blob/main/docs/video.md"));
+        assert_eq!(
+            at("video.md", "de"),
+            format!("{site}/blob/main/docs/video.md")
+        );
         assert_eq!(
             at("queues-and-scheduler.md#the-scheduler-window", "ar"),
             format!("{site}/blob/main/docs/queues-and-scheduler.md#the-scheduler-window")
@@ -1250,7 +1260,10 @@ mod tests {
         assert_eq!(at("", "fr"), site);
         assert_eq!(at("", "en"), site);
         for lang in ["pt-br", "zh-hans", "sv", ""] {
-            assert_eq!(at("options.md", lang), format!("{site}/blob/main/docs/options.md"));
+            assert_eq!(
+                at("options.md", lang),
+                format!("{site}/blob/main/docs/options.md")
+            );
         }
     }
 
@@ -1270,9 +1283,8 @@ mod tests {
             docs.push(cdo_ipc::extension::help_doc(why));
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
-        let site =
-            regex::Regex::new(r"https://chiefdownloadofficer\.com/help/([\w.-]*)(#[\w-]+)?")
-                .unwrap();
+        let site = regex::Regex::new(r"https://chiefdownloadofficer\.com/help/([\w.-]*)(#[\w-]+)?")
+            .unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];
         while let Some(dir) = dirs.pop() {

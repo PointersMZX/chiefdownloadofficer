@@ -697,7 +697,6 @@ mod tests {
         assert_eq!(&whitened(b"nope")[..], b"nope");
     }
 
-
     /// Every file in a built-in set's folders is named for a need MDM asks for, and is in the
     /// program (the lists above match the folders).
     #[test]

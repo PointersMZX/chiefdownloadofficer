@@ -623,7 +623,6 @@ Connection: close
         }
     }
 
-
     /// Linux: the package manager that owns the program decides; the plain programs elsewhere.
     #[test]
     fn a_linux_copy_knows_its_package_manager() {
@@ -668,10 +667,7 @@ Connection: close
             app_bundle(exe).as_deref(),
             Some(Path::new("/Applications/Chief Download Officer.app"))
         );
-        assert_eq!(
-            app_bundle(Path::new("/usr/bin/chiefdownloadofficer")),
-            None
-        );
+        assert_eq!(app_bundle(Path::new("/usr/bin/chiefdownloadofficer")), None);
     }
 
     #[test]

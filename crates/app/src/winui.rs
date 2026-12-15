@@ -8757,7 +8757,8 @@ mod tests {
     fn data_keeps_its_own_lines_and_reads_left_to_right() {
         with_painter(|p| {
             // A report's lines (Windows' line ends too) stay lines; only a long one wraps.
-            let report = "Kind: freeze\r\nTime: 2026-11-06 10:00:01\n\n  at cdo_app::app::update\nend";
+            let report =
+                "Kind: freeze\r\nTime: 2026-11-06 10:00:01\n\n  at cdo_app::app::update\nend";
             assert_eq!(
                 wrap_lines(p, report, 1000.0),
                 vec![

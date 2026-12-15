@@ -12,12 +12,12 @@ use std::sync::mpsc::{Receiver, channel};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use egui::{Pos2, Rect, Ui};
 use cdo_crash::MonitorArgs;
 use cdo_crash::github::{self, Found};
 use cdo_crash::monitor::{self, Event};
 use cdo_crash::protocol::{Kind, Notes};
 use cdo_crash::report::{self, Made};
+use egui::{Pos2, Rect, Ui};
 
 use crate::winui::{self, ButtonKind, r};
 

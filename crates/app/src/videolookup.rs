@@ -1529,8 +1529,12 @@ mod tests {
         );
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://github.com/PointersMZX/chiefdownloadofficer/")
-                && notice.url.ends_with("/blob/main/docs/video.md#javascript-runtime"),
+            notice
+                .url
+                .starts_with("https://github.com/PointersMZX/chiefdownloadofficer/")
+                && notice
+                    .url
+                    .ends_with("/blob/main/docs/video.md#javascript-runtime"),
             "{}",
             notice.url
         );
