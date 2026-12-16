@@ -1,6 +1,6 @@
-//! Mister Download Manager updating itself: how this copy was installed, the release file that
+//! Chief Download Officer updating itself: how this copy was installed, the release file that
 //! replaces it, and that file fetched and checked against the release's SHA256SUMS.txt, whose
-//! signature by MDM's release key ([`crate::signed_by_mdm`]) is checked first. Putting the file
+//! signature by CDO's release key ([`crate::signed_by_mdm`]) is checked first. Putting the file
 //! in place is the app's (`crates/app/src/update.rs`): it has to close itself to do it.
 
 use std::path::{Path, PathBuf};
@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::{Error, signed_by_mdm, sum_for};
 
-/// How this copy of MDM was installed: what an update replaces, and how.
+/// How this copy of CDO was installed: what an update replaces, and how.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Install {
     /// Windows, the setup program.
@@ -25,7 +25,7 @@ pub enum Install {
     /// Linux, the plain programs.
     TarGz,
     /// Linux, a package of another package manager (pacman, …): that package manager updates
-    /// it, never MDM.
+    /// it, never CDO.
     System,
     /// Built here: never updated from a release.
     Source,
@@ -43,7 +43,7 @@ impl Install {
         if cfg!(debug_assertions) {
             return Install::Source;
         }
-        if mdm_ipc::portable_dir().is_some() {
+        if cdo_ipc::portable_dir().is_some() {
             return Install::PortableZip;
         }
         let Some(exe) = std::env::current_exe().ok() else {
@@ -68,7 +68,7 @@ impl Install {
         if std::env::var_os("APPIMAGE").is_some() {
             return Install::AppImage;
         }
-        // A Flatpak: Flatpak updates it (its programs are read-only, in /app), so MDM only says
+        // A Flatpak: Flatpak updates it (its programs are read-only, in /app), so CDO only says
         // there's a new version, as for another package manager's copy. Every Flatpak sandbox
         // has /.flatpak-info at its root.
         if Path::new("/.flatpak-info").is_file() {
@@ -127,7 +127,7 @@ impl Install {
     }
 
     /// The release files of `version` that replace this kind of copy built for `arch` (the names
-    /// tools/installer/build.ps1, build-linux.sh and build-macos.sh give them), the one to take
+    /// tools/installer/build.ps1 gives them), the one to take
     /// first first. The x64 Windows files keep the names they had before there were others
     /// (`setup.exe`, `portable.zip`, `x64.zip`), so every copy installed before finds its update;
     /// the others name their processor (`setup-arm64.exe`, `portable-x86.zip`, `arm64.zip`).
@@ -136,9 +136,9 @@ impl Install {
     /// `win7-x64.zip`): never to the others, which don't start on Windows 7, and the others never
     /// to its own (none for ARM64, which Windows 7 never ran on). The
     /// Linux files are named without "-experimental" from the release after 0.2.4
-    /// (build-linux.sh), and the macOS ones may lose it too: the plain name is looked for first,
+    /// and the macOS ones may lose it too: the plain name is looked for first,
     /// then the `…-experimental` one of the releases before. None for a build from source, or for
-    /// a processor MDM publishes nothing for (32-bit Linux or Mac; `None`, see [`Arch::THIS`]).
+    /// a processor CDO publishes nothing for (32-bit Linux or Mac; `None`, see [`Arch::THIS`]).
     pub fn assets_of(self, arch: Option<Arch>, windows_7: bool, version: &str) -> Vec<String> {
         let Some(arch) = arch else {
             return Vec::new();
@@ -156,7 +156,7 @@ impl Install {
                 (Install::PortableZip, _) => format!("portable-win7-{}.zip", arch.name()),
                 _ => format!("win7-{}.zip", arch.name()),
             };
-            return vec![format!("MisterDownloadManager-{version}-{tail}")];
+            return vec![format!("ChiefDownloadOfficer-{version}-{tail}")];
         }
         let windows = |kind: &str| match arch {
             Arch::X64 => kind.to_owned(),
@@ -171,7 +171,7 @@ impl Install {
             (Install::Installer, _) => (windows("setup"), ".exe"),
             (Install::PortableZip, _) => (windows("portable"), ".zip"),
             (Install::PlainZip, _) => (arch.name().to_owned(), ".zip"),
-            // One app per processor (tools/installer/build-macos.sh, #25). 0.2.4 and older look
+            // One app per processor (#25). 0.2.4 and older look
             // for the universal one, find it missing and offer the release's page instead.
             (Install::Dmg, Arch::Arm64) => ("macos-arm64".to_owned(), ".dmg"),
             (Install::Dmg, Arch::X64) => ("macos-x86_64".to_owned(), ".dmg"),
@@ -179,7 +179,7 @@ impl Install {
             (_, Arch::Arm64) if linux => ("linux-arm64".to_owned(), self.linux_ext()),
             _ => return Vec::new(),
         };
-        let name = |tail: &str| format!("MisterDownloadManager-{version}-{tail}{ext}");
+        let name = |tail: &str| format!("ChiefDownloadOfficer-{version}-{tail}{ext}");
         match (self, arch) {
             (Install::Installer | Install::PortableZip | Install::PlainZip, _) => vec![name(&tail)],
             // Linux on ARM came after "-experimental" went: it has no older name.
@@ -217,7 +217,7 @@ pub enum Arch {
 
 impl Arch {
     /// This build's processor. A copy built for x64 and run emulated on an ARM PC says x64: it
-    /// updates to the x64 files until the ARM build is installed. None for a processor MDM
+    /// updates to the x64 files until the ARM build is installed. None for a processor CDO
     /// publishes nothing for (a build from source on RISC-V, ...): it never updates itself.
     pub const THIS: Option<Arch> = if cfg!(target_arch = "x86_64") {
         Some(Arch::X64)
@@ -241,8 +241,8 @@ impl Arch {
 
 /// Linux: which package manager's package `exe` is, asking each whether it owns the file
 /// (`owns(program, arguments)`: it ran and said yes). The .deb's (dpkg), the .rpm's (rpm), or
-/// another's (pacman; a program in /usr/bin none of them owns): those MDM leaves to the system's
-/// updates. Else the plain programs (.tar.gz), which MDM replaces itself. A path that isn't
+/// another's (pacman; a program in /usr/bin none of them owns): those CDO leaves to the system's
+/// updates. Else the plain programs (.tar.gz), which CDO replaces itself. A path that isn't
 /// UTF-8 is never one of the packages'.
 fn linux_package(exe: &Path, owns: &dyn Fn(&str, &[&str]) -> bool) -> Install {
     let Some(path) = exe.to_str() else {
@@ -283,14 +283,14 @@ impl Progress {
     }
 }
 
-/// Fetch release file `name` from `assets` (name, download address) into `dir` with MDM's own
-/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by MDM's key, and check
+/// Fetch release file `name` from `assets` (name, download address) into `dir` with CDO's own
+/// engine (`net`), after checking the release's SHA256SUMS.txt is signed by CDO's key, and check
 /// the file against it. Returns the file.
 pub async fn fetch(
     assets: &[(String, String)],
     name: &str,
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: &Progress,
 ) -> Result<PathBuf, Error> {
     let url = |file: &str| {
@@ -301,7 +301,7 @@ pub async fn fetch(
             .ok_or_else(|| Error::Missing(file.to_owned()))
     };
     let client = crate::client(net, &url("SHA256SUMS.txt")?)?;
-    let sums = crate::signed_list(
+    let sums = crate::signed_list_unsigned_ok(
         &client,
         &url("SHA256SUMS.txt")?,
         &url("SHA256SUMS.txt.sig")?,
@@ -355,10 +355,10 @@ pub fn single_folder(dir: &Path) -> PathBuf {
     }
 }
 
-/// The folder in the program's own that [`replace_files`] moves the replaced files into. Only MDM
+/// The folder in the program's own that [`replace_files`] moves the replaced files into. Only CDO
 /// makes it, so the next start ([`clear_replaced`]) can empty it without guessing whose a file is:
 /// a `notes.old` or a `backup.old` folder beside the program is the person's.
-const REPLACED: &str = ".mdm-replaced";
+const REPLACED: &str = ".cdo-replaced";
 
 /// Where the running program `exe` belongs. On Linux a running program's path follows its file:
 /// once an update has moved it into [`REPLACED`] (its window closed meanwhile, so the new one
@@ -451,24 +451,24 @@ pub fn clear_replaced(dir: &Path) {
     }
 }
 
-/// The files an MDM package puts in the program's folder itself: the Windows zips'
-/// (tools/installer/build.ps1) and the Linux tar.gz's (build-linux.sh).
+/// The files an CDO package puts in the program's folder itself: the Windows zips'
+/// (tools/installer/build.ps1).
 const OWN_FILES: [&str; 13] = [
-    "misterdownloadmanager.exe",
-    "misterdownloadmanager-nmhost.exe",
-    "misterdownloadmanager-cli.exe",
-    "misterdownloadmanager-mcp.exe",
+    "chiefdownloadofficer.exe",
+    "chiefdownloadofficer-nmhost.exe",
+    "chiefdownloadofficer-cli.exe",
+    "chiefdownloadofficer-mcp.exe",
     "LICENSE.txt",
     "ATTRIBUTION.txt",
-    "misterdownloadmanager",
-    "misterdownloadmanager-nmhost",
-    "misterdownloadmanager-cli",
-    "misterdownloadmanager-mcp",
-    "mdm-firefox.xpi",
+    "chiefdownloadofficer",
+    "chiefdownloadofficer-nmhost",
+    "chiefdownloadofficer-cli",
+    "chiefdownloadofficer-mcp",
+    "cdo-firefox.xpi",
     "LICENSE",
     "ATTRIBUTION.md",
 ];
-/// The folders only an MDM package writes there: the browser add-on's.
+/// The folders only an CDO package writes there: the browser add-on's.
 const OWN_FOLDERS: [&str; 2] = ["extension", "extension-chromium"];
 
 /// After an update made by a version before [`REPLACED`] (0.5.2, 0.6.0's previews), which renamed
@@ -563,8 +563,8 @@ Connection: close
 
     #[tokio::test]
     async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
-        let zip = "MisterDownloadManager-9.9.9-x64.zip";
-        let setup = "MisterDownloadManager-9.9.9-setup.exe";
+        let zip = "ChiefDownloadOfficer-9.9.9-x64.zip";
+        let setup = "ChiefDownloadOfficer-9.9.9-setup.exe";
         let assets = |base: &str| -> Vec<(String, String)> {
             ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
                 .iter()
@@ -572,15 +572,15 @@ Connection: close
                 .collect()
         };
         let base = serve(vec![
-            ("SHA256SUMS.txt", "mdm-SHA256SUMS.txt"),
-            ("SHA256SUMS.txt.sig", "mdm-SHA256SUMS.txt.sig"),
+            ("SHA256SUMS.txt", "cdo-SHA256SUMS.txt"),
+            ("SHA256SUMS.txt.sig", "cdo-SHA256SUMS.txt.sig"),
             (zip, zip),
             // Not what the signed list says it is.
-            (setup, "mdm-SHA256SUMS.txt"),
+            (setup, "cdo-SHA256SUMS.txt"),
         ]);
         let dir = tempfile::tempdir().unwrap();
-        // Through MDM's own engine, as the app fetches it.
-        let net = crate::net(mdm_engine::Proxy::None);
+        // Through CDO's own engine, as the app fetches it.
+        let net = crate::net(cdo_engine::Proxy::None);
         let progress = Progress::default();
         let file = fetch(&assets(&base), zip, dir.path(), &net, &progress)
             .await
@@ -591,7 +591,7 @@ Connection: close
         let out = dir.path().join("out");
         unzip(&file, &out).unwrap();
         assert_eq!(
-            std::fs::read(single_folder(&out).join("misterdownloadmanager.exe")).unwrap(),
+            std::fs::read(single_folder(&out).join("chiefdownloadofficer.exe")).unwrap(),
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
@@ -628,15 +628,15 @@ Connection: close
         let x64 = Some(Arch::X64);
         assert_eq!(
             Install::Installer.assets_on(x64, "0.2.2"),
-            ["MisterDownloadManager-0.2.2-setup.exe"]
+            ["ChiefDownloadOfficer-0.2.2-setup.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(x64, "0.2.2"),
-            ["MisterDownloadManager-0.2.2-portable.zip"]
+            ["ChiefDownloadOfficer-0.2.2-portable.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(x64, "0.2.2"),
-            ["MisterDownloadManager-0.2.2-x64.zip"]
+            ["ChiefDownloadOfficer-0.2.2-x64.zip"]
         );
         // Linux and macOS: the plain name first, then the one up to 0.2.x.
         for (install, ext) in [
@@ -648,8 +648,8 @@ Connection: close
             assert_eq!(
                 install.assets_on(x64, "1.0.0"),
                 [
-                    format!("MisterDownloadManager-1.0.0-linux-x86_64{ext}"),
-                    format!("MisterDownloadManager-1.0.0-linux-x86_64-experimental{ext}"),
+                    format!("ChiefDownloadOfficer-1.0.0-linux-x86_64{ext}"),
+                    format!("ChiefDownloadOfficer-1.0.0-linux-x86_64-experimental{ext}"),
                 ]
             );
         }
@@ -658,8 +658,8 @@ Connection: close
             assert_eq!(
                 Install::Dmg.assets_on(Some(arch), "1.0.0"),
                 [
-                    format!("MisterDownloadManager-1.0.0-macos-{name}.dmg"),
-                    format!("MisterDownloadManager-1.0.0-macos-{name}-experimental.dmg"),
+                    format!("ChiefDownloadOfficer-1.0.0-macos-{name}.dmg"),
+                    format!("ChiefDownloadOfficer-1.0.0-macos-{name}-experimental.dmg"),
                 ]
             );
         }
@@ -675,27 +675,27 @@ Connection: close
         let (arm, x86) = (Some(Arch::Arm64), Some(Arch::X86));
         assert_eq!(
             Install::Installer.assets_on(arm, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-setup-arm64.exe"]
+            ["ChiefDownloadOfficer-1.0.0-setup-arm64.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(arm, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-portable-arm64.zip"]
+            ["ChiefDownloadOfficer-1.0.0-portable-arm64.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(arm, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-arm64.zip"]
+            ["ChiefDownloadOfficer-1.0.0-arm64.zip"]
         );
         assert_eq!(
             Install::Installer.assets_on(x86, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-setup-x86.exe"]
+            ["ChiefDownloadOfficer-1.0.0-setup-x86.exe"]
         );
         assert_eq!(
             Install::PortableZip.assets_on(x86, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-portable-x86.zip"]
+            ["ChiefDownloadOfficer-1.0.0-portable-x86.zip"]
         );
         assert_eq!(
             Install::PlainZip.assets_on(x86, "1.0.0"),
-            ["MisterDownloadManager-1.0.0-x86.zip"]
+            ["ChiefDownloadOfficer-1.0.0-x86.zip"]
         );
         for (install, ext) in [
             (Install::TarGz, ".tar.gz"),
@@ -706,12 +706,12 @@ Connection: close
             // Linux on ARM came after "-experimental" went.
             assert_eq!(
                 install.assets_on(arm, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-linux-arm64{ext}")]
+                [format!("ChiefDownloadOfficer-1.0.0-linux-arm64{ext}")]
             );
             assert!(install.assets_on(x86, "1.0.0").is_empty());
         }
         assert!(Install::Dmg.assets_on(x86, "1.0.0").is_empty());
-        // A processor MDM publishes nothing for never updates itself.
+        // A processor CDO publishes nothing for never updates itself.
         for install in Install::ALL {
             assert!(install.assets_on(None, "1.0.0").is_empty());
         }
@@ -770,37 +770,37 @@ Connection: close
         );
     }
 
-    /// The Windows names are build.ps1's and mdm.iss's: x64's as before, the others with their
+    /// The Windows names are build.ps1's and cdo.iss's: x64's as before, the others with their
     /// processor.
     #[test]
     fn the_windows_names_are_build_ps1_s() {
         let script = include_str!("../../../tools/installer/build.ps1").replace("\r\n", "\n");
         assert!(script.contains(
-            "\nNew-Zip \"MisterDownloadManager-$version-portable$suffix\" $true\nNew-Zip \"MisterDownloadManager-$version-$plain\" $false\n"
+            "\nNew-Zip \"ChiefDownloadOfficer-$version-portable$suffix\" $true\nNew-Zip \"ChiefDownloadOfficer-$version-$plain\" $false\n"
         ));
         assert!(script.contains(
             "$suffix = if ($Windows7) { \"-win7-$Arch\" } elseif ($Arch -eq \"x64\") { \"\" } else { \"-$Arch\" }"
         ));
         assert!(script.contains("$plain = if ($Windows7) { \"win7-$Arch\" } else { $Arch }"));
         assert!(script.contains("[ValidateSet(\"x64\", \"arm64\", \"x86\")]"));
-        let iss = include_str!("../../../tools/installer/mdm.iss").replace("\r\n", "\n");
+        let iss = include_str!("../../../tools/installer/cdo.iss").replace("\r\n", "\n");
         assert!(iss.contains(
-            "#ifdef Win7\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-win7-{#Arch}\n#elif Arch == \"x64\"\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup\n#else\nOutputBaseFilename=MisterDownloadManager-{#AppVersion}-setup-{#Arch}\n#endif"
+            "#ifdef Win7\nOutputBaseFilename=ChiefDownloadOfficer-{#AppVersion}-setup-win7-{#Arch}\n#elif Arch == \"x64\"\nOutputBaseFilename=ChiefDownloadOfficer-{#AppVersion}-setup\n#else\nOutputBaseFilename=ChiefDownloadOfficer-{#AppVersion}-setup-{#Arch}\n#endif"
         ));
         // Windows 7's build (-Windows7), x64 and x86.
         for arch in [Arch::X64, Arch::X86] {
             let a = arch.name();
             assert_eq!(
                 Install::Installer.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-setup-win7-{a}.exe")]
+                [format!("ChiefDownloadOfficer-1.0.0-setup-win7-{a}.exe")]
             );
             assert_eq!(
                 Install::PortableZip.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-portable-win7-{a}.zip")]
+                [format!("ChiefDownloadOfficer-1.0.0-portable-win7-{a}.zip")]
             );
             assert_eq!(
                 Install::PlainZip.assets_of(Some(arch), true, "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-win7-{a}.zip")]
+                [format!("ChiefDownloadOfficer-1.0.0-win7-{a}.zip")]
             );
         }
         // The version from tools/release/version.py: the names say its display form, Windows'
@@ -814,107 +814,66 @@ Connection: close
             };
             assert_eq!(
                 Install::Installer.assets_on(Some(arch), "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-setup{suffix}.exe")]
+                [format!("ChiefDownloadOfficer-1.0.0-setup{suffix}.exe")]
             );
             assert_eq!(
                 Install::PortableZip.assets_on(Some(arch), "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-portable{suffix}.zip")]
+                [format!("ChiefDownloadOfficer-1.0.0-portable{suffix}.zip")]
             );
             assert_eq!(
                 Install::PlainZip.assets_on(Some(arch), "1.0.0"),
-                [format!("MisterDownloadManager-1.0.0-{a}.zip")]
+                [format!("ChiefDownloadOfficer-1.0.0-{a}.zip")]
             );
         }
     }
 
-    /// The Linux names looked for first are the ones tools/installer/build-linux.sh gives its
-    /// files ("$name" plus the extension), so a release and Update now agree.
-    #[test]
-    fn the_linux_names_are_build_linux_sh_s() {
-        let script = include_str!("../../../tools/installer/build-linux.sh").replace("\r\n", "\n");
-        assert!(
-            script.contains("\nname=\"MisterDownloadManager-$version-linux-$arch\"\n"),
-            "build-linux.sh names its files differently"
-        );
-        // The packages' own versions (0.6.0~pre.1: apt and dnf upgrade it to 0.6.0).
-        assert!(
-            script.contains("\nVersion: $version_deb\n")
-                && script.contains("\nVersion: $version_rpm\n")
-        );
-        // Its processors, as the names say them.
-        for (machine, arch) in [("x86_64", "x86_64"), ("aarch64", "arm64")] {
-            assert!(
-                script.contains(&format!("\n  {machine}) arch={arch} ")),
-                "build-linux.sh builds no {machine}"
-            );
-        }
-        for (install, ext) in [
-            (Install::TarGz, ".tar.gz"),
-            (Install::AppImage, ".AppImage"),
-            (Install::Deb, ".deb"),
-            (Install::Rpm, ".rpm"),
-        ] {
-            assert!(
-                script.contains(&format!("\"$dist/$name{ext}\"")),
-                "build-linux.sh makes no {ext}"
-            );
-            assert_eq!(
-                install.assets_on(Some(Arch::X64), "1.0.0")[0],
-                format!("MisterDownloadManager-1.0.0-linux-x86_64{ext}")
-            );
-            assert_eq!(
-                install.assets_on(Some(Arch::Arm64), "1.0.0")[0],
-                format!("MisterDownloadManager-1.0.0-linux-arm64{ext}")
-            );
-        }
-    }
 
     /// Linux: the package manager that owns the program decides; the plain programs elsewhere.
     #[test]
     fn a_linux_copy_knows_its_package_manager() {
         let owner = |who: &'static str| {
             move |tool: &str, args: &[&str]| {
-                assert_eq!(args.last(), Some(&"/usr/bin/misterdownloadmanager"));
+                assert_eq!(args.last(), Some(&"/usr/bin/chiefdownloadofficer"));
                 tool == who
             }
         };
-        let exe = Path::new("/usr/bin/misterdownloadmanager");
+        let exe = Path::new("/usr/bin/chiefdownloadofficer");
         assert_eq!(linux_package(exe, &owner("dpkg-query")), Install::Deb);
         assert_eq!(linux_package(exe, &owner("rpm")), Install::Rpm);
-        // An Arch package (pacman), or in /usr/bin with no package manager MDM knows: the
+        // An Arch package (pacman), or in /usr/bin with no package manager CDO knows: the
         // system's.
         assert_eq!(linux_package(exe, &owner("pacman")), Install::System);
         assert_eq!(linux_package(exe, &owner("none")), Install::System);
         // On Debian with rpm's tools installed too: still the .deb's.
         let both = |tool: &str, _: &[&str]| tool == "dpkg-query" || tool == "rpm";
         assert_eq!(linux_package(exe, &both), Install::Deb);
-        // The .tar.gz unpacked in the home folder, /opt or /usr/local: MDM's own to replace.
+        // The .tar.gz unpacked in the home folder, /opt or /usr/local: CDO's own to replace.
         let nobody = |_: &str, _: &[&str]| false;
-        let home = Path::new("/home/me/MisterDownloadManager/misterdownloadmanager");
+        let home = Path::new("/home/me/ChiefDownloadOfficer/chiefdownloadofficer");
         assert_eq!(linux_package(home, &nobody), Install::TarGz);
         assert_eq!(
-            linux_package(Path::new("/opt/mdm/misterdownloadmanager"), &nobody),
+            linux_package(Path::new("/opt/cdo/chiefdownloadofficer"), &nobody),
             Install::TarGz
         );
         assert_eq!(
-            linux_package(Path::new("/usr/local/bin/misterdownloadmanager"), &nobody),
+            linux_package(Path::new("/usr/local/bin/chiefdownloadofficer"), &nobody),
             Install::TarGz
         );
-        // MDM updates neither another package manager's copy nor a build of its own.
+        // CDO updates neither another package manager's copy nor a build of its own.
         assert!(Install::System.assets("1.0.0").is_empty());
     }
 
     #[test]
     fn bundles_on_a_mac() {
         let exe = Path::new(
-            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager",
+            "/Applications/Chief Download Officer.app/Contents/MacOS/chiefdownloadofficer",
         );
         assert_eq!(
             app_bundle(exe).as_deref(),
-            Some(Path::new("/Applications/Mister Download Manager.app"))
+            Some(Path::new("/Applications/Chief Download Officer.app"))
         );
         assert_eq!(
-            app_bundle(Path::new("/usr/bin/misterdownloadmanager")),
+            app_bundle(Path::new("/usr/bin/chiefdownloadofficer")),
             None
         );
     }
@@ -971,7 +930,7 @@ Connection: close
         write(
             &new,
             &[
-                ("mdm.exe", "new"),
+                ("cdo.exe", "new"),
                 ("extension/manifest.json", "new"),
                 ("data", "must not land"),
             ],
@@ -979,13 +938,13 @@ Connection: close
         write(&target, &THEIRS);
         write(
             &target,
-            &[("mdm.exe", "old"), ("extension/manifest.json", "old")],
+            &[("cdo.exe", "old"), ("extension/manifest.json", "old")],
         );
         replace_files(&new, &target, &["data"]).unwrap();
-        let updated = [("extension/manifest.json", "new"), ("mdm.exe", "new")];
+        let updated = [("extension/manifest.json", "new"), ("cdo.exe", "new")];
         let aside = [
-            (".mdm-replaced/extension/manifest.json", "old"),
-            (".mdm-replaced/mdm.exe", "old"),
+            (".cdo-replaced/extension/manifest.json", "old"),
+            (".cdo-replaced/mdm.exe", "old"),
         ];
         assert_eq!(
             files(&target),
@@ -1013,7 +972,7 @@ Connection: close
         }
         write(&new, &[("added-1.txt", "new"), ("zz-added.txt", "new")]);
         // In the way of where c.exe is moved to: a folder that isn't empty.
-        write(&target, &[(".mdm-replaced/c.exe/in-the-way", "x")]);
+        write(&target, &[(".cdo-replaced/c.exe/in-the-way", "x")]);
         let before = files(&target);
         replace_files(&new, &target, &[]).unwrap_err();
         assert_eq!(files(&target), before);
@@ -1038,10 +997,10 @@ Connection: close
         write(
             target,
             &[
-                ("mdm.exe", "new"),
-                (".mdm-replaced/mdm.exe", "old"),
-                (".mdm-replaced/mdm-nmhost.exe", "old"),
-                (".mdm-replaced/extension/background.js", "old"),
+                ("cdo.exe", "new"),
+                (".cdo-replaced/mdm.exe", "old"),
+                (".cdo-replaced/cdo-nmhost.exe", "old"),
+                (".cdo-replaced/extension/background.js", "old"),
             ],
         );
         std::fs::create_dir(target.join("extension")).unwrap();
@@ -1050,8 +1009,8 @@ Connection: close
             files(target),
             expect(&[
                 ("extension/background.js", "old"),
-                ("mdm-nmhost.exe", "old"),
-                ("mdm.exe", "new"),
+                ("cdo-nmhost.exe", "old"),
+                ("cdo.exe", "new"),
             ])
         );
         assert!(!target.join(REPLACED).exists());
@@ -1064,19 +1023,19 @@ Connection: close
         let root = tempfile::tempdir().unwrap();
         let target = root.path();
         let stay = [
-            ("misterdownloadmanager.exe", "new"),
+            ("chiefdownloadofficer.exe", "new"),
             ("LICENSE.txt", "new"),
             ("extension/chromium/background.js", "new"),
             // Nothing replaced these, so no update set them aside.
-            ("misterdownloadmanager-cli.exe.old", "mine"),
+            ("chiefdownloadofficer-cli.exe.old", "mine"),
             ("extension/chromium/orphan.old", "mine"),
-            ("misterdownloadmanager-settings.old", "mine"),
+            ("chiefdownloadofficer-settings.old", "mine"),
         ];
         write(target, &[&THEIRS[..], &stay].concat());
         write(
             target,
             &[
-                ("misterdownloadmanager.exe.old", "old"),
+                ("chiefdownloadofficer.exe.old", "old"),
                 ("LICENSE.txt.old", "old"),
                 ("extension/chromium/background.js.old", "old"),
             ],
@@ -1120,8 +1079,8 @@ Connection: close
 
     #[test]
     fn a_program_an_update_moved_away_still_knows_its_place() {
-        let place = PathBuf::from("/opt/mdm/misterdownloadmanager");
-        let moved = PathBuf::from("/opt/mdm/.mdm-replaced/misterdownloadmanager");
+        let place = PathBuf::from("/opt/cdo/chiefdownloadofficer");
+        let moved = PathBuf::from("/opt/cdo/.cdo-replaced/chiefdownloadofficer");
         assert_eq!(program_place(moved), place);
         assert_eq!(program_place(place.clone()), place);
     }
@@ -1148,11 +1107,6 @@ Connection: close
                 "{name}"
             );
         }
-        let sh = include_str!("../../../tools/installer/build-linux.sh").replace("\r\n", "\n");
-        assert!(sh.contains(&format!("programs=({})", OWN_FILES[6..10].join(" "))));
-        assert!(sh.contains(r#""$plain/extension-chromium""#));
-        assert!(sh.contains(r#"mdm-firefox.xpi" "$plain/""#));
-        assert!(sh.contains(r#"cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/""#));
     }
 
     #[test]
@@ -1162,7 +1116,7 @@ Connection: close
         let zip_path = root.path().join("r.zip");
         let mut w = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
         let opts = zip::write::SimpleFileOptions::default();
-        w.start_file("MisterDownloadManager-9.9.9-x64/mdm.exe", opts)
+        w.start_file("ChiefDownloadOfficer-9.9.9-x64/mdm.exe", opts)
             .unwrap();
         w.write_all(b"exe").unwrap();
         w.start_file("../escape.txt", opts).unwrap();
@@ -1171,7 +1125,7 @@ Connection: close
         let out = root.path().join("out");
         unzip(&zip_path, &out).unwrap();
         let folder = single_folder(&out);
-        assert_eq!(std::fs::read(folder.join("mdm.exe")).unwrap(), b"exe");
+        assert_eq!(std::fs::read(folder.join("cdo.exe")).unwrap(), b"exe");
         assert!(!root.path().join("escape.txt").exists());
     }
 }

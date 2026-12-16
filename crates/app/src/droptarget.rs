@@ -11,7 +11,7 @@ use std::sync::{Arc, atomic::AtomicBool, atomic::Ordering};
 use egui::{Pos2, ViewportCommand, ViewportId, pos2, vec2};
 
 /// The window's title (its OLE target is found by it).
-const TITLE: &str = "Mister Download Manager drop target"; // not translated: an id
+const TITLE: &str = "Chief Download Officer drop target"; // not translated: an id
 const SIZE: f32 = 56.0;
 
 /// What was dropped: an address or a file path.
@@ -81,7 +81,7 @@ impl Drops {
 pub struct DropTarget {
     drops: Drops,
     pos: Pos2,
-    /// MDM_TEST_DROP's link was dropped (once).
+    /// CDO_TEST_DROP's link was dropped (once).
     #[cfg(windows)]
     test_dropped: bool,
 }
@@ -113,7 +113,7 @@ impl DropTarget {
             .into_iter()
             .map(Event::Drop)
             .collect();
-        // Off-screen test copies: MDM_TEST_DROP=<link> (or `files:<path>|<path>`, files as
+        // Off-screen test copies: CDO_TEST_DROP=<link> (or `files:<path>|<path>`, files as
         // Explorer drags them, #2684) is dropped on the box once, through its
         // OLE drop target, as a browser drops one (#208's checks: it still takes links as a
         // popup window). Taken at the next poll, as a real drop is.
@@ -121,7 +121,7 @@ impl DropTarget {
         if !self.test_dropped
             && let Some(ole) = &self.drops.ole
             && crate::offscreen()
-            && let Ok(link) = std::env::var("MDM_TEST_DROP")
+            && let Ok(link) = std::env::var("CDO_TEST_DROP")
         {
             self.test_dropped = true;
             ole.test_drop(&link);

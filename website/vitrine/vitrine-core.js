@@ -1,6 +1,6 @@
 /*! Vitrine core v1.0.0 · https://github.com/anefzaoui/vitrine · GPL-3.0-or-later. Copies elsewhere are synced from that repository, unmodified. */
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Ahmed Nefzaoui and the Vitrine contributors.
+// Copyright (C) 2026 Pointers and the Vitrine contributors.
 // Vitrine's shared core: words, motion, direction, the page's scroll lock, the Back button,
 // pointer gestures and focus. vitrine.js (the lightbox) and vitrine-modal.js (the dialog) each
 // ship this same file; when both are on a page, the first one loaded defines Vitrine.core and

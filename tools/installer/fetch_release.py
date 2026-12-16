@@ -26,7 +26,7 @@ import urllib.request
 WAITS = (5, 15, 30, 60, 90, 90, 120)
 # The longest a rate limit's own wait is kept (seconds).
 MAX_WAIT = 600
-UA = "mdm-release-build"
+UA = "cdo-release-build"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

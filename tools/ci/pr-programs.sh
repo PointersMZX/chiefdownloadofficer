@@ -42,14 +42,14 @@ size_of() { awk -v b="$(wc -c < "$1" | tr -d ' ')" 'BEGIN { printf "%.1f MB", b 
 
 built() { [[ " $CARGO_ARGS " == *" --workspace "* || " $CARGO_ARGS " == *" -p $1 "* ]]; }
 
-name="mdm-pr$PR-$system-$build-$HEAD_SHA"
+name="cdo-pr$PR-$system-$build-$HEAD_SHA"
 out="$temp/pr-programs/$name"
 mkdir -p "$out"
 
 rows=() found=0
 # The app's program, and the command line's launcher (the app's program runs the commands itself,
-# `misterdownloadmanager --cli ...`; the launcher is there when its crate was built too).
-for pair in mdm-app:misterdownloadmanager mdm-cli:misterdownloadmanager-cli; do
+# `chiefdownloadofficer --cli ...`; the launcher is there when its crate was built too).
+for pair in cdo-app:chiefdownloadofficer cdo-cli:chiefdownloadofficer-cli; do
   crate=${pair%%:*} program=${pair#*:}$ext
   if ! built "$crate"; then
     rows+=("| \`$program\` | not built by this run (the pull request doesn't affect $crate) | |")
@@ -82,7 +82,7 @@ done
     esac
     # Linux: built on the runner's system, it needs that system's C library or a newer one.
     case "$system" in linux*)
-      glibc=$(objdump -T "$out/misterdownloadmanager" 2>/dev/null | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1 || true)
+      glibc=$(objdump -T "$out/chiefdownloadofficer" 2>/dev/null | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1 || true)
       if [ -n "$glibc" ]; then
         echo "It needs glibc ${glibc#GLIBC_} or newer (the runner's system): an older distribution can't start it."
       fi ;;
@@ -90,7 +90,7 @@ done
     if [ -n "$strip_debug" ]; then
       echo "Stripped of its debug information (\`strip --strip-debug\`: function names kept) to keep the download small; the tests' build keeps it."
     fi
-    echo "It is the pull request's code: run it only inside a test VM, with \`MDM_DATA_DIR\` set to a folder of its own."
+    echo "It is the pull request's code: run it only inside a test VM, with \`CDO_DATA_DIR\` set to a folder of its own."
   fi
   echo
   echo "| program | size | SHA-256 |"

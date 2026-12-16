@@ -2,9 +2,9 @@
 name: Speed limiter
 title: Download speed limiter
 headline: Fast downloads that leave room for everyone else.
-line: One cap for all of MDM, a limit per file, and full speed when you're away.
-lede: A download manager can fill your whole connection. The Speed Limiter caps MDM so that browsing, video calls and games stay smooth, and can give it full speed again while you're away from the computer.
-description: The speed limiter in Mister Download Manager: one cap for all downloads, a limit per file or per download, and full speed when you're away.
+line: One cap for all of CDO, a limit per file, and full speed when you're away.
+lede: A download manager can fill your whole connection. The Speed Limiter caps CDO so that browsing, video calls and games stay smooth, and can give it full speed again while you're away from the computer.
+description: The speed limiter in Chief Download Officer: one cap for all downloads, a limit per file or per download, and full speed when you're away.
 group: organising
 order: 120
 since: 0.1.0
@@ -14,7 +14,7 @@ where: Downloads → Speed Limiter → Settings...
 help: connections-and-speed.md#speed-limiter
 ---
 
-## One cap for all of MDM
+## One cap for all of CDO
 
 In **Downloads → Speed Limiter → Settings...**, tick **Limit all downloads together to** and type
 a speed in KBytes/sec. However many files are downloading, together they stay under it. It works
@@ -22,7 +22,7 @@ on its own: there is nothing else to turn on. About two thirds of your connectio
 good start.
 
 Tick **Only while I'm using the computer** and the cap applies only while you use the mouse or
-keyboard. After a minute without input, MDM goes back to full speed.
+keyboard. After a minute without input, CDO goes back to full speed.
 
 ## A limit per file, or for one download
 
@@ -34,12 +34,12 @@ Manager startup** keeps it on from the start.
 To slow down a single download, open its progress window and the **Speed Limiter** tab. The new
 limit applies at once, and the other downloads keep their speed. With **Remember Speed Limiter
 settings for this file on download stop/resume**, the limit comes back when you resume the file,
-even after restarting MDM.
+even after restarting CDO.
 
 ## Speeds in megabits, as your line is sold
 
 Internet providers sell speeds in megabits a second. Tick **Options → Regional → Show download
-speeds in bits per second (Mbit/s)** and every speed MDM shows reads in Kbit/s, Mbit/s or
+speeds in bits per second (Mbit/s)** and every speed CDO shows reads in Kbit/s, Mbit/s or
 Gbit/s, so a 100 Mbit/s line at full speed reads about 100 Mbit/s. Sizes stay in bytes, and the
 Speed Limiter keeps taking its limits in KBytes/sec.
 
@@ -59,7 +59,7 @@ stall.
 ## Capped by data, not by speed
 
 On an internet plan with a data cap, the amount matters more than the speed. The Scheduler's
-**Download limits** stops MDM after a set number of megabytes every few hours, and lets it carry
+**Download limits** stops CDO after a set number of megabytes every few hours, and lets it carry
 on when the period is over: see [Scheduler and queues](/features/scheduler.html).
 
 [Keep some speed for everything else](guide-keep-speed-for-everything-else.md) walks through the

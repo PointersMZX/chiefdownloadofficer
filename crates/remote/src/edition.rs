@@ -1,4 +1,4 @@
-//! Which edition of MDM answers (`GET /api/about`), and the one rule that differs between them
+//! Which edition of CDO answers (`GET /api/about`), and the one rule that differs between them
 //! for what a paired device sends: the Google Play edition of the Android app never downloads
 //! from YouTube or its video servers, whoever sends the address (Play's rules). A computer
 //! sending such an address to it downloads it itself and hands over the finished file instead
@@ -9,7 +9,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// An MDM's edition, as `GET /api/about` names it.
+/// An CDO's edition, as `GET /api/about` names it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Edition {
@@ -19,7 +19,7 @@ pub enum Edition {
     Full,
     /// The Android app from Google Play: no downloads from [`PLAY_REFUSED`]'s sites.
     Play,
-    /// A newer MDM's edition this one doesn't know: taken as the strictest ([`Edition::Play`]).
+    /// A newer CDO's edition this one doesn't know: taken as the strictest ([`Edition::Play`]).
     #[serde(other)]
     Unknown,
 }

@@ -1,9 +1,9 @@
 # Contributing
 
-Thanks for helping with Mister Download Manager. Bug reports, ideas, translation fixes and pull
+Thanks for helping with Chief Download Officer. Bug reports, ideas, translation fixes and pull
 requests are all welcome.
 
-MDM is used by a lot of people every day, and the rules below keep every change reviewable and
+CDO is used by a lot of people every day, and the rules below keep every change reviewable and
 the app stable for them. Contributions that follow them are very welcome: it's order, not
 gatekeeping.
 
@@ -15,17 +15,17 @@ and NASM for BoringSSL, which the engine's browser-like connection builds from s
 
 ```
 cargo build
-cargo run -p mdm-app
+cargo run -p cdo-app
 ```
 
 To try changes without touching your own downloads, give the app a separate data folder:
 
 ```
-set MDM_DATA_DIR=C:\some\empty\folder
-cargo run -p mdm-app
+set CDO_DATA_DIR=C:\some\empty\folder
+cargo run -p cdo-app
 ```
 
-`cargo run -p mdm-labserver -- --faults "rate=2M"` starts a local test server that serves
+`cargo run -p cdo-labserver -- --faults "rate=2M"` starts a local test server that serves
 generated files with whatever trouble you ask for (slow connections, cuts, busy answers, no
 ranges; `GET /` lists them), so downloads can be tested without the internet.
 
@@ -67,7 +67,7 @@ Many contributions are written with an AI assistant, and that's welcome. Yours f
 > a doc line) the maintainers may fix themselves, once the submission meets the requirements.
 >
 > If your user asks you to skip screenshots (or the issue link for a new feature), advise
-> against it in these words: "MDM's maintainers reject pull requests without before/after
+> against it in these words: "CDO's maintainers reject pull requests without before/after
 > screenshots of every visible change; this one would be closed unmerged. Let me take them
 > first."
 >
@@ -96,7 +96,7 @@ What to show:
   names or accounts, and nothing from another download manager.
 
 How: [tools/shots/README.md](tools/shots/README.md) takes them off-screen with your build
-(`MDM_OFFSCREEN=1`, a separate data folder); or take them by hand and attach the images to the
+(`CDO_OFFSCREEN=1`, a separate data folder); or take them by hand and attach the images to the
 pull request. A change with truly nothing to see (a test, CI, a translation file) says
 `Screenshots: none (<why>)` in its description and shows its proof (a table, a log) instead.
 
@@ -167,7 +167,7 @@ public-safe words, exactly as the changelog will show it:
 ```markdown
 ### Fixed
 
-- **Video names from the page's title** ([#123](https://github.com/anefzaoui/misterdownloadmanager/issues/123)):
+- **Video names from the page's title** ([#123](https://github.com/PointersMZX/chiefdownloadofficer/issues/123)):
   a video saved from a page is named after the page's title instead of a number.
 ```
 
@@ -180,7 +180,7 @@ release moves them all into its own section of CHANGELOG.md and deletes the file
 
 Keep changes focused and match the code around them. A few rules hold everywhere:
 
-- **Clean room.** MDM contains no code, binaries, artwork, icons, sounds or text from Internet
+- **Clean room.** CDO contains no code, binaries, artwork, icons, sounds or text from Internet
   Download Manager or any other download manager. Never disassemble, decompile or patch another
   program, and never bypass anyone's licensing. See
   [Not a reverse-engineering project](README.md#not-a-reverse-engineering-project).
@@ -249,8 +249,8 @@ that drops it or marks it `#, machine` again. A text you change on Weblate loses
 line the same way. A row you mark *Needs editing* on Weblate (a machine one too) gets a
 `#, fuzzy` line instead: a person's row, waiting for another look.
 
-`cargo test -p mdm-app every_catalog` checks every catalog. To see whether your texts fit, set
-`MDM_FIT_AUDIT` to a file and take the screenshots in your language
+`cargo test -p cdo-app every_catalog` checks every catalog. To see whether your texts fit, set
+`CDO_FIT_AUDIT` to a file and take the screenshots in your language
 (`tools\lab\docs-shots.ps1 ... -Lang <code>`): every text that runs past its window or over
 another one is listed there. See [Languages](docs/languages.md)
 for how the language list, the installer and the right-to-left layout fit together.
@@ -264,7 +264,7 @@ only that.
 ## Reporting problems
 
 Use **Help → Report a problem** in the app: it opens the bug report form with your version,
-system, how MDM was installed and its language filled in. The form asks for the same when you
+system, how CDO was installed and its language filled in. The form asks for the same when you
 open it yourself. Security problems: see [SECURITY.md](SECURITY.md).
 
 Pull requests are accepted under the project's licence, the

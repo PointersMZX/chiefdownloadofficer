@@ -1,6 +1,6 @@
 //! Every form, order and rejection of tools/release/version-cases.json, the table
 //! tools/release/version.py and the extension's `displayVersion` are tested against too.
-use mdm_version::{Version, newer};
+use cdo_version::{Version, newer};
 use serde_json::Value;
 
 fn cases() -> Value {
@@ -43,7 +43,7 @@ fn every_row_has_its_forms() {
         assert_eq!(v.addon_name(), text(&row["addon_name"]), "{s}");
         assert!(store_safe(&v.addon()), "{s}: {}", v.addon());
         assert_eq!(Version::addon_decode(&v.addon()), Some(v), "{s}");
-        assert_eq!(mdm_version::is_pre(s), v.is_pre(), "{s}");
+        assert_eq!(cdo_version::is_pre(s), v.is_pre(), "{s}");
     }
 }
 

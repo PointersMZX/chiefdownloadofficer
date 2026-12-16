@@ -40,7 +40,7 @@ import sitei18n  # noqa: E402  (the site's languages)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "target" / "site"
-SITE = "https://misterdownloadmanager.com"
+SITE = "https://chiefdownloadofficer.com"
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 # What each structured-data type needs here. Google's documentation (what it reads for a rich

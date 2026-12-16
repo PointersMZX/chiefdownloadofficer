@@ -1,32 +1,32 @@
-//! Why MDM can't reach a server while the browser can (#2545): when a connection fails, MDM
+//! Why CDO can't reach a server while the browser can (#2545): when a connection fails, CDO
 //! works out the cause on this computer and says it once, with the fix for the program that
-//! causes it. Most often a security program blocks MDM (a new program to it), sometimes a proxy
+//! causes it. Most often a security program blocks CDO (a new program to it), sometimes a proxy
 //! or a DNS chosen in Options that doesn't answer, or a VPN in the way (#2525).
 //!
 //! When: a download's connection that fails (a server that can't be reached, refused, cut, timed
-//! out, a name not found, a secure connection that failed), and MDM's own update check (a
-//! connection MDM makes anyway, to a server that is up). A failure the system itself refused
+//! out, a name not found, a secure connection that failed), and CDO's own update check (a
+//! connection CDO makes anyway, to a server that is up). A failure the system itself refused
 //! (Windows' WSAEACCES 10013, Linux's and macOS' EPERM or EACCES on connect: a firewall or a
 //! security program on this computer) is checked at once; any other kind waits until a second
 //! server fails too, or the update check does, so one dead server never blames a security
 //! program. The setup's self-check (#2544) can ask too: [`self_check`].
 //!
 //! What it looks at, all on this computer ([`gather`], read-only): the proxy in use (Options',
-//! else the system's) and whether it answers (a connection to the proxy, the host MDM was
+//! else the system's) and whether it answers (a connection to the proxy, the host CDO was
 //! contacting anyway), the DNS chosen in Options and whether the system's finds the name instead,
 //! a VPN adapter that is up, the security programs installed (Windows: Security Center; Linux:
 //! OpenSnitch, ufw, firewalld, nftables; macOS: Little Snitch, LuLu) and the Windows Firewall
-//! rules that block MDM's own program. Nothing is sent anywhere.
+//! rules that block CDO's own program. Nothing is sent anywhere.
 //!
 //! What it says: the download's error line gets the cause in a few words ([`short`]); the first
 //! failure of each cause in a run opens one notice ([`Notice`]) naming it, with the steps for
 //! that program ([`steps`]: a table of known programs, their own menu names from their vendors'
 //! help pages; a generic text otherwise) and, on Windows, buttons to open "Allow an app through
-//! firewall" and to turn off a Windows Firewall rule that blocks MDM (an elevated copy of MDM,
+//! firewall" and to turn off a Windows Firewall rule that blocks CDO (an elevated copy of CDO,
 //! `--firewall-unblock`, [`unblock_main`], which turns off only such rules).
 //!
 //! The pure parts (the failure's kind, the products' names, the diagnosis, the forced test
-//! cases) are tested on every system. `MDM_TEST_NETCHECK` (tests and screenshots only) replaces
+//! cases) are tested on every system. `CDO_TEST_NETCHECK` (tests and screenshots only) replaces
 //! what [`gather`] reads with made-up facts ([`forced`]); `/show netcheck` opens the notice for
 //! them.
 
@@ -71,14 +71,14 @@ impl Symptom {
 }
 
 /// The kind of a download's failure, when it is a connection's.
-pub fn of_engine(e: &mdm_engine::Error) -> Option<Symptom> {
-    use mdm_engine::{Error as E, NetKind};
+pub fn of_engine(e: &cdo_engine::Error) -> Option<Symptom> {
+    use cdo_engine::{Error as E, NetKind};
     match e {
         E::Http(h) if h.status().is_none() => {
             if chain_blocked(h) {
                 return Some(Symptom::Blocked);
             }
-            from_fault(mdm_engine::fault::of_http(h))
+            from_fault(cdo_engine::fault::of_http(h))
         }
         // FTP's: the system's words, with their "(os error N)".
         E::Net { kind, cause } => match kind {
@@ -96,20 +96,20 @@ pub fn of_engine(e: &mdm_engine::Error) -> Option<Symptom> {
     }
 }
 
-/// The kind of a failed request of MDM's own (the update check's reqwest error, the self-check).
+/// The kind of a failed request of CDO's own (the update check's reqwest error, the self-check).
 pub fn of_causes(e: &(dyn StdError + 'static)) -> Option<Symptom> {
     if chain_blocked(e) {
         return Some(Symptom::Blocked);
     }
     match e.downcast_ref::<reqwest::Error>() {
         Some(h) if h.status().is_some() => None,
-        Some(h) => from_fault(mdm_engine::fault::of_http(h)),
-        None => from_fault(mdm_engine::fault::of_causes(e)),
+        Some(h) => from_fault(cdo_engine::fault::of_http(h)),
+        None => from_fault(cdo_engine::fault::of_causes(e)),
     }
 }
 
-fn from_fault(f: mdm_engine::fault::Fault) -> Option<Symptom> {
-    use mdm_engine::fault::Fault as F;
+fn from_fault(f: cdo_engine::fault::Fault) -> Option<Symptom> {
+    use cdo_engine::fault::Fault as F;
     Some(match f {
         F::NoSuchHost => Symptom::NoName,
         F::Refused => Symptom::Refused,
@@ -163,7 +163,7 @@ fn os_code_in(s: &str) -> Option<i32> {
         .ok()
 }
 
-/// The security programs whose steps MDM knows (their vendors' own help pages: see [`steps`]).
+/// The security programs whose steps CDO knows (their vendors' own help pages: see [`steps`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Product {
     /// Windows' own: Windows Security, Windows Defender Firewall.
@@ -257,7 +257,7 @@ impl Found {
     }
 }
 
-/// The proxy MDM's connections go through.
+/// The proxy CDO's connections go through.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ProxyFact {
     /// host:port.
@@ -276,7 +276,7 @@ pub struct Facts {
     /// A VPN adapter that is up (its name).
     pub vpn: Option<String>,
     pub found: Vec<Found>,
-    /// Enabled Windows Firewall rules that block MDM's program's outgoing connections.
+    /// Enabled Windows Firewall rules that block CDO's program's outgoing connections.
     pub rules: Vec<String>,
     /// The DNS chosen in Options (its name), when not the system's.
     pub own_dns: Option<String>,
@@ -284,12 +284,12 @@ pub struct Facts {
     pub system_dns_finds: Option<bool>,
 }
 
-/// Why MDM couldn't connect.
+/// Why CDO couldn't connect.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Cause {
-    /// Windows Firewall rules block MDM's outgoing connections (their names).
+    /// Windows Firewall rules block CDO's outgoing connections (their names).
     Rule { rules: Vec<String> },
-    /// A security program blocks MDM (`found`: which, when known); `sure`: the system refused
+    /// A security program blocks CDO (`found`: which, when known); `sure`: the system refused
     /// the connection itself, else it is the likely one.
     Security { found: Option<Found>, sure: bool },
     /// The proxy in use doesn't answer.
@@ -396,7 +396,7 @@ pub fn diagnose(symptom: Symptom, f: &Facts) -> Option<Cause> {
 
 /// Whether a Windows Firewall rule blocks `exe`'s outgoing connections: on, outgoing, blocking,
 /// and its program is `exe` (the same path once expanded: %ProgramFiles%…, any case). A rule for
-/// every program isn't counted: it isn't about MDM, and it isn't MDM's to change.
+/// every program isn't counted: it isn't about CDO, and it isn't CDO's to change.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn blocks_program(rule: &RuleSeen, exe: &Path) -> bool {
     rule.enabled && rule.outbound && rule.block && same_program(&rule.program, exe)
@@ -514,9 +514,9 @@ pub fn vpn_like(name: &str, has_v4: bool) -> bool {
 }
 
 /// Reads what explains a failure of `symptom` contacting `url`, on this computer (read-only; at
-/// most one connection, to the proxy MDM was going through). Blocking: a worker's thread only.
+/// most one connection, to the proxy CDO was going through). Blocking: a worker's thread only.
 pub fn gather(url: &url::Url, symptom: Symptom) -> Facts {
-    if let Some((_, facts)) = std::env::var("MDM_TEST_NETCHECK")
+    if let Some((_, facts)) = std::env::var("CDO_TEST_NETCHECK")
         .ok()
         .and_then(|s| forced(&s))
     {
@@ -524,10 +524,10 @@ pub fn gather(url: &url::Url, symptom: Symptom) -> Facts {
     }
     let net = crate::settings::own_net();
     let proxy = match &net.proxy {
-        mdm_engine::Proxy::Manual { url: p, .. } => host_port(p).map(|a| (a, false)),
+        cdo_engine::Proxy::Manual { url: p, .. } => host_port(p).map(|a| (a, false)),
         // "No proxy/socks" (None, Direct) connects directly; a script decides per address.
-        mdm_engine::Proxy::System => {
-            mdm_engine::net::system_proxy(url).and_then(|p| host_port(&p).map(|a| (a, true)))
+        cdo_engine::Proxy::System => {
+            cdo_engine::net::system_proxy(url).and_then(|p| host_port(&p).map(|a| (a, true)))
         }
         _ => None,
     }
@@ -536,7 +536,7 @@ pub fn gather(url: &url::Url, symptom: Symptom) -> Facts {
         address,
         system,
     });
-    let vpn = mdm_engine::net::adapters()
+    let vpn = cdo_engine::net::adapters()
         .into_iter()
         .find(|a| (!a.v4.is_empty() || !a.v6.is_empty()) && vpn_like(&a.name, !a.v4.is_empty()))
         .map(|a| a.name);
@@ -618,8 +618,8 @@ fn proxy_answers(address: &str) -> Option<bool> {
     }
 }
 
-/// `MDM_TEST_NETCHECK`'s made-up failure and facts (tests and screenshots only): `rule`
-/// (a Windows Firewall rule blocks MDM), `blocked` (the system refused, no program known),
+/// `CDO_TEST_NETCHECK`'s made-up failure and facts (tests and screenshots only): `rule`
+/// (a Windows Firewall rule blocks CDO), `blocked` (the system refused, no program known),
 /// `product:<name>` (that security program blocks it, as Security Center names it), `maybe:<name>`
 /// (no answer, that program installed), `proxy:<host:port>`, `vpn:<adapter>`, `dns:<name>`,
 /// `name` (no name found), `tls:<name>` (a secure connection failed, that antivirus installed).
@@ -633,7 +633,7 @@ pub fn forced(spec: &str) -> Option<(Symptom, Facts)> {
         "rule" => (
             Symptom::Blocked,
             Facts {
-                rules: vec!["Block Mister Download Manager".into()],
+                rules: vec!["Block Chief Download Officer".into()],
                 ..Facts::default()
             },
         ),
@@ -698,17 +698,17 @@ fn shown_name(f: &Found) -> String {
     ltr(&f.name)
 }
 
-/// The cause in a few words, for a download's error line ("… : Avast may be blocking MDM").
+/// The cause in a few words, for a download's error line ("… : Avast may be blocking CDO").
 pub fn short(c: &Cause) -> String {
     match c {
-        // i18n: added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
-        Cause::Rule { .. } => t("a Windows Firewall rule blocks MDM").to_owned(),
+        // i18n: added to a download's error (#2545): a Windows Firewall rule stops CDO's connections
+        Cause::Rule { .. } => t("a Windows Firewall rule blocks CDO").to_owned(),
         Cause::Security {
             found: Some(f),
             sure: true,
         } => fmt(
-            // i18n: added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
-            t("{program} blocks MDM"),
+            // i18n: added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops CDO's connections
+            t("{program} blocks CDO"),
             &[("program", &shown_name(f))],
         ),
         Cause::Security {
@@ -716,12 +716,12 @@ pub fn short(c: &Cause) -> String {
             sure: false,
         } => fmt(
             // i18n: added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
-            t("{program} may be blocking MDM"),
+            t("{program} may be blocking CDO"),
             &[("program", &shown_name(f))],
         ),
         Cause::Security { found: None, .. } => {
-            // i18n: added to a download's error (#2545): the system itself refused MDM's connection
-            t("a firewall or security program blocks MDM").to_owned()
+            // i18n: added to a download's error (#2545): the system itself refused CDO's connection
+            t("a firewall or security program blocks CDO").to_owned()
         }
         Cause::Proxy { address, .. } => fmt(
             // i18n: added to a download's error (#2545): {proxy} = the proxy's address (host:port)
@@ -755,7 +755,7 @@ pub fn short(c: &Cause) -> String {
 /// A download's error line with the cause added.
 pub fn with_cause(problem: &str, c: &Cause) -> String {
     fmt(
-        // i18n: a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+        // i18n: a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking CDO"), #2545
         t("{problem}: {cause}"),
         &[("problem", problem), ("cause", &short(c))],
     )
@@ -765,58 +765,58 @@ pub fn with_cause(problem: &str, c: &Cause) -> String {
 pub fn headline(c: &Cause) -> String {
     match c {
         Cause::Rule { rules } => fmt(
-            // i18n: the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
-            t("A Windows Firewall rule blocks MDM's connections ({rules})."),
+            // i18n: the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block CDO's outgoing connections
+            t("A Windows Firewall rule blocks CDO's connections ({rules})."),
             &[("rules", &ltr(&rules.join(", ")))],
         ),
         Cause::Security {
             found: Some(f),
             sure: true,
         } => fmt(
-            // i18n: the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
-            t("{program} is blocking MDM's connections to the internet."),
+            // i18n: the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops CDO's connections; the browser still connects
+            t("{program} is blocking CDO's connections to the internet."),
             &[("program", &shown_name(f))],
         ),
         Cause::Security {
             found: Some(f),
             sure: false,
         } => fmt(
-            // i18n: the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
-            t("MDM gets no answer from servers, and {program} may be blocking it."),
+            // i18n: the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+            t("CDO gets no answer from servers, and {program} may be blocking it."),
             &[("program", &shown_name(f))],
         ),
         Cause::Security { found: None, .. } => {
             let text = if cfg!(windows) {
-                // i18n: the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+                // i18n: the network notice's headline (#2545): Windows itself refused CDO's connection (error 10013), as a security program's or a firewall's block does
                 t(
-                    "Windows refused MDM's connection: a security program or a firewall is blocking MDM.",
+                    "Windows refused CDO's connection: a security program or a firewall is blocking CDO.",
                 )
             } else {
-                // i18n: the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
-                t("This computer refused MDM's connection: a firewall is blocking MDM.")
+                // i18n: the network notice's headline (#2545) on Linux and macOS: the system itself refused CDO's connection, as a firewall's block does
+                t("This computer refused CDO's connection: a firewall is blocking CDO.")
             };
             text.to_owned()
         }
         Cause::Proxy { address, system } => fmt(
             if *system {
                 // i18n: the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-                t("MDM's connections go through the system's proxy {proxy}, which doesn't answer.")
+                t("CDO's connections go through the system's proxy {proxy}, which doesn't answer.")
             } else {
-                // i18n: the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+                // i18n: the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
                 t(
-                    "MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.",
+                    "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer.",
                 )
             },
             &[("proxy", &ltr(address))],
         ),
         Cause::Dns { label } => fmt(
-            // i18n: the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+            // i18n: the network notice's headline (#2545): {dns} = the DNS chosen in CDO's Options; the system's own DNS finds the server
             t("The DNS chosen in Options ({dns}) doesn't answer, while the system's does."),
             &[("dns", &ltr(label))],
         ),
         Cause::Vpn { adapter } => fmt(
             // i18n: the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-            t("MDM gets no answer from servers while the VPN {vpn} is connected."),
+            t("CDO gets no answer from servers while the VPN {vpn} is connected."),
             &[("vpn", &ltr(adapter))],
         ),
         Cause::Intercepted { found: Some(f) } => fmt(
@@ -830,52 +830,52 @@ pub fn headline(c: &Cause) -> String {
         }
         Cause::NoName => {
             // i18n: the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-            t("MDM can't find servers' addresses.").to_owned()
+            t("CDO can't find servers' addresses.").to_owned()
         }
     }
 }
 
-/// What to do about `c`, in steps; `program` is MDM's program file (shown where a step asks to
+/// What to do about `c`, in steps; `program` is CDO's program file (shown where a step asks to
 /// pick it).
 pub fn steps(c: &Cause, program: &str) -> String {
     let program = ltr(program);
     let with = |s: &str| fmt(s, &[("program", &program)]);
     match c {
         Cause::Rule { .. } => with(t(
-            // i18n: the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+            // i18n: the network notice's steps (#2545) for a Windows Firewall rule that blocks CDO; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
             "Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.",
         )),
         Cause::Security { found, .. } => {
             product_steps(found.as_ref(), &program)
         }
         Cause::Proxy { system: true, .. } => t(
-            // i18n: the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+            // i18n: the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of CDO's Options, "No proxy/socks" its choice
             "Start the proxy's program again, or turn the proxy off in the system's settings. Or choose \"No proxy/socks\" in Options → Proxy / Socks.",
         )
         .to_owned(),
         Cause::Proxy { system: false, .. } => t(
-            // i18n: the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+            // i18n: the network notice's steps (#2545) for the proxy set in CDO's Options that doesn't answer
             "Start the proxy's program again, or change the proxy in Options → Proxy / Socks.",
         )
         .to_owned(),
         Cause::Dns { .. } => t(
-            // i18n: the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+            // i18n: the network notice's steps (#2545) for the DNS chosen in CDO's Options that doesn't answer; Connection and DNS are names in CDO's Options
             "Choose the system's DNS, or another one, in Options → Connection → DNS.",
         )
         .to_owned(),
         Cause::Vpn { .. } => t(
             // i18n: the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
-            "Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).",
+            "Disconnect the VPN once and try again. If CDO connects then, let CDO through in the VPN's settings (its split tunneling or allowed apps).",
         )
         .to_owned(),
         Cause::Intercepted { found: Some(f) } => fmt(
-            // i18n: the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
-            t("In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning."),
+            // i18n: the network notice's steps (#2545) when an antivirus's HTTPS scanning may break CDO's secure connections; {program} = the antivirus
+            t("In {program}, add CDO ({program_file}) to the exceptions of its web or HTTPS scanning."),
             &[("program", &shown_name(f)), ("program_file", &program)],
         ),
         Cause::Intercepted { found: None } => t(
-            // i18n: the network notice's steps (#2545) when the proxy may break MDM's secure connections
-            "Turn the proxy off once and try again, or ask whoever runs it to let MDM through.",
+            // i18n: the network notice's steps (#2545) when the proxy may break CDO's secure connections
+            "Turn the proxy off once and try again, or ask whoever runs it to let CDO through.",
         )
         .to_owned(),
         Cause::NoName => t(
@@ -890,28 +890,28 @@ pub fn steps(c: &Cause, program: &str) -> String {
 /// pages: Microsoft's "Allow an app through Windows Firewall", Avast's article 49, AVG's
 /// Application Rules, Kaspersky's Application network rules, ESET's KB2843, Norton's Program
 /// Control, Bitdefender's answer 13425, McAfee's Internet Connections for Programs, Objective-See's
-/// LuLu page, Little Snitch's help); a generic text for one MDM doesn't know.
+/// LuLu page, Little Snitch's help); a generic text for one CDO doesn't know.
 fn product_steps(found: Option<&Found>, program: &str) -> String {
     let with = |s: &str| fmt(s, &[("program", program)]);
     let windows = || {
         with(t(
-            // i18n: the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+            // i18n: the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = CDO's program file
             "In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.",
         ))
     };
     let Some(f) = found else {
         return if cfg!(windows) {
             fmt(
-                // i18n: the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+                // i18n: the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = CDO's program file
                 t(
-                    "Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}",
+                    "Allow CDO ({program}) in your security program's firewall (its application rules or exceptions). {windows}",
                 ),
                 &[("program", program), ("windows", &windows())],
             )
         } else {
             with(t(
-                // i18n: the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
-                "Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.",
+                // i18n: the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = CDO's program file
+                "Allow CDO's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.",
             ))
         };
     };
@@ -920,41 +920,41 @@ fn product_steps(found: Option<&Found>, program: &str) -> String {
         Some(Product::WindowsSecurity) => return windows(),
         // i18n: the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
         Some(Product::Avast) => t(
-            "Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.",
+            "Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Chief Download Officer connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.",
         ),
-        // i18n: the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+        // i18n: the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = CDO's program file
         Some(Product::Avg) => t(
             "Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.",
         ),
         // i18n: the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
         Some(Product::Kaspersky) => t(
-            "Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.",
+            "Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Chief Download Officer, open Details and rules, and set its network rules to Allow.",
         ),
-        // i18n: the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+        // i18n: the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
         Some(Product::Eset) => t(
             "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.",
         ),
         // i18n: the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
         Some(Product::Norton) => t(
-            "Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.",
+            "Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Chief Download Officer and set its access to Allow.",
         ),
-        // i18n: the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+        // i18n: the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = CDO's program file
         Some(Product::Bitdefender) => t(
             "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.",
         ),
-        // i18n: the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+        // i18n: the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
         Some(Product::McAfee) => t(
-            "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).",
+            "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program}).",
         ),
         // i18n: the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
         Some(Product::LittleSnitch) => t(
-            "In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.",
+            "In Little Snitch, allow Chief Download Officer: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.",
         ),
         // i18n: the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
         Some(Product::LuLu) => t(
-            "Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.",
+            "Click LuLu's icon in the menu bar → Rules → Show..., find Chief Download Officer, and edit its rule (Edit Rule) to Allow.",
         ),
-        // i18n: the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+        // i18n: the network notice's steps (#2545) for OpenSnitch (Linux); {program} = CDO's program file
         Some(Product::OpenSnitch) => t(
             "In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.",
         ),
@@ -964,9 +964,9 @@ fn product_steps(found: Option<&Found>, program: &str) -> String {
         ),
         Some(Product::Q360 | Product::Firewalld | Product::Nftables) | None => {
             return fmt(
-                // i18n: the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+                // i18n: the network notice's steps (#2545) for a security program CDO has no steps for; {name} = its name; {program} = CDO's program file
                 t(
-                    "Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).",
+                    "Open {name} and allow CDO ({program}) in its firewall's application rules (or exceptions).",
                 ),
                 &[("name", &name), ("program", program)],
             );
@@ -1009,19 +1009,19 @@ pub struct Watch {
     job: Option<Job>,
     /// Answers by kind of failure: when, and the cause (None: nothing on this computer).
     answers: HashMap<Symptom, (Instant, Option<Cause>)>,
-    /// Failures waiting for an answer: the download (None: MDM's own request), its kind and
+    /// Failures waiting for an answer: the download (None: CDO's own request), its kind and
     /// the address it contacted.
     waiting: Vec<(Option<u64>, Symptom, url::Url)>,
     /// Servers whose connection failed this run.
     hosts: HashSet<String>,
-    /// MDM's own request (the update check) failed: the network, not a server, is in doubt.
+    /// CDO's own request (the update check) failed: the network, not a server, is in doubt.
     own_failed: bool,
     /// The causes whose notice showed this run.
     shown: HashSet<String>,
 }
 
 impl Watch {
-    /// A connection of download `id` (None: MDM's own, the update check) to `url` failed so.
+    /// A connection of download `id` (None: CDO's own, the update check) to `url` failed so.
     pub fn failed(&mut self, id: Option<u64>, url: &url::Url, symptom: Symptom) {
         if let Some(h) = url.host_str() {
             self.hosts.insert(h.to_owned());
@@ -1034,7 +1034,7 @@ impl Watch {
     }
 
     /// Whether failures of `symptom` are worth a check: the system refused (sure), or more than
-    /// one server failed, or MDM's own request did.
+    /// one server failed, or CDO's own request did.
     fn worth(&self, symptom: Symptom) -> bool {
         symptom.sure() || self.own_failed || self.hosts.len() >= 2
     }
@@ -1128,11 +1128,11 @@ fn start(url: url::Url, symptom: Symptom, ctx: &egui::Context) -> Job {
     Job { symptom, slot }
 }
 
-/// Failures of MDM's own requests (the update check), noted where they happen for the window to
+/// Failures of CDO's own requests (the update check), noted where they happen for the window to
 /// take ([`take_noted`]).
 static NOTED: Mutex<Vec<(url::Url, Symptom)>> = Mutex::new(Vec::new());
 
-/// MDM's own request to `url` failed with `e` (the update check): noted when it is a connection's
+/// CDO's own request to `url` failed with `e` (the update check): noted when it is a connection's
 /// failure.
 pub fn note(url: &str, e: &(dyn StdError + 'static)) {
     if let (Ok(url), Some(symptom)) = (url::Url::parse(url), of_causes(e))
@@ -1158,7 +1158,7 @@ pub fn take_noted() -> Vec<(url::Url, Symptom)> {
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 pub struct SelfCheck {
-    /// MDM reached its update server (any answer of the server's counts).
+    /// CDO reached its update server (any answer of the server's counts).
     pub connected: bool,
     /// The failure in the system's words (English, for a log), when it didn't.
     pub problem: Option<String>,
@@ -1169,7 +1169,7 @@ pub struct SelfCheck {
     pub message: Option<String>,
 }
 
-/// The setup's self-check (#2544), not wired yet: one test connection to MDM's update server
+/// The setup's self-check (#2544), not wired yet: one test connection to CDO's update server
 /// (GitHub's API, the address the update check asks) through Options' proxy, DNS and network
 /// adapter, and when it fails, the cause on this computer as a download's failure would get it.
 /// Blocking (its own small runtime, about 20 s at most): call it from the self-check's thread,
@@ -1206,13 +1206,13 @@ pub fn self_check() -> SelfCheck {
         Ok(r) => r,
         Err(e) => return failed(e.to_string(), None),
     };
-    let net = mdm_engine::Options {
+    let net = cdo_engine::Options {
         connect_timeout: Duration::from_secs(15),
         read_timeout: Duration::from_secs(15),
         ..crate::settings::own_net()
     };
     let url = url::Url::parse(address).expect("the update address is an address");
-    let client = match mdm_engine::http_client(&net, &url) {
+    let client = match cdo_engine::http_client(&net, &url) {
         Ok(c) => c,
         Err(e) => return failed(e.to_string(), None),
     };
@@ -1234,7 +1234,7 @@ pub fn self_check() -> SelfCheck {
 // ---- The elevated helper (Windows) ------------------------------------------------------------
 
 #[cfg_attr(not(windows), allow(dead_code))]
-/// The switch an elevated copy of MDM starts with to turn off the Windows Firewall rules that
+/// The switch an elevated copy of CDO starts with to turn off the Windows Firewall rules that
 /// block its own outgoing connections ([`unblock_main`]).
 pub const UNBLOCK: &str = "--firewall-unblock";
 
@@ -1294,7 +1294,7 @@ impl Notice {
         format!("{}\n\n{}", self.headline, self.steps)
     }
 
-    /// Unblock is offered: Windows Firewall rules block MDM.
+    /// Unblock is offered: Windows Firewall rules block CDO.
     fn can_unblock(&self) -> bool {
         cfg!(windows) && matches!(self.cause, Cause::Rule { .. })
     }
@@ -1350,10 +1350,10 @@ impl Notice {
         }
         let status = match &self.unblocking {
             Unblocking::Not => None,
-            // i18n: the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+            // i18n: the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks CDO
             Unblocking::Waiting(_) => Some(t("Waiting for Windows' permission...").to_owned()),
-            // i18n: the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
-            Unblocking::Done => Some(t("The rule is off: MDM can connect again.").to_owned()),
+            // i18n: the network notice (#2545) once the Windows Firewall rule that blocked CDO is off
+            Unblocking::Done => Some(t("The rule is off: CDO can connect again.").to_owned()),
             Unblocking::Failed(why) if why == "cancelled" => {
                 // i18n: the network notice (#2545): the user answered No to Windows' permission prompt
                 Some(t("The rule wasn't changed: Windows' permission was not given.").to_owned())
@@ -1375,8 +1375,8 @@ impl Notice {
         let out: Outcome<()> = question(
             ctx,
             ID,
-            // i18n: the window's title (#2545): why MDM can't connect to servers, and what to do
-            "Why MDM can't connect",
+            // i18n: the window's title (#2545): why CDO can't connect to servers, and what to do
+            "Why CDO can't connect",
             [W, 112.0 + extra],
             false,
             winui::BG(),
@@ -1431,7 +1431,7 @@ impl Notice {
                 crate::dialogs::grow_px(ui.ctx(), ID, need - 71.0);
                 let by = 71.0 + extra + 6.0;
                 let names = [
-                    // i18n: the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+                    // i18n: the network notice's button (#2545): turns off the Windows Firewall rule that blocks CDO (Windows asks for permission)
                     "Unblock",
                     // i18n: the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
                     "Firewall settings",
@@ -1488,10 +1488,10 @@ impl Notice {
     }
 }
 
-/// The notice `/show netcheck` opens: for `MDM_TEST_NETCHECK`'s made-up facts ([`forced`]), else
-/// Avast blocking MDM.
+/// The notice `/show netcheck` opens: for `CDO_TEST_NETCHECK`'s made-up facts ([`forced`]), else
+/// Avast blocking CDO.
 pub fn shown_for_test() -> Notice {
-    let (symptom, facts) = std::env::var("MDM_TEST_NETCHECK")
+    let (symptom, facts) = std::env::var("CDO_TEST_NETCHECK")
         .ok()
         .and_then(|s| forced(&s))
         .unwrap_or_else(|| forced("product:Avast Premium Security").expect("a known case"));
@@ -1530,17 +1530,17 @@ mod tests {
         assert_eq!(of_causes(&wrapped), Some(Symptom::Blocked));
         let refused = io::Error::from(io::ErrorKind::ConnectionRefused);
         assert_eq!(of_causes(&refused), Some(Symptom::Refused));
-        let ftp = mdm_engine::Error::Net {
-            kind: mdm_engine::NetKind::Connect,
+        let ftp = cdo_engine::Error::Net {
+            kind: cdo_engine::NetKind::Connect,
             cause: format!("denied (os error {own})"),
         };
         assert_eq!(of_engine(&ftp), Some(Symptom::Blocked));
-        let lost = mdm_engine::Error::Net {
-            kind: mdm_engine::NetKind::Lost,
+        let lost = cdo_engine::Error::Net {
+            kind: cdo_engine::NetKind::Lost,
             cause: String::new(),
         };
         assert_eq!(of_engine(&lost), None);
-        assert_eq!(of_engine(&mdm_engine::Error::DiskFull), None);
+        assert_eq!(of_engine(&cdo_engine::Error::DiskFull), None);
     }
 
     /// The table of known programs: each vendor's names as Security Center and the systems list
@@ -1583,7 +1583,7 @@ mod tests {
     /// Every known program has its own steps, and the generic text names the program found.
     #[test]
     fn every_product_has_steps() {
-        let program = r"C:\Programs\MDM\misterdownloadmanager.exe";
+        let program = r"C:\Programs\CDO\chiefdownloadofficer.exe";
         let mut seen = HashSet::new();
         for name in [
             "Avast Premium Security",
@@ -1605,7 +1605,7 @@ mod tests {
             assert!(seen.insert(s.clone()), "{name}'s steps are another's: {s}");
         }
         let other = product_steps(Some(&found("Malwarebytes", true)), program);
-        assert!(other.contains("Malwarebytes") && other.contains("misterdownloadmanager.exe"));
+        assert!(other.contains("Malwarebytes") && other.contains("chiefdownloadofficer.exe"));
         let q = product_steps(Some(&found("360 Total Security", true)), program);
         assert!(q.contains("360 Total Security"), "{q}");
         assert!(!product_steps(None, program).is_empty());
@@ -1614,7 +1614,7 @@ mod tests {
     #[test]
     fn diagnosis() {
         let none = Facts::default();
-        // The system refused: a rule for MDM first, then the program that filters, else generic.
+        // The system refused: a rule for CDO first, then the program that filters, else generic.
         let rule = Facts {
             rules: vec!["Block it".into()],
             found: vec![found("Avast Premium Security", true)],
@@ -1714,10 +1714,10 @@ mod tests {
         assert_eq!(diagnose(Symptom::Secure, &defender), None);
     }
 
-    /// A rule counts only when it is on, outgoing, blocking and for MDM's own program.
+    /// A rule counts only when it is on, outgoing, blocking and for CDO's own program.
     #[test]
     fn rules_for_this_program() {
-        let exe = Path::new(r"C:\Program Files\Mister Download Manager\misterdownloadmanager.exe");
+        let exe = Path::new(r"C:\Program Files\Chief Download Officer\chiefdownloadofficer.exe");
         let rule = |program: &str, enabled, outbound, block| RuleSeen {
             name: "r".into(),
             enabled,
@@ -1725,7 +1725,7 @@ mod tests {
             block,
             program: program.into(),
         };
-        let path = r"c:\program files\mister download manager\MisterDownloadManager.exe";
+        let path = r"c:\program files\mister download manager\ChiefDownloadOfficer.exe";
         assert!(blocks_program(&rule(path, true, true, true), exe));
         assert!(!blocks_program(&rule(path, false, true, true), exe));
         assert!(!blocks_program(&rule(path, true, false, true), exe));
@@ -1737,8 +1737,8 @@ mod tests {
         ));
         let vars = |n: &str| (n == "ProgramFiles").then(|| r"C:\Program Files".to_owned());
         assert_eq!(
-            expand_vars(r"%ProgramFiles%\Mister Download Manager\x.exe", vars),
-            r"C:\Program Files\Mister Download Manager\x.exe"
+            expand_vars(r"%ProgramFiles%\Chief Download Officer\x.exe", vars),
+            r"C:\Program Files\Chief Download Officer\x.exe"
         );
         assert_eq!(expand_vars(r"%NotSet%\a", vars), r"%NotSet%\a");
         assert_eq!(expand_vars("50% off", vars), "50% off");
@@ -1796,7 +1796,7 @@ mod tests {
 
     #[test]
     fn forced_cases_and_their_words() {
-        let program = "/opt/mdm/misterdownloadmanager";
+        let program = "/opt/cdo/chiefdownloadofficer";
         for spec in [
             "rule",
             "blocked",
@@ -1818,7 +1818,7 @@ mod tests {
         assert!(forced("nonsense").is_none());
     }
 
-    /// One failure of an unsure kind blames nothing; a second server's, or MDM's own, does; a
+    /// One failure of an unsure kind blames nothing; a second server's, or CDO's own, does; a
     /// refusal by the system at once. Each cause's notice once.
     #[test]
     fn checks_wait_for_a_pattern_and_notices_show_once() {
@@ -1850,7 +1850,7 @@ mod tests {
         assert!(w.worth(Symptom::Blocked) && !w.worth(Symptom::Refused));
     }
 
-    /// The real queries, read-only, on this computer: `cargo test -p mdm-app --lib
+    /// The real queries, read-only, on this computer: `cargo test -p cdo-app --lib
     /// netcheck::tests::this_computer -- --ignored --nocapture`.
     #[test]
     #[ignore]

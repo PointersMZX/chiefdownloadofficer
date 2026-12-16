@@ -1,4 +1,4 @@
-# Windows 7 SP1's functions MDM's programs import (tools/win7/imports.py, docs/windows-7.md).
+# Windows 7 SP1's functions CDO's programs import (tools/win7/imports.py, docs/windows-7.md).
 # dll<TAB>function (* for the DLL itself, #n for an ordinal)<TAB>first Windows (NT version:
 # 5.0 = 2000, 5.1 = XP, 6.0 = Vista, 6.1 = 7)<TAB>where that comes from: Microsoft's docs
 # ("docs: <page in github.com/MicrosoftDocs/sdk-api> (<its Minimum supported client>)"), or a note.

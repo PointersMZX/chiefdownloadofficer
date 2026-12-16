@@ -1,18 +1,18 @@
 //! Mesa's software OpenGL, llvmpipe (#476), for a Windows computer with no graphics card's driver
-//! (Windows Server, a virtual machine, Remote Desktop): there MDM would draw with Direct3D 12 on
+//! (Windows Server, a virtual machine, Remote Desktop): there CDO would draw with Direct3D 12 on
 //! WARP, Windows' own software renderer, which keeps the processor far busier for the same
-//! windows. MDM doesn't ship Mesa: it offers it, and downloads it only when the person says yes.
+//! windows. CDO doesn't ship Mesa: it offers it, and downloads it only when the person says yes.
 //!
-//! Which build, its size and the SHA-256 of the archive and of each file MDM takes from it come
-//! from MDM's signed list of the helper builds its maintainers checked (`ffmpeg-builds.txt`, its
+//! Which build, its size and the SHA-256 of the archive and of each file CDO takes from it come
+//! from CDO's signed list of the helper builds its maintainers checked (`ffmpeg-builds.txt`, its
 //! `mesa` lines: `tools/release/ffmpeg_list.py mesa`), as ffmpeg's do ([`crate::ffmpeg`]): the list
-//! must carry MDM's release key's signature and be no older than the newest one seen here (kept in
-//! `tools/mesa/builds-list.json`). The archive, one per processor, is MDM's own build of Mesa
+//! must carry CDO's release key's signature and be no older than the newest one seen here (kept in
+//! `tools/mesa/builds-list.json`). The archive, one per processor, is CDO's own build of Mesa
 //! (anefzaoui/mesa-dist-win: pal1000's mesa-dist-win, MIT, made to build llvmpipe alone for
 //! Windows 7 and later; built from Mesa's own MIT code and LLVM's). Any 7z archive the list names
 //! reads, one per processor or one for both (pal1000's, which older lists named). Its files are
 //! unpacked into `tools/mesa/<version>/` only when each one's SHA-256 is the list's, then made
-//! current (`tools/mesa/current.json`). Nothing about the build is in MDM itself: a new Mesa is a
+//! current (`tools/mesa/current.json`). Nothing about the build is in CDO itself: a new Mesa is a
 //! new list.
 //!
 //! The app loads `opengl32.dll` from there before OpenGL starts (renderer.rs, win32.rs).
@@ -140,9 +140,9 @@ pub fn installed(dir: &Path) -> Option<Installed> {
         .filter(|i| i.exe.is_file())
 }
 
-/// What MDM's signed list offers for this system (its version and download size), fetched and
+/// What CDO's signed list offers for this system (its version and download size), fetched and
 /// checked as the install would; [`ListError::NoBuild`] where it offers none.
-pub async fn offer(dir: &Path, net: &mdm_engine::Options) -> Result<Build, Error> {
+pub async fn offer(dir: &Path, net: &cdo_engine::Options) -> Result<Build, Error> {
     let list = crate::ffmpeg::list_url();
     let source = Source {
         list: &list,
@@ -154,7 +154,7 @@ pub async fn offer(dir: &Path, net: &mdm_engine::Options) -> Result<Build, Error
 
 async fn offer_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     source: &Source<'_>,
     (os, arch): (&str, &str),
 ) -> Result<Build, Error> {
@@ -167,13 +167,13 @@ async fn offer_from(
         .ok_or_else(|| Error::MesaList(ListError::NoBuild(format!("{os} {arch}"))))
 }
 
-/// Download, check and install the build MDM's signed list names for this system into the tools
+/// Download, check and install the build CDO's signed list names for this system into the tools
 /// folder `dir` (a click's: never by itself), counted into `progress`. The one installed already
 /// when it is that version. Windows only: Linux and macOS have their own software OpenGL.
 #[cfg(windows)]
 pub async fn install(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     let list = crate::ffmpeg::list_url();
@@ -188,7 +188,7 @@ pub async fn install(
 #[cfg(windows)]
 async fn install_from(
     dir: &Path,
-    net: &mdm_engine::Options,
+    net: &cdo_engine::Options,
     progress: Option<&crate::update::Progress>,
     source: &Source<'_>,
     system: (&str, &str),
@@ -214,7 +214,7 @@ async fn install_from(
     let _ = std::fs::remove_file(&archive);
     let dll = unpacked.map_err(|e| Error::Io(std::io::Error::other(e)))??;
     tracing::info!(
-        "Mesa {} verified against MDM's signed list and installed",
+        "Mesa {} verified against CDO's signed list and installed",
         build.version
     );
     let new = Installed {
@@ -332,7 +332,7 @@ mod tests {
     fn mesa_lines_that_read_and_that_dont() {
         let s = [1u8; 32];
         let good = line(
-            "https://github.com/anefzaoui/mesa-dist-win/releases/download/mdm-26.3.1-1/mesa-llvmpipe-26.3.1-x64.7z",
+            "https://github.com/anefzaoui/mesa-dist-win/releases/download/cdo-26.3.1-1/mesa-llvmpipe-26.3.1-x64.7z",
             &s,
             &[("x64/opengl32.dll", s), ("x64/libgallium_wgl.dll", s)],
         );
@@ -375,7 +375,7 @@ mod tests {
     }
 
     /// The list release.yml signs reads with its Mesa lines: x64's and x86's, each its own archive
-    /// from MDM's own Mesa build's releases on GitHub (anefzaoui/mesa-dist-win), opengl32.dll and
+    /// from CDO's own Mesa build's releases on GitHub (anefzaoui/mesa-dist-win), opengl32.dll and
     /// the gallium driver beside it, from that processor's folder.
     #[test]
     fn the_list_a_release_publishes_offers_mesa_on_x64() {
@@ -390,7 +390,7 @@ mod tests {
                 .unwrap_or_else(|| panic!("no Mesa line for {arch}"));
             assert!(
                 b.url.starts_with(
-                    "https://github.com/anefzaoui/mesa-dist-win/releases/download/mdm-"
+                    "https://github.com/anefzaoui/mesa-dist-win/releases/download/cdo-"
                 ) && b.url.ends_with(&format!("-{folder}.7z")),
                 "{}",
                 b.url
@@ -409,13 +409,13 @@ mod tests {
         assert_ne!(archives[0], archives[1]);
     }
 
-    /// A list with a `mesa` line: an MDM that reads only ffmpeg's lines passes over it, and a
+    /// A list with a `mesa` line: an CDO that reads only ffmpeg's lines passes over it, and a
     /// second line for the same system makes it unreadable.
     #[test]
     fn mesa_lines_beside_ffmpegs() {
         let s = [3u8; 32];
         let m = line("https://x/a.7z", &s, &[("x64/opengl32.dll", s)]);
-        let text = format!("mdm-ffmpeg-builds 1\nsequence 3\n{m}\n");
+        let text = format!("cdo-ffmpeg-builds 1\nsequence 3\n{m}\n");
         assert_eq!(crate::ffmpeg::parse(&text).unwrap().mesa.len(), 1);
         let twice = format!("{text}{m}\n");
         assert!(crate::ffmpeg::parse(&twice).is_err());
@@ -434,7 +434,7 @@ mod tests {
         let files = tempfile::tempdir().unwrap();
         let f = files.path();
         std::fs::write(f.join("mesa.7z"), FIXTURE).unwrap();
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(f.to_owned()),
             ..Default::default()
         })
@@ -449,8 +449,8 @@ mod tests {
             std::fs::write(f.join(format!("{name}.sig")), by.sign(text.as_bytes())).unwrap();
             lab.url(&format!("/files/{name}"))
         };
-        let gl = sum(b"fake opengl32 for MDM's tests\n");
-        let gallium = sum(b"fake gallium for MDM's tests\n");
+        let gl = sum(b"fake opengl32 for CDO's tests\n");
+        let gallium = sum(b"fake gallium for CDO's tests\n");
         let archive = sum(FIXTURE);
         let url = lab.url("/files/mesa.7z");
         let list_of = |seq: u64, archive: &[u8; 32], gl: [u8; 32]| {
@@ -462,9 +462,9 @@ mod tests {
                     ("x64/libgallium_wgl.dll", gallium),
                 ],
             );
-            format!("mdm-ffmpeg-builds 1\nsequence {seq}\n{m}\n")
+            format!("cdo-ffmpeg-builds 1\nsequence {seq}\n{m}\n")
         };
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         let install = |dir: PathBuf, list: String| {
             let signed = signed.clone();
             let net = net.clone();
@@ -487,7 +487,7 @@ mod tests {
         let folder = got.exe.parent().unwrap();
         assert_eq!(
             std::fs::read(folder.join("opengl32.dll")).unwrap(),
-            b"fake opengl32 for MDM's tests\n"
+            b"fake opengl32 for CDO's tests\n"
         );
         assert!(folder.join("libgallium_wgl.dll").is_file());
         let mut names: Vec<String> = std::fs::read_dir(folder)
@@ -567,7 +567,7 @@ mod tests {
         names
     }
 
-    /// One archive per processor, as MDM's own Mesa build publishes them (LZMA2, no filter,
+    /// One archive per processor, as CDO's own Mesa build publishes them (LZMA2, no filter,
     /// solid, one block, the licences and a folder entry before the DLLs, `opengl32.dll` last;
     /// made by 7-Zip: `7z a -t7z -m0=LZMA2 -mf=off -ms=on mesa-own-x64.7z licenses x64`): each
     /// processor installs from its own archive, only its two files, whatever their order.
@@ -580,7 +580,7 @@ mod tests {
         let f = files.path();
         std::fs::write(f.join("mesa-x64.7z"), X64).unwrap();
         std::fs::write(f.join("mesa-x86.7z"), X86).unwrap();
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(f.to_owned()),
             ..Default::default()
         })
@@ -594,10 +594,10 @@ mod tests {
             &lab.url("/files/mesa-x64.7z"),
             &sum(X64),
             &[
-                ("x64/opengl32.dll", sum(b"fake opengl32 for MDM's tests\n")),
+                ("x64/opengl32.dll", sum(b"fake opengl32 for CDO's tests\n")),
                 (
                     "x64/libgallium_wgl.dll",
-                    sum(b"fake gallium for MDM's tests\n"),
+                    sum(b"fake gallium for CDO's tests\n"),
                 ),
             ],
         );
@@ -608,15 +608,15 @@ mod tests {
             &[
                 (
                     "x86/opengl32.dll",
-                    sum(b"fake 32-bit opengl32 for MDM's tests\n"),
+                    sum(b"fake 32-bit opengl32 for CDO's tests\n"),
                 ),
                 (
                     "x86/libgallium_wgl.dll",
-                    sum(b"fake 32-bit gallium for MDM's tests\n"),
+                    sum(b"fake 32-bit gallium for CDO's tests\n"),
                 ),
             ],
         );
-        let text = format!("mdm-ffmpeg-builds 1\nsequence 5\n{x64}\n{x86}\n");
+        let text = format!("cdo-ffmpeg-builds 1\nsequence 5\n{x64}\n{x86}\n");
         std::fs::write(f.join("list.txt"), &text).unwrap();
         std::fs::write(f.join("list.txt.sig"), key.sign(text.as_bytes())).unwrap();
         let list = lab.url("/files/list.txt");
@@ -624,10 +624,10 @@ mod tests {
             list: &list,
             signed: &signed,
         };
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         for (arch, gl) in [
-            ("x86_64", &b"fake opengl32 for MDM's tests\n"[..]),
-            ("x86", &b"fake 32-bit opengl32 for MDM's tests\n"[..]),
+            ("x86_64", &b"fake opengl32 for CDO's tests\n"[..]),
+            ("x86", &b"fake 32-bit opengl32 for CDO's tests\n"[..]),
         ] {
             let tools = tempfile::tempdir().unwrap();
             let got = install_from(tools.path(), &net, None, &source, ("windows", arch))
@@ -644,10 +644,10 @@ mod tests {
         }
     }
 
-    /// The real thing: the list in this tree (signed here by a key made for the test, as MDM's
+    /// The real thing: the list in this tree (signed here by a key made for the test, as CDO's
     /// release key signs it at a release), each processor's real archive downloaded from GitHub,
     /// checked against the list and unpacked as an install does. Run by hand (about 28 MB):
-    /// `cargo test -p mdm-tools mesa::tests::the_listed_archives_install -- --ignored`.
+    /// `cargo test -p cdo-tools mesa::tests::the_listed_archives_install -- --ignored`.
     #[cfg(windows)]
     #[tokio::test]
     #[ignore = "downloads the listed Mesa archives from GitHub"]
@@ -660,7 +660,7 @@ mod tests {
         let signed = move |data: &[u8], sig: &[u8]| crate::signed_by(&public, data, sig);
         std::fs::write(f.join("list.txt"), text).unwrap();
         std::fs::write(f.join("list.txt.sig"), key.sign(text.as_bytes())).unwrap();
-        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
             files: Some(f.to_owned()),
             ..Default::default()
         })
@@ -672,7 +672,7 @@ mod tests {
             signed: &signed,
         };
         let listed = crate::ffmpeg::parse(text).unwrap().mesa;
-        let net = crate::net(mdm_engine::Proxy::None);
+        let net = crate::net(cdo_engine::Proxy::None);
         for arch in ["x86_64", "x86"] {
             let build = listed.iter().find(|b| b.arch == arch).unwrap();
             let tools = tempfile::tempdir().unwrap();

@@ -11,33 +11,33 @@ Each page has a help page of its own below, with every setting on it: what it do
 
 ## General
 
-How MDM starts and closes, the clipboard, the browsers it takes downloads from, the tray icon, statistics, crash reports and the shortcut that shows its window. **[Every setting on the General page →](options-general.md)**
+How CDO starts and closes, the clipboard, the browsers it takes downloads from, the tray icon, statistics, crash reports and the shortcut that shows its window. **[Every setting on the General page →](options-general.md)**
 
-- [Start MDM with Windows](options-general.md#launch-on-startup)
+- [Start CDO with Windows](options-general.md#launch-on-startup)
 - [Download links I copy to the clipboard](options-general.md#clipboard)
 - [Manifest 2 Chrome extensions (greyed)](options-general.md#manifest-2)
-- [Let the browser hand downloads to MDM](options-general.md#advanced-integration)
+- [Let the browser hand downloads to CDO](options-general.md#advanced-integration)
 - [Ask before deleting downloads](options-general.md#confirm-delete)
 - [Delete files without the Recycle Bin](options-general.md#delete-for-good)
 - [Keep downloads from private windows](options-general.md#private-downloads)
 - [Turn off download statistics](options-general.md#statistics)
-- [Minimize MDM to the tray](options-general.md#minimize-to-tray)
+- [Minimize CDO to the tray](options-general.md#minimize-to-tray)
 - [Keep downloading after closing the window](options-general.md#close-to-tray)
 - [What a click on the tray icon does](options-general.md#tray-panel)
 - [Hide the Dock icon on a Mac](options-general.md#hide-dock-icon)
 - [Send crash reports by themselves](options-general.md#crash-reports)
-- [A keyboard shortcut to show or hide MDM](options-general.md#show-hide-shortcut)
-- [Which browsers MDM takes downloads from](options-general.md#browsers)
-- [Check that the browser reaches MDM](options-general.md#test-browser-integration)
+- [A keyboard shortcut to show or hide CDO](options-general.md#show-hide-shortcut)
+- [Which browsers CDO takes downloads from](options-general.md#browsers)
+- [Check that the browser reaches CDO](options-general.md#test-browser-integration)
 - [Let some downloads stay in the browser](options-general.md#keys)
 - [The browser's right-click menu (greyed)](options-general.md#context-menu)
 - [The download button over videos](options-general.md#download-panels)
 
 ## File types
 
-Which file types the browser hands to MDM, and the sites, addresses and small files it leaves to the browser. **[Every setting on the File types page →](options-file-types.md)**
+Which file types the browser hands to CDO, and the sites, addresses and small files it leaves to the browser. **[Every setting on the File types page →](options-file-types.md)**
 
-- [Which file types MDM takes from the browser](options-file-types.md#file-types)
+- [Which file types CDO takes from the browser](options-file-types.md#file-types)
 - [Keep a site's downloads in the browser](options-file-types.md#excluded-sites)
 - [Keep some addresses in the browser](options-file-types.md#excluded-addresses)
 - [Leave small files to the browser](options-file-types.md#minimum-size)
@@ -60,7 +60,7 @@ Each category's file types and folder, one folder for everything, and how finish
 
 ## Downloads
 
-Which windows a download opens, when it starts, what a duplicate link does, and the User-Agent MDM sends. **[Every setting on the Downloads page →](options-downloads.md)**
+Which windows a download opens, when it starts, what a duplicate link does, and the User-Agent CDO sends. **[Every setting on the Downloads page →](options-downloads.md)**
 
 - [Hide the progress window when a download starts](options-downloads.md#progress-window)
 - [Start downloads without the Download File Info window](options-downloads.md#start-download-dialog)
@@ -69,10 +69,10 @@ Which windows a download opens, when it starts, what a duplicate link does, and 
 - [Start downloading while Download File Info is open](options-downloads.md#start-immediately)
 - [Choose a queue for Download Later](options-downloads.md#queue-panel)
 - [A server that changes the file's date breaks resuming](options-downloads.md#ignore-modification-time)
-- [Quit MDM when everything is downloaded](options-downloads.md#exit-when-done)
+- [Quit CDO when everything is downloaded](options-downloads.md#exit-when-done)
 - [When the same link is added twice](options-downloads.md#duplicates)
 - [Virus checking (greyed)](options-downloads.md#virus-checking)
-- [Change the User-Agent MDM sends](options-downloads.md#user-agent)
+- [Change the User-Agent CDO sends](options-downloads.md#user-agent)
 
 ## Connection
 
@@ -83,18 +83,18 @@ Connections per download, exceptions and site rules, retries, Download limits an
 - [Fewer or more connections for one server](options-connection.md#exceptions)
 - [Settings for one site: User-Agent, headers, proxy](options-connection.md#site-rules)
 - [Retry failed downloads by themselves](options-connection.md#retries)
-- [Limit how much MDM downloads in a few hours](options-connection.md#download-limits)
+- [Limit how much CDO downloads in a few hours](options-connection.md#download-limits)
 - [Use another DNS, such as Cloudflare or Quad9](options-connection.md#dns)
 
 ## Proxy / Socks
 
-No proxy, the system's, a script or your own HTTP or SOCKS proxy, the browser's VPN, and the network adapter that keeps MDM inside a VPN. **[Every setting on the Proxy / Socks page →](options-proxy.md)**
+No proxy, the system's, a script or your own HTTP or SOCKS proxy, the browser's VPN, and the network adapter that keeps CDO inside a VPN. **[Every setting on the Proxy / Socks page →](options-proxy.md)**
 
 - [Connect without a proxy](options-proxy.md#no-proxy)
 - [Use the system's proxy](options-proxy.md#system-proxy)
 - [Use a proxy script (PAC)](options-proxy.md#pac)
 - [Set up an HTTP or SOCKS5 proxy](options-proxy.md#manual-proxy)
-- [Copy Windows' proxy into MDM](options-proxy.md#get-system)
+- [Copy Windows' proxy into CDO](options-proxy.md#get-system)
 - [Test the proxy](options-proxy.md#test)
 - [Which proxy settings for a VPN, Tor or an SSH tunnel?](options-proxy.md#which)
 - [Use the browser's VPN extension for its downloads](options-proxy.md#browser-proxy)
@@ -106,7 +106,7 @@ No proxy, the system's, a script or your own HTTP or SOCKS proxy, the browser's 
 User names and passwords for sites, cookies for video sites, your yt-dlp config file and the certificates you trust. **[Every setting on the Sites Logins page →](options-sites-logins.md)**
 
 - [Save a password for a site](options-sites-logins.md#logins)
-- [Where MDM keeps the passwords](options-sites-logins.md#where-passwords-are-kept)
+- [Where CDO keeps the passwords](options-sites-logins.md#where-passwords-are-kept)
 - [Download videos that need you signed in](options-sites-logins.md#cookies-for-video-sites)
 - [Use my own yt-dlp settings](options-sites-logins.md#ytdlp-config)
 - [Sites whose certificate I trust](options-sites-logins.md#certificates)
@@ -153,13 +153,13 @@ Testing and extracting archives when they finish, 7-Zip and HatchZip, archive pa
 
 ## Remote
 
-Control MDM from your phone, pair devices, send downloads to another MDM, and aria2 RPC. **[Every setting on the Remote page →](options-remote.md)**
+Control CDO from your phone, pair devices, send downloads to another CDO, and aria2 RPC. **[Every setting on the Remote page →](options-remote.md)**
 
-- [Control MDM from my phone](options-remote.md#remote-control)
+- [Control CDO from my phone](options-remote.md#remote-control)
 - [Which address and port it listens on](options-remote.md#listen-on)
 - [Pair a phone, or remove a paired one](options-remote.md#paired-devices)
 - [Send downloads to another computer or a phone](options-remote.md#send-to-devices)
-- [Use MDM as an aria2 RPC server (AriaNg)](options-remote.md#aria2-rpc)
+- [Use CDO as an aria2 RPC server (AriaNg)](options-remote.md#aria2-rpc)
 ## Export and import settings
 
 **Export / Import...**, at the bottom of the window beside **OK** (on every page but **Save to**,
@@ -169,15 +169,15 @@ computer, or back after a fresh install:
 ![Export / Import settings: Export to a file, Copy as text, Import from a file and Paste text](images/help/settings-transfer.webp)
 *Export / Import...: your settings to a file or the clipboard, and back.*
 
-- **Export to a file...** saves them in a file (`mdm-settings.json`), and **Import from a file...**
+- **Export to a file...** saves them in a file (`cdo-settings.json`), and **Import from a file...**
   reads one.
 - **Copy as text** puts the same settings on the clipboard as text, to paste in a chat, a mail or
-  a note, and **Paste text** reads them back in the other MDM: no file needed to move a home setup
+  a note, and **Paste text** reads them back in the other CDO: no file needed to move a home setup
   to a work PC. A pasted message with words around the settings is fine.
 
-Importing never changes anything by itself. MDM first shows every setting the import would change,
+Importing never changes anything by itself. CDO first shows every setting the import would change,
 its value now and the new one, and **Cancel** makes none. The settings that run a program (7-Zip,
-yt-dlp's own config file), choose where downloads go, or change where MDM connects and what may
+yt-dlp's own config file), choose where downloads go, or change where CDO connects and what may
 reach it (the proxy, DNS, site rules, cookies for video sites, Remote, aria2 RPC, Click'n'Load, the
 start download dialog) come first, under **Check these first**, with what each does; the others
 follow under **Other settings**.
@@ -185,7 +185,7 @@ follow under **Other settings**.
 You choose what comes in: every change has a check box, and **Apply** makes only the ticked ones
 (and saves them as **OK** does), saying how many (**Apply 5 of 7**); a setting you leave unticked
 stays as it is. All of them start ticked, except the settings that run a program: a file from
-someone else shouldn't point MDM at a program unless you tick it yourself, so they start unticked
+someone else shouldn't point CDO at a program unless you tick it yourself, so they start unticked
 and keep their warning. The check box on a group's heading ticks or unticks the whole group (it
 shows when only some are ticked), and **Select all** and **Select none** take every change. A list
 in the settings (site rules, categories, your own trackers, Click'n'Load's sites, the sounds) opens
@@ -197,11 +197,11 @@ Every setting goes by its name in Options (or a plain one where Options has none
 every value reads in words: *Manual proxy/socks configuration* rather than a number, *On* or
 *Off*, a speed or a size in its unit, a folder by its path. A setting the text doesn't have stays as it is, so settings
 from an older version change only what they hold. Settings from a newer version are read as far
-as this one understands them, and the ones it doesn't know are kept for when MDM is updated. A
+as this one understands them, and the ones it doesn't know are kept for when CDO is updated. A
 folder, a program, a sound or a font that isn't on this computer is flagged in the list (a
 download folder can still be made later). A folder on another computer (`\\server\share`) is
-flagged as not checked: MDM doesn't open it before **Apply**. A value this version can't read is
-left as it is. Text that isn't MDM's settings, or is far larger than settings are, is refused
+flagged as not checked: CDO doesn't open it before **Apply**. A value this version can't read is
+left as it is. Text that isn't CDO's settings, or is far larger than settings are, is refused
 with the reason.
 
 What is never included: passwords and sign-ins (Sites Logins, the proxy's and site rules'
@@ -210,16 +210,16 @@ which stay in the system's keychain), a sign-in written into an address (a proxy
 `user:password@host`), addresses that carry a key of their own (a private tracker's, a DNS
 service's account address, a list's address with a key in it), the download list (it has its own
 export, **Tasks → Export**), and what belongs to one computer: window places and sizes, the
-address and folder histories, what MDM asked once, how it draws there, its file associations and
+address and folder histories, what CDO asked once, how it draws there, its file associations and
 the certificates trusted on it. A site rule keeps the password this computer already has for it.
 
-The file is readable JSON: `{"mdm_settings": 1, "mdm_version": "…", "settings": {…}}`, one key a
+The file is readable JSON: `{"cdo_settings": 1, "cdo_version": "…", "settings": {…}}`, one key a
 setting, in the same names as the settings file.
 
 On a phone, the same four commands are in **Settings → Export and import**. An import's review
 there has a switch on each change and each list entry, a row under each heading that takes its
 whole group, **Select all**, and **Apply** with its count. An export there, beside an earlier
-`mdm-settings.json`, is saved as `mdm-settings (2).json` and so on.
+`cdo-settings.json`, is saved as `cdo-settings (2).json` and so on.
 
 ## Elsewhere
 

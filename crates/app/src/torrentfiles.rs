@@ -10,7 +10,7 @@ use crate::{
     winui::{self, ButtonKind, LIGHT_BG, r},
 };
 
-type FileRow = (usize, mdm_torrent::FileEntry, bool, u64);
+type FileRow = (usize, cdo_torrent::FileEntry, bool, u64);
 
 /// What Torrent → Files... changed, applied once a change: the files chosen (files, all of
 /// them, bytes), and the files' priorities (#2738; `TorrentSpec::priorities`).
@@ -23,7 +23,7 @@ pub struct FilesChange {
     pub rename: Option<(usize, usize, String)>,
 }
 type FileSnapshot = (
-    Vec<mdm_torrent::FileEntry>,
+    Vec<cdo_torrent::FileEntry>,
     Option<Vec<usize>>,
     Option<Vec<u64>>,
 );
@@ -609,7 +609,7 @@ fn load(src: &Source, folder: &Path, complete: bool, ctx: &egui::Context) -> Fil
             .or_else(|| {
                 let torrent = crate::torrents::torrent_file(&hash)?;
                 let map = crate::torrents::state_dir()
-                    .map(|d| mdm_torrent::piece_map_file(&d.join("session"), &hash));
+                    .map(|d| cdo_torrent::piece_map_file(&d.join("session"), &hash));
                 read_snapshot(&torrent, map.as_deref(), chosen)
             });
         let rows = snapshot.map(|snapshot| file_rows(snapshot, &folder, complete));
@@ -636,7 +636,7 @@ impl RenameBox {
     /// Why the name typed can't be taken, or None (the same name: nothing to do, but fine).
     fn check(&self, rows: &[FileRow]) -> Result<bool, String> {
         let files = entries(rows);
-        mdm_torrent::rename_plugin::plan(&files, self.index, self.depth, &self.text)
+        cdo_torrent::rename_plugin::plan(&files, self.index, self.depth, &self.text)
             .map(|p| !p.moved.is_empty())
             .map_err(|e| crate::torrents::plan_error(&e))
     }
@@ -780,7 +780,7 @@ fn saved_state(
             let level = if on {
                 levels
                     .get(r.0)
-                    .map_or(0, |&l| mdm_torrent::FilePriority::of_level(l).level())
+                    .map_or(0, |&l| cdo_torrent::FilePriority::of_level(l).level())
             } else {
                 0
             };
@@ -791,10 +791,10 @@ fn saved_state(
 
 /// The torrent's files by their index (padding files and any left out stand as padding), for
 /// `rename_plugin::plan`.
-fn entries(rows: &[FileRow]) -> Vec<mdm_torrent::FileEntry> {
+fn entries(rows: &[FileRow]) -> Vec<cdo_torrent::FileEntry> {
     let n = rows.iter().map(|r| r.0 + 1).max().unwrap_or(0);
     let mut files = vec![
-        mdm_torrent::FileEntry {
+        cdo_torrent::FileEntry {
             path: PathBuf::new(),
             size: 0,
             padding: true,
@@ -887,8 +887,8 @@ fn read_snapshot(
     map: Option<&Path>,
     chosen: Option<Vec<usize>>,
 ) -> Option<FileSnapshot> {
-    let bytes = mdm_torrent::read_file(torrent).ok()?;
-    let files = mdm_torrent::files_from_bytes(&bytes).ok()?;
+    let bytes = cdo_torrent::read_file(torrent).ok()?;
+    let files = cdo_torrent::files_from_bytes(&bytes).ok()?;
     Some((files, chosen, map_done(&bytes, map)))
 }
 
@@ -919,10 +919,10 @@ fn file_rows(
         .collect()
 }
 
-/// What each file has, from the torrent's saved piece map at `map` (`mdm_torrent::piece_map_file`):
+/// What each file has, from the torrent's saved piece map at `map` (`cdo_torrent::piece_map_file`):
 /// None without a map, or with one that isn't this torrent's.
 fn map_done(torrent: &[u8], map: Option<&std::path::Path>) -> Option<Vec<u64>> {
-    mdm_torrent::file_done_from_map(torrent, &std::fs::read(map?).ok()?)
+    cdo_torrent::file_done_from_map(torrent, &std::fs::read(map?).ok()?)
 }
 
 #[cfg(test)]
@@ -960,7 +960,7 @@ mod tests {
         use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
         let rows: Vec<FileRow> = (0..6)
             .map(|i| {
-                let file = mdm_torrent::FileEntry {
+                let file = cdo_torrent::FileEntry {
                     path: PathBuf::from(format!("Set/file {i}.bin")),
                     size: 1000,
                     padding: false,
@@ -1070,7 +1070,7 @@ mod tests {
         let view = tab.view.as_mut().unwrap();
         let m = view.tree.last_rows()[2];
         view.tree
-            .set_priority(&[m], mdm_torrent::FilePriority::High);
+            .set_priority(&[m], cdo_torrent::FilePriority::High);
         let change = frame(&mut tab, &spec, Vec::new(), Modifiers::NONE).expect("High reported");
         assert_eq!(change.priorities, Some(vec![0, 1]));
     }
@@ -1142,7 +1142,7 @@ mod tests {
     fn a_folder_left_out_on_the_phone_is_one_update() {
         let mut rows: Vec<FileRow> = (0..10_000)
             .map(|i| {
-                let file = mdm_torrent::FileEntry {
+                let file = cdo_torrent::FileEntry {
                     path: PathBuf::from(format!("Album {:02}/Track {:04}.mp3", i / 2_000, i)),
                     size: 1_000,
                     padding: false,

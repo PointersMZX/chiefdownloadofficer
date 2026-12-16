@@ -62,7 +62,7 @@ let version = null;
 const INSTALLER = ["android/content/pm/PackageInstaller", "application/vnd.android.package-archive", "REQUEST_INSTALL_PACKAGES", "ACTION_INSTALL_PACKAGE"];
 
 function dexStrings(archive, prefix) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mdm-verify-"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cdo-verify-"));
   try {
     const dex = entriesOf(archive).filter((e) => e.startsWith(prefix) && e.endsWith(".dex"));
     if (dex.length) run(jdkBin("jar"), ["xf", archive, ...dex], { cwd: tmp });

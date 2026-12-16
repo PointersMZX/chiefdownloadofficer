@@ -3,8 +3,8 @@ name: Categories
 title: Download categories by file type
 headline: Every file in its folder, without asking.
 line: Downloads sorted by type into folders of their own, with Finished and Unfinished one click away.
-lede: MDM files each download by its type, music with music and programs with programs, each category with a folder of its own. The pane on the left shows them all, finished or not.
-description: Categories in Mister Download Manager: each file type in its own folder, Finished and Unfinished at a glance, and categories of your own.
+lede: CDO files each download by its type, music with music and programs with programs, each category with a folder of its own. The pane on the left shows them all, finished or not.
+description: Categories in Chief Download Officer: each file type in its own folder, Finished and Unfinished at a glance, and categories of your own.
 group: organising
 order: 130
 since: 0.1.0
@@ -45,7 +45,7 @@ several at once, on Windows, Linux and macOS.
 ![The Categories pane: All Downloads with a category per file type, Unfinished, Finished and Queues](images/help/list-categories.webp)
 *All Downloads, Unfinished, Finished and Queues, each by category.*
 
-MDM opens where you left it, with the same branches open and the same category shown. **View →
+CDO opens where you left it, with the same branches open and the same category shown. **View →
 Hide categories** gives the list the whole window.
 
 ## See where each one went
@@ -88,10 +88,10 @@ their folder.
 A category can be limited to a site, so the same MP4 goes to a different folder depending on where
 it came from. More file types are sorted for you too.
 
-## Statistics: what MDM did for you
+## Statistics: what CDO did for you
 
 **Downloads → Statistics...** sums up how much you downloaded, how fast, from which sites and
 categories, and how reliably, for today, the last 7 or 30 days, this year or all time, with a
 chart of the data per day. Removing downloads from the list keeps their statistics, and they stay
-on your computer: MDM never sends them anywhere. **Reset statistics...** empties them, and
-unticking **Options → General → Keep download statistics** stops MDM from keeping them.
+on your computer: CDO never sends them anywhere. **Reset statistics...** empties them, and
+unticking **Options → General → Keep download statistics** stops CDO from keeping them.

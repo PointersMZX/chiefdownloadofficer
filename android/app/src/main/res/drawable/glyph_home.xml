@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The browser's home icon (BrowserUi.kt's Glyph): MDM's own, on a 24-unit grid with 2-unit
+<!-- The browser's home icon (BrowserUi.kt's Glyph): CDO's own, on a 24-unit grid with 2-unit
      round strokes, as the app's icons are drawn (crates/app/src/phone.rs, Ico). Tinted where
      it is used. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

@@ -1,4 +1,4 @@
-//! The system's bin, for every file MDM sends there: a deleted download's finished file (#2661 in
+//! The system's bin, for every file CDO sends there: a deleted download's finished file (#2661 in
 //! #2739, [`crate::deleter`]) and an archive with its volumes after extracting (#37,
 //! `crate::extractq`). The Recycle Bin on Windows, the Trash on macOS and Linux, where the file
 //! can be had back. A file is only ever sent there: one the bin can't take stays where it is,
@@ -12,7 +12,7 @@
 //! one: the deleter sends to the bin exactly the files the question promised to it, and
 //! deletes for good only the others (#2946).
 //!
-//! Tests never reach the real bin: `MDM_TEST_TRASH_DIR` (README) names a folder that takes its
+//! Tests never reach the real bin: `CDO_TEST_TRASH_DIR` (README) names a folder that takes its
 //! place, and a unit test build without it deletes its own temporary files instead.
 
 use std::io;
@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 
 /// Tests only: files "sent to the bin" go into this folder instead, so a test never fills the
 /// real (per-user, shared) Recycle Bin or Trash. Never set for users.
-const TEST_TRASH: &str = "MDM_TEST_TRASH_DIR";
+const TEST_TRASH: &str = "CDO_TEST_TRASH_DIR";
 
 /// The folder that stands for the bin in tests, when one is set.
 fn test_trash() -> Option<PathBuf> {
@@ -430,7 +430,7 @@ mod freedesktop {
 mod tests {
     use super::*;
 
-    /// The tests' bin (`MDM_TEST_TRASH_DIR`): a file moves into it, a second of the same name
+    /// The tests' bin (`CDO_TEST_TRASH_DIR`): a file moves into it, a second of the same name
     /// is numbered beside the first, never put over it; one already gone is `NotFound`.
     #[test]
     fn the_tests_bin_takes_files_and_never_overwrites() {

@@ -7,7 +7,7 @@
 //   node tools/android/preflight.mjs --fix      # also installs the NDK and Gradle when missing
 //   --abis=arm64-v8a,x86_64                     # the ABIs to check Rust's targets for
 //
-// It changes nothing unless --fix is given: then Gradle goes into ~/.gradle/mdm, checked by its
+// It changes nothing unless --fix is given: then Gradle goes into ~/.gradle/cdo, checked by its
 // SHA-256, and on Linux and macOS the NDK into the SDK folder with sdkmanager. On Windows
 // sdkmanager is a batch file, which this runs through no shell: it says the command to type.
 import fs from "node:fs";
@@ -90,7 +90,7 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
   if (WIN) {
     const posix = posixBin();
     if (posix) ok(`POSIX shell for 7-Zip's makefile: ${posix}`);
-    else bad("no sh.exe (Git's usr\\bin)", "Git for Windows, or MDM_ANDROID_POSIX_BIN set to a folder with sh.exe, rm and mkdir");
+    else bad("no sh.exe (Git's usr\\bin)", "Git for Windows, or CDO_ANDROID_POSIX_BIN set to a folder with sh.exe, rm and mkdir");
   }
 
   let gradle = resolveGradle();
@@ -102,7 +102,7 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
     }
   }
   if (gradle) ok(`Gradle ${GRADLE.version} (${gradle.source})`);
-  else bad(`no Gradle ${GRADLE.version}`, `Gradle ${GRADLE.version} on PATH or MDM_GRADLE (or --fix downloads it, checked by its SHA-256)`);
+  else bad(`no Gradle ${GRADLE.version}`, `Gradle ${GRADLE.version} on PATH or CDO_GRADLE (or --fix downloads it, checked by its SHA-256)`);
 
   const targets = rust ? rustTargets() : [];
   if (!rust) {
@@ -127,7 +127,7 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
 
   if (release) {
     const key = keystoreProps();
-    if (key.error) bad(key.error, "MDM_ANDROID_KEYSTORE_PROPS set to the release key's properties file (android/RELEASING.md)");
+    if (key.error) bad(key.error, "CDO_ANDROID_KEYSTORE_PROPS set to the release key's properties file (android/RELEASING.md)");
     else ok(`release key: ${key.store} (alias ${key.alias})`);
   }
 

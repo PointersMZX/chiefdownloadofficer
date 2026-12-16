@@ -11,7 +11,7 @@
 //! phone's language and the apps that act on a text (Translate, a search, a dictionary: Android's
 //! `ACTION_PROCESS_TEXT`); what is tapped in it comes back through `nativeSelection`
 //! ([`crate::android::selection_action`]). Where there is no Android (the desktop's look at the
-//! phone's layout, `MDM_PHONE`, and the tests) the kit draws the toolbar. Paste reads the
+//! phone's layout, `CDO_PHONE`, and the tests) the kit draws the toolbar. Paste reads the
 //! clipboard through [`crate::clipboard`], which on Android is the app's Java side.
 
 use std::sync::Arc;

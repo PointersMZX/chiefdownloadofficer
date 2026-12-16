@@ -9,9 +9,9 @@ The **Connection** page of **Options** sets how many connections each download o
 
 ## Download faster with more connections {#connections}
 
-**Default max. conn. number** is how many connections each download may open at once, from 1 to 32; 8 by default. Type the number or use the arrows. MDM splits a file into parts and downloads them side by side, which is faster when one connection is slowed by the server or the way to it ([Connections and speed](connections-and-speed.md) shows how).
+**Default max. conn. number** is how many connections each download may open at once, from 1 to 32; 8 by default. Type the number or use the arrows. CDO splits a file into parts and downloads them side by side, which is faster when one connection is slowed by the server or the way to it ([Connections and speed](connections-and-speed.md) shows how).
 
-More isn't always faster: many servers allow only a few connections from one address, and MDM notices when one refuses more and asks it for fewer (see [Exceptions](#exceptions)). Lower it on a slow or shared line, or when a site counts connections against you.
+More isn't always faster: many servers allow only a few connections from one address, and CDO notices when one refuses more and asks it for fewer (see [Exceptions](#exceptions)). Lower it on a slow or shared line, or when a site counts connections against you.
 
 ![Options, Connection: Default max. conn. number and Allow more than 32 connections](images/help/connection-number.webp)
 *The number of connections each download may open.*
@@ -28,7 +28,7 @@ More isn't always faster: many servers allow only a few connections from one add
 2. Type the server's name (`downloads.example.com`) and its number of connections.
 3. Click **OK**.
 
-**Edit** and **Delete** change or remove the selected row. Rows marked **(auto)** are limits MDM learned by itself from servers that refused more connections; they can't be edited and fade away by themselves. An exception is also a site rule's number: it shows in [Site rules](#site-rules) too.
+**Edit** and **Delete** change or remove the selected row. Rows marked **(auto)** are limits CDO learned by itself from servers that refused more connections; they can't be edited and fade away by themselves. An exception is also a site rule's number: it shows in [Site rules](#site-rules) too.
 
 ![Options, Connection: the exceptions list, a server and its number of connections, with New, Edit and Delete](images/help/connection-exceptions.webp)
 *New gives a server its own number of connections.*
@@ -51,9 +51,9 @@ The tries are a short wait apart (16 seconds, then 30; a busy server's own "try 
 ![Options, Connection: Retries when a download fails, and its number](images/help/connection-retries.webp)
 *How many times a failed download starts again by itself.*
 
-## Limit how much MDM downloads in a few hours {#download-limits}
+## Limit how much CDO downloads in a few hours {#download-limits}
 
-**Download limits** keeps MDM under a data cap: **Download no more than … MBytes every … hours** (200 MB every 5 hours until you change them). Off by default. When the limit is reached, MDM stops downloading; new downloads wait with **Waiting: the download limit is reached (Scheduler)**, and everything goes on by itself when the period is over. **Show warning before stopping downloads** (on by default) tells you when this happens and when downloads will go on. The same setting is in the Scheduler; see [Download limits](queues-and-scheduler.md#download-limits).
+**Download limits** keeps CDO under a data cap: **Download no more than … MBytes every … hours** (200 MB every 5 hours until you change them). Off by default. When the limit is reached, CDO stops downloading; new downloads wait with **Waiting: the download limit is reached (Scheduler)**, and everything goes on by itself when the period is over. **Show warning before stopping downloads** (on by default) tells you when this happens and when downloads will go on. The same setting is in the Scheduler; see [Download limits](queues-and-scheduler.md#download-limits).
 
 For a cap on speed rather than on amount, use the [Speed Limiter](connections-and-speed.md#speed-limiter).
 
@@ -62,10 +62,10 @@ For a cap on speed rather than on amount, use the [Speed Limiter](connections-an
 
 ## Use another DNS, such as Cloudflare or Quad9 {#dns}
 
-**DNS** chooses which DNS turns the servers' names into addresses for MDM's downloads, its own downloads (helpers, updates) and FTP. **The system's DNS** is the default (on Windows 11 it can already be encrypted, in Windows' own network settings). Or pick **Cloudflare**, **Google**, **Quad9**, **AdGuard** or **NextDNS**, or **Another DNS...** to type your own; **Settings...** then chooses how it is asked:
+**DNS** chooses which DNS turns the servers' names into addresses for CDO's downloads, its own downloads (helpers, updates) and FTP. **The system's DNS** is the default (on Windows 11 it can already be encrypted, in Windows' own network settings). Or pick **Cloudflare**, **Google**, **Quad9**, **AdGuard** or **NextDNS**, or **Another DNS...** to type your own; **Settings...** then chooses how it is asked:
 
 - **DNS over HTTPS** (the default) or **DNS over TLS**: encrypted, so nobody on the way sees or changes the names you look up.
-- **Plain DNS**: not encrypted. MDM asks it over TCP, never UDP, so it never needs a firewall exception.
+- **Plain DNS**: not encrypted. CDO asks it over TCP, never UDP, so it never needs a firewall exception.
 - For your own DNS: the servers' IP addresses, the name their certificate shows (TLS), or the `https://` address (HTTPS, with its IP addresses if you know them). NextDNS takes your configuration ID.
 - **If it can't be reached, use the system's DNS**: off by default, so a DNS that doesn't answer stops the download with a message naming it rather than quietly showing your look-ups to the system's DNS. A name the DNS says doesn't exist never falls back (that would undo a filtering DNS).
 - **Test** asks it for `github.com` and shows how long it took.

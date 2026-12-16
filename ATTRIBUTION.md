@@ -11,24 +11,24 @@
 | *Big Buck Bunny* (the film in the README's pictures of the download button over a video; not in the app) | Blender Foundation, <https://peach.blender.org> | Creative Commons Attribution 3.0 | `docs/images/video-button-*.png` |
 | Browser logos: Chrome, Chromium, Edge, Edge Legacy, Internet Explorer, Brave, Vivaldi, Opera, Opera GX, Firefox, Safari and Yandex from browser-logos 75.0.1; Zen, LibreWolf, Floorp, Waterfox, Thorium and Helium from each browser's own repository (before each browser's name: the browser extension's window, the first start's setup, Options → General's browser list, Test browser integration and Options → Sites Logins' cookies list), unchanged | browser-logos: Cătălin Mariș and contributors, <https://github.com/alrra/browser-logos>; the others: each browser's makers, the file and commit of each in `crates/app/assets/browsers/SOURCES.txt` | browser-logos' files MIT — `crates/app/assets/browsers/LICENSE-browser-logos.txt`; the others as `SOURCES.txt` lists (GPL-3.0, MPL-2.0, BSD-3-Clause, or none stated). **The logos are trademarks of their respective owners, used only to identify the browsers.** | `crates/app/assets/browsers/` |
 | Silk icon set 1.3 (Categories tree) | Mark James, <http://www.famfamfam.com/lab/icons/silk/> | Creative Commons Attribution 2.5 — `crates/app/assets/icons/silk/readme.txt` | `crates/app/assets/icons/silk/` |
-| Fluent UI System Icons 1.1.345, 49 of its icons (the Metro theme's toolbar, categories, file types and title-bar buttons), recoloured white to be tinted | Microsoft Corporation, <https://github.com/microsoft/fluentui-system-icons> (commit 9eb184e) | MIT — `crates/app/assets/themes/metro/icons/LICENSE` | `crates/app/assets/themes/metro/icons/` (its magnet, Torrents, torrent-file, Hide to the notification area, Preview and Delete the entries whose file is gone icons are MDM's own) |
-| adwaita-icon-theme 51.0, 50 of its icons (the Adwaita theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | The GNOME Project, <https://gitlab.gnome.org/GNOME/adwaita-icon-theme> (commit 70ecd52) | LGPL-3.0 (of LGPL-3.0 or CC BY-SA 3.0 US) — `crates/app/assets/themes/adwaita/icons/LICENSE`, `COPYING` | `crates/app/assets/themes/adwaita/icons/` (its PDF, torrent-file, Hide to the notification area, Preview and Delete the entries whose file is gone icons are MDM's own) |
-| breeze-icons 6.31, 51 of its icons (the Breeze theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | Uri Herrera and the KDE Visual Design Group, <https://invent.kde.org/frameworks/breeze-icons> (commit 60ca517) | LGPL-3.0-or-later — `crates/app/assets/themes/breeze/icons/LICENSE` | `crates/app/assets/themes/breeze/icons/` (its PDF, Hide to the notification area, Preview and Delete the entries whose file is gone icons are MDM's own) |
+| Fluent UI System Icons 1.1.345, 49 of its icons (the Metro theme's toolbar, categories, file types and title-bar buttons), recoloured white to be tinted | Microsoft Corporation, <https://github.com/microsoft/fluentui-system-icons> (commit 9eb184e) | MIT — `crates/app/assets/themes/metro/icons/LICENSE` | `crates/app/assets/themes/metro/icons/` (its magnet, Torrents, torrent-file, Hide to the notification area, Preview and Delete the entries whose file is gone icons are CDO's own) |
+| adwaita-icon-theme 51.0, 50 of its icons (the Adwaita theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | The GNOME Project, <https://gitlab.gnome.org/GNOME/adwaita-icon-theme> (commit 70ecd52) | LGPL-3.0 (of LGPL-3.0 or CC BY-SA 3.0 US) — `crates/app/assets/themes/adwaita/icons/LICENSE`, `COPYING` | `crates/app/assets/themes/adwaita/icons/` (its PDF, torrent-file, Hide to the notification area, Preview and Delete the entries whose file is gone icons are CDO's own) |
+| breeze-icons 6.31, 51 of its icons (the Breeze theme's toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme's text colour when read | Uri Herrera and the KDE Visual Design Group, <https://invent.kde.org/frameworks/breeze-icons> (commit 60ca517) | LGPL-3.0-or-later — `crates/app/assets/themes/breeze/icons/LICENSE` | `crates/app/assets/themes/breeze/icons/` (its PDF, Hide to the notification area, Preview and Delete the entries whose file is gone icons are CDO's own) |
 
-The app icon (`art/Mister Download Manager.png`) was made for Mister Download Manager by its
-author, Ahmed Nefzaoui, with ChatGPT (OpenAI's image generation); every icon size is built from
+The app icon (`art/Chief Download Officer.png`) was made for Chief Download Officer by its
+author, Pointers, with ChatGPT (OpenAI's image generation); every icon size is built from
 it by `tools/icon/build_icon.py`.
 
 The Luna, Aero and Aqua themes' icons (`crates/app/assets/themes/luna/icons/`, `aero/icons/`,
-`aqua/icons/`) were drawn for Mister Download Manager, as were the Metro, Adwaita and Breeze
-icons named MDM's own above; each set's `SOURCES.txt` lists them.
+`aqua/icons/`) were drawn for Chief Download Officer, as were the Metro, Adwaita and Breeze
+icons named CDO's own above; each set's `SOURCES.txt` lists them.
 
 The README's block icons (`docs/images/icons/`: arrow, globe, gift, magnet) were made for it
 with OpenAI's GPT-5 Image Mini by `tools/readme/icons.py`, given the app icon as the style to follow.
 
-## Archive extraction (mdm-extract)
+## Archive extraction (cdo-extract)
 
-The libraries Link grabber's archive extraction is built on (all compatible with MDM's GPL-3.0):
+The libraries Link grabber's archive extraction is built on (all compatible with CDO's GPL-3.0):
 
 | Library | Licence | For |
 |---|---|---|
@@ -40,40 +40,40 @@ The libraries Link grabber's archive extraction is built on (all compatible with
 unRAR restriction for its RAR code), run as a separate program when the user has it installed.
 On the desktop it is neither bundled nor linked (the Android app carries it as its own
 program, below): UnRAR's licence doesn't allow its code in a GPL program, and a
-built-in 7z decoder with all of 7z's methods made MDM about 1 MB larger. (The one 7z archive MDM
+built-in 7z decoder with all of 7z's methods made CDO about 1 MB larger. (The one 7z archive CDO
 reads itself is Mesa's software renderer's, below, with only the methods it uses.)
 
 ## Mesa's software renderer (Windows, downloaded on request)
 
-Where no graphics card draws MDM's windows on Windows, MDM offers to download Mesa's software
-OpenGL, llvmpipe (#476). It is **not** shipped with MDM: it is downloaded only when you press
-**Download**, from MDM's own build of it, [anefzaoui/mesa-dist-win](https://github.com/anefzaoui/mesa-dist-win)
+Where no graphics card draws CDO's windows on Windows, CDO offers to download Mesa's software
+OpenGL, llvmpipe (#476). It is **not** shipped with CDO: it is downloaded only when you press
+**Download**, from CDO's own build of it, [anefzaoui/mesa-dist-win](https://github.com/anefzaoui/mesa-dist-win)
 (MIT): a fork of [pal1000/mesa-dist-win](https://github.com/pal1000/mesa-dist-win) (MIT, by pal1000
 and contributors) that builds llvmpipe alone, for Windows 7 and later, one archive for 64-bit and
-one for 32-bit Windows. The download is checked against MDM's signed list and kept in MDM's data
+one for 32-bit Windows. The download is checked against CDO's signed list and kept in CDO's data
 folder (`tools\mesa`). Each archive carries Mesa's, LLVM's and mesa-dist-win's licences in its
 `licenses` folder.
 
 | Software | Author | Licence | For |
 |---|---|---|---|
-| [Mesa](https://mesa3d.org) (its `opengl32.dll` and `libgallium_wgl.dll`, with llvmpipe) | The Mesa 3D authors, <https://gitlab.freedesktop.org/mesa/mesa> | MIT, <https://docs.mesa3d.org/license.html> | drawing MDM's windows on the processor |
+| [Mesa](https://mesa3d.org) (its `opengl32.dll` and `libgallium_wgl.dll`, with llvmpipe) | The Mesa 3D authors, <https://gitlab.freedesktop.org/mesa/mesa> | MIT, <https://docs.mesa3d.org/license.html> | drawing CDO's windows on the processor |
 | [LLVM](https://llvm.org), built into Mesa's `libgallium_wgl.dll` (llvmpipe's code generator) | The LLVM project | Apache-2.0 WITH LLVM-exception | the same |
-| mesa-dist-win, the Windows build of the two above | pal1000 and contributors; MDM's fork of it, Ahmed Nefzaoui | MIT, <https://github.com/pal1000/mesa-dist-win/blob/master/LICENSE> (the fork's: <https://github.com/anefzaoui/mesa-dist-win/blob/master/LICENSE>) | the same |
-| [sevenz-rust2](https://crates.io/crates/sevenz-rust2) 0.27, built into MDM | its authors, <https://github.com/hasenbanck/sevenz-rust2> (a fork of sevenz-rust) | Apache-2.0 | unpacking that build's `.7z` archives (their LZMA, LZMA2 and BCJ2 only) |
+| mesa-dist-win, the Windows build of the two above | pal1000 and contributors; CDO's fork of it, Pointers | MIT, <https://github.com/pal1000/mesa-dist-win/blob/master/LICENSE> (the fork's: <https://github.com/anefzaoui/mesa-dist-win/blob/master/LICENSE>) | the same |
+| [sevenz-rust2](https://crates.io/crates/sevenz-rust2) 0.27, built into CDO | its authors, <https://github.com/hasenbanck/sevenz-rust2> (a fork of sevenz-rust) | Apache-2.0 | unpacking that build's `.7z` archives (their LZMA, LZMA2 and BCJ2 only) |
 
-## Send to device (mdm-remote)
+## Send to device (cdo-remote)
 
-Finding the other MDMs on the local network (DNS-SD over multicast DNS) uses
+Finding the other CDOs on the local network (DNS-SD over multicast DNS) uses
 [mdns-sd](https://crates.io/crates/mdns-sd) 0.21 by Han Xu and its contributors (Apache-2.0 OR
 MIT), with [if-addrs](https://crates.io/crates/if-addrs) (MIT OR BSD-3-Clause),
 [socket-pktinfo](https://crates.io/crates/socket-pktinfo) (MIT) and
 [flume](https://crates.io/crates/flume) (Apache-2.0 OR MIT).
 
-## Torrents (mdm-torrent)
+## Torrents (cdo-torrent)
 
 Torrents run on [librqbit](https://github.com/ikatson/rqbit) by Igor Katson and its
-contributors (Apache-2.0), built from MDM's copy of it,
-[anefzaoui/rqbit](https://github.com/anefzaoui/rqbit), which adds MDM's own changes and these
+contributors (Apache-2.0), built from CDO's copy of it,
+[anefzaoui/rqbit](https://github.com/anefzaoui/rqbit), which adds CDO's own changes and these
 fixes taken from upstream ahead of its next release, each under Apache-2.0 by its author:
 
 | Author | Change (ikatson/rqbit pull request) |
@@ -92,16 +92,16 @@ System resources used at run time and **not** bundled: Windows fonts (Segoe UI, 
 Arial) and each system's own file-type icons (the Windows shell's, macOS Finder's, the Linux
 desktop's icon theme).
 
-MDM contains no artwork, text or code from Internet Download Manager (see the README).
+CDO contains no artwork, text or code from Internet Download Manager (see the README).
 
 ## The Android app (android/)
 
-What the APK carries besides MDM's own code, each fetched by the build from its source (see
+What the APK carries besides CDO's own code, each fetched by the build from its source (see
 `android/third_party/README.md`):
 
 | Component | Licence | For |
 |---|---|---|
-| [GameActivity](https://developer.android.com/games/agdk/game-activity) 4.4, AndroidX AppCompat 1.7 and Core 1.17 | Apache-2.0 | the activity MDM's interface is drawn in |
+| [GameActivity](https://developer.android.com/games/agdk/game-activity) 4.4, AndroidX AppCompat 1.7 and Core 1.17 | Apache-2.0 | the activity CDO's interface is drawn in |
 | [rustls-platform-verifier](https://github.com/rustls/rustls-platform-verifier)'s Android component | MIT OR Apache-2.0 | checking servers' certificates with Android's own trust store |
 | [AccessKit](https://accesskit.dev/)'s Android adapter (`accesskit_android` 0.9, with the small Java class file it embeds, built from its own `java/` source) | MIT OR Apache-2.0 | TalkBack and other screen readers reading the app's screens |
 | [AndroidX WebKit](https://developer.android.com/jetpack/androidx/releases/webkit) 1.12 | Apache-2.0 | the phone's browser: private tabs' own profile, the cosmetic filter's script, dark pages, where the phone's WebView has them |

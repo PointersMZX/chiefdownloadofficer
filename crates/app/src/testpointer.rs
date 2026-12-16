@@ -1,4 +1,4 @@
-//! Off-screen test copies only (`MDM_OFFSCREEN=1`): pointer moves, presses and releases played
+//! Off-screen test copies only (`CDO_OFFSCREEN=1`): pointer moves, presses and releases played
 //! into the main window's input, one step a pass, as the window system would hand them over
 //! (`/show pointer:<steps>`). A drag can then be checked and pictured in a window off the
 //! screens, where a mouse message posted from outside loses its place before it is seen (the
@@ -70,7 +70,7 @@ struct Player;
 
 impl egui::Plugin for Player {
     fn debug_name(&self) -> &'static str {
-        "mdm-test-pointer"
+        "cdo-test-pointer"
     }
 
     fn input_hook(&mut self, ctx: &egui::Context, input: &mut egui::RawInput) {

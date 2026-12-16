@@ -6,11 +6,11 @@
 use std::path::Path;
 use std::process::{Command, Output};
 
-use mdm_labserver::{Config, LabServer};
+use cdo_labserver::{Config, LabServer};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
 /// A host nothing on this computer can look up: only through the proxy can it be reached.
-const SITE: &str = "mdm-test.invalid";
+const SITE: &str = "cdo-test.invalid";
 
 async fn lab() -> LabServer {
     LabServer::start(Config::default()).await.unwrap()
@@ -36,11 +36,11 @@ async fn get(url: String, data: &Path, extra: &[&str]) -> Output {
     tokio::task::spawn_blocking(move || {
         let out = tempfile::tempdir().unwrap();
         Command::new(APP)
-            .arg(mdm_cli::FLAG)
+            .arg(cdo_cli::FLAG)
             .args(["--json", "get", &url, "-c", "2", "-o"])
             .arg(out.path())
             .args(&extra)
-            .env("MDM_DATA_DIR", &data)
+            .env("CDO_DATA_DIR", &data)
             // The proxy variables of whoever runs the tests stay out of it.
             .env_remove("HTTP_PROXY")
             .env_remove("HTTPS_PROXY")
@@ -153,13 +153,13 @@ async fn the_proxy_switch_wins_over_options() {
 fn a_password_in_the_proxy_switch_is_refused() {
     let dir = tempfile::tempdir().unwrap();
     for (proxy, says) in [
-        ("http://ann:secret@127.0.0.1:8080", "MDM_PROXY_PASSWORD"),
+        ("http://ann:secret@127.0.0.1:8080", "CDO_PROXY_PASSWORD"),
         ("ftp://127.0.0.1:21", "not a proxy's"),
     ] {
         let out = Command::new(APP)
-            .arg(mdm_cli::FLAG)
+            .arg(cdo_cli::FLAG)
             .args(["get", "http://127.0.0.1:9/a", "--proxy", proxy])
-            .env("MDM_DATA_DIR", dir.path())
+            .env("CDO_DATA_DIR", dir.path())
             .output()
             .unwrap();
         assert!(!out.status.success());
@@ -175,10 +175,10 @@ async fn get_with_variables(url: String, data: &Path, proxy: String) -> Output {
     tokio::task::spawn_blocking(move || {
         let out = tempfile::tempdir().unwrap();
         let mut cmd = Command::new(APP);
-        cmd.arg(mdm_cli::FLAG)
+        cmd.arg(cdo_cli::FLAG)
             .args(["--json", "get", &url, "-c", "2", "-o"])
             .arg(out.path())
-            .env("MDM_DATA_DIR", &data)
+            .env("CDO_DATA_DIR", &data)
             .env_remove("NO_PROXY")
             .env_remove("no_proxy");
         for name in [
@@ -207,7 +207,7 @@ async fn windows_system_settings_leave_the_proxy_variables_out() {
     let lab = lab().await;
     let url = lab.url("/gen/512K?seed=8");
     // A computer whose Windows settings name a proxy can't show it: that one would be used.
-    if mdm_engine::net::system_proxy(&url::Url::parse(&url).unwrap()).is_some() {
+    if cdo_engine::net::system_proxy(&url::Url::parse(&url).unwrap()).is_some() {
         eprintln!("skipped: Windows' own proxy settings are on here");
         return;
     }

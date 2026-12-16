@@ -5,7 +5,7 @@
 
 use super::*;
 
-use mdm_engine::state::Validators;
+use cdo_engine::state::Validators;
 
 const URL: &str = "http://127.0.0.1:9/files/report.bin";
 
@@ -24,7 +24,7 @@ fn stopped(dir: &Path, name: &str, size: u64, segs: &[(u64, u64, u64)]) -> Sourc
             part[i as usize] = byte(i);
         }
     }
-    std::fs::write(mdm_engine::naming::part_path(&dest), &part).unwrap();
+    std::fs::write(cdo_engine::naming::part_path(&dest), &part).unwrap();
     let url: url::Url = URL.parse().unwrap();
     let mut state = ResumeState::new(
         url.clone(),
@@ -131,7 +131,7 @@ fn a_stopped_download_moves_with_its_data_and_segments() {
     );
     let dest = take(&inc, there.path(), &Copying::default()).unwrap();
     assert_eq!(dest, there.path().join("report.bin"));
-    let part = std::fs::read(mdm_engine::naming::part_path(&dest)).unwrap();
+    let part = std::fs::read(cdo_engine::naming::part_path(&dest)).unwrap();
     assert_eq!(part.len(), 300_000);
     for &(start, cursor, _) in &SEGS {
         for i in start..cursor {
@@ -226,7 +226,7 @@ fn a_package_cut_short_is_refused() {
         std::fs::write(&pkg, &whole[..keep]).unwrap();
         assert_eq!(read(&pkg).unwrap_err(), Refused::NotPackage, "{keep} bytes");
     }
-    std::fs::write(&pkg, b"{\"mdm_unfinished\": 1}").unwrap();
+    std::fs::write(&pkg, b"{\"cdo_unfinished\": 1}").unwrap();
     assert_eq!(read(&pkg).unwrap_err(), Refused::NotPackage, "not a ZIP");
 }
 
@@ -249,7 +249,7 @@ fn a_name_with_a_folder_in_it_is_refused() {
     }
 }
 
-/// Only web and FTP addresses, as Add URL takes them for MDM's engine: a `file:` address (or
+/// Only web and FTP addresses, as Add URL takes them for CDO's engine: a `file:` address (or
 /// any other) in either of its addresses is refused.
 #[test]
 fn an_address_that_isnt_the_webs_is_refused() {
@@ -341,12 +341,12 @@ fn data_that_isnt_stored_is_refused() {
     ));
 }
 
-/// A newer MDM's package says so, with its version.
+/// A newer CDO's package says so, with its version.
 #[test]
 fn a_newer_package_says_which_version_made_it() {
     let got = read_edited(|m, _| {
-        m["mdm_unfinished"] = 2.into();
-        m["mdm_version"] = "9.0.0".into();
+        m["cdo_unfinished"] = 2.into();
+        m["cdo_version"] = "9.0.0".into();
     });
     assert_eq!(got.unwrap_err(), Refused::Newer(Some("9.0.0".into())));
     let got = read_edited(|m, _| m["resume"]["version"] = 2.into());

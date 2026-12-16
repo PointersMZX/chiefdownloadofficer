@@ -6,10 +6,10 @@
 //! `wetransfer.com/download/local-bartender?id=<the transfer's details, base64 JSON>`, and the
 //! worker, inside the browser, asks WeTransfer's API for the file and streams it as that
 //! address's answer. Outside the browser that address is nothing: WeTransfer's server answers it
-//! 404 Not Found, which is all MDM got when the add-on handed it over.
+//! 404 Not Found, which is all CDO got when the add-on handed it over.
 //!
 //! Both kinds of link carry what WeTransfer's API wants: the transfer, its security hash, the
-//! recipient, the files picked. MDM asks the API on the link's own site for the file's address
+//! recipient, the files picked. CDO asks the API on the link's own site for the file's address
 //! (`POST /api/v4/transfers/<transfer>/download`, answered `{"direct_link": …}`) and downloads
 //! that with its own engine. That address is signed and expires: the link is the download's
 //! origin (`download::origin_of`, the given address) and gives a fresh one.
@@ -17,7 +17,7 @@
 //! The service worker itself asks `…/waybill` instead, which answers the file as segments (a
 //! ZIP's headers inline, its files' bytes by address) that the worker joins as it streams them;
 //! `…/download` gives the same file, a transfer of several files as the one ZIP, at one address
-//! that takes ranges, which is what MDM's connections need.
+//! that takes ranges, which is what CDO's connections need.
 //!
 //! Learned from WeTransfer's public web app (its pages, its service worker's script and the
 //! answers its API gave for test transfers, recorded in the tests below with their tokens
@@ -277,7 +277,7 @@ pub(crate) fn read_answer(status: u16, body: &[u8]) -> Answer {
                 .and_then(|v| v.get("direct_link")?.as_str().map(str::to_owned))
                 .and_then(|l| Url::parse(&l).ok())
                 .filter(|u| matches!(u.scheme(), "http" | "https"));
-            // An answer MDM doesn't understand (the API changed): the browser still can.
+            // An answer CDO doesn't understand (the API changed): the browser still can.
             link.map_or_else(
                 || {
                     Answer::Refused(Refusal::NeedsBrowser {
@@ -570,7 +570,7 @@ mod tests {
         let site = || SITE.to_owned();
         // A transfer of one file: the file; of several: WeTransfer's ZIP of them.
         for name in [
-            "mdm-test-300mb.bin",
+            "cdo-test-300mb.bin",
             "wetransfer_mdm-test-files_2026-12-06_0944.zip",
         ] {
             let link = format!(
@@ -652,7 +652,7 @@ mod tests {
     fn the_apis_answers() {
         let site = || SITE.to_owned();
         let browser = || Answer::Refused(Refusal::NeedsBrowser { site: site() });
-        // An answer MDM doesn't understand (the API changed) leaves it to the browser.
+        // An answer CDO doesn't understand (the API changed) leaves it to the browser.
         assert_eq!(read_answer(200, b"{}"), browser());
         assert_eq!(
             read_answer(200, br#"{"direct_link":"javascript:alert(1)"}"#),

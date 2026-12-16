@@ -1,10 +1,10 @@
 # Builds the Windows release for one processor into target/dist/ (-Arch x64, the default; arm64;
 # x86). The x64 files keep the names they had before there were others, so every copy installed
 # before finds its update (crates/tools/src/update.rs Install::assets_on):
-#   MisterDownloadManager-<version>-setup.exe        the installer (tools/installer/mdm.iss)
-#   MisterDownloadManager-<version>-portable.zip     the same programs with a `data` folder (portable
+#   ChiefDownloadOfficer-<version>-setup.exe        the installer (tools/installer/mdm.iss)
+#   ChiefDownloadOfficer-<version>-portable.zip     the same programs with a `data` folder (portable
 #                                                    mode: settings beside the exe, no registry)
-#   MisterDownloadManager-<version>-x64.zip          the same programs, data in %APPDATA% as installed
+#   ChiefDownloadOfficer-<version>-x64.zip          the same programs, data in %APPDATA% as installed
 #   ...-setup-arm64.exe, ...-portable-arm64.zip, ...-arm64.zip   Windows on ARM (-Arch arm64)
 #   ...-setup-x86.exe, ...-portable-x86.zip, ...-x86.zip         32-bit Windows (-Arch x86)
 #   ...-setup-win7-x64.exe, ...-portable-win7-x64.zip, ...-win7-x64.zip   Windows 7 SP1 (-Windows7,
@@ -17,7 +17,7 @@
 # with tools/win7/cargo.ps1 (the pinned nightly and its rust-src, -Zbuild-std), without the
 # browser-like connection, and checks that Windows 7 has every function they import
 # (tools/win7/imports.py).
-# Code signing: set $env:MDM_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
+# Code signing: set $env:CDO_SIGN_COMMAND to a signtool command line with $f for the file, e.g.
 #   signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /a $f
 # Inno Setup then signs the programs (in place, so the zip carries them signed too), the
 # installer and its uninstaller.
@@ -27,7 +27,7 @@
 #                            the programs and Inno Setup's uninstaller (named uninst-*.e32.exe)
 #   -Signed <dir>            no build: the installer and the zips from those files, once signed
 #   -SignedInstaller <file>  the installer, once signed, replaces the one in target/dist
-param([switch]$NoBuild, [string]$SignCommand = $env:MDM_SIGN_COMMAND,
+param([switch]$NoBuild, [string]$SignCommand = $env:CDO_SIGN_COMMAND,
   [ValidateSet("x64", "arm64", "x86")][string]$Arch = "x64", [switch]$Windows7, [switch]$BuildOnly,
   [string]$ToSign, [string]$Signed, [string]$SignedInstaller)
 $ErrorActionPreference = "Stop"
@@ -43,8 +43,8 @@ $bin = Join-Path $root "target\$target\release"
 # their processor (crates/tools/src/update.rs Install::assets_of).
 $suffix = if ($Windows7) { "-win7-$Arch" } elseif ($Arch -eq "x64") { "" } else { "-$Arch" }
 $plain = if ($Windows7) { "win7-$Arch" } else { $Arch }
-$programs = "misterdownloadmanager.exe", "misterdownloadmanager-nmhost.exe",
-  "misterdownloadmanager-cli.exe", "misterdownloadmanager-mcp.exe"
+$programs = "chiefdownloadofficer.exe", "chiefdownloadofficer-nmhost.exe",
+  "chiefdownloadofficer-cli.exe", "chiefdownloadofficer-mcp.exe"
 
 # The version (tools/release/version.py, from Cargo.toml): the files' names and Apps & features say
 # its display form (0.6.0-pre.1), the setup's file version Windows' four numbers (win4).
@@ -55,7 +55,7 @@ if ($LASTEXITCODE -or -not $forms.win4) { throw "tools/release/version.py: no ve
 $version = $forms.display
 
 function Write-Sums {
-  $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "MisterDownloadManager-$version-*" }
+  $files = Get-ChildItem $dist -File | Where-Object { $_.Name -like "ChiefDownloadOfficer-$version-*" }
   $files | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
     Set-Content -Encoding ascii (Join-Path $dist "SHA256SUMS.txt")
   $files | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
@@ -68,7 +68,7 @@ function Assert-Signed([string]$path) {
 }
 
 if ($SignedInstaller) {
-  $setup = Join-Path $dist "MisterDownloadManager-$version-setup$suffix.exe"
+  $setup = Join-Path $dist "ChiefDownloadOfficer-$version-setup$suffix.exe"
   if (-not (Test-Path -LiteralPath $setup)) { throw "no installer to replace: $setup" }
   Assert-Signed $SignedInstaller
   Copy-Item -LiteralPath $SignedInstaller $setup -Force
@@ -76,7 +76,7 @@ if ($SignedInstaller) {
   return
 }
 if ($Signed) {
-  if ($SignCommand) { throw "-Signed packages programs that are signed already: no MDM_SIGN_COMMAND" }
+  if ($SignCommand) { throw "-Signed packages programs that are signed already: no CDO_SIGN_COMMAND" }
   $NoBuild = $true
   $bin = (Resolve-Path -LiteralPath $Signed).Path
   foreach ($exe in $programs) { Assert-Signed (Join-Path $bin $exe) }
@@ -84,18 +84,18 @@ if ($Signed) {
 
 if (-not $NoBuild) {
   # The build machine's paths out of the programs (#25): panic locations and debug info say
-  # "cargo\..." for cargo's folder and "mdm\..." for this checkout (shorter, and no user name).
+  # "cargo\..." for cargo's folder and "cdo\..." for this checkout (shorter, and no user name).
   # Encoded flags, as those paths may hold spaces. They replace .cargo/config.toml's, so its
   # C runtime built into the programs (#785: no VCRUNTIME140.dll from Windows) is repeated here.
   $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE ".cargo" }
-  $env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$cargoHome=cargo" + [char]0x1f + "--remap-path-prefix=$root=mdm" + [char]0x1f + "-Ctarget-feature=+crt-static"
+  $env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$cargoHome=cargo" + [char]0x1f + "--remap-path-prefix=$root=cdo" + [char]0x1f + "-Ctarget-feature=+crt-static"
   try {
     if ($Windows7) {
       # Without the browser-like connection: BoringSSL ends the program on Windows 7
       # (crates/engine/src/browserlike.rs AVAILABLE).
-      & (Join-Path $root "tools\win7\cargo.ps1") -Arch $Arch build --release --no-default-features -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-mcp
+      & (Join-Path $root "tools\win7\cargo.ps1") -Arch $Arch build --release --no-default-features -p cdo-app -p cdo-nmhost -p cdo-cli -p cdo-mcp
     } else {
-      & cargo build --locked --release --target $target -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-mcp
+      & cargo build --locked --release --target $target -p cdo-app -p cdo-nmhost -p cdo-cli -p cdo-mcp
     }
     if ($LASTEXITCODE) { throw "cargo build failed" }
   } finally {
@@ -122,17 +122,17 @@ if (-not $iscc) { throw "Inno Setup 6 (ISCC.exe) not found" }
 $isccArgs = @("/Qp", "/DAppVersion=$version", "/DFileVersion=$($forms.win4)", "/DArch=$Arch")
 if ($Windows7) { $isccArgs += "/DWin7" }
 
-# MDM's own ffmpeg for this processor (#2350): the build tools/release/ffmpeg-builds.txt names (its
+# CDO's own ffmpeg for this processor (#2350): the build tools/release/ffmpeg-builds.txt names (its
 # `own windows <processor>` line; release.yml signs and publishes that list), downloaded from its
 # release and checked against the list's SHA-256 (fetch_release.py), kept in target\ffmpeg-bundled
 # for the next build. The installer and the zips carry it as ffmpeg\ffmpeg.zip, byte for byte, and
-# MDM places it as its own copy at its first start (crates/tools/src/ffmpeg.rs BUNDLED). It is
-# mdm-ffmpeg's file: not signed here, which would make it another file than the list names.
+# CDO places it as its own copy at its first start (crates/tools/src/ffmpeg.rs BUNDLED). It is
+# cdo-ffmpeg's file: not signed here, which would make it another file than the list names.
 function Get-BundledFfmpeg {
   $rust = @{ x64 = "x86_64"; arm64 = "aarch64"; x86 = "x86" }[$Arch]
   $list = Join-Path $root "tools\release\ffmpeg-builds.txt"
   $lines = @(Get-Content -LiteralPath $list | Where-Object { $_ -match "^own windows $rust " })
-  if ($lines.Count -ne 1) { throw "ffmpeg-builds.txt names no single build of MDM's own for windows $rust" }
+  if ($lines.Count -ne 1) { throw "ffmpeg-builds.txt names no single build of CDO's own for windows $rust" }
   $words = $lines[0].Trim() -split "\s+"
   $sha, $url = $words[4], $words[5]
   if ($url -notmatch "^https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/]+\.zip)$") {
@@ -162,7 +162,7 @@ if ($ToSign) {
   $ToSign = (Resolve-Path -LiteralPath $ToSign).Path
   foreach ($exe in $programs) { Copy-Item (Join-Path $bin $exe) $ToSign }
   $ErrorActionPreference = "Continue" # ISCC's expected error on stderr, checked below
-  $log = & $iscc @isccArgs "/DBin=$bin" "/DUninstallerDir=$ToSign" (Join-Path $PSScriptRoot "mdm.iss") 2>&1
+  $log = & $iscc @isccArgs "/DBin=$bin" "/DUninstallerDir=$ToSign" (Join-Path $PSScriptRoot "cdo.iss") 2>&1
   $ErrorActionPreference = "Stop"
   $global:LASTEXITCODE = 0 # else a CI step ends with ISCC's exit code
   $uninst = @(Get-ChildItem -LiteralPath $ToSign -Filter "uninst-*.e32")
@@ -188,7 +188,7 @@ if ($Signed) {
   $isccArgs += "/DBin=$bin"
   if ($SignCommand) { $isccArgs += @("/DSign", "/Smdmsign=$SignCommand") }
 }
-& $iscc @isccArgs (Join-Path $PSScriptRoot "mdm.iss")
+& $iscc @isccArgs (Join-Path $PSScriptRoot "cdo.iss")
 if ($LASTEXITCODE) { throw "ISCC failed" }
 
 # The zips: the same programs; the portable one adds a `data` folder next to the exe, which
@@ -200,7 +200,7 @@ function New-Zip([string]$name, [bool]$portable) {
   foreach ($exe in $programs) { Copy-Item (Join-Path $bin $exe) $stage }
   New-Item -ItemType Directory -Force (Join-Path $stage "extension") | Out-Null
   Copy-Item (Join-Path $root "target\extension\chromium") (Join-Path $stage "extension\chromium") -Recurse
-  Copy-Item (Join-Path $root "target\extension\mdm-firefox.xpi") (Join-Path $stage "extension")
+  Copy-Item (Join-Path $root "target\extension\cdo-firefox.xpi") (Join-Path $stage "extension")
   Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE.txt")
   Copy-Item (Join-Path $root "ATTRIBUTION.md") (Join-Path $stage "ATTRIBUTION.txt")
   New-Item -ItemType Directory -Force (Join-Path $stage "ffmpeg") | Out-Null
@@ -208,7 +208,7 @@ function New-Zip([string]$name, [bool]$portable) {
   if ($portable) {
     New-Item -ItemType Directory -Force (Join-Path $stage "data") | Out-Null
     Set-Content -Encoding utf8 (Join-Path $stage "data\README.txt") @"
-This folder makes Mister Download Manager portable: the download list and settings are kept
+This folder makes Chief Download Officer portable: the download list and settings are kept
 here instead of in your profile, and nothing is written to the registry. Delete the folder to
 use the profile instead. Browser integration needs the installer.
 "@
@@ -238,8 +238,8 @@ use the profile instead. Browser integration needs the installer.
   }
 }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-New-Zip "MisterDownloadManager-$version-portable$suffix" $true
-New-Zip "MisterDownloadManager-$version-$plain" $false
+New-Zip "ChiefDownloadOfficer-$version-portable$suffix" $true
+New-Zip "ChiefDownloadOfficer-$version-$plain" $false
 Remove-Item -LiteralPath (Join-Path $dist "stage") -Recurse -Force
 
 Write-Sums

@@ -1,13 +1,13 @@
-# MDM on Android
+# CDO on Android
 
 [← Back to docs index](README.md)
 
-MDM runs on Android phones and tablets (Android 8.0 or later) from version 0.6.0, with the same
+CDO runs on Android phones and tablets (Android 8.0 or later) from version 0.6.0, with the same
 download engine as on a computer and an interface laid out for a finger.
 
 ## Get it
 
-The Android files are on the [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases)
+The Android files are on the [Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases)
 page, with `android` in their names:
 
 | File ending | For |
@@ -21,7 +21,7 @@ Open the file on the phone and let Android install it. The APKs are the **full e
 **Google Play edition** is coming to Google Play; it never downloads from YouTube or its video
 servers, and never updates its helper programs by itself (the store updates the app). Everything
 else is the same. How the computer treats the two editions when you send a download:
-[Control MDM from your phone](remote-control.md#editions).
+[Control CDO from your phone](remote-control.md#editions).
 
 ## What is there
 
@@ -35,8 +35,8 @@ else is the same. How the computer treats the two editions when you send a downl
 - **Download video** lists a video's qualities and sounds, as on the computer
   ([Video downloads](video.md)). A site that needs you signed in works from the phone's browser.
 - **Torrents**: magnet links and `.torrent` files, with their files shown by folder.
-- **Queues** and the **Scheduler**: a scheduled queue starts even while MDM is closed.
-- **Browser**: MDM's own web browser, with tabs, private tabs and an ad and tracker blocker
+- **Queues** and the **Scheduler**: a scheduled queue starts even while CDO is closed.
+- **Browser**: CDO's own web browser, with tabs, private tabs and an ad and tracker blocker
   ([The browser on Android](android-browser.md)).
 - **Settings**: every setting as a phone page, in the light or dark look the phone is set to, with **Export and import settings** ([Options](options.md#export-and-import-settings)).
 - **Send to**: send a download to a paired computer, or receive one from it
@@ -44,13 +44,13 @@ else is the same. How the computer treats the two editions when you send a downl
 
 Downloads go on in the background. The notification says how they are going ("2 downloading,
 1.25 MB/sec") and has **Stop All**; each finished or failed download gets one that says what
-happened. **Back** on the list sends MDM to the background, as Android's apps do. TalkBack reads
+happened. **Back** on the list sends CDO to the background, as Android's apps do. TalkBack reads
 the screens.
 
-## Links shared to MDM
+## Links shared to CDO
 
-In any app, **Share** a link and choose MDM: its **Add link** sheet opens with the address filled in.
-MDM can also be the phone's browser (see [The browser on Android](android-browser.md)).
+In any app, **Share** a link and choose CDO: its **Add link** sheet opens with the address filled in.
+CDO can also be the phone's browser (see [The browser on Android](android-browser.md)).
 
 ## Build it yourself
 

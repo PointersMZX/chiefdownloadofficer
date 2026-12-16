@@ -2,13 +2,13 @@
 
 The `noticeAssets` task in `android/app/build.gradle.kts` copies this folder into the APK's and
 AAB's `assets/licenses/`, next to the texts the build generates from the components it compiles
-(7-Zip, ffmpeg and its libraries) and MDM's own `GPL-3.0.txt`. Keeping the texts here, in the
+(7-Zip, ffmpeg and its libraries) and CDO's own `GPL-3.0.txt`. Keeping the texts here, in the
 repository, makes the package's licence set reviewable in a diff instead of appearing only at build
 time.
 
 | Component | Its version is set in | Licence | Text |
 | --- | --- | --- | --- |
-| Mister Download Manager | `Cargo.toml` (the workspace's version) | GPL-3.0-or-later | `LICENSE` at the repository root, copied as `GPL-3.0.txt` |
+| Chief Download Officer | `Cargo.toml` (the workspace's version) | GPL-3.0-or-later | `LICENSE` at the repository root, copied as `GPL-3.0.txt` |
 | Python (standard library, inside `libpython.zip.so`) | `build.gradle.kts` (3.12, as youtubedl-android builds it) | PSF License Agreement | `Python-3.12.txt` |
 | QuickJS (`libqjs.so`) | `build.gradle.kts` (as youtubedl-android builds it) | MIT | `QuickJS.txt` |
 | yt-dlp | `build.gradle.kts`'s `ytDlpVersion` (frozen in the Play edition; the full edition installs its own) | Unlicense | `yt-dlp.txt` |

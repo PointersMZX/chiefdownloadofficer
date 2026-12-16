@@ -68,17 +68,14 @@ class OneSource(unittest.TestCase):
 
     def test_no_file_writes_it_down(self):
         cur = version.current()
-        iss = text("tools/installer/mdm.iss")
-        self.assertNotRegex(iss, r'#define\s+AppVersion\s+"', "mdm.iss: build.ps1 passes it")
+        iss = text("tools/installer/cdo.iss")
+        self.assertNotRegex(iss, r'#define\s+AppVersion\s+"', "cdo.iss: build.ps1 passes it")
         self.assertIn("VersionInfoVersion={#FileVersion}", iss)
         for m in ("manifest.json", "manifest.firefox.json", "manifest.safari.json"):
             manifest = json.loads(text(f"extension/{m}"))
             self.assertEqual(manifest["version"], "0.0.0", f"{m}: pack.ps1 writes it")
             self.assertNotIn("version_name", manifest, m)
         self.assertNotRegex(text("tools/website/build.py"), r'(?m)^UPCOMING\s*=\s*"', "derived from Cargo.toml")
-        linux = text("tools/installer/build-linux.sh")
-        self.assertIn("Version: $version_deb\n", linux)
-        self.assertIn("Version: $version_rpm\n", linux)
         self.assertIn("/DFileVersion=$($forms.win4)", text("tools/installer/build.ps1"))
         # Rust: the running version only through env!("CARGO_PKG_VERSION") or mdm-version.
         spelled = []

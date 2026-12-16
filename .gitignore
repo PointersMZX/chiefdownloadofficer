@@ -1,3 +1,7 @@
+# Local release artifacts the agent assembles (the installer and the other
+# files a release has): never committed.
+/release/
+
 # Build output
 /target/
 

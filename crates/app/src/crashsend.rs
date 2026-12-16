@@ -1,5 +1,5 @@
 //! Automatic crash reports, the app's side (#2707; the payload, the outbox and sending are
-//! mdm-crash's `auto`). The report window offers **Send automatically** beside **Send manually**:
+//! cdo-crash's `auto`). The report window offers **Send automatically** beside **Send manually**:
 //! it sends that report at once and keeps the answer (in `crash-reports.json`, changed in
 //! Options → General), so every report after it goes by itself, with the user's note if any
 //! (kept privately by the relay). Until then, or for a report that can't go automatically, the
@@ -10,8 +10,8 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU8, AtomicU64, Ordering};
 use std::time::Duration;
 
-use mdm_crash::auto::{self, Outcome, Payload};
-use mdm_crash::protocol::Session;
+use cdo_crash::auto::{self, Outcome, Payload};
+use cdo_crash::protocol::Session;
 
 /// How long the monitor keeps sending after the report window closed.
 pub const AFTER_CLOSE: Duration = Duration::from_secs(8);
@@ -45,25 +45,25 @@ pub fn options_answer(was: Option<bool>, ticked: bool) -> Option<bool> {
 }
 
 /// Whether this build is a published release, the only kind the relay files (a pre-release's
-/// and a build from source's functions aren't published). Test copies (MDM_CRASH_TEST=1) count
-/// as one with MDM_CRASH_TEST_RELEASE=1, sending to a test relay (MDM_CRASH_RELAY_URL).
+/// and a build from source's functions aren't published). Test copies (CDO_CRASH_TEST=1) count
+/// as one with CDO_CRASH_TEST_RELEASE=1, sending to a test relay (CDO_CRASH_RELAY_URL).
 pub fn release(s: &Session) -> bool {
     let test = crate::crash::testing()
-        && std::env::var_os("MDM_CRASH_TEST_RELEASE").is_some_and(|v| v == "1");
+        && std::env::var_os("CDO_CRASH_TEST_RELEASE").is_some_and(|v| v == "1");
     test || is_release(s, cfg!(debug_assertions))
 }
 
 fn is_release(s: &Session, debug: bool) -> bool {
     !debug
-        && !mdm_version::is_pre(&s.version)
-        && s.install != mdm_tools::update::Install::Source.label()
+        && !cdo_version::is_pre(&s.version)
+        && s.install != cdo_tools::update::Install::Source.label()
 }
 
-/// MDM's own network (Options → Proxy / Socks and DNS, as its updates and symbols go) to the
+/// CDO's own network (Options → Proxy / Socks and DNS, as its updates and symbols go) to the
 /// relay.
 fn client(url: &str) -> Option<reqwest::Client> {
     let url = url::Url::parse(url).ok()?;
-    mdm_engine::http_client(&crate::settings::own_net(), &url).ok()
+    cdo_engine::http_client(&crate::settings::own_net(), &url).ok()
 }
 
 /// The settings' proxy and DNS for this process's own connections: the monitor, a process
@@ -189,7 +189,7 @@ pub fn last_issue() -> Option<u64> {
 /// report window, another process, may have written it since the app started.
 pub fn read_for_options(ctx: &egui::Context) {
     CONSENT.store(NOT_READ, Ordering::Release);
-    let Some(data) = mdm_ipc::data_dir() else {
+    let Some(data) = cdo_ipc::data_dir() else {
         CONSENT.store(UNANSWERED, Ordering::Release);
         return;
     };
@@ -215,7 +215,7 @@ pub fn read_for_options(ctx: &egui::Context) {
 /// outbox is dropped.
 pub fn save_from_options(send: bool) {
     CONSENT.store(if send { YES } else { NO }, Ordering::Release);
-    let Some(data) = mdm_ipc::data_dir() else {
+    let Some(data) = cdo_ipc::data_dir() else {
         return;
     };
     let _ = std::thread::Builder::new()
@@ -270,7 +270,7 @@ mod tests {
 
     #[test]
     fn only_a_published_release_goes_by_itself() {
-        use mdm_tools::update::Install;
+        use cdo_tools::update::Install;
         let s = |version: &str, install: Install| Session {
             version: version.into(),
             install: install.label().into(),
@@ -278,7 +278,7 @@ mod tests {
         };
         assert!(is_release(&s("0.6.0", Install::Installer), false));
         assert!(is_release(&s("0.6.1", Install::AppImage), false));
-        assert!(!is_release(&s("0.6.0-pre.2", Install::Installer), false));
+        assert!(!is_release(&s("0.6.0-beta.2", Install::Installer), false));
         assert!(!is_release(&s("0.6.0", Install::Source), false));
         assert!(!is_release(&s("0.6.0", Install::Installer), true));
     }

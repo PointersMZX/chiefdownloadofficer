@@ -15,7 +15,7 @@ use crate::phonekit::{self as kit, Bar, Dialog, DialogOut, Nav, Row, Trailing};
 pub(crate) enum SystemPage {
     /// One queue, by its name (stored, as the app keeps it).
     Queue(QueuePage),
-    /// The first start: what MDM does, its language, Get started.
+    /// The first start: what CDO does, its language, Get started.
     Welcome,
     /// Help: the guide's pages and quick answers.
     Help,
@@ -132,8 +132,8 @@ fn days_text(days: &[bool; 7]) -> String {
         .join(", ")
 }
 
-/// Whether a start time starts the queue while MDM is closed: Android's Alarms & reminders
-/// allows MDM's exact alarms (#2476), from which Android lets it start its download service
+/// Whether a start time starts the queue while CDO is closed: Android's Alarms & reminders
+/// allows CDO's exact alarms (#2476), from which Android lets it start its download service
 /// (#2515). Elsewhere there is no such setting.
 fn exact_alarms() -> bool {
     #[cfg(target_os = "android")]
@@ -146,7 +146,7 @@ fn exact_alarms() -> bool {
     }
 }
 
-/// Android's Alarms & reminders page for MDM.
+/// Android's Alarms & reminders page for CDO.
 fn ask_exact_alarms() {
     #[cfg(target_os = "android")]
     if !crate::android::ask_exact_alarms() {
@@ -159,11 +159,11 @@ fn alarms_dialog() -> Dialog {
     Dialog::confirm(
         // i18n: the phone's dialog after a queue's start time is set: title
         crate::i18n::t("Start the queue on time?"),
-        // i18n: the phone's dialog after a queue's start time is set, when Android's "Alarms & reminders" doesn't allow MDM's alarms; "Alarms & reminders" is the name of Android's setting
+        // i18n: the phone's dialog after a queue's start time is set, when Android's "Alarms & reminders" doesn't allow CDO's alarms; "Alarms & reminders" is the name of Android's setting
         crate::i18n::t(
-            "To start the queue at its start time while Mister Download Manager is closed, Android needs it allowed in Alarms & reminders. Without it, the queue starts by itself only while the app is open; otherwise a notice around the start time lets you start it.",
+            "To start the queue at its start time while Chief Download Officer is closed, Android needs it allowed in Alarms & reminders. Without it, the queue starts by itself only while the app is open; otherwise a notice around the start time lets you start it.",
         ),
-        // i18n: the phone's dialog's button: opens Android's "Alarms & reminders" setting for MDM
+        // i18n: the phone's dialog's button: opens Android's "Alarms & reminders" setting for CDO
         crate::i18n::t("Open settings"),
         false,
     )
@@ -324,7 +324,7 @@ fn notifications() -> &'static str {
     }
 }
 
-/// Android's settings of MDM's notifications.
+/// Android's settings of CDO's notifications.
 fn open_notification_settings() {
     #[cfg(target_os = "android")]
     if let Err(e) = crate::android::open_with_system("notifications", "") {
@@ -341,7 +341,7 @@ fn online_key() -> egui::Id {
 }
 
 impl App {
-    /// Each frame of the phone's layout: the browser's bottom bar asking for one of MDM's pages,
+    /// Each frame of the phone's layout: the browser's bottom bar asking for one of CDO's pages,
     /// Back from Download video opened from the browser going back to it, the first download
     /// asking for notifications, and downloads that failed for want of a network tried again when
     /// it is back.
@@ -495,11 +495,11 @@ impl App {
                 egui::Rect::from_min_size(pos2(at.min.x, y), at.size()),
                 egui::Id::unique("phone-notice-notifications"),
                 Ico::Bell,
-                // i18n: the phone's notice over the downloads when Android's notifications of MDM are off
+                // i18n: the phone's notice over the downloads when Android's notifications of CDO are off
                 crate::i18n::t(
                     "Notifications are off. You won't see how downloads go, and Android may stop them when you leave the app.",
                 ),
-                // i18n: the phone's notice's button: turn MDM's notifications on in Android's settings
+                // i18n: the phone's notice's button: turn CDO's notifications on in Android's settings
                 Some(crate::i18n::t("Allow")),
                 true,
             );
@@ -937,11 +937,11 @@ impl App {
                 if let Some(k) = kit::day_toggles(ui, id("days"), &labels, &on) {
                     tap = Tap::Day(order[k]);
                 }
-                // Without Alarms & reminders, Android doesn't let a closed MDM start the queue:
+                // Without Alarms & reminders, Android doesn't let a closed CDO start the queue:
                 // at the start time a notice offers it (#2476, #2515). Said, and a tap to allow
                 // it.
                 if !exact_alarms() {
-                    // i18n: the phone's queue page: a row under the start time when Android's "Alarms & reminders" doesn't allow MDM's alarms; a tap opens that setting
+                    // i18n: the phone's queue page: a row under the start time when Android's "Alarms & reminders" doesn't allow CDO's alarms; a tap opens that setting
                     let r = Row::new(crate::i18n::t("Allow alarms to start while closed"))
                         // i18n: the phone's queue page: under "Allow alarms to start while closed"
                         .summary(crate::i18n::t(
@@ -1380,7 +1380,7 @@ impl App {
         close_page
     }
 
-    /// The first start's page: what MDM does, its language, Get started. True when it closes.
+    /// The first start's page: what CDO does, its language, Get started. True when it closes.
     fn phone_welcome(&mut self, ui: &mut Ui, full: egui::Rect) -> bool {
         let t = kit::tones();
         ui.painter().rect_filled(full, 0.0, t.surface);
@@ -1407,7 +1407,7 @@ impl App {
                 ui.add_space(24.0);
                 let g = kit::layout(
                     ui,
-                    crate::i18n::t("Welcome to Mister Download Manager"),
+                    crate::i18n::t("Welcome to Chief Download Officer"),
                     kit::Type::HeadlineSmall.font(),
                     t.on_surface,
                     w - 48.0,
@@ -1435,7 +1435,7 @@ impl App {
                         crate::i18n::t("Share a link to it"),
                         // i18n: the phone's first start: under "Share a link to it"
                         crate::i18n::t(
-                            "From any app, Share a link and choose Mister Download Manager.",
+                            "From any app, Share a link and choose Chief Download Officer.",
                         ),
                     ),
                     (
@@ -1480,12 +1480,12 @@ impl App {
                 if kit::row(ui, egui::Id::unique("phone-welcome-lang"), &r).clicked() {
                     language = true;
                 }
-                // Links other apps open go to MDM's browser when it opens them by default (M13).
+                // Links other apps open go to CDO's browser when it opens them by default (M13).
                 let r = Row::new(
-                    // i18n: the phone's first start: a row that opens Android's "Open by default" settings of MDM
-                    crate::i18n::t("Open links with Mister Download Manager"),
+                    // i18n: the phone's first start: a row that opens Android's "Open by default" settings of CDO
+                    crate::i18n::t("Open links with Chief Download Officer"),
                 )
-                // i18n: the phone's first start: under "Open links with Mister Download Manager"
+                // i18n: the phone's first start: under "Open links with Chief Download Officer"
                 .summary(crate::i18n::t("In Android's settings: Open by default"))
                 .icon(Ico::Link)
                 .trailing(Trailing::Chevron);
@@ -1520,7 +1520,7 @@ impl App {
         go
     }
 
-    /// Help: quick answers, then the guide's pages (in MDM's browser), Report a problem. True
+    /// Help: quick answers, then the guide's pages (in CDO's browser), Report a problem. True
     /// when it closes.
     fn phone_help(&mut self, ui: &mut Ui, full: egui::Rect) -> bool {
         let mut open: Option<&'static str> = None;
@@ -1533,7 +1533,7 @@ impl App {
                     // i18n: the phone's Help page: a question
                     crate::i18n::t("How do I download from another app?"),
                     // i18n: the phone's Help page: the answer to "How do I download from another app?"
-                    crate::i18n::t("Share the link (or the page) and choose Mister Download Manager. Or copy it, open the app and tap Add link."),
+                    crate::i18n::t("Share the link (or the page) and choose Chief Download Officer. Or copy it, open the app and tap Add link."),
                 ),
                 (
                     // i18n: the phone's Help page: a question
@@ -1644,7 +1644,7 @@ impl App {
                     Some(Ok(crate::help::Found::Latest)) => (
                         crate::i18n::fmt(
                             crate::i18n::t(
-                                "You have the latest version of Mister Download Manager ({version}).",
+                                "You have the latest version of Chief Download Officer ({version}).",
                             ),
                             &[("version", &version)],
                         ),
@@ -1655,7 +1655,7 @@ impl App {
                         (
                             crate::i18n::fmt(
                                 crate::i18n::t(
-                                    "Mister Download Manager {version} is available (released {date}).",
+                                    "Chief Download Officer {version} is available (released {date}).",
                                 ),
                                 &[("version", &rel.version), ("date", &rel.date)],
                             ),
@@ -1745,7 +1745,7 @@ fn crash_file() -> Option<std::path::PathBuf> {
     if !cfg!(target_os = "android") {
         return None;
     }
-    Some(mdm_ipc::data_dir()?.join("crash.log"))
+    Some(cdo_ipc::data_dir()?.join("crash.log"))
 }
 
 impl App {
@@ -1768,7 +1768,7 @@ impl App {
                     ui,
                     // i18n: the phone's crash report: what happened last time
                     crate::i18n::t(
-                        "Mister Download Manager closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there.",
+                        "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there.",
                     ),
                     kit::Type::BodyLarge.font(),
                     t.on_surface,

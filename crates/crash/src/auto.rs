@@ -1,10 +1,10 @@
 //! Automatic reports (#2707): for a user who agreed once, a crash, freeze or internal error is
-//! sent as a small structured report to MDM's crash relay (services/crash-relay), which files it
-//! on GitHub as a bot, one issue per signature. MDM holds no token or secret.
+//! sent as a small structured report to CDO's crash relay (services/crash-relay), which files it
+//! on GitHub as a bot, one issue per signature. CDO holds no token or secret.
 //!
 //! Only what is in [`Payload`] leaves the computer, and the report window's "See what's sent"
-//! shows it as sent ([`Payload::pretty`]): the signature, the kind, MDM's version and build, the
-//! system's name, version and processor, what draws, and the stack as modules, offsets and MDM's
+//! shows it as sent ([`Payload::pretty`]): the signature, the kind, CDO's version and build, the
+//! system's name, version and processor, what draws, and the stack as modules, offsets and CDO's
 //! own function names. Never the text report, the log, the dump, paths, addresses, file names,
 //! the computer's or the user's name. The user's optional note goes to the relay's private store,
 //! never to GitHub. The relay checks all of it again (validate.js), so the two must agree: a
@@ -20,11 +20,11 @@ use serde::{Deserialize, Serialize};
 use crate::protocol::Kind;
 use crate::report::{Made, trimmed_function};
 
-/// Where reports go. `MDM_CRASH_RELAY_URL` overrides it (tests: a relay on 127.0.0.1).
-pub const RELAY_URL: &str = "https://crash.misterdownloadmanager.com/v1/report";
+/// Where reports go. `CDO_CRASH_RELAY_URL` overrides it (tests: a relay on 127.0.0.1).
+pub const RELAY_URL: &str = "https://crash.chiefdownloadofficer.com/v1/report";
 
 pub fn relay_url() -> String {
-    std::env::var("MDM_CRASH_RELAY_URL")
+    std::env::var("CDO_CRASH_RELAY_URL")
         .ok()
         .filter(|u| !u.trim().is_empty())
         .unwrap_or_else(|| RELAY_URL.to_owned())
@@ -52,7 +52,7 @@ pub struct Payload {
     /// `crash`, `freeze` or `panic`.
     pub kind: String,
     pub signature: String,
-    pub mdm: Mdm,
+    pub mdm: Cdo,
     pub os: Os,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub renderer: String,
@@ -65,7 +65,7 @@ pub struct Payload {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Mdm {
+pub struct Cdo {
     pub version: String,
     pub build: String,
 }
@@ -175,7 +175,7 @@ pub fn payload(made: &Made, id: &str, release: bool) -> Result<Payload, NotSent>
         id: id.to_owned(),
         kind: kind.to_owned(),
         signature,
-        mdm: Mdm { version, build },
+        mdm: Cdo { version, build },
         os: Os {
             name,
             // Text shaped like a path or an address is no system's name: left out whole, not
@@ -205,7 +205,7 @@ pub fn payload(made: &Made, id: &str, release: bool) -> Result<Payload, NotSent>
     Ok(p)
 }
 
-/// The stack as sent: module file names and offsets, and MDM's own functions' names. It stops
+/// The stack as sent: module file names and offsets, and CDO's own functions' names. It stops
 /// at the first frame without a module or past 4 GB (an unwinder's guess), and at 48 frames.
 fn frames(stack: &[crate::analyze::Frame]) -> Vec<SentFrame> {
     let mut out = Vec::new();
@@ -216,7 +216,7 @@ fn frames(stack: &[crate::analyze::Frame]) -> Vec<SentFrame> {
         if !is_module(module) || f.offset > u64::from(u32::MAX) {
             break;
         }
-        // Only MDM's own programs' functions: the relay checks them against the release; the
+        // Only CDO's own programs' functions: the relay checks them against the release; the
         // system's are left as module and offset.
         let function = f
             .function
@@ -224,7 +224,7 @@ fn frames(stack: &[crate::analyze::Frame]) -> Vec<SentFrame> {
             .filter(|_| {
                 module
                     .to_ascii_lowercase()
-                    .starts_with("misterdownloadmanager")
+                    .starts_with("chiefdownloadofficer")
             })
             .map(trimmed_function)
             .filter(|n| is_function(n));
@@ -241,7 +241,7 @@ fn file_name(m: &str) -> &str {
     m.rsplit(['/', '\\']).next().unwrap_or(m)
 }
 
-/// `0.6.0`, `0.6.0-pre.2`.
+/// `0.6.0`, `0.6.0-beta.2`.
 fn is_version(v: &str) -> bool {
     let (main, pre) = match v.split_once('-') {
         Some((m, p)) => (m, Some(p)),

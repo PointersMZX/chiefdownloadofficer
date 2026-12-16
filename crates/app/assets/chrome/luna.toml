@@ -102,7 +102,7 @@ face = "shade(or(caption.close.inactive, mix(caption.close, caption.inactive, 0.
 [frame]
 # Outlined buttons: under Windows 11's border their top edge would show as a second line.
 clear-system-border = false
-# XP's frame: 4 points of the bar's blue round the window, a darker line outermost. Drawn by MDM
+# XP's frame: 4 points of the bar's blue round the window, a darker line outermost. Drawn by CDO
 # where the system leaves the frame to it; Windows 10 and 11 draw their own.
 width = 4
 [frame.rings]

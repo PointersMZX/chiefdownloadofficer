@@ -1093,7 +1093,7 @@ impl App {
                 switch(
                     ui,
                     &mut tap,
-                    // i18n: the phone's Settings → Torrents: a switch: all torrents together upload at most half of the connection's upload speed, which MDM measures
+                    // i18n: the phone's Settings → Torrents: a switch: all torrents together upload at most half of the connection's upload speed, which CDO measures
                     crate::i18n::t("Use at most half of my upload speed"),
                     s.torrent_upload_auto,
                     |s| s.torrent_upload_auto = !s.torrent_upload_auto,
@@ -1228,7 +1228,7 @@ impl App {
                 tap = self.browser_rows(ui);
             }
             Section::Notifications => {
-                // i18n: the phone's Settings → Notifications: a row that opens Android's own settings of MDM's notifications
+                // i18n: the phone's Settings → Notifications: a row that opens Android's own settings of CDO's notifications
                 // Whether they show now, and what it means when they don't (N9).
                 #[cfg(target_os = "android")]
                 let state = crate::android::notifications();
@@ -1255,7 +1255,7 @@ impl App {
             Section::Appearance => {
                 tap = theme_cards(ui, &s).map_or(Tap::None, Tap::Theme);
             }
-            // MDM itself: the desktop's About window and Help menu's links, as one page.
+            // CDO itself: the desktop's About window and Help menu's links, as one page.
             Section::About => self.about_rows(ui),
             // Its own rows (`transfer_rows`), drawn with the page's state.
             Section::Transfer => {}
@@ -1519,7 +1519,7 @@ fn switch_with(
     }
 }
 
-/// Android's settings of MDM's notifications (a phone only).
+/// Android's settings of CDO's notifications (a phone only).
 fn open_notification_settings() {
     #[cfg(target_os = "android")]
     if let Err(e) = crate::android::open_with_system("notifications", "") {
@@ -1713,7 +1713,7 @@ impl App {
                 note(
                     ui,
                     crate::i18n::t(
-                        "They come from a newer Mister Download Manager: what this version doesn't know is kept for when it is updated.",
+                        "They come from a newer Chief Download Officer: what this version doesn't know is kept for when it is updated.",
                     ),
                     false,
                 );
@@ -1751,7 +1751,7 @@ impl App {
                 if group.is_empty() {
                     continue;
                 }
-                // What decides what runs, where files go and whom MDM connects to first, under
+                // What decides what runs, where files go and whom CDO connects to first, under
                 // its heading; the rest under theirs (as on the desktop), each heading with a
                 // row that ticks its group.
                 if risky > 0 {

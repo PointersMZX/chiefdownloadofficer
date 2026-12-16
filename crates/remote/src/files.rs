@@ -1,4 +1,4 @@
-//! Files handed over by a paired MDM (#2141): what it sends instead of an address this MDM's
+//! Files handed over by a paired CDO (#2141): what it sends instead of an address this CDO's
 //! edition doesn't download, or a download it finished. Started with the file's name, size and
 //! SHA-256 (`POST /api/file`); sent piece by piece, each at the length held so far (`PUT
 //! /api/file/<id>?at=`), so a handover cut off goes on from there, after a restart too; then
@@ -27,7 +27,7 @@ const KEPT_DAYS: i64 = 7;
 pub struct Record {
     /// The device sending it (only it may go on with it).
     pub device: String,
-    /// The file's name, made safe ([`mdm_engine::naming::sanitize`]).
+    /// The file's name, made safe ([`cdo_engine::naming::sanitize`]).
     pub name: String,
     pub size: u64,
     /// Lowercase hex.
@@ -138,9 +138,9 @@ impl Files {
             && let Ok(json) = serde_json::to_vec(rec)
         {
             if let Some(d) = path.parent() {
-                let _ = mdm_ipc::private_dir(d);
+                let _ = cdo_ipc::private_dir(d);
             }
-            let _ = mdm_ipc::private_write(&path, &json);
+            let _ = cdo_ipc::private_write(&path, &json);
         }
     }
 
@@ -212,7 +212,7 @@ impl Files {
         if !folder.is_absolute() {
             return Err(std::io::Error::other("no folder for it"));
         }
-        let name = mdm_engine::naming::sanitize(name);
+        let name = cdo_engine::naming::sanitize(name);
         std::fs::create_dir_all(folder)?;
         // A part file of its own: never one already there (another handover's, a user's).
         let mut n = 0;
@@ -333,7 +333,7 @@ pub fn finish(rec: &Record, mark: &dyn Fn(&Path)) -> std::io::Result<Checked> {
     // checked file.
     let mut tries = 0;
     let dest = loop {
-        let path = mdm_engine::naming::unique_path(folder, &rec.name);
+        let path = cdo_engine::naming::unique_path(folder, &rec.name);
         match std::fs::OpenOptions::new()
             .write(true)
             .create_new(true)

@@ -179,8 +179,8 @@ def torrents() -> None:
 
 def signatures() -> None:
     keys = TOOLS.parent.parent / "keys"
-    mdm = (TOOLS / "mdm-SHA256SUMS.txt").read_bytes()
-    seed("signature", "mdm", b"\x00" + (TOOLS / "mdm-SHA256SUMS.txt.sig").read_bytes() + SEP + mdm)
+    cdo = (TOOLS / "cdo-SHA256SUMS.txt").read_bytes()
+    seed("signature", "cdo", b"\x00" + (TOOLS / "cdo-SHA256SUMS.txt.sig").read_bytes() + SEP + mdm)
     seed(
         "signature",
         "ytdlp",
@@ -196,13 +196,13 @@ def signatures() -> None:
     )
     seed(
         "signature",
-        "mdm-key",
+        "cdo-key",
         b"\x03"
-        + (keys / "mdm-release.asc").read_bytes()
+        + (keys / "cdo-release.asc").read_bytes()
         + SEP
-        + (TOOLS / "mdm-SHA256SUMS.txt.sig").read_bytes()
+        + (TOOLS / "cdo-SHA256SUMS.txt.sig").read_bytes()
         + SEP
-        + mdm,
+        + cdo,
     )
 
 

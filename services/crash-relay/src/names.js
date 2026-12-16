@@ -1,4 +1,4 @@
-// Function names as MDM's report names them, and their hashes as CI writes them into each
+// Function names as CDO's report names them, and their hashes as CI writes them into each
 // release's function index (tools/installer/symbols.py). The three must agree:
 // trimFunction mirrors crates/crash/src/report.rs's trim_function, fnv1a32 symbols.py's.
 

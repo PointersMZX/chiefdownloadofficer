@@ -1,19 +1,19 @@
-//! #2738: right-click → Torrent → Save .torrent file as... writes the .torrent MDM keeps for a
+//! #2738: right-click → Torrent → Save .torrent file as... writes the .torrent CDO keeps for a
 //! torrent. The real app, off the screens, with a data folder and a download folder of its own:
 //! a finished torrent in the list and its kept .torrent, the command (`/show save-torrent`), the
-//! Save dialog answered by MDM_TEST_SAVE_AS. The file written is the kept one, byte for byte.
+//! Save dialog answered by CDO_TEST_SAVE_AS. The file written is the kept one, byte for byte.
 //!
 //! It opens windows, which needs OpenGL or Direct3D, so it runs on request:
-//! `cargo test -p mdm-app --test save_torrent -- --ignored`.
+//! `cargo test -p cdo-app --test save_torrent -- --ignored`.
 
 use std::path::Path;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
 
 fn log(data: &Path) -> String {
-    std::fs::read_to_string(data.join("logs").join("mdm.log")).unwrap_or_default()
+    std::fs::read_to_string(data.join("logs").join("cdo.log")).unwrap_or_default()
 }
 
 fn wait_for(what: &str, data: &Path, done: impl Fn() -> bool) {
@@ -33,7 +33,7 @@ fn save_torrent_file_as_writes_the_kept_torrent() {
     for d in [&data, &dl, &out] {
         std::fs::create_dir_all(d).unwrap();
     }
-    // A neutral .torrent, kept where MDM keeps them (its bytes needn't be a real swarm's).
+    // A neutral .torrent, kept where CDO keeps them (its bytes needn't be a real swarm's).
     let hash = "0123456789abcdef0123456789abcdef01234567";
     let kept: &[u8] = b"d8:announce27:https://tracker.example/ann4:infod6:lengthi3e4:name8:demo.bin12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaaee";
     let files = data.join("torrents").join("files");
@@ -62,10 +62,10 @@ fn save_torrent_file_as_writes_the_kept_torrent() {
     .unwrap();
     let saved = out.join("copy of demo.torrent");
     let mut app = Command::new(APP)
-        .env("MDM_DATA_DIR", &data)
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_DOWNLOADS", &dl)
-        .env("MDM_TEST_SAVE_AS", &saved)
+        .env("CDO_DATA_DIR", &data)
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_DOWNLOADS", &dl)
+        .env("CDO_TEST_SAVE_AS", &saved)
         .spawn()
         .unwrap();
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -74,9 +74,9 @@ fn save_torrent_file_as_writes_the_kept_torrent() {
         });
         let status = Command::new(APP)
             .args(["/show", "save-torrent"])
-            .env("MDM_DATA_DIR", &data)
-            .env("MDM_OFFSCREEN", "1")
-            .env("MDM_DOWNLOADS", &dl)
+            .env("CDO_DATA_DIR", &data)
+            .env("CDO_OFFSCREEN", "1")
+            .env("CDO_DOWNLOADS", &dl)
             .status()
             .unwrap();
         assert!(status.success(), "/show save-torrent: {status}");
@@ -86,8 +86,8 @@ fn save_torrent_file_as_writes_the_kept_torrent() {
     }));
     let _ = Command::new(APP)
         .args(["/exit"])
-        .env("MDM_DATA_DIR", &data)
-        .env("MDM_OFFSCREEN", "1")
+        .env("CDO_DATA_DIR", &data)
+        .env("CDO_OFFSCREEN", "1")
         .status();
     let _ = app.wait();
     if let Err(e) = result {

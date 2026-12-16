@@ -1,6 +1,6 @@
 //! The crash monitor's process (`--crash-monitor`, started by crash.rs) and its report window.
 //!
-//! The monitor waits without a window. When MDM crashes, panics or freezes, mdm-crash writes the
+//! The monitor waits without a window. When CDO crashes, panics or freezes, cdo-crash writes the
 //! dump and this window opens: what happened, a box for what the user was doing, the whole report
 //! to read, and Send on GitHub (the browser opens the Crash report form filled in; nothing is sent
 //! by itself). Behind it, the report is made readable: the release's symbols are fetched when the
@@ -19,12 +19,12 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use egui::{Pos2, Rect, Ui};
-use mdm_crash::MonitorArgs;
-use mdm_crash::auto::{self, NotSent, Outcome, Payload};
-use mdm_crash::github::{self, Found};
-use mdm_crash::monitor::{self, Event};
-use mdm_crash::protocol::{Kind, Notes};
-use mdm_crash::report::{self, Made};
+use cdo_crash::MonitorArgs;
+use cdo_crash::auto::{self, NotSent, Outcome, Payload};
+use cdo_crash::github::{self, Found};
+use cdo_crash::monitor::{self, Event};
+use cdo_crash::protocol::{Kind, Notes};
+use cdo_crash::report::{self, Made};
 
 use crate::crashsend::{self, Mode};
 use crate::winui::{self, ButtonKind, r};
@@ -35,7 +35,7 @@ const RIGHT: f32 = CLIENT[0] - 16.0;
 const INNER: f32 = CLIENT[0] - 32.0;
 
 pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
-    mdm_crash::logs::init(&m.data, mdm_crash::logs::MONITOR);
+    cdo_crash::logs::init(&m.data, cdo_crash::logs::MONITOR);
     tracing::info!(
         "crash monitor (process {}) for {}",
         std::process::id(),
@@ -83,7 +83,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
                 if !clean && notes.session.is_some() {
                     // Kept for a later look, without a window (a shutdown can look the same).
                     let made = report::make(None, Kind::Exit, notes, &m.data, &[]);
-                    tracing::warn!("MDM ended unexpectedly: {}", made.path.display());
+                    tracing::warn!("CDO ended unexpectedly: {}", made.path.display());
                 }
                 return Ok(());
             }
@@ -97,12 +97,12 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     };
     tracing::warn!("crash monitor: {} report", kind.word());
 
-    // The window speaks MDM's language and follows its theme. The language first: the title
+    // The window speaks CDO's language and follows its theme. The language first: the title
     // below is translated before the window exists, and Windows' caption is found by it
     // (`win32::caption_dark` in `update`).
     let settings = crate::store::load().settings;
     // The window waits while a full-screen app, a presentation or the locked screen is on, as
-    // MDM's other windows that come up by themselves do (#1773); the dump is written already.
+    // CDO's other windows that come up by themselves do (#1773); the dump is written already.
     if settings.hold_popups {
         let mut told = false;
         while let Some(why) = crate::hold::system() {
@@ -124,7 +124,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     let builder = crate::quiet(
         crate::window_builder()
             .with_title(crate::i18n::os_text(crate::i18n::t(
-                "Mister Download Manager crash report",
+                "Chief Download Officer crash report",
             )))
             .with_inner_size([CLIENT[0] * zoom, CLIENT[1] * zoom])
             .with_resizable(false)
@@ -132,7 +132,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
             .with_icon(crate::app_icon()),
     );
     let builder = if crate::offscreen() {
-        // Where the main window goes too: on a runner's screen (MDM_OFFSCREEN_AT), whose software
+        // Where the main window goes too: on a runner's screen (CDO_OFFSCREEN_AT), whose software
         // OpenGL draws nothing off the screens (docs-shots.yml).
         builder.with_position(crate::offscreen_at())
     } else {
@@ -142,7 +142,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
         viewport: builder.clone(),
         ..Default::default()
     };
-    // What the app draws with (renderer.rs, MDM_RENDERER too), the next way when one can't
+    // What the app draws with (renderer.rs, CDO_RENDERER too), the next way when one can't
     // start. A way the app failed with, or is still starting with (this report may be about it),
     // is passed over: WARP when its Direct3D on the card did, OpenGL when WARP did too; only the
     // app's own starts are watched.
@@ -162,7 +162,7 @@ pub fn monitor_main(m: MonitorArgs) -> eframe::Result {
     // What goes once the window is gone (an automatic report with its note), set by the window.
     let after_close: Arc<Mutex<Option<Payload>>> = Arc::default();
     let to_send = after_close.clone();
-    let shown = crate::renderer::run("misterdownloadmanager-crash", &plan, options, move |cc| {
+    let shown = crate::renderer::run("chiefdownloadofficer-crash", &plan, options, move |cc| {
         crate::scale::start(&cc.egui_ctx, zoom);
         crate::theme::select(&crate::theme::startup_id(&settings.theme), &cc.egui_ctx);
         crate::theme::apply(&cc.egui_ctx);
@@ -328,10 +328,10 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
         let from_source = notes
             .session
             .as_ref()
-            .is_some_and(|s| s.install == mdm_tools::update::Install::Source.label());
+            .is_some_and(|s| s.install == cdo_tools::update::Install::Source.label());
         let store = version
             .as_deref()
-            .map(|v| mdm_crash::symbols::store(&data, v));
+            .map(|v| cdo_crash::symbols::store(&data, v));
         let stores: Vec<PathBuf> = store.iter().cloned().collect();
         let made = report::make(dump.as_deref(), kind, notes.clone(), &data, &stores);
         // Once per report: noted again after the symbols, it would count as a second failure
@@ -353,25 +353,25 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
         else {
             return;
         };
-        // The certificates MDM's own connections trust (the system's, Mozilla's where it lacks a
-        // root: mdm_engine::tls, #1546).
-        let Ok(http) = mdm_engine::tls::configure(mdm_engine::net::with_system_proxy(
+        // The certificates CDO's own connections trust (the system's, Mozilla's where it lacks a
+        // root: cdo_engine::tls, #1546).
+        let Ok(http) = cdo_engine::tls::configure(cdo_engine::net::with_system_proxy(
             reqwest::Client::builder(),
         ))
-        .user_agent(concat!("MisterDownloadManager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("ChiefDownloadOfficer/", env!("CARGO_PKG_VERSION")))
         .timeout(Duration::from_secs(120))
         .build() else {
             return;
         };
         // A pre-release (main's builds between releases) has no release, so no symbols to fetch.
-        let pre = version.as_deref().is_some_and(mdm_version::is_pre);
+        let pre = version.as_deref().is_some_and(cdo_version::is_pre);
         if missing && pre && !from_source {
             tracing::info!("crash report: a pre-release build, its symbols aren't published");
             set(&shared, &ctx, |s| s.unpublished = true);
         }
         // The release's symbols, when the stacks need them and they aren't here yet.
         if let (Some(v), true, false, false) = (version.as_deref(), missing, from_source, pre)
-            && !mdm_crash::symbols::have(&data, v)
+            && !cdo_crash::symbols::have(&data, v)
             && dump.is_some()
         {
             set(&shared, &ctx, |s| s.fetching = Some((0, None)));
@@ -379,7 +379,7 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
             let progress = move |done: u64, total: Option<u64>| {
                 set(&sh, &cx, |s| s.fetching = Some((done, total)));
             };
-            let fetched = rt.block_on(mdm_crash::symbols::fetch(
+            let fetched = rt.block_on(cdo_crash::symbols::fetch(
                 &data,
                 v,
                 crate::settings::own_net(),
@@ -425,10 +425,10 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
 /// next start draws another way (renderer.rs; Windows only). Read from the stack's modules, which
 /// need no symbols. Whether it was remembered.
 fn note_gl_failure(made: &Made) -> bool {
-    // Off-screen test copies: the app's own stall (MDM_TEST_GL_STALL=1) or, in a debug build,
-    // crash (MDM_TEST_GL_CRASH=1) stands for a driver's.
+    // Off-screen test copies: the app's own stall (CDO_TEST_GL_STALL=1) or, in a debug build,
+    // crash (CDO_TEST_GL_CRASH=1) stands for a driver's.
     let stall =
-        crate::offscreen() && std::env::var_os("MDM_TEST_GL_STALL").is_some_and(|v| v == "1");
+        crate::offscreen() && std::env::var_os("CDO_TEST_GL_STALL").is_some_and(|v| v == "1");
     let crash = crate::renderer::gl_crash_testing();
     // A session drawn with Mesa's llvmpipe (#476): its failure, not Windows' OpenGL's.
     let llvmpipe = made
@@ -472,13 +472,13 @@ fn d3d_froze(made: &Made) -> Option<(String, u64)> {
 enum GlFailure {
     /// The window froze inside this module, for this many seconds.
     Froze(String, u64),
-    /// MDM crashed inside this module.
+    /// CDO crashed inside this module.
     Crashed(String),
 }
 
 /// A freeze or a crash inside OpenGL's driver, in a session that drew with OpenGL (a session
 /// drawn with Direct3D 12, Vulkan or Metal, on a card or on a software renderer, never: its
-/// `d3d11.dll` or `opengl32.dll` isn't OpenGL's driver drawing MDM). `stall`, `crash`: the test
+/// `d3d11.dll` or `opengl32.dll` isn't OpenGL's driver drawing CDO). `stall`, `crash`: the test
 /// copies' own stall or crash counts (renderer.rs `gl_driver_frame`).
 fn gl_failure(made: &Made, stall: bool, crash: bool) -> Option<GlFailure> {
     let drew_gl = made
@@ -489,17 +489,17 @@ fn gl_failure(made: &Made, stall: bool, crash: bool) -> Option<GlFailure> {
     if !drew_gl {
         return None;
     }
-    fn modules(t: &mdm_crash::analyze::Thread) -> Vec<Option<&str>> {
+    fn modules(t: &cdo_crash::analyze::Thread) -> Vec<Option<&str>> {
         t.frames.iter().map(|f| f.module.as_deref()).collect()
     }
     if let Some(thread) = made.frozen_window_thread() {
-        let test = stall.then_some("MDM_TEST_GL_STALL");
+        let test = stall.then_some("CDO_TEST_GL_STALL");
         let module = crate::renderer::gl_driver_frame(modules(thread), test)?;
         let seconds = made.notes.freeze.as_ref().map_or(0, |f| f.seconds);
         return Some(GlFailure::Froze(module, seconds));
     }
     let thread = made.crashed_thread()?;
-    let test = crash.then_some("MDM_TEST_GL_CRASH");
+    let test = crash.then_some("CDO_TEST_GL_CRASH");
     crate::renderer::gl_crash_frame(modules(thread), test).map(GlFailure::Crashed)
 }
 
@@ -520,7 +520,7 @@ impl eframe::App for ReportWindow {
         ) {
             crate::theme::reload_fonts(ui.ctx());
         }
-        // The caption in the window's light or dark, as every MDM window's (Windows would draw
+        // The caption in the window's light or dark, as every CDO window's (Windows would draw
         // it in its own app mode).
         if !self.caption_set {
             // As the app logs its windows (crash.rs), for the log and the tests.
@@ -540,7 +540,7 @@ impl eframe::App for ReportWindow {
         #[cfg(windows)]
         if !self.caption_dwm {
             self.caption_dwm = crate::win32::caption_dark(
-                crate::i18n::t("Mister Download Manager crash report"),
+                crate::i18n::t("Chief Download Officer crash report"),
                 crate::theme::dark_surface(),
             );
         }
@@ -549,9 +549,9 @@ impl eframe::App for ReportWindow {
                 self.recovered = true;
             }
         }
-        // MDM's state is checked now and then (a frozen one may recover or be ended).
+        // CDO's state is checked now and then (a frozen one may recover or be ended).
         ui.ctx().request_repaint_after(Duration::from_secs(1));
-        winui::name_window(ui, crate::i18n::t("Mister Download Manager crash report"));
+        winui::name_window(ui, crate::i18n::t("Chief Download Officer crash report"));
         egui::CentralPanel::no_frame()
             .frame(egui::Frame::new().fill(winui::BG()))
             .show(ui, |ui| {
@@ -567,16 +567,16 @@ impl eframe::App for ReportWindow {
 impl ReportWindow {
     fn heading(&self, alive: bool) -> &'static str {
         match self.job.kind {
-            // i18n: crash report window heading: the window of MDM stopped answering, then answered again
+            // i18n: crash report window heading: the window of CDO stopped answering, then answered again
             Kind::Freeze if self.recovered => {
-                crate::i18n::t("Mister Download Manager stopped responding for a while")
+                crate::i18n::t("Chief Download Officer stopped responding for a while")
             }
-            // i18n: crash report window heading: MDM's window doesn't answer (frozen)
-            Kind::Freeze => crate::i18n::t("Mister Download Manager stopped responding"),
-            // i18n: crash report window heading: an internal error, MDM still running
-            Kind::Panic if alive => crate::i18n::t("Mister Download Manager hit an internal error"),
-            // i18n: crash report window heading: MDM crashed and is gone
-            _ => crate::i18n::t("Mister Download Manager closed unexpectedly"),
+            // i18n: crash report window heading: CDO's window doesn't answer (frozen)
+            Kind::Freeze => crate::i18n::t("Chief Download Officer stopped responding"),
+            // i18n: crash report window heading: an internal error, CDO still running
+            Kind::Panic if alive => crate::i18n::t("Chief Download Officer hit an internal error"),
+            // i18n: crash report window heading: CDO crashed and is gone
+            _ => crate::i18n::t("Chief Download Officer closed unexpectedly"),
         }
     }
 
@@ -713,11 +713,11 @@ impl ReportWindow {
             Mode::Browser => None,
             // i18n: crash report window, under the note box, when Send automatically is offered: what an automatic report holds
             Mode::Offer => Some(crate::i18n::t(
-                "Send automatically sends where in MDM's code this happened and which MDM and system it ran on, and your note privately. Nothing personal.",
+                "Send automatically sends where in CDO's code this happened and which CDO and system it ran on, and your note privately. Nothing personal.",
             )),
             // i18n: crash report window, under the note box when reports are sent automatically: the note isn't public
             Mode::Auto => Some(crate::i18n::t(
-                "Your note stays private: only MDM's developer reads it, it is never posted on GitHub.",
+                "Your note stays private: only CDO's developer reads it, it is never posted on GitHub.",
             )),
         };
         let report_top = match under_note {
@@ -856,7 +856,7 @@ impl ReportWindow {
                 ui,
                 o + egui::vec2(16.0, 462.0),
                 &mut self.attach,
-                // i18n: crash report window: checkbox; the .dmp file holds what MDM had in memory
+                // i18n: crash report window: checkbox; the .dmp file holds what CDO had in memory
                 "Also attach the crash data (.dmp): it may hold addresses, cookies and passwords",
                 true,
             );
@@ -877,14 +877,14 @@ impl ReportWindow {
             // i18n: crash report window button: open GitHub's crash report form filled in
             "Send on GitHub"
         };
-        // A frozen MDM can be ended; a gone one started again.
+        // A frozen CDO can be ended; a gone one started again.
         let frozen = self.job.kind == Kind::Freeze && alive && !self.recovered;
         let restart_label = if frozen {
-            // i18n: crash report window button: end the frozen MDM and start it again
-            "End and restart MDM"
+            // i18n: crash report window button: end the frozen CDO and start it again
+            "End and restart CDO"
         } else {
-            // i18n: crash report window button: start MDM again
-            "Restart MDM"
+            // i18n: crash report window button: start CDO again
+            "Restart CDO"
         };
         let offer = mode == Mode::Offer;
         // In the row's order; the restart's place kept while it isn't shown, as before.
@@ -1050,7 +1050,7 @@ impl ReportWindow {
         }
         if restart {
             // An automatic report waits in the outbox with the note as it is now, before the next
-            // MDM starts: its monitor sends what waits at once, maybe before this window's last
+            // CDO starts: its monitor sends what waits at once, maybe before this window's last
             // send, and the relay keeps only the first copy of a report.
             if let Some(p) = self.job.after_close.lock().ok().and_then(|s| s.clone())
                 && let Err(e) = auto::queue(&self.job.data, &p)
@@ -1217,9 +1217,9 @@ fn fields(notes: &Notes, kind: Kind, signature: &str, what: &str) -> github::Fie
 #[cfg(test)]
 mod tests {
     use super::{GlFailure, d3d_froze, gl_failure};
-    use mdm_crash::analyze::{Analysis, Frame, Thread};
-    use mdm_crash::protocol::{Freeze, Kind, Notes, Session};
-    use mdm_crash::report::Made;
+    use cdo_crash::analyze::{Analysis, Frame, Thread};
+    use cdo_crash::protocol::{Freeze, Kind, Notes, Session};
+    use cdo_crash::report::Made;
 
     /// A report of `kind` drawn with `renderer`, its thread 7 (the crashed one, and the window
     /// thread of a freeze) on these modules, top first (`?`: a frame of no known module).
@@ -1273,7 +1273,7 @@ mod tests {
     /// on a card (#807's Intel stack), never on WARP, never a crash, never OpenGL's session.
     #[test]
     fn a_freeze_inside_a_direct3d_12_driver_is_noted() {
-        let mdm = "misterdownloadmanager.exe";
+        let cdo = "chiefdownloadofficer.exe";
         let card = "Direct3D 12 on Intel(R) Iris(R) Xe Graphics (driver 32.0.101.6881)";
         let stack = [
             "ntdll.dll",
@@ -1281,7 +1281,7 @@ mod tests {
             "igd12um64xel.dll",
             "D3D12Core.dll",
             "D3D12.dll",
-            mdm,
+            cdo,
         ];
         let froze = report(Kind::Freeze, card, &stack);
         assert_eq!(d3d_froze(&froze), Some(("D3D12Core.dll".to_owned(), 9)));
@@ -1289,15 +1289,15 @@ mod tests {
         assert_eq!(d3d_froze(&report(Kind::Freeze, warp, &stack)), None);
         assert_eq!(d3d_froze(&report(Kind::Crash, card, &stack)), None);
         assert_eq!(d3d_froze(&report(Kind::Freeze, NVIDIA_GL, &stack)), None);
-        let own = report(Kind::Freeze, card, &["ntdll.dll", mdm, "D3D12.dll"]);
+        let own = report(Kind::Freeze, card, &["ntdll.dll", cdo, "D3D12.dll"]);
         assert_eq!(d3d_froze(&own), None);
     }
 
     /// #1659: a crash inside OpenGL's driver counts when the session drew with OpenGL, and only
-    /// then; MDM's own crash doesn't, unless a test copy's crash stands for the driver's.
+    /// then; CDO's own crash doesn't, unless a test copy's crash stands for the driver's.
     #[test]
     fn a_crash_inside_the_opengl_driver_is_noted() {
-        let mdm = "misterdownloadmanager.exe";
+        let cdo = "chiefdownloadofficer.exe";
         let crashed = |m: &str| Some(GlFailure::Crashed(m.to_owned()));
         // #1205, #1939: NVIDIA's Direct3D 11 thread under OpenGL.
         let d3d11 = report(Kind::Crash, NVIDIA_GL, &["d3d11.dll", "?"]);
@@ -1339,20 +1339,20 @@ mod tests {
                 assert_eq!(gl_failure(&r, false, true), None, "{renderer} {modules:?}");
             }
         }
-        // Direct3D 11 with MDM's own code on the thread: MDM's.
+        // Direct3D 11 with CDO's own code on the thread: CDO's.
         for modules in [
-            &["d3d11.dll", mdm][..],
-            &[mdm, "d3d11.dll"],
-            &["d3d11.dll", "?", mdm],
+            &["d3d11.dll", cdo][..],
+            &[cdo, "d3d11.dll"],
+            &["d3d11.dll", "?", cdo],
         ] {
             let r = report(Kind::Crash, NVIDIA_GL, modules);
             assert_eq!(gl_failure(&r, false, false), None, "{modules:?}");
         }
-        // MDM's own crash: only a test copy's (MDM_TEST_GL_CRASH) counts, named by the test.
-        let own = report(Kind::Crash, NVIDIA_GL, &[mdm, "user32.dll"]);
+        // CDO's own crash: only a test copy's (CDO_TEST_GL_CRASH) counts, named by the test.
+        let own = report(Kind::Crash, NVIDIA_GL, &[cdo, "user32.dll"]);
         assert_eq!(gl_failure(&own, false, false), None);
         assert_eq!(gl_failure(&own, true, false), None);
-        assert_eq!(gl_failure(&own, false, true), crashed("MDM_TEST_GL_CRASH"));
+        assert_eq!(gl_failure(&own, false, true), crashed("CDO_TEST_GL_CRASH"));
         // A panic isn't a crash inside a driver.
         let panic = report(Kind::Panic, NVIDIA_GL, &["d3d11.dll", "?"]);
         assert_eq!(gl_failure(&panic, false, false), None);
@@ -1361,19 +1361,19 @@ mod tests {
     /// #847: a freeze inside OpenGL's driver, as before; Direct3D 11 counts for a crash only.
     #[test]
     fn a_freeze_inside_the_opengl_driver_is_noted() {
-        let mdm = "misterdownloadmanager.exe";
-        let froze = report(Kind::Freeze, NVIDIA_GL, &["ntdll.dll", "nvoglv64.dll", mdm]);
+        let cdo = "chiefdownloadofficer.exe";
+        let froze = report(Kind::Freeze, NVIDIA_GL, &["ntdll.dll", "nvoglv64.dll", cdo]);
         assert_eq!(
             gl_failure(&froze, false, false),
             Some(GlFailure::Froze("nvoglv64.dll".into(), 9))
         );
         let d3d11 = report(Kind::Freeze, NVIDIA_GL, &["d3d11.dll", "?"]);
         assert_eq!(gl_failure(&d3d11, false, false), None);
-        let own = report(Kind::Freeze, NVIDIA_GL, &["ntdll.dll", mdm]);
+        let own = report(Kind::Freeze, NVIDIA_GL, &["ntdll.dll", cdo]);
         assert_eq!(gl_failure(&own, false, true), None);
         assert_eq!(
             gl_failure(&own, true, false),
-            Some(GlFailure::Froze("MDM_TEST_GL_STALL".into(), 9))
+            Some(GlFailure::Froze("CDO_TEST_GL_STALL".into(), 9))
         );
     }
 

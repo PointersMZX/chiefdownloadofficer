@@ -180,7 +180,7 @@ export function sdkCmake(sdk) {
 export function posixBin() {
   if (!WIN) return null;
   const cands = [];
-  if (process.env.MDM_ANDROID_POSIX_BIN) cands.push(process.env.MDM_ANDROID_POSIX_BIN);
+  if (process.env.CDO_ANDROID_POSIX_BIN) cands.push(process.env.CDO_ANDROID_POSIX_BIN);
   const exec = run("git", ["--exec-path"]);
   // <Git>\mingw64\libexec\git-core → <Git>\usr\bin
   if (exec.ok) cands.push(path.resolve(exec.out, "..", "..", "..", "usr", "bin"));
@@ -202,7 +202,7 @@ function gradleHome(bin) {
 
 /** Where a Gradle this script downloads is kept: beside Gradle's own downloads. */
 function gradleCache() {
-  return path.join(process.env.GRADLE_USER_HOME || path.join(os.homedir(), ".gradle"), "mdm", `gradle-${GRADLE.version}`);
+  return path.join(process.env.GRADLE_USER_HOME || path.join(os.homedir(), ".gradle"), "cdo", `gradle-${GRADLE.version}`);
 }
 
 /** The gradle (gradle.bat) PATH finds, without a shell. */
@@ -214,11 +214,11 @@ function gradleOnPath() {
   return null;
 }
 
-/** { home, source } of Gradle GRADLE.version: MDM_GRADLE, PATH, or one downloaded before. */
+/** { home, source } of Gradle GRADLE.version: CDO_GRADLE, PATH, or one downloaded before. */
 export function resolveGradle() {
   const name = WIN ? "gradle.bat" : "gradle";
   for (const [bin, source] of [
-    [process.env.MDM_GRADLE, "MDM_GRADLE"],
+    [process.env.CDO_GRADLE, "CDO_GRADLE"],
     [gradleOnPath(), "PATH"],
     [path.join(gradleCache(), `gradle-${GRADLE.version}`, "bin", name), gradleCache()],
   ]) {
@@ -270,10 +270,10 @@ export const BUNDLETOOL = {
   sha256: "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
 };
 
-/** bundletool's jar: MDM_BUNDLETOOL, or downloaded once into ~/.gradle/mdm from its GitHub release. */
+/** bundletool's jar: CDO_BUNDLETOOL, or downloaded once into ~/.gradle/cdo from its GitHub release. */
 export async function resolveBundletool() {
-  if (process.env.MDM_BUNDLETOOL && fs.existsSync(process.env.MDM_BUNDLETOOL)) return process.env.MDM_BUNDLETOOL;
-  const dir = path.join(process.env.GRADLE_USER_HOME || path.join(os.homedir(), ".gradle"), "mdm");
+  if (process.env.CDO_BUNDLETOOL && fs.existsSync(process.env.CDO_BUNDLETOOL)) return process.env.CDO_BUNDLETOOL;
+  const dir = path.join(process.env.GRADLE_USER_HOME || path.join(os.homedir(), ".gradle"), "cdo");
   const jar = path.join(dir, `bundletool-all-${BUNDLETOOL.version}.jar`);
   const digest = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
   if (fs.existsSync(jar) && digest(jar) === BUNDLETOOL.sha256) return jar;
@@ -309,11 +309,11 @@ function unescapeProperty(v) {
   });
 }
 
-/** The release key's properties file (MDM_ANDROID_KEYSTORE_PROPS), checked without showing a secret. */
+/** The release key's properties file (CDO_ANDROID_KEYSTORE_PROPS), checked without showing a secret. */
 export function keystoreProps() {
-  const file = process.env.MDM_ANDROID_KEYSTORE_PROPS;
-  if (!file) return { error: "MDM_ANDROID_KEYSTORE_PROPS isn't set" };
-  if (!fs.existsSync(file)) return { error: `MDM_ANDROID_KEYSTORE_PROPS names ${file}, which isn't there` };
+  const file = process.env.CDO_ANDROID_KEYSTORE_PROPS;
+  if (!file) return { error: "CDO_ANDROID_KEYSTORE_PROPS isn't set" };
+  if (!fs.existsSync(file)) return { error: `CDO_ANDROID_KEYSTORE_PROPS names ${file}, which isn't there` };
   const props = {};
   for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
     const m = line.match(/^\s*([A-Za-z]+)\s*[=:]\s*(.*?)\s*$/);
@@ -375,7 +375,7 @@ export function buildEnv({ jdk, sdk }) {
       env.CMAKE_GENERATOR = "Ninja";
     }
     const posix = posixBin();
-    if (posix) env.MDM_ANDROID_POSIX_BIN = posix;
+    if (posix) env.CDO_ANDROID_POSIX_BIN = posix;
   }
   env[pathKey] = [...prepend, env[pathKey]].join(path.delimiter);
   return env;

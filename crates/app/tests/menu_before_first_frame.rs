@@ -1,18 +1,18 @@
-//! The browser's quality menu asks MDM to look a video up as MDM starts (the browser started it
+//! The browser's quality menu asks CDO to look a video up as CDO starts (the browser started it
 //! for that click, or it was starting anyway). The app took commands on its window's frames
 //! only, and a slow start draws the first frame seconds later (about 5 s in a debug build):
 //! the command channel's 2 s for an answer ran out, the browser's host said `busy`, and the
 //! look-up the app took at its first frame ran for nobody. Now the menu's look-ups and questions
 //! about them are answered where they arrive (videolookup.rs `answer_here`), frame or not.
 //!
-//! The real app, off the screens (MDM_OFFSCREEN), with a data folder of its own; its start made
-//! slower than the channel's wait (MDM_TEST_SLOW_START) and its helpers' first read slower still
-//! (MDM_TEST_SLOW_HELPERS, so no yt-dlp runs: nothing is looked up on any site). A look-up sent
+//! The real app, off the screens (CDO_OFFSCREEN), with a data folder of its own; its start made
+//! slower than the channel's wait (CDO_TEST_SLOW_START) and its helpers' first read slower still
+//! (CDO_TEST_SLOW_HELPERS, so no yt-dlp runs: nothing is looked up on any site). A look-up sent
 //! on the app's channel before the first frame is answered `pending` with its token, and a
 //! question about it is answered too, both before the first frame.
 //!
 //! It opens a window, which needs OpenGL or Direct3D, so it runs on request:
-//! `cargo test -p mdm-app --test menu_before_first_frame -- --ignored`.
+//! `cargo test -p cdo-app --test menu_before_first_frame -- --ignored`.
 
 use std::io::{BufRead, BufReader, Write};
 use std::net::TcpStream;
@@ -20,7 +20,7 @@ use std::path::Path;
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
 
 /// How much slower the app's start is made: far past the channel's 2 s wait for an answer, and
 /// far past the moment this test asks (its channel opens before the slow part).
@@ -78,8 +78,8 @@ fn ask(data: &Path, question: serde_json::Value) -> String {
 fn second_launch(data: &Path, args: &[&str]) {
     let status = Command::new(APP)
         .args(args)
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_OFFSCREEN", "1")
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_OFFSCREEN", "1")
         .status()
         .unwrap();
     assert!(status.success(), "second launch {args:?}: {status}");
@@ -104,12 +104,12 @@ fn a_look_up_before_the_first_frame_is_answered() {
     )
     .unwrap();
     let mut app = Command::new(APP)
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_TEST_SLOW_START", SLOW_START_MS.to_string())
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_TEST_SLOW_START", SLOW_START_MS.to_string())
         // The helpers aren't known before the test ends: the look-up waits for them on its own
         // thread, and no yt-dlp is run.
-        .env("MDM_TEST_SLOW_HELPERS", "120000")
+        .env("CDO_TEST_SLOW_HELPERS", "120000")
         .spawn()
         .unwrap();
     let ended = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {

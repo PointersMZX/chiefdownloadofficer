@@ -1,4 +1,4 @@
-# Windows 11's title bar, as MDM draws it (the base of the drawn looks; `[chrome] base =
+# Windows 11's title bar, as CDO draws it (the base of the drawn looks; `[chrome] base =
 # "windows11"` in a theme file). Every preset sets every key: a theme names only what it changes.
 # Sizes are points at 100 %. Colours are expressions over the theme's roles (crate::chromespec).
 
@@ -48,7 +48,7 @@ glyph = "fade(caption.close.text, 0.7)"
 clear-system-border = false
 
 # Windows 11 rounds its windows by 8 points: asked for by its corner preference there, cut by a
-# window region where MDM draws the frame (Windows 7 without composition); square elsewhere.
+# window region where CDO draws the frame (Windows 7 without composition); square elsewhere.
 [corners]
 top = 8
 bottom = 8

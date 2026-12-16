@@ -1,8 +1,8 @@
-# What does MDM do when I download a file I already have?
+# What does CDO do when I download a file I already have?
 
 [← Back to docs index](README.md)
 
-When the address is already in the list, MDM asks (**Duplicate download link**): **Download it again with a new name**, **Download it again over the file**, or **Use the one in the list**, which opens the finished file or resumes the unfinished one. To always do the same without asking, choose it in **Options → Downloads → If a duplicate download link is added:**.
+When the address is already in the list, CDO asks (**Duplicate download link**): **Download it again with a new name**, **Download it again over the file**, or **Use the one in the list**, which opens the finished file or resumes the unfinished one. To always do the same without asking, choose it in **Options → Downloads → If a duplicate download link is added:**.
 
 ## The question
 
@@ -27,7 +27,7 @@ When the address is already in the list, MDM asks (**Duplicate download link**):
 
 ## A file of the same name is in the folder
 
-When the name in **Download File Info**'s **Save As** box is a file that is already in the folder, MDM asks too: a numbered name, or overwrite it (the file is replaced only as the download completes, never before). **Cancel** goes back, so you can change the name.
+When the name in **Download File Info**'s **Save As** box is a file that is already in the folder, CDO asks too: a numbered name, or overwrite it (the file is replaced only as the download completes, never before). **Cancel** goes back, so you can change the name.
 
 ## Copied links
 

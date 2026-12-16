@@ -4,7 +4,7 @@
 //! its start ([`set_host`]).
 //!
 //! Built on this system too with the `android-core` feature, so its tests run here:
-//! `cargo test -p mdm-app --features android-core --lib android`.
+//! `cargo test -p cdo-app --features android-core --lib android`.
 //!
 //! [`run`] is the app on Android: the desktop's start-up (lib.rs `app`) without what a phone has
 //! no use for, and eframe's window on the Android app's activity.
@@ -158,7 +158,7 @@ mod background {
                     tracing::info!("nothing runs and the app has no screen: it ends");
                     app.end_within(Duration::from_millis(2500));
                     drop(app);
-                    mdm_crash::logs::flush(Duration::from_secs(2));
+                    cdo_crash::logs::flush(Duration::from_secs(2));
                     if let Some(h) = super::host() {
                         h.exit();
                     }
@@ -214,7 +214,7 @@ pub fn alarm(at: i64, start: i64) {
 #[cfg(target_os = "android")]
 static QUEUE_STARTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
-/// A queue's due notice was tapped (Android didn't let MDM start the queue by itself): it starts
+/// A queue's due notice was tapped (Android didn't let CDO start the queue by itself): it starts
 /// once the app runs.
 #[cfg(target_os = "android")]
 pub fn start_queue_asked(name: &str) {
@@ -269,7 +269,7 @@ pub trait Host: Send + Sync + 'static {
     ) -> Result<Option<String>, String>;
     /// The Scheduler's alarm for a queue's start, or none (None): an exact alarm that starts
     /// the queue while the app is closed (#2515), or, while Alarms & reminders doesn't allow
-    /// MDM's exact alarms ([`exact_alarms`]), an inexact one at the start that offers a notice.
+    /// CDO's exact alarms ([`exact_alarms`]), an inexact one at the start that offers a notice.
     fn wake_at(&self, alarm: Option<&Alarm>) -> Result<(), String>;
     /// Hold the CPU and Wi-Fi awake while downloads run (`Some(why)`), or let go (None).
     fn keep_awake(&self, reason: Option<&str>) -> bool;
@@ -288,8 +288,8 @@ pub trait Host: Send + Sync + 'static {
     /// new clip is copied, so the watch for copied links reads it only then).
     fn clipboard(&self, op: &str, text: Option<&str>) -> Result<Option<String>, String>;
     /// Android's picker, waiting for the person: `kind` is `folder` (its path on the shared
-    /// storage) or `file` (a copy in the app's cache MDM can read); `dir`, where to start. None:
-    /// cancelled, or a place MDM can't use.
+    /// storage) or `file` (a copy in the app's cache CDO can read); `dir`, where to start. None:
+    /// cancelled, or a place CDO can't use.
     fn pick(&self, kind: &str, dir: Option<&str>) -> Option<String>;
     /// The downloads' own notifications: `json` holds each running one (its name, how far, its
     /// figures) and those just completed, with the words their notifications need
@@ -382,7 +382,7 @@ pub fn ask_notifications() {
     }
 }
 
-/// Whether Settings → Alarms & reminders allows MDM's exact alarms (Android 12 and later ask the
+/// Whether Settings → Alarms & reminders allows CDO's exact alarms (Android 12 and later ask the
 /// person; Android 14 and later don't allow them by themselves): a queue's start time then
 /// starts the queue while the app is closed (#2515); without them a notice at the start time
 /// offers to (#2476).
@@ -403,7 +403,7 @@ pub fn exact_alarms() -> bool {
     v
 }
 
-/// Android's Settings → Alarms & reminders page for MDM, where the person allows its exact
+/// Android's Settings → Alarms & reminders page for CDO, where the person allows its exact
 /// alarms. False when the phone has no such page.
 pub fn ask_exact_alarms() -> bool {
     host().is_some_and(|h| h.query("exactAlarmsAsk", None).is_ok())
@@ -441,7 +441,7 @@ pub fn online() -> bool {
 /// How the phone's region writes dates and times (Settings → System → Languages & region), for
 /// Regional's "as the system's region writes them" (#2481): Android sets no locale variables
 /// for an app, so the language's convention read from them was always day first and 24-hour.
-/// Read again at most every 2 s (the person may change it while MDM runs). None without the
+/// Read again at most every 2 s (the person may change it while CDO runs). None without the
 /// activity's answer.
 pub fn region_formats() -> Option<crate::regional::Regional> {
     static LAST: Mutex<Option<(std::time::Instant, Option<crate::regional::Regional>)>> =
@@ -508,10 +508,10 @@ pub fn pick_time(h: u8, m: u8) -> Option<(u8, u8)> {
     Some((h.parse().ok()?, m.parse().ok()?))
 }
 
-/// The browser's bottom bar asked for another of MDM's pages, taken by the next frame.
+/// The browser's bottom bar asked for another of CDO's pages, taken by the next frame.
 static SHOW_TAB: Mutex<Option<String>> = Mutex::new(None);
 
-/// MDM's page `name` (`downloads`, `queues`, `settings`) shown when its screen comes to the front.
+/// CDO's page `name` (`downloads`, `queues`, `settings`) shown when its screen comes to the front.
 pub fn show_tab(name: &str) {
     *SHOW_TAB
         .lock()
@@ -827,13 +827,13 @@ fn wait_for_previous_run(
 #[cfg(target_os = "android")]
 static ONE_RUN: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-/// The data folder (`mdm_ipc::set_data_dir`), made if need be, with panics written to its
+/// The data folder (`cdo_ipc::set_data_dir`), made if need be, with panics written to its
 /// crash.log as on the desktop (and on to the default hook: logcat).
 #[cfg(target_os = "android")]
 fn data_folder() -> Result<std::path::PathBuf, String> {
-    let data = mdm_ipc::data_dir().ok_or("no data folder")?;
+    let data = cdo_ipc::data_dir().ok_or("no data folder")?;
     std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
-    let _ = mdm_ipc::private_dir(&data);
+    let _ = cdo_ipc::private_dir(&data);
     let default_hook = std::panic::take_hook();
     let at = data.clone();
     std::panic::set_hook(Box::new(move |info| {
@@ -849,10 +849,10 @@ fn data_folder() -> Result<std::path::PathBuf, String> {
 #[cfg(target_os = "android")]
 fn open_list(data: &std::path::Path, what: &str) -> crate::store::Loaded {
     // The downloads' resume states in the app's own storage, not beside the files in the
-    // phone's shared storage (`mdm_engine::state::keep_states_in` says why): set before the
+    // phone's shared storage (`cdo_engine::state::keep_states_in` says why): set before the
     // list is read and any download starts.
     let states = data.join("states");
-    let states_kept = mdm_engine::state::keep_states_in(states.clone());
+    let states_kept = cdo_engine::state::keep_states_in(states.clone());
     let mut loaded = crate::store::load();
     // An earlier build kept them beside the files: those of unfinished downloads move in once,
     // so the downloads go on from where they were.
@@ -861,7 +861,7 @@ fn open_list(data: &std::path::Path, what: &str) -> crate::store::Loaded {
             .items
             .iter()
             .filter(|i| i.status != crate::model::Status::Complete)
-            .filter(|i| mdm_engine::state::adopt_beside(&i.dest))
+            .filter(|i| cdo_engine::state::adopt_beside(&i.dest))
             .count()
     } else {
         0
@@ -873,9 +873,9 @@ fn open_list(data: &std::path::Path, what: &str) -> crate::store::Loaded {
         loaded.settings.show_progress = false;
         loaded.settings.show_complete = false;
     }
-    mdm_crash::logs::init(data, mdm_crash::logs::APP);
+    cdo_crash::logs::init(data, cdo_crash::logs::APP);
     tracing::info!(
-        "Mister Download Manager {} ({}) {what}",
+        "Chief Download Officer {} ({}) {what}",
         crate::help::VERSION,
         crate::help::COMMIT
     );
@@ -896,14 +896,14 @@ fn open_list(data: &std::path::Path, what: &str) -> crate::store::Loaded {
     loaded
 }
 
-/// The app without a screen, for the Scheduler's alarm while MDM is closed (#2515): Android
+/// The app without a screen, for the Scheduler's alarm while CDO is closed (#2515): Android
 /// blocks an app's screen from opening by itself from the background, so the alarm
-/// (`AlarmReceiver`) starts MDM's foreground download service, which starts this on a thread of
+/// (`AlarmReceiver`) starts CDO's foreground download service, which starts this on a thread of
 /// its own (`crates/android`'s `Headless.nativeStart`). The app runs as while its screen is
 /// closed with downloads going on ([`activity_detached`]): the background runner ticks it
 /// through the queue's start (`at`, `start`: [`alarm`]), its Scheduler starts the queue, the
 /// downloads go on with their notifications, the stop time stops them, and once nothing runs
-/// the process ends. Opened meanwhile, MDM's screen ends this as it ends a detached run
+/// the process ends. Opened meanwhile, CDO's screen ends this as it ends a detached run
 /// (`MainActivity.onCreate`) and starts in a new process, where the downloads and the queue go
 /// on. Returns when the app has ended (the process ends with it).
 #[cfg(target_os = "android")]
@@ -913,16 +913,16 @@ pub fn run_headless(at: i64, start: i64) -> Result<(), String> {
         return Err("the previous run hasn't ended".into());
     };
     ENDING.store(false, std::sync::atomic::Ordering::SeqCst);
-    let Some(_instance) = mdm_ipc::instance_lock() else {
+    let Some(_instance) = cdo_ipc::instance_lock() else {
         return Err("the data folder is in use".into());
     };
     crate::clock::start();
     let (tx, commands) = std::sync::mpsc::channel();
     // Nothing to wake: the background runner ticks the app on its own.
     let nothing: Arc<dyn Fn() + Send + Sync> = Arc::new(|| {});
-    let sink = mdm_ipc::Sink::new(tx, nothing);
+    let sink = cdo_ipc::Sink::new(tx, nothing);
     if !crate::edition::SELF_UPDATE {
-        mdm_tools::freeze_helpers();
+        cdo_tools::freeze_helpers();
     }
     notices::start(Arc::new(HostTeller));
     let rt = tokio::runtime::Runtime::new().map_err(|e| e.to_string())?;
@@ -951,7 +951,7 @@ pub fn run_headless(at: i64, start: i64) -> Result<(), String> {
 }
 
 /// The app on Android, until its activity ends: `crates/android`'s `android_main` calls it once
-/// the data folder is set (`mdm_ipc::set_data_dir`) and the [`Host`] given. As the desktop's
+/// the data folder is set (`cdo_ipc::set_data_dir`) and the [`Host`] given. As the desktop's
 /// start-up (lib.rs `app`), without the crash monitor's process (Android starts no second copy of
 /// the app), the command line, the hand-over to a running copy (one process holds the activity)
 /// and the notification-area icon.
@@ -969,7 +969,7 @@ pub fn run(
         return Err(no_start("the previous screen hasn't ended"));
     };
     ENDING.store(false, std::sync::atomic::Ordering::SeqCst);
-    let Some(_instance) = mdm_ipc::instance_lock() else {
+    let Some(_instance) = cdo_ipc::instance_lock() else {
         return Err(no_start("the data folder is in use"));
     };
     crate::clock::start();
@@ -982,7 +982,7 @@ pub fn run(
             ctx.request_repaint_of(egui::ViewportId::ROOT);
         }
     });
-    let sink = mdm_ipc::Sink::new(tx.clone(), wake.clone());
+    let sink = cdo_ipc::Sink::new(tx.clone(), wake.clone());
     // The file and folder pickers ("..." buttons): Android's, through the Host.
     let _ = rfd::set_picker(Box::new(|kind, dir| {
         let kind = match kind {
@@ -1000,18 +1000,18 @@ pub fn run(
     }));
     // Settings → Browser's rows read and change the browser's own settings.
     crate::app::phone::set_browser_settings(Box::new(crate::phonebrowser::SettingsRows));
-    // Links other apps hand over (Share, a link opened with MDM) reach the app from here on,
+    // Links other apps hand over (Share, a link opened with CDO) reach the app from here on,
     // those that came before it started first.
     links_channel(Some((tx.clone(), wake.clone())));
     // An edition that doesn't update its helpers from outside its store (edition.rs): the
     // helpers stay as the APK ships them.
     if !crate::edition::SELF_UPDATE {
-        mdm_tools::freeze_helpers();
+        cdo_tools::freeze_helpers();
     }
     // The notifications, told from a thread of their own: the window draws no frames while the
     // app is in the background (`notices`).
     notices::start(Arc::new(HostTeller));
-    let _ = mdm_ipc::serve(tx, move || wake());
+    let _ = cdo_ipc::serve(tx, move || wake());
     let rt = tokio::runtime::Runtime::new().map_err(|e| no_start(&e.to_string()))?;
     let handle = rt.handle().clone();
     let loaded = open_list(&data, "starting on Android");
@@ -1074,7 +1074,7 @@ pub fn run(
     if !asked {
         tracing::warn!("the window's loop ended before the app was closed: starting again");
     }
-    mdm_crash::logs::flush(std::time::Duration::from_secs(2));
+    cdo_crash::logs::flush(std::time::Duration::from_secs(2));
     if !asked && let Some(h) = host() {
         h.restart();
     }
@@ -1093,19 +1093,19 @@ fn warm_video_tool() {
             // After the first frames: the start's own reads go first.
             std::thread::sleep(std::time::Duration::from_secs(3));
             let until = std::time::Instant::now() + std::time::Duration::from_secs(60);
-            while mdm_tools::android::helpers().is_none() {
+            while cdo_tools::android::helpers().is_none() {
                 if std::time::Instant::now() >= until {
                     return;
                 }
                 std::thread::sleep(std::time::Duration::from_millis(500));
             }
-            let Some(tool) = mdm_tools::tools_dir()
+            let Some(tool) = cdo_tools::tools_dir()
                 .as_deref()
-                .and_then(mdm_tools::installed)
+                .and_then(cdo_tools::installed)
             else {
                 return;
             };
-            if let Some(took) = mdm_tools::proc::warm_up(&tool.exe) {
+            if let Some(took) = cdo_tools::proc::warm_up(&tool.exe) {
                 tracing::info!("yt-dlp warmed up in {} ms", took.as_millis());
             }
         });
@@ -1269,10 +1269,10 @@ pub fn device_zoom(density: f32, font_scale: f32, native: f32) -> f32 {
 /// Where links other apps hand over go ([`links_given`]): the app's command channel and what
 /// wakes it, while the app runs; the links that came while it didn't.
 type LinkChannel = (
-    std::sync::mpsc::Sender<mdm_ipc::Incoming>,
+    std::sync::mpsc::Sender<cdo_ipc::Incoming>,
     Arc<dyn Fn() + Send + Sync>,
 );
-static LINKS: std::sync::Mutex<(Vec<mdm_ipc::Command>, Option<LinkChannel>)> =
+static LINKS: std::sync::Mutex<(Vec<cdo_ipc::Command>, Option<LinkChannel>)> =
     std::sync::Mutex::new((Vec::new(), None));
 
 /// The app's command channel for handed-over links (None when the app ends); the links that
@@ -1288,7 +1288,7 @@ fn links_channel(channel: Option<LinkChannel>) {
     }
 }
 
-/// Text another app handed MDM (`MainActivity`: Share, or a link opened with MDM): each link in
+/// Text another app handed CDO (`MainActivity`: Share, or a link opened with CDO): each link in
 /// it goes to the app as the desktop's command line gives one (Download File Info opens for it).
 /// Before the app runs, they wait for it.
 pub fn links_given(text: &str) {
@@ -1297,7 +1297,7 @@ pub fn links_given(text: &str) {
     }
 }
 
-/// A file another app handed MDM (`MainActivity`: a `.torrent` opened or shared), copied into
+/// A file another app handed CDO (`MainActivity`: a `.torrent` opened or shared), copied into
 /// the app's cache: Add torrent opens for it, as for one given on the desktop's command line.
 pub fn file_given(path: &str) {
     hand_link(path.to_owned());
@@ -1309,13 +1309,13 @@ pub fn file_given(path: &str) {
 /// emulator's screenshots of each screen, tools/shots/android.sh).
 pub fn test_download(url: &str) {
     if let Some(window) = url.strip_prefix("show:") {
-        hand(mdm_ipc::Command {
+        hand(cdo_ipc::Command {
             show: Some(window.to_owned()),
             ..Default::default()
         });
         return;
     }
-    hand(mdm_ipc::Command {
+    hand(cdo_ipc::Command {
         url: Some(url.to_owned()),
         silent: true,
         ..Default::default()
@@ -1327,13 +1327,13 @@ pub fn test_download(url: &str) {
 /// debug build.
 pub fn test_queue(urls: &str) {
     for url in urls.split_whitespace() {
-        hand(mdm_ipc::Command {
+        hand(cdo_ipc::Command {
             url: Some(url.to_owned()),
             later: true,
             ..Default::default()
         });
     }
-    hand(mdm_ipc::Command {
+    hand(cdo_ipc::Command {
         start_queue: true,
         ..Default::default()
     });
@@ -1341,10 +1341,10 @@ pub fn test_queue(urls: &str) {
 
 /// A command from the phone's browser (a download it caught, a video page) to the app, through
 /// the same gate as every link Android hands over ([`hand`]). A download that starts at once
-/// (`silent`, asked in the browser's own sheet) while MDM's screen is in the background is added
+/// (`silent`, asked in the browser's own sheet) while CDO's screen is in the background is added
 /// by the background runner: the commands the window handles wait for the window, and the
 /// browser is in front.
-pub fn hand_command(cmd: mdm_ipc::Command) {
+pub fn hand_command(cmd: cdo_ipc::Command) {
     #[cfg(target_os = "android")]
     if cmd.silent
         && !background::in_front()
@@ -1363,29 +1363,29 @@ pub fn hand_command(cmd: mdm_ipc::Command) {
 
 /// The browser's downloads waiting for the background runner ([`hand_command`]).
 #[cfg(target_os = "android")]
-static QUIET: std::sync::Mutex<Vec<mdm_ipc::Command>> = std::sync::Mutex::new(Vec::new());
+static QUIET: std::sync::Mutex<Vec<cdo_ipc::Command>> = std::sync::Mutex::new(Vec::new());
 
 #[cfg(target_os = "android")]
-fn take_quiet() -> Vec<mdm_ipc::Command> {
+fn take_quiet() -> Vec<cdo_ipc::Command> {
     std::mem::take(&mut *QUIET.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 fn hand_link(url: String) {
-    hand(mdm_ipc::Command {
+    hand(cdo_ipc::Command {
         url: Some(url),
         ..Default::default()
     });
 }
 
 /// `cmd` to the app, or kept for it until it runs.
-fn hand(cmd: mdm_ipc::Command) {
-    // The one gate every link Android hands over passes (Share, a link opened with MDM, a
+fn hand(cmd: cdo_ipc::Command) {
+    // The one gate every link Android hands over passes (Share, a link opened with CDO, a
     // browser's download, a `.torrent`, the test extras): an address this edition doesn't
     // download from (edition.rs) is said and goes no further. The app's own entries (a typed
     // or pasted address, the clipboard, a video page, a download's start) ask edition.rs too.
     if let Some(why) = cmd.url.as_deref().and_then(crate::edition::refused) {
         tracing::info!("an address this edition doesn't download from, not added");
-        crate::dialogs::tell("Mister Download Manager", why);
+        crate::dialogs::tell("Chief Download Officer", why);
         #[cfg(target_os = "android")]
         if let Some(ctx) = CONTEXT.get() {
             ctx.request_repaint();
@@ -1394,7 +1394,7 @@ fn hand(cmd: mdm_ipc::Command) {
     }
     let mut links = LINKS.lock().unwrap_or_else(|e| e.into_inner());
     let unsent = match links.1.as_ref() {
-        Some((tx, wake)) => match tx.send(mdm_ipc::Incoming { cmd, reply: None }) {
+        Some((tx, wake)) => match tx.send(cdo_ipc::Incoming { cmd, reply: None }) {
             Ok(()) => {
                 wake();
                 None
@@ -1727,7 +1727,7 @@ impl OnAndroid {
     /// window's zoom, followed as they change (another density when the screen changes, the
     /// font size in the system's settings): winit's scale is the configuration's density, and
     /// the zoom makes up the difference to the display's own and adds the font scale. The
-    /// interface size MDM's settings give stays on top ([`crate::scale::device`]).
+    /// interface size CDO's settings give stays on top ([`crate::scale::device`]).
     fn follow_display(&mut self, ctx: &egui::Context) {
         let native = ctx
             .input(|i| i.viewport().native_pixels_per_point)
@@ -2178,8 +2178,8 @@ pub fn parse_medium_font(xml: &str, dir: &std::path::Path) -> Option<MediumFont>
 
 static DOWNLOADS: OnceLock<std::path::PathBuf> = OnceLock::new();
 
-/// Where downloads go unless Options says otherwise: the phone's Download folder, MDM's own
-/// folder in it (given by `crates/android` at the start). Made if it isn't there: it is MDM's,
+/// Where downloads go unless Options says otherwise: the phone's Download folder, CDO's own
+/// folder in it (given by `crates/android` at the start). Made if it isn't there: it is CDO's,
 /// and the first download shouldn't ask to create it (Download File Info asks for a folder
 /// the user typed).
 pub fn set_downloads_dir(dir: std::path::PathBuf) {
@@ -2195,11 +2195,11 @@ pub fn downloads_dir() -> Option<std::path::PathBuf> {
 }
 
 /// The default browser, for the User-Agent of links added by hand: none known here.
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
     None
 }
 
-/// A file type's icon from the system: none here (MDM's own are drawn).
+/// A file type's icon from the system: none here (CDO's own are drawn).
 pub fn file_icon(_what: &crate::fileicons::What, _px: u32) -> Option<crate::fileicons::Native> {
     None
 }
@@ -2240,23 +2240,23 @@ pub fn wake_at(at: Option<(i64, i64, &str)>) -> Result<(), String> {
 }
 
 /// What the alarm's notifications say, as JSON for the Android app: `waiting` (the ongoing
-/// notification while the queue's start comes, MDM closed), `due_title` and `due_text` (the
-/// notice when Android doesn't let MDM start it by itself: a tap starts it).
+/// notification while the queue's start comes, CDO closed), `due_title` and `due_text` (the
+/// notice when Android doesn't let CDO start it by itself: a tap starts it).
 pub fn alarm_words(queue: &str) -> String {
     // The main queue's name is shown in the app's language, as everywhere.
     let name = [("queue", crate::i18n::t(queue))];
     serde_json::json!({
         "waiting": crate::i18n::fmt(
-            // i18n: the phone's notification while Mister Download Manager, closed, waits a moment for a queue's start time to start it; {queue} = the queue's name
+            // i18n: the phone's notification while Chief Download Officer, closed, waits a moment for a queue's start time to start it; {queue} = the queue's name
             crate::i18n::t("Starting the queue \"{queue}\" at its start time"),
             &name,
         ),
         "due_title": crate::i18n::fmt(
-            // i18n: the phone's notice at a queue's start time when Android doesn't let Mister Download Manager start it while it is closed; {queue} = the queue's name
+            // i18n: the phone's notice at a queue's start time when Android doesn't let Chief Download Officer start it while it is closed; {queue} = the queue's name
             crate::i18n::t("The queue \"{queue}\" is due to start"),
             &name,
         ),
-        // i18n: the phone's notice at a queue's start time, under "The queue … is due to start": a tap opens Mister Download Manager and starts the queue
+        // i18n: the phone's notice at a queue's start time, under "The queue … is due to start": a tap opens Chief Download Officer and starts the queue
         "due_text": crate::i18n::t("Tap to start it now"),
     })
     .to_string()
@@ -2475,7 +2475,7 @@ mod tests {
     /// One test for the whole module: the host is given once per process.
     #[test]
     fn calls_reach_the_host() {
-        assert!(matches!(keychain_probe("mdm"), Err(Fault::Missing)));
+        assert!(matches!(keychain_probe("cdo"), Err(Fault::Missing)));
         assert!(wake_at(Some((1, 61, QUEUE))).is_err());
         assert_eq!(wake_support(), crate::wake::Support::NoAlarm);
         assert!(!keep_awake(Some("downloads")));
@@ -2486,18 +2486,18 @@ mod tests {
         assert!(set_host(fake.clone()));
         assert!(!set_host(Arc::new(Fake::default())), "the first host stays");
 
-        assert!(keychain_probe("mdm").is_ok());
-        assert_eq!(keychain_read("mdm", "debrid").unwrap(), None);
-        keychain_write("mdm", "debrid", "label", "token-1").unwrap();
-        keychain_write("mdm", "proxy", "label", "secret").unwrap();
+        assert!(keychain_probe("cdo").is_ok());
+        assert_eq!(keychain_read("cdo", "debrid").unwrap(), None);
+        keychain_write("cdo", "debrid", "label", "token-1").unwrap();
+        keychain_write("cdo", "proxy", "label", "secret").unwrap();
         keychain_write("other", "x", "label", "y").unwrap();
         assert_eq!(
-            keychain_read("mdm", "debrid").unwrap().as_deref(),
+            keychain_read("cdo", "debrid").unwrap().as_deref(),
             Some("token-1")
         );
-        assert_eq!(keychain_list("mdm").unwrap(), ["debrid", "proxy"]);
-        keychain_delete("mdm", "debrid").unwrap();
-        assert_eq!(keychain_list("mdm").unwrap(), ["proxy"]);
+        assert_eq!(keychain_list("cdo").unwrap(), ["debrid", "proxy"]);
+        keychain_delete("cdo", "debrid").unwrap();
+        assert_eq!(keychain_list("cdo").unwrap(), ["proxy"]);
 
         assert_eq!(wake_support(), crate::wake::Support::Ready);
         // The alarm carries the start and the queue, and the words its notices show while the

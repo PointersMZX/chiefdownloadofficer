@@ -29,7 +29,7 @@ pub struct GalleryDialog {
     page: String,
     folder: String,
     limit: String,
-    install: Option<Slot<mdm_tools::Installed>>,
+    install: Option<Slot<cdo_tools::Installed>>,
     /// gallery-dl's answer for the address (`check`), and the address it was for.
     check: Option<Slot<bool>>,
     checked: Option<(String, bool)>,
@@ -39,7 +39,7 @@ pub struct GalleryDialog {
     helpers: Option<crate::helpers::Programs>,
     /// The helper as the shared status found it (helperstatus.rs, read beside the window); None
     /// while it is first being read, or read again after an install or Helpers.
-    tool: Option<Option<mdm_tools::Installed>>,
+    tool: Option<Option<cdo_tools::Installed>>,
     /// The status's ticket `tool` came from.
     tool_seen: Option<u64>,
     /// The ask a newer status must answer before it is taken (an install ended, Helpers closed).
@@ -147,7 +147,7 @@ impl GalleryDialog {
                 let Ok(page) = url::Url::parse(self.page.trim()) else {
                     return Outcome::Closed;
                 };
-                let name = mdm_tools::gallery::name_of(&page);
+                let name = cdo_tools::gallery::name_of(&page);
                 Outcome::Done(GalleryAdd {
                     folder: folder.join(&name),
                     name,
@@ -189,7 +189,7 @@ impl GalleryDialog {
             let slot: Slot<bool> = Arc::new(Mutex::new(None));
             let (out, tool, url, ctx) = (slot.clone(), t.clone(), page.clone(), ui.ctx().clone());
             std::thread::spawn(move || {
-                let res = mdm_tools::gallery::handles(&tool, &url).map_err(|e| e.to_string());
+                let res = cdo_tools::gallery::handles(&tool, &url).map_err(|e| e.to_string());
                 *out.lock().unwrap() = Some(res);
                 ctx.request_repaint();
             });
@@ -199,7 +199,7 @@ impl GalleryDialog {
 
         // The status line: gallery-dl missing or installing / checking / what it said.
         let line_y = o.y + 70.0;
-        let can_install = mdm_tools::gallery::asset().is_some();
+        let can_install = cdo_tools::gallery::asset().is_some();
         let readable = self
             .checked
             .as_ref()
@@ -263,13 +263,13 @@ impl GalleryDialog {
                     None,
                 )
                 .clicked()
-                && let Some(dir) = mdm_tools::tools_dir()
+                && let Some(dir) = cdo_tools::tools_dir()
             {
-                let slot: Slot<mdm_tools::Installed> = Arc::new(Mutex::new(None));
+                let slot: Slot<cdo_tools::Installed> = Arc::new(Mutex::new(None));
                 let (out, ctx) = (slot.clone(), ui.ctx().clone());
                 let net = crate::settings::own_net();
                 rt.spawn(async move {
-                    let res = mdm_tools::gallery::install_latest(&dir, &net, None).await;
+                    let res = cdo_tools::gallery::install_latest(&dir, &net, None).await;
                     // What failed and what to do (#816), whole on hover where it's cut.
                     *out.lock().unwrap() =
                         Some(res.map_err(|e| crate::errors::tools_and_advice(&e, "gallery-dl")));

@@ -2,7 +2,7 @@
 
 [← Back to Options](options.md)
 
-The **Regional** page of **Options** says how dates, times and speeds are written, and which language a video's sound comes in when a site has several. Open **Downloads → Options** and click the **Regional** tab (on the second row of tabs). MDM's own language is in **View → Language** ([Languages](languages.md)).
+The **Regional** page of **Options** says how dates, times and speeds are written, and which language a video's sound comes in when a site has several. Open **Downloads → Options** and click the **Regional** tab (on the second row of tabs). CDO's own language is in **View → Language** ([Languages](languages.md)).
 
 ![Options on its Regional page: the system's way of writing dates and times, or your own](images/help/options-regional.webp)
 *Regional: dates and times as the system writes them, or your own way.*

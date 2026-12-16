@@ -153,7 +153,7 @@ class Forms(unittest.TestCase):
         # The two package managers' own documented examples.
         self.assertLess(dpkg_cmp("1.0~rc1", "1.0"), 0)
         self.assertLess(dpkg_cmp("1.0~~", "1.0~"), 0)
-        self.assertGreater(dpkg_cmp("1.0-pre", "1.0"), 0, "why the package isn't 0.6.0-pre.1")
+        self.assertGreater(dpkg_cmp("1.0-beta", "1.0"), 0, "why the package isn't 0.6.0-beta.1")
         self.assertLess(rpm_cmp("1.0~rc1", "1.0"), 0)
         self.assertLess(rpm_cmp("1.0~rc1", "1.0~rc2"), 0)
         self.assertGreater(rpm_cmp("1.0~rc10", "1.0~rc2"), 0)
@@ -179,12 +179,12 @@ class SetAndCheck(unittest.TestCase):
     def test_set_changes_one_line(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            tree(root, "0.6.0-pre.1", "0.6.0-pre.1")
+            tree(root, "0.6.0-beta.1", "0.6.0-beta.1")
             before = (root / "Cargo.toml").read_text("utf-8").splitlines()
             self.assertEqual(version.set_version(root, "0.6.0", lock=False), "0.6.0")
             after = (root / "Cargo.toml").read_text("utf-8").splitlines()
             changed = [(a, b) for a, b in zip(before, after) if a != b]
-            self.assertEqual(changed, [('version = "0.6.0-pre.1"', 'version = "0.6.0"')])
+            self.assertEqual(changed, [('version = "0.6.0-beta.1"', 'version = "0.6.0"')])
             self.assertEqual(len(before), len(after))
             with self.assertRaises(ValueError):
                 version.set_version(root, "0.6.0-pre", lock=False)
@@ -195,16 +195,16 @@ class SetAndCheck(unittest.TestCase):
             tree(root, "0.6.0", "0.6.0")
             self.assertEqual(version.check(root, None), [])
             self.assertEqual(version.check(root, "v0.6.0"), [])
-            for tag in ("v0.6.1", "v0.6.0-pre.1", "0.6.0", "v0.6.0-rc.1", "v0.6"):
+            for tag in ("v0.6.1", "v0.6.0-beta.1", "0.6.0", "v0.6.0-rc.1", "v0.6"):
                 self.assertTrue(version.check(root, tag), f"{tag} accepted for 0.6.0")
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            tree(root, "0.6.0-pre.1", "0.6.0-pre.1")
+            tree(root, "0.6.0-beta.1", "0.6.0-beta.1")
             self.assertEqual(version.check(root, None), [], "main's own version is fine untagged")
-            for tag in ("v0.6.0-pre.1", "v0.6.0"):
+            for tag in ("v0.6.0-beta.1", "v0.6.0"):
                 errors = version.check(root, tag)
-                self.assertTrue(errors, f"{tag} accepted while Cargo.toml says 0.6.0-pre.1")
-            self.assertIn("never released", " ".join(version.check(root, "v0.6.0-pre.1")))
+                self.assertTrue(errors, f"{tag} accepted while Cargo.toml says 0.6.0-beta.1")
+            self.assertIn("never released", " ".join(version.check(root, "v0.6.0-beta.1")))
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             tree(root, "0.6.0", "0.5.2")

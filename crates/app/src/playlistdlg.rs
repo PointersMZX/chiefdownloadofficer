@@ -1,5 +1,5 @@
 //! A playlist's or a channel's videos in Download video from a page (#69): listed as they come
-//! (mdm_tools::playlist, streamed and bounded), shown as a checklist, one quality for all, added
+//! (cdo_tools::playlist, streamed and bounded), shown as a checklist, one quality for all, added
 //! as one download each, in a folder named after the list.
 //!
 //! Built for lists of six and of six thousand alike: the entries arrive in the background and
@@ -10,8 +10,8 @@
 use std::path::{Path, PathBuf};
 
 use egui::{Pos2, Ui, pos2};
-use mdm_tools::playlist::{Entry, Listing, PAGE};
-use mdm_tools::resolve::ListPage;
+use cdo_tools::playlist::{Entry, Listing, PAGE};
+use cdo_tools::resolve::ListPage;
 
 use crate::dialogs::{Confirm, Outcome};
 use crate::winui::{self, ButtonKind, r};
@@ -34,14 +34,14 @@ pub struct PlaylistAdd {
     pub category: crate::model::Category,
     pub start_now: bool,
     /// What the browser's request for the page carried, for each look-up.
-    pub context: mdm_ipc::Command,
+    pub context: cdo_ipc::Command,
     /// The subtitles saved with every video (#2670; none for the sound alone): a video without
     /// the language is saved without them.
-    pub subs: mdm_tools::video::Subs,
+    pub subs: cdo_tools::video::Subs,
     /// The Subtitles choice to remember for the next video or list (settings.video_subs).
-    pub remember: Option<mdm_tools::video::Subs>,
+    pub remember: Option<cdo_tools::video::Subs>,
     /// The file each video is saved in (#2667): MKV only for a video quality with ffmpeg.
-    pub container: mdm_tools::video::Container,
+    pub container: cdo_tools::video::Container,
 }
 
 /// One of the qualities offered for a whole list (its videos aren't looked up one by one).
@@ -53,7 +53,7 @@ struct Pick {
 
 impl Pick {
     fn sound_only(&self) -> bool {
-        mdm_tools::resolve::sound_only(&self.selector, self.ext)
+        cdo_tools::resolve::sound_only(&self.selector, self.ext)
     }
 }
 
@@ -74,7 +74,7 @@ fn picks(merge: bool) -> Vec<Pick> {
     out.push(Pick {
         // i18n: a quality in Download video for a whole playlist: each video's best H.264 video with AAC sound, an MP4 that every video editor, TV and phone plays; keep "(H.264 + AAC)" as it is
         label: crate::i18n::t("Most compatible (H.264 + AAC)").to_owned(),
-        selector: mdm_tools::resolve::compatible_selector(merge, None),
+        selector: cdo_tools::resolve::compatible_selector(merge, None),
         ext: "mp4",
     });
     for h in HEIGHTS {
@@ -100,7 +100,7 @@ fn picks(merge: bool) -> Vec<Pick> {
     });
     // MP3 (ffmpeg converts it), as a single video offers it: VBR, then each bitrate.
     if merge {
-        use mdm_tools::resolve::{AUDIO_ONLY, MP3, MP3_RATES};
+        use cdo_tools::resolve::{AUDIO_ONLY, MP3, MP3_RATES};
         let vbr = std::iter::once((format!("{AUDIO_ONLY} MP3 VBR"), 0));
         let rates = MP3_RATES
             .into_iter()
@@ -114,7 +114,7 @@ fn picks(merge: bool) -> Vec<Pick> {
         }
         // Opus (YouTube's own moved into an .opus file) and FLAC, as a single video offers
         // them (#70).
-        use mdm_tools::resolve::{FLAC, OPUS};
+        use cdo_tools::resolve::{FLAC, OPUS};
         for (label, selector, ext) in [
             (format!("{AUDIO_ONLY} OPUS"), OPUS, "opus"),
             (format!("{AUDIO_ONLY} FLAC"), FLAC, "flac"),
@@ -132,7 +132,7 @@ fn picks(merge: bool) -> Vec<Pick> {
 pub struct PlaylistView {
     exe: PathBuf,
     page: String,
-    browser: mdm_tools::proc::FromBrowser,
+    browser: cdo_tools::proc::FromBrowser,
     title: String,
     /// The list's size, when the site says.
     total: Option<u64>,
@@ -170,7 +170,7 @@ impl PlaylistView {
     pub fn start(
         exe: &Path,
         page: &str,
-        browser: mdm_tools::proc::FromBrowser,
+        browser: cdo_tools::proc::FromBrowser,
         list: ListPage,
     ) -> Self {
         let mut v = PlaylistView {
@@ -193,7 +193,7 @@ impl PlaylistView {
             sound: false,
             error: None,
             confirm: None,
-            template: mdm_tools::playlist::TEMPLATE.into(),
+            template: cdo_tools::playlist::TEMPLATE.into(),
             mkv: false,
         };
         v.list_from(1);
@@ -254,7 +254,7 @@ impl PlaylistView {
             sound: picks[pick].sound_only(),
             error: None,
             confirm: None,
-            template: mdm_tools::playlist::TEMPLATE.into(),
+            template: cdo_tools::playlist::TEMPLATE.into(),
             mkv: false,
         }
     }
@@ -287,12 +287,12 @@ impl PlaylistView {
     /// number listed, when the site doesn't say its size), at least two.
     fn number_width(&self) -> usize {
         let last = self.entries.iter().map(|e| e.index).max().unwrap_or(0);
-        mdm_tools::playlist::number_width(self.total.unwrap_or(0).max(last))
+        cdo_tools::playlist::number_width(self.total.unwrap_or(0).max(last))
     }
 
     /// The name `e` is saved under, before it is cleaned (the template filled).
     fn name_of(&self, e: &Entry, width: usize) -> String {
-        mdm_tools::playlist::fill(&self.template, e, width)
+        cdo_tools::playlist::fill(&self.template, e, width)
     }
 
     /// The first chosen video's file name as it will be saved (cleaned, with its type; numbered
@@ -305,14 +305,14 @@ impl PlaylistView {
             .find(|(_, on)| **on)
             .map(|(e, _)| e)
             .or(self.entries.first())?;
-        let stem = mdm_engine::naming::sanitize(&self.name_of(e, self.number_width()));
+        let stem = cdo_engine::naming::sanitize(&self.name_of(e, self.number_width()));
         Some(format!("{stem}.{}", self.saved_ext()))
     }
 
     /// The window's file type (#2667), `chosen` with ffmpeg there (`merge`) or not: set each
     /// frame once the quality is (a sound alone keeps its own file).
-    pub fn set_container(&mut self, chosen: mdm_tools::video::Container, merge: bool) {
-        self.mkv = self.container_for(merge, chosen) == mdm_tools::video::Container::Mkv;
+    pub fn set_container(&mut self, chosen: cdo_tools::video::Container, merge: bool) {
+        self.mkv = self.container_for(merge, chosen) == cdo_tools::video::Container::Mkv;
     }
 
     /// The type the chosen videos are saved as: `mkv` in an MKV, else the quality's own.
@@ -354,7 +354,7 @@ impl PlaylistView {
             egui::vec2(menu_w, 21.0),
         ));
         if let Some(i) = winui::menu_button(ui, menu_rc, add_label, &items, "playlist-field")
-            && let Some(field) = mdm_tools::playlist::FIELDS.get(i)
+            && let Some(field) = cdo_tools::playlist::FIELDS.get(i)
         {
             self.template = with_field(&self.template, field);
         }
@@ -419,9 +419,9 @@ impl PlaylistView {
             let n = self.entries.len();
             self.capped |= p.capped;
             // More to list: a channel's page that came full (or broke off), a list short of the
-            // size the site says (yt-dlp failed part-way). Never past MDM's most.
+            // size the site says (yt-dlp failed part-way). Never past CDO's most.
             let page_full = self.taken as u64 >= PAGE && self.total.is_none_or(|t| (n as u64) < t);
-            self.more = n < mdm_tools::playlist::MAX_ENTRIES
+            self.more = n < cdo_tools::playlist::MAX_ENTRIES
                 && if self.paged {
                     page_full || p.error.is_some()
                 } else {
@@ -465,7 +465,7 @@ impl PlaylistView {
         let picks = picks(true);
         picks
             .get(self.pick.min(picks.len().saturating_sub(1)))
-            .is_some_and(|p| mdm_tools::resolve::audio_conversion(&p.selector).is_some())
+            .is_some_and(|p| cdo_tools::resolve::audio_conversion(&p.selector).is_some())
     }
 
     /// Fewer listed than the site says the list has.
@@ -567,18 +567,18 @@ impl PlaylistView {
         }
     }
 
-    /// Why nothing is listed, or that the list was cut at the most MDM lists.
+    /// Why nothing is listed, or that the list was cut at the most CDO lists.
     fn notes(&self, ui: &mut Ui, o: Pos2, width: f32) {
         let p = ui.painter().clone();
         let (text, color) = if let Some(e) = &self.error {
             (e.clone(), winui::ERROR())
         } else if self.capped {
             let text = crate::i18n::fmt(
-                // i18n: in Download video, a list longer than MDM lists: only its first {n} videos are shown
+                // i18n: in Download video, a list longer than CDO lists: only its first {n} videos are shown
                 crate::i18n::t("Only the first {n} videos are listed."),
                 &[(
                     "n",
-                    &crate::i18n::integer(mdm_tools::playlist::MAX_ENTRIES as u64),
+                    &crate::i18n::integer(cdo_tools::playlist::MAX_ENTRIES as u64),
                 )],
             );
             (text, winui::MUTED())
@@ -620,7 +620,7 @@ impl PlaylistView {
                 let mut on = checked[i];
                 let len = e
                     .duration
-                    .map(mdm_tools::playlist::clock)
+                    .map(cdo_tools::playlist::clock)
                     .unwrap_or_default();
                 look.name = if len.is_empty() {
                     e.title.clone()
@@ -736,7 +736,7 @@ impl PlaylistView {
             {
                 l.cancel();
                 // Those listed stay, and the listing can go on from there.
-                self.more = self.entries.len() < mdm_tools::playlist::MAX_ENTRIES
+                self.more = self.entries.len() < cdo_tools::playlist::MAX_ENTRIES
                     && (self.paged || self.short());
             }
         } else if self.more
@@ -823,9 +823,9 @@ impl PlaylistView {
         folder: &Path,
         merge: bool,
         start_now: bool,
-        context: &mdm_ipc::Command,
+        context: &cdo_ipc::Command,
         category: crate::model::Category,
-        container: mdm_tools::video::Container,
+        container: cdo_tools::video::Container,
     ) -> PlaylistAdd {
         let picks = picks(merge);
         let pick = &picks[self.pick.min(picks.len() - 1)];
@@ -840,19 +840,19 @@ impl PlaylistView {
             .collect();
         // Every video's sound in Options' language when it has it, else its original (#1961).
         let selector = crate::settings::sound_language()
-            .and_then(|l| mdm_tools::resolve::language_filter(&l, true))
+            .and_then(|l| cdo_tools::resolve::language_filter(&l, true))
             .map_or_else(
                 || pick.selector.clone(),
-                |f| mdm_tools::resolve::with_language(&pick.selector, &f),
+                |f| cdo_tools::resolve::with_language(&pick.selector, &f),
             );
         PlaylistAdd {
             entries,
             selector,
             ext: match container {
-                mdm_tools::video::Container::Mkv => "mkv",
-                mdm_tools::video::Container::Mp4 => pick.ext,
+                cdo_tools::video::Container::Mkv => "mkv",
+                cdo_tools::video::Container::Mp4 => pick.ext,
             },
-            folder: folder.join(mdm_engine::naming::sanitize(&self.title)),
+            folder: folder.join(cdo_engine::naming::sanitize(&self.title)),
             category,
             start_now,
             context: context.clone(),
@@ -867,12 +867,12 @@ impl PlaylistView {
     pub fn container_for(
         &self,
         merge: bool,
-        chosen: mdm_tools::video::Container,
-    ) -> mdm_tools::video::Container {
+        chosen: cdo_tools::video::Container,
+    ) -> cdo_tools::video::Container {
         if merge && !self.sound {
             chosen
         } else {
-            mdm_tools::video::Container::Mp4
+            cdo_tools::video::Container::Mp4
         }
     }
 }

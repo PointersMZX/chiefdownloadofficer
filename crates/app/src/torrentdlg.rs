@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use egui::{Color32, Pos2, Rect, Stroke, Ui, pos2};
-use mdm_torrent::{Lookup, LookupStatus, Meta, Source};
+use cdo_torrent::{Lookup, LookupStatus, Meta, Source};
 
 use crate::dialogs::{Outcome, window};
 use crate::model::{Category, category_folder};
@@ -102,7 +102,7 @@ pub struct TorrentDialog {
     asking_files: crate::dialogs::FilesGate<()>,
     scanned: Arc<Mutex<DestinationScan>>,
     /// A .torrent on the web (#39, Add URL or the browser): the request it is fetched with
-    /// (the browser's cookies). One typed in the box goes as MDM's own downloads do.
+    /// (the browser's cookies). One typed in the box goes as CDO's own downloads do.
     remote: Option<crate::torrents::Remote>,
     /// Rename row (`Rename`: main name + extension).
     rename: crate::torrent_rename::TorrentRenamePlugin,
@@ -124,7 +124,7 @@ pub struct TorrentDialog {
 mod phonepage;
 
 /// A torrent added again (#2738): its hash, and the trackers the new .torrent or magnet link
-/// brings that the list's copy lacks (those MDM may contact).
+/// brings that the list's copy lacks (those CDO may contact).
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Duplicate {
     hash: String,
@@ -137,11 +137,11 @@ impl Duplicate {
     fn of(hash: &str, offered: &[String]) -> Duplicate {
         let have = crate::torrents::torrent_file(hash)
             .and_then(|f| std::fs::read(f).ok())
-            .map(|b| mdm_torrent::trackers::listed(&b));
+            .map(|b| cdo_torrent::trackers::listed(&b));
         Duplicate {
             hash: hash.to_owned(),
             trackers: have.map_or_else(Vec::new, |have| {
-                mdm_torrent::trackers::missing(&have, offered, false)
+                cdo_torrent::trackers::missing(&have, offered, false)
             }),
         }
     }
@@ -168,13 +168,13 @@ struct DestinationScan {
     unwritable: Option<String>,
 }
 
-/// Why MDM can't write where a torrent goes (#2738), found before any peer sends data: a test
+/// Why CDO can't write where a torrent goes (#2738), found before any peer sends data: a test
 /// file written and removed in the torrent's own folder when it is there already, else in the
 /// Save to folder `there` (made by then: `ensure_folder`). None: it can be written. Disk work:
 /// off the window's thread.
 fn write_refused(root: &Path, there: &Path) -> Option<String> {
     let dir = if root.is_dir() { root } else { there };
-    let (_, e) = mdm_ipc::writable::try_write(dir).err()?;
+    let (_, e) = cdo_ipc::writable::try_write(dir).err()?;
     Some(e.to_string())
 }
 
@@ -484,9 +484,9 @@ impl TorrentDialog {
         self.duplicate = None;
         // A magnet link of a torrent in the list: nothing to ask peers for, only its trackers to
         // compare with the list's copy (#2738).
-        let listed_magnet = mdm_torrent::trackers::magnet_hash(&text)
+        let listed_magnet = cdo_torrent::trackers::magnet_hash(&text)
             .filter(|h| self.listed.contains(h))
-            .map(|h| (h, mdm_torrent::trackers::in_magnet(&text)));
+            .map(|h| (h, cdo_torrent::trackers::in_magnet(&text)));
         let listed = self.listed.clone();
         // A .torrent file is read with the rest of the look-up, off the window's thread (a
         // path on a slow share froze every window).
@@ -538,15 +538,15 @@ impl TorrentDialog {
                         return;
                     }
                 },
-                // At most mdm_torrent::MAX_TORRENT_FILE (#40): a bigger file isn't a torrent.
+                // At most cdo_torrent::MAX_TORRENT_FILE (#40): a bigger file isn't a torrent.
                 (None, None) => match tokio::task::spawn_blocking(move || {
-                    mdm_torrent::read_file(std::path::Path::new(&path))
+                    cdo_torrent::read_file(std::path::Path::new(&path))
                 })
                 .await
                 {
                     Ok(Ok(bytes)) => Source::File(bytes),
                     Ok(Err(e)) if e.kind() == std::io::ErrorKind::InvalidData => {
-                        let e = crate::errors::torrent(&mdm_torrent::TorrentError::NotATorrent);
+                        let e = crate::errors::torrent(&cdo_torrent::TorrentError::NotATorrent);
                         *out.lock().unwrap() = Some(Err(e));
                         ctx.request_repaint();
                         return;
@@ -567,7 +567,7 @@ impl TorrentDialog {
             };
             let res = match res {
                 Ok(m) if listed.contains(&m.info_hash) => {
-                    compare(m.info_hash, mdm_torrent::trackers::listed(&m.torrent)).await
+                    compare(m.info_hash, cdo_torrent::trackers::listed(&m.torrent)).await
                 }
                 other => other.map(Found::Meta),
             };
@@ -678,7 +678,7 @@ impl TorrentDialog {
                 move || {
                     let Some(m) = meta else { return Vec::new() };
                     let root = m.folder_in_with_subfolder(&there, create_subfolder);
-                    // A folder MDM can't write to is said here, not when the first peer sends
+                    // A folder CDO can't write to is said here, not when the first peer sends
                     // data (#2738); nothing else is asked about it.
                     if let Some(why) = write_refused(&root, &there) {
                         *scanned.lock().unwrap() = DestinationScan {
@@ -718,7 +718,7 @@ impl TorrentDialog {
                     self.error = Some(crate::i18n::fmt(
                         crate::i18n::t(
                             // i18n: Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-                            "MDM can't write to this folder ({error}). Choose another folder.",
+                            "CDO can't write to this folder ({error}). Choose another folder.",
                         ),
                         &[("error", why)],
                     ));
@@ -1348,7 +1348,7 @@ impl TorrentDialog {
 }
 
 /// Torrent settings (ours, D-018): sharing after a torrent finishes, whether Windows opens
-/// magnet links and .torrent files with MDM (both off by default), and the torrent engine's
+/// magnet links and .torrent files with CDO (both off by default), and the torrent engine's
 /// network (#40: what it does on the network is the person's to choose).
 pub struct TorrentSettings {
     share: bool,
@@ -1430,19 +1430,19 @@ pub const ENCRYPTION: [&str; 3] = [
     // i18n: Torrent settings → Encryption: never encrypt connections to peers
     crate::i18n::mark("Off (plain connections only)"),
 ];
-const ENCRYPTION_OF: [mdm_torrent::Encryption; 3] = [
-    mdm_torrent::Encryption::Prefer,
-    mdm_torrent::Encryption::Require,
-    mdm_torrent::Encryption::Disabled,
+const ENCRYPTION_OF: [cdo_torrent::Encryption; 3] = [
+    cdo_torrent::Encryption::Prefer,
+    cdo_torrent::Encryption::Require,
+    cdo_torrent::Encryption::Disabled,
 ];
 
 /// The [`ENCRYPTION`] item of `e`.
-pub(crate) fn encryption_index(e: mdm_torrent::Encryption) -> usize {
+pub(crate) fn encryption_index(e: cdo_torrent::Encryption) -> usize {
     ENCRYPTION_OF.iter().position(|x| *x == e).unwrap_or(0)
 }
 
 /// The policy of [`ENCRYPTION`]'s item `i` (past its end: the last).
-pub(crate) fn encryption_of(i: usize) -> mdm_torrent::Encryption {
+pub(crate) fn encryption_of(i: usize) -> cdo_torrent::Encryption {
     ENCRYPTION_OF[i.min(ENCRYPTION_OF.len() - 1)]
 }
 
@@ -1463,7 +1463,7 @@ pub struct Net {
     pub dht: bool,
     pub lsd: bool,
     /// Protocol encryption (#2654).
-    pub encryption: mdm_torrent::Encryption,
+    pub encryption: cdo_torrent::Encryption,
     pub proxy: bool,
     pub blocklist: String,
     pub stop_idle: bool,
@@ -1517,7 +1517,7 @@ impl Net {
         s.torrent_public_trackers = self.public_trackers;
         // The default list is saved as none given: a later release's default then applies.
         let list = self.public_list.trim();
-        s.torrent_public_trackers_url = if list == mdm_torrent::public_trackers::DEFAULT_LIST {
+        s.torrent_public_trackers_url = if list == cdo_torrent::public_trackers::DEFAULT_LIST {
             String::new()
         } else {
             list.to_owned()
@@ -1534,7 +1534,7 @@ impl Net {
 const FIREWALL_ROW: f32 = if cfg!(windows) { 24.0 } else { 0.0 };
 
 /// Torrent settings' line about Windows Firewall (#1663), under "Connect over uTP too": whether
-/// MDM's rules are there, and Allow... (one administrator prompt) or Remove. `incoming`: the
+/// CDO's rules are there, and Allow... (one administrator prompt) or Remove. `incoming`: the
 /// window's Accept incoming connections, on and not through the proxy (Allow needs it).
 #[cfg(windows)]
 fn firewall_row(
@@ -1547,11 +1547,11 @@ fn firewall_row(
     use crate::firewall::State;
     let state = watch.now();
     let line = match state {
-        // i18n: Torrent settings, under "Connect over uTP too": Windows Firewall's rules for MDM are being read
+        // i18n: Torrent settings, under "Connect over uTP too": Windows Firewall's rules for CDO are being read
         State::Checking => crate::i18n::t("Windows Firewall: checking..."),
-        // i18n: Torrent settings: Windows Firewall has MDM's rule, other peers can connect
+        // i18n: Torrent settings: Windows Firewall has CDO's rule, other peers can connect
         State::Allowed => crate::i18n::t("Windows Firewall lets other peers connect."),
-        // i18n: Torrent settings: Windows Firewall has no rule for MDM, it may block peers that connect
+        // i18n: Torrent settings: Windows Firewall has no rule for CDO, it may block peers that connect
         State::Missing => crate::i18n::t("Windows Firewall may block peers that connect."),
         // i18n: Torrent settings: waiting for Windows' administrator prompt and the change
         State::Changing => crate::i18n::t("Waiting for Windows..."),
@@ -1559,9 +1559,9 @@ fn firewall_row(
         State::Unknown => crate::i18n::t("Windows Firewall's rules couldn't be read."),
     };
     let (label, add) = match state {
-        // i18n: Torrent settings: button that takes MDM's Windows Firewall rule away (asks Windows for an administrator's permission)
+        // i18n: Torrent settings: button that takes CDO's Windows Firewall rule away (asks Windows for an administrator's permission)
         State::Allowed => (crate::i18n::mark("Remove rule"), false),
-        // i18n: Torrent settings: button that adds MDM's Windows Firewall rule (asks Windows for an administrator's permission)
+        // i18n: Torrent settings: button that adds CDO's Windows Firewall rule (asks Windows for an administrator's permission)
         _ => (crate::i18n::mark("Allow..."), true),
     };
     let can = match state {
@@ -1754,7 +1754,7 @@ impl TorrentSettings {
                 ],
             ),
             None => crate::i18n::t(
-                // i18n: Torrent settings, under "Use at most half of my upload speed": nothing measured yet; MDM measures for 30 seconds the first time sharing starts on a network
+                // i18n: Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
                 "Measured for 30 seconds the first time a torrent shares on each network.",
             )
             .to_owned(),
@@ -1875,7 +1875,7 @@ impl TorrentSettings {
                 )
                 .on_hover_text(crate::i18n::t(
                     // i18n: Torrent settings: the hover text of "Stop sharing once other seeds reach"
-                    "Seeds are peers that have the whole torrent. MDM counts them from what the trackers report and from the peers it meets.",
+                    "Seeds are peers that have the whole torrent. CDO counts them from what the trackers report and from the peers it meets.",
                 ));
                 winui::edit_right(
                     ui,
@@ -1898,7 +1898,7 @@ impl TorrentSettings {
                     ui,
                     pos2(o.x + 14.0, o.y + 154.0),
                     &mut self.assoc,
-                    "Open magnet links and .torrent files with Mister Download Manager",
+                    "Open magnet links and .torrent files with Chief Download Officer",
                     true,
                 );
                 winui::fit(
@@ -1907,13 +1907,13 @@ impl TorrentSettings {
                     o.x + 32.0,
                     o.y + 182.0,
                     // What the switch does is the system's: Windows asks per account, macOS and
-                    // Linux register MDM as the handler.
+                    // Linux register CDO as the handler.
                     if cfg!(windows) {
                         crate::i18n::t(
                             "For your Windows account only. Another app chosen in \"Open with\" stays first.",
                         )
                     } else {
-                        // i18n: Torrent settings, under the switch that makes MDM open magnet links and .torrent files (macOS, Linux)
+                        // i18n: Torrent settings, under the switch that makes CDO open magnet links and .torrent files (macOS, Linux)
                         crate::i18n::t(
                             "For your account only. Another app set as the default stays first.",
                         )
@@ -1942,7 +1942,7 @@ impl TorrentSettings {
                     ui,
                     pos2(o.x + 14.0, o.y + 218.0),
                     &mut self.no_magnets,
-                    // i18n: Torrent settings: MDM doesn't take magnet links (from the browser or the system); another torrent program gets them
+                    // i18n: Torrent settings: CDO doesn't take magnet links (from the browser or the system); another torrent program gets them
                     "Leave magnet links to another program",
                     true,
                 )
@@ -2016,10 +2016,10 @@ impl TorrentSettings {
                 } else {
                     utp.on_hover_text(crate::i18n::t(
                         // i18n: Torrent settings: the hover text of "Connect over uTP too (UDP)"
-                        "Many peers take only uTP. Without it, MDM can't reach them.",
+                        "Many peers take only uTP. Without it, CDO can't reach them.",
                     ));
                 }
-                // #1663: whether Windows Firewall lets other peers connect to MDM, and Allow...
+                // #1663: whether Windows Firewall lets other peers connect to CDO, and Allow...
                 // or Remove (one administrator prompt). Windows only (`FIREWALL_ROW`).
                 #[cfg(windows)]
                 firewall_row(ui, &p, o, &self.firewall, n.incoming && !n.proxy);
@@ -2149,7 +2149,7 @@ impl TorrentSettings {
                     ui,
                     pos2(o.x + 14.0, o.y + fw + 486.0),
                     &mut self.upload_auto,
-                    // i18n: Torrent settings: all torrents together upload at most half of the connection's upload speed, which MDM measures
+                    // i18n: Torrent settings: all torrents together upload at most half of the connection's upload speed, which CDO measures
                     "Use at most half of my upload speed (measured automatically)",
                     true,
                 );
@@ -2238,7 +2238,7 @@ impl TorrentSettings {
                     &p,
                     o.x + 14.0,
                     o.y + fw + 702.0,
-                    // i18n: Torrent settings: a folder MDM watches; each .torrent file saved in it is added (empty: none)
+                    // i18n: Torrent settings: a folder CDO watches; each .torrent file saved in it is added (empty: none)
                     crate::i18n::t("Add the .torrent files saved in this folder:"),
                     winui::TEXT(),
                     o.x + 456.0,
@@ -2358,7 +2358,7 @@ impl TorrentSettings {
     /// connection and the speed as rows of its own): the block list's address, the public
     /// tracker list (a switch and its address) and the user's own trackers, a row each with Add.
     /// Each change applies at once; Back closes it. Windows' file associations aren't a phone's
-    /// (Android opens .torrent files and magnets with MDM itself).
+    /// (Android opens .torrent files and magnets with CDO itself).
     fn phone_show(&mut self, ctx: &egui::Context) -> Outcome<TorrentChoice> {
         use crate::app::phone::Ico;
         use crate::phonekit::{
@@ -2668,7 +2668,7 @@ impl AddTrackers {
 }
 
 /// Tracker addresses typed one a line (`http`, `https` or `udp`), deduplicated, checked with
-/// `mdm_torrent::trackers::allowed` (#39, #40, #1959). Blank lines are skipped; empty returns `Ok(vec![])`.
+/// `cdo_torrent::trackers::allowed` (#39, #40, #1959). Blank lines are skipped; empty returns `Ok(vec![])`.
 fn parse_tracker_lines(text: &str) -> Result<Vec<String>, String> {
     let mut out: Vec<String> = Vec::new();
     for line in text.lines().map(str::trim).filter(|l| !l.is_empty()) {
@@ -2684,9 +2684,9 @@ fn parse_tracker_lines(text: &str) -> Result<Vec<String>, String> {
         }
         // The rule every torrent's trackers follow (#40), told here rather than dropped
         // out of sight.
-        if !mdm_torrent::trackers::allowed(line, false) {
+        if !cdo_torrent::trackers::allowed(line, false) {
             return Err(crate::i18n::fmt(
-                // i18n: Add trackers: MDM never contacts a tracker on this computer or the local network
+                // i18n: Add trackers: CDO never contacts a tracker on this computer or the local network
                 crate::i18n::t(
                     "A tracker on this computer or the local network is never contacted: {line}",
                 ),
@@ -2922,7 +2922,7 @@ impl TrackerBox {
 }
 
 /// Right-click → Torrent → Add trackers… (#39): tracker addresses, one a line, for download `id`.
-/// OK gives them once each is one MDM may contact (`mdm_torrent::trackers::allowed`).
+/// OK gives them once each is one CDO may contact (`cdo_torrent::trackers::allowed`).
 pub struct AddTrackers {
     pub id: u64,
     name: String,
@@ -2969,7 +2969,7 @@ impl AddTrackers {
 }
 
 /// A torrent's Trackers tab → Edit tracker… (#2738): the tracker's address, to change; more
-/// lines put more trackers in its place. OK gives them once each is one MDM may contact.
+/// lines put more trackers in its place. OK gives them once each is one CDO may contact.
 pub struct EditTracker {
     pub id: u64,
     /// The tracker being changed.
@@ -3121,7 +3121,7 @@ mod tests {
     use super::*;
     use crate::phonefiletree::Tri;
     use egui::vec2;
-    use mdm_torrent::FileEntry;
+    use cdo_torrent::FileEntry;
 
     /// #92: a magnet's wait says what is happening and where the peers came from; after
     /// `HINT_AFTER` without an answer, what may be wrong.
@@ -3331,7 +3331,7 @@ mod tests {
                 hash.to_ascii_uppercase()
             )),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
             HashSet::new(),
             HashSet::from([hash.to_owned()]),
             std::env::temp_dir(),
@@ -3410,7 +3410,7 @@ mod tests {
         let mut dialog = TorrentDialog::new(
             Some(String::new()),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
             HashSet::new(),
             HashSet::new(),
             std::env::temp_dir(),
@@ -3457,7 +3457,7 @@ mod tests {
             TorrentDialog::new(
                 Some(String::new()),
                 None,
-                Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+                Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
                 HashSet::new(),
                 HashSet::new(),
                 std::env::temp_dir(),
@@ -3495,7 +3495,7 @@ mod tests {
         let mut dialog = TorrentDialog::new(
             Some(String::new()),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
             HashSet::new(),
             HashSet::new(),
             std::env::temp_dir(),
@@ -3651,7 +3651,7 @@ mod tests {
         let mut dialog = TorrentDialog::new(
             Some(String::new()),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
             HashSet::new(),
             HashSet::new(),
             std::env::temp_dir(),
@@ -3730,7 +3730,7 @@ mod tests {
         let mut dialog = TorrentDialog::new(
             Some(String::new()),
             None,
-            Host::new(crate::torrents::state_dir().map(mdm_torrent::Config::new)),
+            Host::new(crate::torrents::state_dir().map(cdo_torrent::Config::new)),
             HashSet::new(),
             HashSet::new(),
             std::env::temp_dir(),
@@ -3793,7 +3793,7 @@ mod tests {
     #[test]
     fn categories_without_their_own_folder_follow_general() {
         // Absolute on every system (a path like "/Volumes/…" is drive-relative on Windows).
-        let root = std::env::temp_dir().join("mdm-554");
+        let root = std::env::temp_dir().join("cdo-554");
         let at = |p: &str| root.join(p).display().to_string();
         let dl = root.join("Users/test/Downloads");
         assert_eq!(

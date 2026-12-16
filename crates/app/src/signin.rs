@@ -1,16 +1,16 @@
 //! Download video's sign-in on a phone: a site that lets only signed-in viewers have a video
-//! (Instagram's reels, a private video) is signed in to in MDM's own browser, never with
-//! credentials MDM asks for. "Signed in, try again" then takes the cookies the browser's normal
+//! (Instagram's reels, a private video) is signed in to in CDO's own browser, never with
+//! credentials CDO asks for. "Signed in, try again" then takes the cookies the browser's normal
 //! tabs send to that one site (Android's CookieManager, `Browser.kt`'s `cookies`), keeps them in
 //! the app's private files as a Netscape cookie file for that site alone, and looks the page up
 //! again with them, as the desktop's browser add-on passes a page's cookies on: the same cookie
-//! jar (`mdm_ipc::Command::cookie_jar`) goes to yt-dlp (`--cookies`, a private copy) and to the
+//! jar (`cdo_ipc::Command::cookie_jar`) goes to yt-dlp (`--cookies`, a private copy) and to the
 //! download. A later look-up of the same site uses the file again. Settings → Browser → Clear
 //! browsing data removes every file with the browser's cookies (`Browser.kt`'s `clearData`).
 
 use std::path::PathBuf;
 
-/// The folder in the app's private files (`mdm_ipc::data_dir`) the sites' cookie files are in;
+/// The folder in the app's private files (`cdo_ipc::data_dir`) the sites' cookie files are in;
 /// `Browser.kt` removes it with the browser's data.
 pub const DIR: &str = "video-sign-ins";
 
@@ -51,7 +51,7 @@ fn file_in(dir: &std::path::Path, site: &str) -> PathBuf {
 }
 
 fn dir() -> Option<PathBuf> {
-    mdm_ipc::data_dir().map(|d| d.join(DIR))
+    cdo_ipc::data_dir().map(|d| d.join(DIR))
 }
 
 /// Can `s` go in a cookie file's field (no tab or line break to shift the others)?
@@ -77,7 +77,7 @@ pub fn netscape(site: &str, header: &str) -> String {
 }
 
 /// A Netscape cookie file's cookies, as the browser add-on's jar has them.
-pub fn parse(text: &str) -> Vec<mdm_ipc::BrowserCookie> {
+pub fn parse(text: &str) -> Vec<cdo_ipc::BrowserCookie> {
     text.lines()
         .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
         .filter_map(|l| {
@@ -85,7 +85,7 @@ pub fn parse(text: &str) -> Vec<mdm_ipc::BrowserCookie> {
             let [domain, subs, path, secure, expires, name, value] = f[..] else {
                 return None;
             };
-            Some(mdm_ipc::BrowserCookie {
+            Some(cdo_ipc::BrowserCookie {
                 name: name.to_owned(),
                 value: value.to_owned(),
                 domain: domain.to_owned(),
@@ -123,14 +123,14 @@ fn save_in(dir: &std::path::Path, site: &str, header: &str) -> std::io::Result<u
 }
 
 /// The cookies kept for `page`'s site (empty: none kept, or cleared with the browser's data).
-pub fn load(page: &str) -> Vec<mdm_ipc::BrowserCookie> {
+pub fn load(page: &str) -> Vec<cdo_ipc::BrowserCookie> {
     match (site(page), dir()) {
         (Some(site), Some(dir)) => load_in(&dir, &site),
         _ => Vec::new(),
     }
 }
 
-fn load_in(dir: &std::path::Path, site: &str) -> Vec<mdm_ipc::BrowserCookie> {
+fn load_in(dir: &std::path::Path, site: &str) -> Vec<cdo_ipc::BrowserCookie> {
     std::fs::read_to_string(file_in(dir, site))
         .map(|t| parse(&t))
         .unwrap_or_default()
@@ -181,7 +181,7 @@ mod tests {
 
     #[test]
     fn each_site_has_its_own_file_which_is_removed_with_the_browsers_data() {
-        let dir = std::env::temp_dir().join(format!("mdm-signin-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cdo-signin-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         assert_eq!(save_in(&dir, "instagram.com", "sessionid=abc").unwrap(), 1);
         assert_eq!(save_in(&dir, "127.0.0.1", "mdmtest=ok").unwrap(), 1);

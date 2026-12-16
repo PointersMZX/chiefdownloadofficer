@@ -1,4 +1,4 @@
-//! The shared table header, one piece for every list with columns in MDM (#3000): [`Table`]
+//! The shared table header, one piece for every list with columns in CDO (#3000): [`Table`]
 //! paints a header (its colours, shade, dividers and titles), and its borders ([`borders`])
 //! give the resize cursor, a drag that resizes the column on its left and a double-click that
 //! fits that column to its contents (as in Explorer). The widths each table is left at are kept

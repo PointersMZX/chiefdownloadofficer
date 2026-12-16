@@ -1,9 +1,9 @@
 Clips, posters and stills for the home page's goal blocks (website/index.html, <!--@goals-->).
 
-All of them are MDM's own screen captures: Mister Download Manager running on a test PC
-and on an Android test device, recorded for this site. What MDM downloads in them is open
+All of them are CDO's own screen captures: Chief Download Officer running on a test PC
+and on an Android test device, recorded for this site. What CDO downloads in them is open
 content or neutral test material: Blender Foundation open films (CC BY), Linux install
-images, and files served by MDM's own test server (tools/labserver). No other program's
+images, and files served by CDO's own test server (tools/labserver). No other program's
 window, artwork or sound appears in them; the clips have no sound track.
 
 Each block folder holds:

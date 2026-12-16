@@ -55,10 +55,10 @@ jobs:
 
       - name: Build
         run: |
-          cargo build -p mdm-app -p mdm-labserver -p mdm-cli -p mdm-nmhost
+          cargo build -p cdo-app -p cdo-labserver -p cdo-cli -p cdo-nmhost
           if ($LASTEXITCODE) { throw "build $LASTEXITCODE" }
           # The torrent's progress window: a swarm of seeders and a tracker on this runner.
-          cargo build -p mdm-torrent --example swarm
+          cargo build -p cdo-torrent --example swarm
           if ($LASTEXITCODE) { throw "swarm $LASTEXITCODE" }
 
       # The video's progress window: yt-dlp brings a lab server file in (pinned and checked).
@@ -71,13 +71,13 @@ jobs:
           if ($sum -ne "F5389D3698ECDE4EF06F4E6B1CE0294FE9AC1396228C8990B8D3416D6D177A7D") { throw "yt-dlp checksum $sum" }
 
       # The runner has no GPU and only Windows' OpenGL 1.1; the app needs 3.x. Mesa's llvmpipe
-      # (software OpenGL 4.6) is put beside the program for this job only (MDM's own Mesa build,
+      # (software OpenGL 4.6) is put beside the program for this job only (CDO's own Mesa build,
       # anefzaoui/mesa-dist-win: the x64 archive tools/release/ffmpeg-builds.txt names, pinned
       # and checked).
       - name: Software OpenGL (Mesa llvmpipe)
         run: |
           $ErrorActionPreference = "Stop"
-          $url = "https://github.com/anefzaoui/mesa-dist-win/releases/download/mdm-26.3.1-1/mesa-llvmpipe-26.3.1-x64.7z"
+          $url = "https://github.com/anefzaoui/mesa-dist-win/releases/download/cdo-26.3.1-1/mesa-llvmpipe-26.3.1-x64.7z"
           Invoke-WebRequest -UseBasicParsing $url -OutFile "$env:RUNNER_TEMP\mesa.7z"
           $sum = (Get-FileHash "$env:RUNNER_TEMP\mesa.7z" -Algorithm SHA256).Hash
           if ($sum -ne "61B03BEFCAE216E1BDBF4292FA9E0538586D2252A278A29D219506F8CFADC117") { throw "mesa checksum $sum" }
@@ -169,7 +169,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $out = "$env:RUNNER_TEMP\shots"
-          $exe = "target\debug\misterdownloadmanager.exe"; $srv = "target\debug\labserver.exe"
+          $exe = "target\debug\chiefdownloadofficer.exe"; $srv = "target\debug\labserver.exe"
           $torrent = "tools\lab\Open Movie Night.torrent"
           # A neutral folder and address, as they show in the shots (Properties, Add torrent): the
           # downloads come from downloads.example (a reserved name, pointed at the lab server
@@ -190,7 +190,7 @@ jobs:
           $net = @{ Port = $port; UrlHost = "downloads.example" }
           # Browser integration set up, as the installer does it, so the browser offer window shows
           # a computer where it works (this runner's own user only).
-          & target\debug\misterdownloadmanager-nmhost.exe --register
+          & target\debug\chiefdownloadofficer-nmhost.exe --register
           # On the screen, as nobody watches it: llvmpipe draws nothing off the screens.
           $at = "40,40"
           # Every window of docs-shots.ps1's own list, light (docs/images) and dark (the site's

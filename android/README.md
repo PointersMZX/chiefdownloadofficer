@@ -1,6 +1,6 @@
-# Mister Download Manager for Android
+# Chief Download Officer for Android
 
-The Android app: MDM's own engine and interface (crates/app) in a GameActivity, laid out for a
+The Android app: CDO's own engine and interface (crates/app) in a GameActivity, laid out for a
 phone. `crates/android` is the native library the activity loads (`libmdm.so`); this folder is
 the Gradle project around it: the activity, what keeps downloads going in the background and
 their notifications (`Transfers.kt`), Android's keystore, alarms, clipboard, pickers and intents
@@ -17,8 +17,8 @@ The Gradle build has two flavors, and they differ in one place each: `editions` 
 | | `full` (GitHub, F-Droid) | `play` (Google Play) |
 |---|---|---|
 | Downloads from YouTube (youtube.com, youtu.be, music.youtube.com, m.youtube.com, youtube-nocookie.com, googlevideo.com) | yes | no: a shared, opened, copied or typed address there is refused with a short message, and a download from there in a list never starts |
-| Video pages (the APK's Python, ffmpeg and QuickJS) | yes, with the yt-dlp MDM installs and keeps up to date | yes, with the yt-dlp the APK carries (2026.11.23, pinned by its SHA-256), updated only with the app |
-| Updating itself or its helpers from outside its store | not yet (part 3 adds the full edition's updater) | never: no helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is downloaded at all (`mdm_tools::freeze_helpers`), and Options has no Helpers |
+| Video pages (the APK's Python, ffmpeg and QuickJS) | yes, with the yt-dlp CDO installs and keeps up to date | yes, with the yt-dlp the APK carries (2026.11.23, pinned by its SHA-256), updated only with the app |
+| Updating itself or its helpers from outside its store | not yet (part 3 adds the full edition's updater) | never: no helper (yt-dlp, ffmpeg, gallery-dl, Node.js) is downloaded at all (`cdo_tools::freeze_helpers`), and Options has no Helpers |
 
 Everything else is the same: files, torrents, queues, the Scheduler, the phone layout.
 
@@ -36,12 +36,12 @@ Everything else is the same: files, torrents, queues, the Scheduler, the phone l
   (git ignores it)
 - Nothing else: 7-Zip is built from its source with the NDK, Python and QuickJS come from
   Maven Central at build time, and the Play edition's yt-dlp from its GitHub release (see
-  [third_party/README.md](third_party/README.md)); ffmpeg is MDM's own (below)
-- MDM's own ffmpeg ([tools/ffmpeg](../tools/ffmpeg/build.sh), the Windows recipe built with the
+  [third_party/README.md](third_party/README.md)); ffmpeg is CDO's own (below)
+- CDO's own ffmpeg ([tools/ffmpeg](../tools/ffmpeg/build.sh), the Windows recipe built with the
   NDK): on Linux and macOS the build makes it itself the first time (with `nasm`, `meson`,
   `ninja`, `pkg-config`, `perl` and `zip`; some 20 minutes per ABI, then kept in
   `app/build/ffmpeg`); on Windows, or to skip that, give it CI's zips:
-  `-Pmdm.ffmpeg=<folder>` (or `MDM_ANDROID_FFMPEG`) with the `ffmpeg-android-<abi>` artifacts of
+  `-Pmdm.ffmpeg=<folder>` (or `CDO_ANDROID_FFMPEG`) with the `ffmpeg-android-<abi>` artifacts of
   the *ffmpeg for Android* workflow's run for your commit
   (`gh run download <run> -p 'ffmpeg-android-*' -D <folder>`). A zip from another recipe than the
   checkout's is refused (its `recipe.sha256`)
@@ -90,10 +90,10 @@ each then in the Download folder under its own name, and the Play edition refuse
 addresses shared, opened and handed over, saves into a folder it makes and one another app
 made, and downloads a video from the lab server's HLS through the quality menu's questions (as
 the browser add-on asks them): its picture and sound merged into an MP4 and its sound made an
-MP3 by the APK's own ffmpeg, each checked with ffprobe. Every command line MDM and yt-dlp run
+MP3 by the APK's own ffmpeg, each checked with ffprobe. Every command line CDO and yt-dlp run
 with that ffmpeg is tested in the emulator too, whenever its recipe changes
 (`.github/workflows/ffmpeg-android.yml`, `tools/ffmpeg/test.py --adb`). Its screenshots, notifications and logs are the run's artifacts. A debug build takes three
-test extras for this, `com.misterdownloadmanager.android.TEST_DOWNLOAD` (an address downloaded
+test extras for this, `com.chiefdownloadofficer.android.TEST_DOWNLOAD` (an address downloaded
 at once), `...TEST_QUEUE` (addresses added to the main queue, which starts) and
 `...TEST_RELAUNCH` (the screen started again, as Android does for a change it doesn't hand
 over); a release build ignores them. The release build runs in an emulator too, in the release
@@ -116,23 +116,23 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
       page look-up included (`crates/app/src/edition.rs`), and the listing says so plainly.
 - [ ] **No self-updating in `play`**: no updater, no `REQUEST_INSTALL_PACKAGES`, no executable
       code downloaded from outside Play: its yt-dlp is frozen in the APK, and every download of a
-      helper fails (`mdm_tools::freeze_helpers`). A new yt-dlp comes with an app update
+      helper fails (`cdo_tools::freeze_helpers`). A new yt-dlp comes with an app update
       (`ytDlpVersion` and `ytDlpSha256` in `app/build.gradle.kts`).
 - [ ] **Background work**: Android 14 and later keep downloads going with a user-initiated data
       transfer job (`RUN_USER_INITIATED_JOBS`); Android 13 and older with a `dataSync`
       foreground service, declared in the Play Console with a short video if asked. A queue
       the user scheduled runs in that `dataSync` service on every version, started from its
-      exact alarm (`SCHEDULE_EXACT_ALARM`, the user's own start time) with MDM closed
+      exact alarm (`SCHEDULE_EXACT_ALARM`, the user's own start time) with CDO closed
       (`Alarms.kt`, #2515): Android lets no transfer job start from the background. Its alarm
       is set again after a restart (`RECEIVE_BOOT_COMPLETED`).
 - [ ] **No `specialUse` foreground service, on purpose**: torrents *download* in the
-      background as every download does (the transfer job, as long as one runs), and MDM keeps
+      background as every download does (the transfer job, as long as one runs), and CDO keeps
       nothing running for *sharing* a completed torrent: once nothing downloads, the job ends and
       a torrent shares only while the app is in front (as on the desktop, where nothing holds
       the computer awake for sharing either). So no `specialUse` service, and nothing to declare
       for it. If one is added for sharing in the background, its `<service>` must declare the
       `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE` property, and the Play Console declaration
-      would say: *"Mister Download Manager shares the BitTorrent downloads the user chose to keep
+      would say: *"Chief Download Officer shares the BitTorrent downloads the user chose to keep
       sharing after they complete (seeding), as BitTorrent asks of every peer. The service runs
       only while such a torrent is being shared, shows an ongoing notification naming it with a
       Stop button, and ends when the user stops sharing or the share ratio or time limit the
@@ -140,7 +140,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
       playback or a user-initiated transfer, and it lasts as long as the user keeps sharing."*
 - [ ] **Native libraries read-only** (Android 17, API 37, for what an app loads itself):
       `libmdm.so`, the helpers' programs and the Play edition's yt-dlp are installed by the
-      system from the APK (`nativeLibraryDir`, read-only), ffmpeg's libraries with them; what MDM
+      system from the APK (`nativeLibraryDir`, read-only), ffmpeg's libraries with them; what CDO
       unpacks itself (Python's standard library and its extension modules) is made read-only
       once unpacked (`crates/tools/src/android.rs`). The APK keeps `extractNativeLibs`
       (`useLegacyPackaging`): the helper programs must be files to run.
@@ -148,7 +148,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
       `resizeableActivity="false"` in the merged release manifests (CI checks both editions');
       the activity takes rotation, folding and multi-window as configuration changes, and the
       emulator test turns it and gives it a tablet's screen without a restart.
-- [ ] **Data safety**: MDM collects and shares no data; the form must say what the app really
+- [ ] **Data safety**: CDO collects and shares no data; the form must say what the app really
       does over the network (the downloads the user asks for, the debrid services the user
       signs in to, a crash report only when the user sends it).
 - [ ] **Listing**: no site names, no "download any video", the FDM-style line that YouTube isn't
@@ -156,8 +156,8 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
 
 ## What the app does
 
-- The phone's own layout (`crates/app/src/phone.rs`), in MDM's colours as the theme gives them
-  (`palette.rs`'s `phone.*` roles and its green `go`: Windows 11's light window, MDM's navy
+- The phone's own layout (`crates/app/src/phone.rs`), in CDO's colours as the theme gives them
+  (`palette.rs`'s `phone.*` roles and its green `go`: Windows 11's light window, CDO's navy
   board in dark, following the phone's light or dark setting): a bottom bar of five pages,
   Downloads (where the app opens), Home (the dashboard), Browser (the phone's own browser,
   below), Queues and Settings, the chosen one underlined in the accent. Home: the dashboard — the speed of
@@ -168,7 +168,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   **Pause all**, a meter of them together, how many run and are paused, how far, how long),
   the categories as chips with their counts, then rows for a finger with the file type's tile,
   the name and its Web or Torrent chip, a progress bar and the figures, each with its own Pause,
-  Resume or folder button, and MDM's green **Add link** over the list's end. A tap opens a
+  Resume or folder button, and CDO's green **Add link** over the list's end. A tap opens a
   download (its page, or a finished one's file); a long press starts selection mode (check
   circles, "N selected", Select all, the picked downloads' menu, Resume / Stop / Delete at the
   bottom); the top bar searches the list (by file name) and its ⋮ has the rest of the commands
@@ -190,7 +190,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   with big buttons at the bottom (a few rarely used ones, such as Torrent settings, are drawn a
   little smaller to fit); pages slide in, menus rise from the bottom; **Back** closes the page,
   menu or selection in front, and on the list sends the app to the background
-- Downloads in `Download/MisterDownloadManager`, each type in its category's folder (made when
+- Downloads in `Download/ChiefDownloadOfficer`, each type in its category's folder (made when
   a download first needs it, without asking; a folder elsewhere that isn't there is asked about);
   what a download needs to go on (its resume state) in the app's own storage, not beside the file
   (the phone's media database keeps a row for each file there and fought each save of it; one
@@ -208,8 +208,8 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   or service stays while a queue has downloads to start
 - Drawn at the display's own density (Android's `DisplayMetrics`), followed when it changes (the
   screen turned, another display), with the font size set in Android's settings applied on top
-  of MDM's interface size
-- Links in: Share (text with links), a file's link opened with MDM (also a browser's "open the
+  of CDO's interface size
+- Links in: Share (text with links), a file's link opened with CDO (also a browser's "open the
   download with another app", such as Firefox for Android's), a magnet, a `.torrent` opened or
   shared; files out: **Open**, **Open with...**, **Share...** and **Open folder** through
   Android's apps
@@ -217,22 +217,22 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
 - The **...** buttons through Android's pickers: a folder on the phone's storage (or a card), a
   file to open copied into the app's cache (16 MB at most), a file to save in a folder picked
   there
-- Video downloads with the APK's Python, QuickJS and MDM's own ffmpeg (and, in the Play
+- Video downloads with the APK's Python, QuickJS and CDO's own ffmpeg (and, in the Play
   edition, its own yt-dlp); 7z and RAR with its 7-Zip
 
 ## The browser
 
-The bottom bar's **Browser** opens MDM's own web browser (`BrowserActivity.kt` and the files
+The bottom bar's **Browser** opens CDO's own web browser (`BrowserActivity.kt` and the files
 beside it; the app's side is `crates/app/src/phonebrowser.rs`, its native calls
 `crates/android/src/browser.rs`, the blocker `crates/adblock`). It can also be the phone's
-browser: Android offers MDM for web links (a link with no type; a file's link handed over with
+browser: Android offers CDO for web links (a link with no type; a file's link handed over with
 its type still goes to Add link). What it does for a user: [docs/android-browser.md](../docs/android-browser.md).
 
 - **Why an activity of its own:** Android's WebView in a second activity over the app's, in the
-  same task, with its chrome in Android's own views in MDM's colours (the phone's design tokens,
-  `@color/mdm_*`, as the rest of the phone's screens). A WebView laid over the
+  same task, with its chrome in Android's own views in CDO's colours (the phone's design tokens,
+  `@color/cdo_*`, as the rest of the phone's screens). A WebView laid over the
   GameActivity's surface would fight it for input, the keyboard and the window's insets, and
-  egui can't draw inside a WebView. The tabs outlive the activity (`BrowserTabs`): when MDM's
+  egui can't draw inside a WebView. The tabs outlive the activity (`BrowserTabs`): when CDO's
   own screen comes in front, or Android makes the screen again, the next one takes the same
   pages. If Android ended the process while the browser was in front, the app starts first and
   opens the browser again with its tabs.
@@ -241,19 +241,19 @@ its type still goes to Add link). What it does for a user: [docs/android-browser
   for 500 ms at least), the page, then Back, Forward, Reload or Stop, the tabs and the menu at
   the bottom. The tab switcher shows the tabs as a grid or a list, the private ones apart, with
   New tab and Close all. The menu's sheet: New tab, New private tab, Home, Share, Find in page,
-  Desktop site, Open in another app, Copy address, Add to MDM, History, Downloads and Settings.
+  Desktop site, Open in another app, Copy address, Add to CDO, History, Downloads and Settings.
   A long press on a link or a picture opens its sheet (new tab, private tab, copy, share,
-  download with MDM). Back closes what is over the page, then goes back in the tab, then leaves
+  download with CDO). Back closes what is over the page, then goes back in the tab, then leaves
   the browser. Videos go full screen; file pickers, `intent:`, `mailto:` and store links open
   where Android sends them.
 - **Downloads** a page starts (WebView's `DownloadListener`), and a link or picture chosen from
   its sheet, open a sheet with the file's name (its Content-Disposition's, RFC 6266) and size,
-  then go to MDM's engine with the page's cookies, its user agent and the page as the Referer;
+  then go to CDO's engine with the page's cookies, its user agent and the page as the Referer;
   they show in Downloads under that name and keep running in the background. A private tab's
   downloads aren't written to the saved list.
 - **Videos:** a page that plays one (a `<video>` in it, or a stream or file it loads) shows a
-  **Video found** chip, which opens MDM's Download video window for the page. The Google Play
-  edition shows no chip, no download and no Add to MDM on YouTube (`edition.rs`, asked for the
+  **Video found** chip, which opens CDO's Download video window for the page. The Google Play
+  edition shows no chip, no download and no Add to CDO on YouTube (`edition.rs`, asked for the
   page and for each stream).
 - **Ad and tracker blocking**, on by default: Brave's
   [adblock-rust](https://github.com/brave/adblock-rust) 0.13.6 (MPL-2.0) over
@@ -262,7 +262,7 @@ its type still goes to Add link). What it does for a user: [docs/android-browser
   the background, and the blocker compiles them once and keeps the result (`engine.dat` in the
   app's files), loaded in milliseconds at the next start. Every request a page makes is asked
   about from WebView's own threads (`shouldInterceptRequest`); the time the checks take is in
-  the log (`mdm-browser`: `shield <site>: N of M requests blocked; check X µs on average, Y µs
+  the log (`cdo-browser`: `shield <site>: N of M requests blocked; check X µs on average, Y µs
   at most`). A page's own hiding rules and the generic ones for the classes and ids it has are
   injected as a style sheet when its document starts (cosmetic filtering). The shield beside the
   address shows the page's count; its sheet turns blocking off for the site (remembered), and

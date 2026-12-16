@@ -3,8 +3,8 @@ name: Torrents
 title: Torrent downloader and magnet links: choose files, preview, no second program
 headline: Torrents and magnet links, in the list you already use.
 line: Magnet links and .torrent files beside your other downloads, queued and scheduled like any of them.
-lede: MDM downloads torrents itself, with no second program to install. Pick the files you want, watch the peers and the pieces come in, and keep sharing if you like.
-description: Mister Download Manager downloads torrents and magnet links: choose and rename the files, preview a film while it downloads, add trackers for old torrents, queue them with your other downloads.
+lede: CDO downloads torrents itself, with no second program to install. Pick the files you want, watch the peers and the pieces come in, and keep sharing if you like.
+description: Chief Download Officer downloads torrents and magnet links: choose and rename the files, preview a film while it downloads, add trackers for old torrents, queue them with your other downloads.
 group: downloading
 order: 50
 since: 0.1.0
@@ -40,7 +40,7 @@ from, the trackers, a map of the pieces, and the share ratio.
 
 <!--@coming 0.6.0-->
 
-The first time a torrent finishes, MDM asks once, in plain words: keep sharing it with the people
+The first time a torrent finishes, CDO asks once, in plain words: keep sharing it with the people
 downloading it too, or not. Say yes and it shares within guard rails: it stops once it has sent as
 much as you downloaded (a share ratio of 1.00), uses at most half of your measured upload speed,
 and pauses on mobile data and hotspots. Change any of it in **Tasks → Torrent settings...**.
@@ -57,7 +57,7 @@ An old torrent whose trackers went quiet can sit at zero peers. Turn on **Add th
 this public list to public torrents** in **Tasks → Torrent settings...**, and your public
 torrents, those already in your list and each one you add, also ask the trackers of
 [ngosang/trackerslist](https://github.com/ngosang/trackerslist)'s best list, or of a list at an
-address you choose. MDM fetches the list once a day, through your proxy and network adapter,
+address you choose. CDO fetches the list once a day, through your proxy and network adapter,
 and keeps the last good copy, so adding a torrent never waits for it. Private torrents never get
 them: they may only ask their own trackers. The command line's `torrent-get` follows the same
 switch.
@@ -80,7 +80,7 @@ get them, and `torrent-get` uses the same list.
   all together or one by one.
 - **The network is yours to choose**: incoming connections, UPnP, a fixed port, the DHT, local
   peers, a SOCKS5 proxy, an IP blocklist, and one network adapter (a VPN's) with a kill switch.
-- **Safer files**: MDM asks before writing into files already in the folder, refuses names the
+- **Safer files**: CDO asks before writing into files already in the folder, refuses names the
   system can't write safely, and marks the files as downloaded from the internet.
 - [RSS feeds](/features/rss.html) that add new torrents by rule, and torrents sent to a
   [debrid account](/features/debrid.html) instead of to peers.
@@ -89,7 +89,7 @@ get them, and `torrent-get` uses the same list.
 
 ## Your files stay yours
 
-Before a torrent starts, MDM makes its files itself. Deleting a torrent removes only what MDM
+Before a torrent starts, CDO makes its files itself. Deleting a torrent removes only what CDO
 made, never a file that was already in the folder. Torrents also resume fast after Wi-Fi drops or
 the computer sleeps, unlock their files when paused, skip files you didn't tick and read more
 kinds of magnet links.
@@ -97,7 +97,7 @@ kinds of magnet links.
 ## Choose, rename, and save in place
 
 Before a torrent starts, you choose its files, rename it, and can save it straight into a folder
-without an extra folder around it. A magnet link you click in a web page reaches MDM and opens
+without an extra folder around it. A magnet link you click in a web page reaches CDO and opens
 **Add torrent**.
 
 <!-- slot torrents/F11: shot add-torrent.webp, light and dark (Add torrent with its file tree). Alt: "Add torrent: the torrent's files in a tree, each with a tick and its size, the folder they go to, and Rename" -->
@@ -114,5 +114,5 @@ download goes on. See [Preview while downloading](/features/preview-while-downlo
   torrent**. It is off by default.
 - Trackers on your own network are refused, and both tracker options are off by default.
 
-Older versions of MDM mustn't move, rename or delete a torrent saved without its own folder: the
+Older versions of CDO mustn't move, rename or delete a torrent saved without its own folder: the
 help says why.

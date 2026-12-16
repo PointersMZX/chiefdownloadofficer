@@ -9,7 +9,7 @@ use std::sync::{
     atomic::{AtomicBool, Ordering},
 };
 
-use mdm_engine::{FreshCheck, FreshExpect, FreshMismatch, KeptAnswer};
+use cdo_engine::{FreshCheck, FreshExpect, FreshMismatch, KeptAnswer};
 use reqwest::header::HeaderMap;
 use tokio::task::AbortHandle;
 use url::Url;
@@ -21,9 +21,9 @@ const BASE_H: f32 = 176.0;
 
 /// Where a candidate fresh address came from.
 pub enum Source {
-    Browser(Box<mdm_ipc::Command>),
+    Browser(Box<cdo_ipc::Command>),
     Clipboard,
-    /// Found by MDM itself on the page the download came from ([`RefreshDialog::look_on_page`]).
+    /// Found by CDO itself on the page the download came from ([`RefreshDialog::look_on_page`]).
     Page,
 }
 
@@ -145,7 +145,7 @@ impl RefreshDialog {
         url: Url,
         source: Source,
         headers: HeaderMap,
-        opts: mdm_engine::Options,
+        opts: cdo_engine::Options,
         state_file: Option<PathBuf>,
         expected_type: Option<String>,
     ) {
@@ -169,7 +169,7 @@ impl RefreshDialog {
             (slot.clone(), url.clone(), ctx.clone(), self.gone.clone());
         let handle = rt.spawn(async move {
             let outcome =
-                match mdm_engine::check_fresh_address(task_url.clone(), headers, &opts, expect)
+                match cdo_engine::check_fresh_address(task_url.clone(), headers, &opts, expect)
                     .await
                 {
                     Ok(FreshCheck::Match { kept, .. }) => CheckOutcome::Matched {
@@ -178,7 +178,7 @@ impl RefreshDialog {
                         source,
                     },
                     Ok(FreshCheck::Mismatch(m)) => CheckOutcome::Rejected(describe_mismatch(m)),
-                    Err(mdm_engine::Error::Cancelled) => return,
+                    Err(cdo_engine::Error::Cancelled) => return,
                     Err(e) => CheckOutcome::Rejected(crate::i18n::fmt(
                         // i18n: error in the Refresh download address window when checking a candidate link failed; {error} = the reason
                         crate::i18n::t("Could not check that address: {error}"),
@@ -209,7 +209,7 @@ impl RefreshDialog {
         ctx: &egui::Context,
         page: Url,
         headers: HeaderMap,
-        opts: mdm_engine::Options,
+        opts: cdo_engine::Options,
         same: impl Fn(&Url) -> bool + Send + 'static,
     ) {
         self.error = None;
@@ -222,7 +222,7 @@ impl RefreshDialog {
             self.gone.clone(),
         );
         let handle = rt.spawn(async move {
-            let found = mdm_engine::fresh_link_on_page(at, &old, headers, &opts, same).await;
+            let found = cdo_engine::fresh_link_on_page(at, &old, headers, &opts, same).await;
             let outcome = match found {
                 Ok(Some(url)) => CheckOutcome::Matched {
                     url,
@@ -231,14 +231,14 @@ impl RefreshDialog {
                 },
                 Ok(_) => CheckOutcome::Rejected(
                     crate::i18n::t(
-                        // i18n: in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+                        // i18n: in the Refresh download address window, after CDO looked on the video's page for its new address by itself and found none
                         "Its page has no new link for it. Open the page and pick it again, or copy the new link.",
                     )
                     .to_owned(),
                 ),
-                Err(mdm_engine::Error::Cancelled) => return,
+                Err(cdo_engine::Error::Cancelled) => return,
                 Err(e) => CheckOutcome::Rejected(crate::i18n::fmt(
-                    // i18n: in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+                    // i18n: in the Refresh download address window, when CDO couldn't read the video's page to look for its new address; {error} = the reason
                     crate::i18n::t("Could not read its page: {error}"),
                     &[("error", &crate::errors::describe(&e))],
                 )),
@@ -531,7 +531,7 @@ pub fn parse_candidate_url(text: &str) -> Option<Url> {
         return None;
     }
     let (_, url) = crate::app::copied_address(text.to_owned())?;
-    mdm_engine::supported(&url).then_some(url)
+    cdo_engine::supported(&url).then_some(url)
 }
 
 fn describe_mismatch(m: FreshMismatch) -> String {

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  One command for MDM's standard verification: prints a ready `Verified:` / `Not verified:` block.
+  One command for CDO's standard verification: prints a ready `Verified:` / `Not verified:` block.
 
 .DESCRIPTION
   Steps, in order, each timed, stopping at the first failure:
@@ -11,12 +11,12 @@
     rules    tools/ci/lint_rules.py --base <Base> (skipped when the file isn't there)
     catalog  tools/i18n/extract.py leaves i18n/en.tsv unchanged
     addon    only if extension/ changed: locales.py leaves the catalogs unchanged, then test.mjs
-    website  only if website/ or docs/ changed: MDM_SITE_PREVIEW=1 tools/website/build.py
-    smoke    a real download: the lab server on 127.0.0.1, then `mdm-app --cli get`, size and hash checked
+    website  only if website/ or docs/ changed: CDO_SITE_PREVIEW=1 tools/website/build.py
+    smoke    a real download: the lab server on 127.0.0.1, then `cdo-app --cli get`, size and hash checked
 
-  It never leaves a server or MDM process running (try/finally, also on Ctrl+C), and deletes the
-  temporary folders it made. Everything listens on 127.0.0.1 only; MDM runs with its own
-  MDM_DATA_DIR. Nothing is downloaded from the internet by the smoke test.
+  It never leaves a server or CDO process running (try/finally, also on Ctrl+C), and deletes the
+  temporary folders it made. Everything listens on 127.0.0.1 only; CDO runs with its own
+  CDO_DATA_DIR. Nothing is downloaded from the internet by the smoke test.
 
 .PARAMETER Base
   The commit the change is judged against (default origin/main).
@@ -25,7 +25,7 @@
 .PARAMETER Only
   Run one step: changes, fmt, clippy, test, rules, catalog, addon, website or smoke.
 .PARAMETER SlotRoot
-  Folder holding build1..3.lock build slots (default: the MDM_SLOT_ROOT environment variable,
+  Folder holding build1..3.lock build slots (default: the CDO_SLOT_ROOT environment variable,
   for computers where several builds share the CPU). Taken (mkdir) before cargo work when the
   folder exists, skipped when it isn't set or doesn't exist. Only this run's own lock is removed.
 .PARAMETER Jobs
@@ -47,7 +47,7 @@ param(
     [switch]$Fast,
     [ValidateSet('', 'changes', 'fmt', 'clippy', 'test', 'rules', 'catalog', 'addon', 'website', 'smoke')]
     [string]$Only = '',
-    [string]$SlotRoot = $env:MDM_SLOT_ROOT,
+    [string]$SlotRoot = $env:CDO_SLOT_ROOT,
     [int]$Jobs = 0,
     [ValidateSet('Idle', 'BelowNormal', 'Normal')]
     [string]$Priority = 'Idle',
@@ -185,7 +185,7 @@ function Get-VerifyTreeState([string[]]$Paths) {
 
 function Enter-VerifySlot {
     if (-not $SlotRoot) {
-        Write-VerifyLine "no build slots (neither -SlotRoot nor MDM_SLOT_ROOT is set): going on without one"
+        Write-VerifyLine "no build slots (neither -SlotRoot nor CDO_SLOT_ROOT is set): going on without one"
         return
     }
     if (-not (Test-Path -LiteralPath $SlotRoot -PathType Container)) {
@@ -350,16 +350,16 @@ function Step-Website {
     if (-not $script:Facts.ContainsKey('Website')) { [void](Step-Changes) }
     if (-not $script:Facts.Website -and $Only -ne 'website') { return 'SKIP: website/ and docs/ did not change' }
     $log = Join-Path $script:Run 'website.log'
-    $code = Invoke-VerifyCommand -Name 'python' -Arguments @('-I', (Join-Path $script:Root 'tools\website\build.py')) -Log $log -Env @{ MDM_SITE_PREVIEW = '1' }
-    if ($code -ne 0) { Stop-VerifyStep 'MDM_SITE_PREVIEW=1 tools/website/build.py failed' $log }
-    return 'the website builds (MDM_SITE_PREVIEW=1, English preview)'
+    $code = Invoke-VerifyCommand -Name 'python' -Arguments @('-I', (Join-Path $script:Root 'tools\website\build.py')) -Log $log -Env @{ CDO_SITE_PREVIEW = '1' }
+    if ($code -ne 0) { Stop-VerifyStep 'CDO_SITE_PREVIEW=1 tools/website/build.py failed' $log }
+    return 'the website builds (CDO_SITE_PREVIEW=1, English preview)'
 }
 
 function Step-Smoke {
     if ($Fast) { return 'SKIP: -Fast' }
     $log = Join-Path $script:Run 'smoke-build.log'
-    $code = Invoke-VerifyCommand -Name 'cargo' -Arguments @('build', '-p', 'mdm-labserver', '-p', 'mdm-app') -Log $log
-    if ($code -ne 0) { Stop-VerifyStep 'cargo build -p mdm-labserver -p mdm-app failed' $log }
+    $code = Invoke-VerifyCommand -Name 'cargo' -Arguments @('build', '-p', 'cdo-labserver', '-p', 'cdo-app') -Log $log
+    if ($code -ne 0) { Stop-VerifyStep 'cargo build -p cdo-labserver -p cdo-app failed' $log }
 
     $log = Join-Path $script:Run 'metadata.log'
     $code = Invoke-VerifyCommand -Name 'cargo' -Arguments @('metadata', '--no-deps', '--format-version', '1') -Log $log -Quiet
@@ -370,7 +370,7 @@ function Step-Smoke {
     if (-not $targetDir) { Stop-VerifyStep 'cargo metadata did not say where the build is' $log }
     $debug = Join-Path $targetDir 'debug'
     $lab = Join-Path $debug 'labserver.exe'
-    $app = Join-Path $debug 'misterdownloadmanager.exe'
+    $app = Join-Path $debug 'chiefdownloadofficer.exe'
     foreach ($binary in $lab, $app) { if (-not (Test-Path -LiteralPath $binary)) { Stop-VerifyStep "the build has no $binary" } }
     $script:Facts.TargetDir = $targetDir
 
@@ -408,8 +408,8 @@ function Step-Smoke {
         $url = "$origin/gen/$size/verify-smoke.bin?seed=7"
         $log = Join-Path $script:Run 'smoke-get.log'
         $code = Invoke-VerifyCommand -Name $app -Arguments @('--cli', 'get', $url, '-o', $outDir) -Log $log -TimeoutSeconds 180 `
-            -Env @{ MDM_DATA_DIR = $dataDir; MDM_OFFSCREEN = '1' }
-        if ($code -ne 0) { Stop-VerifyStep "mdm-app --cli get failed (exit $code)" $log }
+            -Env @{ CDO_DATA_DIR = $dataDir; CDO_OFFSCREEN = '1' }
+        if ($code -ne 0) { Stop-VerifyStep "cdo-app --cli get failed (exit $code)" $log }
         $files = @(Get-ChildItem -LiteralPath $outDir -File -Recurse | Where-Object { $_.Extension -ne '.part' -and $_.Name -notlike '*.mdm*' })
         if ($files.Count -ne 1) { Stop-VerifyStep "expected one downloaded file in the output folder, found $($files.Count): $(($files | ForEach-Object Name) -join ', ')" $log }
         $got = $files[0]
@@ -474,7 +474,7 @@ try {
     $workBase = $WorkDir
     if (-not $workBase) { $workBase = [IO.Path]::GetTempPath() }
     if (-not (Test-Path -LiteralPath $workBase)) { New-Item -ItemType Directory -Path $workBase | Out-Null }
-    $script:Run = Join-Path (Resolve-Path $workBase).Path ('mdm-verify-' + [guid]::NewGuid().ToString('N').Substring(0, 12))
+    $script:Run = Join-Path (Resolve-Path $workBase).Path ('cdo-verify-' + [guid]::NewGuid().ToString('N').Substring(0, 12))
     New-Item -ItemType Directory -Path $script:Run | Out-Null
 
     if (-not $env:CARGO_BUILD_JOBS) {
@@ -507,7 +507,7 @@ try {
     foreach ($child in @($script:Children)) { Stop-VerifyProcessTree $child }
     if ($script:Facts.ContainsKey('TargetDir')) {
         $prefix = [string]$script:Facts.TargetDir
-        foreach ($name in 'labserver', 'misterdownloadmanager') {
+        foreach ($name in 'labserver', 'chiefdownloadofficer') {
             foreach ($stray in @(Get-Process -Name $name -ErrorAction SilentlyContinue)) {
                 try {
                     if ($stray.Path -and $stray.Path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { Stop-VerifyProcessTree $stray }
@@ -516,8 +516,8 @@ try {
         }
     }
     Exit-VerifySlot
-    # Delete only the folder this run made (its own mdm-verify-<id> name, inside the work folder).
-    if ($script:Run -and (Split-Path -Leaf $script:Run) -like 'mdm-verify-*' -and (Test-Path -LiteralPath $script:Run)) {
+    # Delete only the folder this run made (its own cdo-verify-<id> name, inside the work folder).
+    if ($script:Run -and (Split-Path -Leaf $script:Run) -like 'cdo-verify-*' -and (Test-Path -LiteralPath $script:Run)) {
         Remove-Item -LiteralPath $script:Run -Recurse -Force -ErrorAction SilentlyContinue
     }
     if ($null -eq $previous.Jobs) { Remove-Item Env:\CARGO_BUILD_JOBS -ErrorAction SilentlyContinue } else { $env:CARGO_BUILD_JOBS = $previous.Jobs }

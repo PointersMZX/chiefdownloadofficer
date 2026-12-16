@@ -15,9 +15,9 @@ pub const RETRY_DELAY: Duration = Duration::from_secs(30);
 /// its queue's place (#2738): it goes on looking, and the next download starts meanwhile.
 pub const STALL_AFTER: Duration = Duration::from_secs(5 * 60);
 
-/// [`STALL_AFTER`], or MDM_TEST_TORRENT_STALL_SECS's seconds (a test's run of the real app).
+/// [`STALL_AFTER`], or CDO_TEST_TORRENT_STALL_SECS's seconds (a test's run of the real app).
 pub fn stall_after() -> Duration {
-    std::env::var("MDM_TEST_TORRENT_STALL_SECS")
+    std::env::var("CDO_TEST_TORRENT_STALL_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .map_or(STALL_AFTER, Duration::from_secs)

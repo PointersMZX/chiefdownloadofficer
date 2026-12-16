@@ -13,19 +13,19 @@ the website) asks this file instead of reading Cargo.toml itself, and gets the f
     python tools/release/version.py set <version>    a release or a new cycle (RELEASING.md)
     python tools/release/version.py decode <addon>   an add-on number back to its version
 
-The format is `X.Y.Z` for a release and `X.Y.Z-pre.N` for main between releases (each number at
+The format is `X.Y.Z` for a release and `X.Y.Z-beta.N` for main between releases (each number at
 most four digits, no leading zeros; N from 1). The forms, the same in crates/version (Rust) and
 extension/background.js (`displayVersion`), all tested against tools/release/version-cases.json:
 
-    display     0.6.0-pre.1     About, the title, --version, file names, Android's versionName
+    display     0.6.0-beta.1     About, the title, --version, file names, Android's versionName
     base        0.6.0           the release it leads to: CHANGELOG, the website's "Coming with"
     pre         1               the pre-release's number (empty for a release)
-    tag         v0.6.0-pre.1    the git tag a release has (a pre is never tagged: `check --tag`)
+    tag         v0.6.0-beta.1    the git tag a release has (a pre is never tagged: `check --tag`)
     win4        0.5.65535.1     Windows' four numbers (the exe's and the setup's file version)
     apple       0.6.0           CFBundleVersion (Apple takes at most three numbers)
-    deb, rpm    0.6.0~pre.1     the Linux packages (`~` sorts before the release)
+    deb, rpm    0.6.0~beta.1     the Linux packages (`~` sorts before the release)
     addon       0.5.65535.1     the browser add-on's manifest `version` (numbers only)
-    addon_name  0.6.0-pre.1     its `version_name` (Chromium, Safari), empty for a release
+    addon_name  0.6.0-beta.1     its `version_name` (Chromium, Safari), empty for a release
 
 A pre's numbers (win4, addon) are its release's predecessor with N as a fourth part: higher than
 every earlier release, lower than its own release, each part at most 65535 (Chrome's limit). A
@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CASES = Path(__file__).resolve().with_name("version-cases.json")
 NUM = r"(0|[1-9][0-9]{0,3})"
-FORMAT = re.compile(rf"{NUM}\.{NUM}\.{NUM}(?:-pre\.([1-9][0-9]{{0,3}}))?")
+FORMAT = re.compile(rf"{NUM}\.{NUM}\.{NUM}(?:-beta\.([1-9][0-9]{{0,3}}))?")
 # The [workspace.package] table's version line (the only one this file reads or writes).
 LINE = re.compile(r'(?ms)^\[workspace\.package\]\s*$.*?^version\s*=\s*"([^"]*)"')
 FORMS = ("display", "base", "pre", "tag", "win4", "apple", "deb", "rpm", "addon", "addon_name")
@@ -52,12 +52,12 @@ TOP = 65535
 
 
 class Version:
-    """A version in MDM's format (X.Y.Z or X.Y.Z-pre.N)."""
+    """A version in MDM's format (X.Y.Z or X.Y.Z-beta.N)."""
 
     def __init__(self, text: str):
         m = FORMAT.fullmatch(text)
         if not m:
-            raise ValueError(f"{text!r} isn't a version MDM uses: X.Y.Z or X.Y.Z-pre.N "
+            raise ValueError(f"{text!r} isn't a version MDM uses: X.Y.Z or X.Y.Z-beta.N "
                              "(numbers of at most four digits, no leading zeros, N from 1)")
         self.major, self.minor, self.patch = (int(g) for g in m.groups()[:3])
         self.pre = int(m.group(4)) if m.group(4) else None
@@ -70,7 +70,7 @@ class Version:
 
     @property
     def display(self) -> str:
-        return self.base if self.pre is None else f"{self.base}-pre.{self.pre}"
+        return self.base if self.pre is None else f"{self.base}-beta.{self.pre}"
 
     def _numbers(self) -> tuple[int, ...]:
         """win4 and addon: a release's own three numbers; a pre's predecessor plus N."""
@@ -86,7 +86,7 @@ class Version:
 
     def forms(self) -> dict[str, str | int | None]:
         numbers = self._numbers()
-        tilde = self.base if self.pre is None else f"{self.base}~pre.{self.pre}"
+        tilde = self.base if self.pre is None else f"{self.base}~beta.{self.pre}"
         return {
             "display": self.display,
             "base": self.base,
@@ -108,10 +108,10 @@ def decode_addon(addon: str) -> str:
         return addon
     a, b, c, n = parts
     if c == TOP and b == TOP:
-        return f"{a + 1}.0.0-pre.{n}"
+        return f"{a + 1}.0.0-beta.{n}"
     if c == TOP:
-        return f"{a}.{b + 1}.0-pre.{n}"
-    return f"{a}.{b}.{c + 1}-pre.{n}"
+        return f"{a}.{b + 1}.0-beta.{n}"
+    return f"{a}.{b}.{c + 1}-beta.{n}"
 
 
 def sort_key(v: str) -> tuple:
@@ -206,7 +206,7 @@ def set_version(root: Path, new: str, *, lock: bool = True) -> str:
 
 
 def shell_line(k: str, val: object) -> str:
-    # The values are checked by the format (digits, dots, "-pre.", "~pre.", "v"): safe unquoted,
+    # The values are checked by the format (digits, dots, "-beta.", "~beta.", "v"): safe unquoted,
     # quoted anyway.
     return f"{k}='{'' if val is None else val}'"
 
@@ -245,7 +245,7 @@ def main(argv: list[str]) -> int:
         print(f"version {source(root)} ok" + (f", tag {tag} ok" if tag else ""))
     elif cmd == "set":
         if len(rest) != 1:
-            raise SystemExit("usage: version.py set <X.Y.Z | X.Y.Z-pre.N>")
+            raise SystemExit("usage: version.py set <X.Y.Z | X.Y.Z-beta.N>")
         v = set_version(root, rest[0])
         print(f"Cargo.toml and Cargo.lock now say {v}. "
               + (f"The changelog: `python tools/release/changelog.py release {v} --date <date>` "

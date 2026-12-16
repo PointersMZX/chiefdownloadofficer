@@ -11,7 +11,7 @@ import { osLabel, rendererLabel } from '../src/validate.js';
 import { compareVersions } from '../src/version.js';
 import { D1, FakeGitHub, INDEX_060, MemoryKV, fakeFetch, makeIndex, report } from './helpers.js';
 
-const REPO = 'anefzaoui/misterdownloadmanager';
+const REPO = 'PointersMZX/chiefdownloadofficer';
 const INDEX_URL = indexUrl(REPO, '0.6.0', 'windows-x64');
 const reindex = (v) => ({ ...INDEX_060, version: v });
 
@@ -43,14 +43,14 @@ beforeEach(() => {
     [indexUrl(REPO, '0.6.1', 'windows-x64')]: reindex('0.6.1'),
     [indexUrl(REPO, '0.6.2', 'windows-x64')]: reindex('0.6.2'),
     [indexUrl(REPO, '0.6.0', 'linux-x86_64')]: makeIndex('0.6.0', 'linux-x86_64', {
-      misterdownloadmanager: { ranges: [[0x1000, 0x1fff], [0x2000, 0x2400], [0x9000, 0x9100]], names: INDEX_060_NAMES },
+      chiefdownloadofficer: { ranges: [[0x1000, 0x1fff], [0x2000, 0x2400], [0x9000, 0x9100]], names: INDEX_060_NAMES },
     }),
   });
 });
 
 const INDEX_060_NAMES = [
-  'misterdownloadmanager::winui::combo_edit',
-  'misterdownloadmanager::dialogs::AddUrl::show',
+  'chiefdownloadofficer::winui::combo_edit',
+  'chiefdownloadofficer::dialogs::AddUrl::show',
   'egui::context::Context::write',
   'parking_lot::raw_rwlock::RawRwLock::lock_exclusive_slow',
 ];
@@ -61,10 +61,10 @@ describe('a first report', () => {
     assert.equal(r.status, 200);
     assert.deepEqual(await r.json(), { status: 'filed', issue: 100 });
     const issue = gh.issues.get(100);
-    assert.equal(issue.title, '[Automatic Freeze Report] freeze in misterdownloadmanager::winui::combo_edit');
+    assert.equal(issue.title, '[Automatic Freeze Report] freeze in chiefdownloadofficer::winui::combo_edit');
     assert.deepEqual(issue.labels, ['bug', 'automatic report', 'freeze report', 'Windows']);
     assert.match(issue.body, /\| Reports \| 1 \|/);
-    assert.match(issue.body, /\| MDM versions \| 0\.6\.0 \(1\) \|/);
+    assert.match(issue.body, /\| CDO versions \| 0\.6\.0 \(1\) \|/);
     assert.match(issue.body, /\| Systems \| Windows 11 \(26100\) x86_64 \(1\) \|/);
     assert.match(issue.body, /\| Drawing with \| Direct3D 12 on NVIDIA \(1\) \|/);
     assert.match(issue.body, / {2}0: ntdll\.dll \+ 0xa124\n {2}1: parking_lot/);
@@ -90,9 +90,9 @@ describe('a first report', () => {
       report({
         id: id(1),
         kind: 'crash',
-        signature: 'crash in misterdownloadmanager::app::App::dialogs',
+        signature: 'crash in chiefdownloadofficer::app::App::dialogs',
         freeze: undefined,
-        frames: [{ module: 'misterdownloadmanager.exe', offset: 0x1500, function: 'misterdownloadmanager::app::App::dialogs' }],
+        frames: [{ module: 'chiefdownloadofficer.exe', offset: 0x1500, function: 'chiefdownloadofficer::app::App::dialogs' }],
       }),
     );
     await post(
@@ -105,7 +105,7 @@ describe('a first report', () => {
         os: { name: 'Linux', version: 'Ubuntu 24.04.1 LTS', arch: 'x86_64' },
       }),
     );
-    assert.equal(gh.issues.get(100).title, '[Automatic Crash Report] crash in misterdownloadmanager::app::App::dialogs');
+    assert.equal(gh.issues.get(100).title, '[Automatic Crash Report] crash in chiefdownloadofficer::app::App::dialogs');
     assert.deepEqual(gh.issues.get(100).labels, ['bug', 'automatic report', 'crash report', 'Windows']);
     assert.equal(gh.issues.get(101).title, '[Automatic Error Report] panic in crates/app/src/list.rs:120');
     assert.deepEqual(gh.issues.get(101).labels, ['bug', 'automatic report', 'error report', 'Linux']);
@@ -126,8 +126,8 @@ describe('later reports of the same signature', () => {
     await post(report({ id: id(1) }));
     await post(report({ id: id(2), mdm: { version: '0.6.1', build: 'abcdef0' } }));
     assert.equal(gh.comments.length, 1);
-    assert.match(gh.comments[0].body, /New for this problem: MDM 0\.6\.1\./);
-    assert.match(gh.issues.get(100).body, /\| MDM versions \| 0\.6\.0 \(1\), 0\.6\.1 \(1\) \|/);
+    assert.match(gh.comments[0].body, /New for this problem: CDO 0\.6\.1\./);
+    assert.match(gh.issues.get(100).body, /\| CDO versions \| 0\.6\.0 \(1\), 0\.6\.1 \(1\) \|/);
     await post(report({ id: id(3), os: { name: 'Windows', version: 'Windows 10 Home 22H2 (19045)', arch: 'x86_64' } }));
     assert.equal(gh.comments.length, 2);
     assert.match(gh.comments[1].body, /Windows 10 \(19045\) x86_64/);
@@ -139,7 +139,7 @@ describe('later reports of the same signature', () => {
     await post(report({ id: id(2), frames }));
     assert.equal(gh.comments.length, 1);
     assert.match(gh.comments[0].body, /a different stack/);
-    assert.match(gh.comments[0].body, /```\n {2}0: misterdownloadmanager::winui::combo_edit/);
+    assert.match(gh.comments[0].body, /```\n {2}0: chiefdownloadofficer::winui::combo_edit/);
   });
 
   test('closed as fixed: older or the fixed version only counts, a newer one reopens', async () => {
@@ -154,7 +154,7 @@ describe('later reports of the same signature', () => {
     await post(report({ id: id(4), mdm: { version: '0.6.2', build: 'abcdef1' } }));
     assert.equal(gh.issues.get(100).state, 'open');
     assert.equal(gh.comments.length, 1);
-    assert.match(gh.comments[0].body, /^Seen again in MDM 0\.6\.2 on Windows 11 \(26100\) x86_64, after the fix in 0\.6\.1: reopened\./);
+    assert.match(gh.comments[0].body, /^Seen again in CDO 0\.6\.2 on Windows 11 \(26100\) x86_64, after the fix in 0\.6\.1: reopened\./);
   });
 
   test('closed as not planned is only counted', async () => {
@@ -198,7 +198,7 @@ describe('held, never posted', () => {
     const r = await post(
       report({
         id: id(2),
-        signature: 'freeze in misterdownloadmanager::dialogs::AddUrl::show',
+        signature: 'freeze in chiefdownloadofficer::dialogs::AddUrl::show',
         frames: report().frames.slice(4),
       }),
     );
@@ -268,17 +268,17 @@ describe('refused', () => {
     'an unknown field': report({ extra: 'x' }),
     'an unknown kind': report({ kind: 'bug' }),
     'free text in a function name': report({
-      frames: [{ module: 'misterdownloadmanager.exe', offset: 0x1010, function: 'Visit my site' }],
+      frames: [{ module: 'chiefdownloadofficer.exe', offset: 0x1010, function: 'Visit my site' }],
     }),
     'a URL in a module': report({ frames: [{ module: 'https://x', offset: 1 }] }),
     'a frame outside every function': report({
-      frames: [{ module: 'misterdownloadmanager.exe', offset: 0x5000, function: 'misterdownloadmanager::winui::combo_edit' }],
+      frames: [{ module: 'chiefdownloadofficer.exe', offset: 0x5000, function: 'chiefdownloadofficer::winui::combo_edit' }],
     }),
     'a function the release lacks': report({
-      signature: 'freeze in misterdownloadmanager::buy_now',
-      frames: [{ module: 'misterdownloadmanager.exe', offset: 0x1010, function: 'misterdownloadmanager::buy_now' }],
+      signature: 'freeze in chiefdownloadofficer::buy_now',
+      frames: [{ module: 'chiefdownloadofficer.exe', offset: 0x1010, function: 'chiefdownloadofficer::buy_now' }],
     }),
-    'a signature from elsewhere': report({ signature: 'freeze in misterdownloadmanager::elsewhere' }),
+    'a signature from elsewhere': report({ signature: 'freeze in chiefdownloadofficer::elsewhere' }),
     'a home path in the system': report({ os: { name: 'Windows', version: 'C:\\Users\\Someone', arch: 'x86_64' } }),
     'an e-mail in the renderer': report({ renderer: 'OpenGL by someone@example.com' }),
     'an IP address': report({ os: { name: 'Linux', version: 'Ubuntu 10.0.0.12', arch: 'x86_64' } }),
@@ -317,8 +317,8 @@ describe('refused', () => {
 
 describe('pieces', () => {
   test('function names are trimmed as report.rs trims them', () => {
-    assert.equal(trimFunction('misterdownloadmanager::winui::combo_edit::{{closure}}'), 'misterdownloadmanager::winui::combo_edit');
-    assert.equal(trimFunction('mdm_engine::job::Job<alloc::string::String>::run'), 'mdm_engine::job::Job::run');
+    assert.equal(trimFunction('chiefdownloadofficer::winui::combo_edit::{{closure}}'), 'chiefdownloadofficer::winui::combo_edit');
+    assert.equal(trimFunction('cdo_engine::job::Job<alloc::string::String>::run'), 'cdo_engine::job::Job::run');
     assert.equal(trimFunction('crashy::frozen(std::sync::Mutex<i32>*)'), 'crashy::frozen');
     assert.equal(trimFunction('<T as core::fmt::Debug>::fmt'), 'T as core::fmt::Debug');
   });
@@ -394,7 +394,7 @@ describe('a real release index (0.5.2, Windows x64, as symbols.py makes it)', ()
     assert.match(issue.body, /OpenGL on AMD \(1\)/);
   });
 
-  test("MDM's own functions pass; names the release lacks don't", async () => {
+  test("CDO's own functions pass; names the release lacks don't", async () => {
     fetch = fakeFetch({ [url052]: real });
     const ok = await post(
       report({
@@ -402,8 +402,8 @@ describe('a real release index (0.5.2, Windows x64, as symbols.py makes it)', ()
         mdm: v052,
         kind: 'crash',
         freeze: undefined,
-        signature: 'crash in misterdownloadmanager::app::App::dialogs',
-        frames: [{ module: 'misterdownloadmanager.exe', offset: 0x2000, function: 'misterdownloadmanager::app::App::dialogs' }],
+        signature: 'crash in chiefdownloadofficer::app::App::dialogs',
+        frames: [{ module: 'chiefdownloadofficer.exe', offset: 0x2000, function: 'chiefdownloadofficer::app::App::dialogs' }],
       }),
     );
     assert.equal(ok.status, 200);
@@ -413,8 +413,8 @@ describe('a real release index (0.5.2, Windows x64, as symbols.py makes it)', ()
         mdm: v052,
         kind: 'crash',
         freeze: undefined,
-        signature: 'crash in misterdownloadmanager::free_prizes',
-        frames: [{ module: 'misterdownloadmanager.exe', offset: 0x2000, function: 'misterdownloadmanager::free_prizes' }],
+        signature: 'crash in chiefdownloadofficer::free_prizes',
+        frames: [{ module: 'chiefdownloadofficer.exe', offset: 0x2000, function: 'chiefdownloadofficer::free_prizes' }],
       }),
     );
     assert.equal(bad.status, 400);

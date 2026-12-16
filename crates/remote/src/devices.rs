@@ -16,7 +16,7 @@ pub enum Kind {
     /// address alone), acts on downloads and queues. Every device paired before #2141.
     #[default]
     Browser,
-    /// Another MDM that sends downloads here (Send to device): says what this MDM is, adds an
+    /// Another CDO that sends downloads here (Send to device): says what this CDO is, adds an
     /// address with what its request needs, hands over files. Nothing else.
     Peer,
 }
@@ -35,7 +35,7 @@ pub struct Device {
     hash: String,
     #[serde(default)]
     pub kind: Kind,
-    /// Another MDM's own certificate (its SHA-256, hex), as it said when it paired.
+    /// Another CDO's own certificate (its SHA-256, hex), as it said when it paired.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fingerprint: Option<String>,
 }
@@ -103,9 +103,9 @@ impl Devices {
             && let Ok(json) = serde_json::to_vec_pretty(&self.list)
         {
             if let Some(dir) = path.parent() {
-                let _ = mdm_ipc::private_dir(dir);
+                let _ = cdo_ipc::private_dir(dir);
             }
-            if let Err(e) = mdm_ipc::private_write(path, &json) {
+            if let Err(e) = cdo_ipc::private_write(path, &json) {
                 tracing::warn!("remote control: the paired devices could not be saved: {e}");
             }
         }
@@ -120,7 +120,7 @@ impl Devices {
         self.add_kind(name, Kind::Browser, None)
     }
 
-    /// Pair a new device of `kind` (another MDM: with its certificate's fingerprint).
+    /// Pair a new device of `kind` (another CDO: with its certificate's fingerprint).
     pub fn add_kind(
         &mut self,
         name: &str,

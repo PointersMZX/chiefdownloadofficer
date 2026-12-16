@@ -19,7 +19,7 @@
 //!
 //! Where Windows has Unix domain sockets (Windows 10 1803 and later, Linux, macOS) the monitor
 //! uses minidumper's socket, as before: this is only taken where that socket can't be opened,
-//! or where the build has none (Windows 7's), or `MDM_TEST_CRASH_LOOPBACK=1` asks for it (tests).
+//! or where the build has none (Windows 7's), or `CDO_TEST_CRASH_LOOPBACK=1` asks for it (tests).
 //!
 //! The messages are minidumper's (its `Header`: a kind and a length, then the body; a dump
 //! request is the crashed thread's `EXCEPTION_POINTERS` address, process, thread and exception
@@ -36,7 +36,7 @@ use std::time::Duration;
 use minidumper::{Error, LoopAction, ServerHandler};
 
 /// The testing variable that takes this connection where Unix domain sockets work too.
-pub const TEST_VAR: &str = "MDM_TEST_CRASH_LOOPBACK";
+pub const TEST_VAR: &str = "CDO_TEST_CRASH_LOOPBACK";
 
 /// minidumper's message kinds (its `ipc.rs`): the same numbers, so the messages read the same.
 const CRASH: u32 = 0;
@@ -349,7 +349,7 @@ fn sweep_old_port_files(file: &Path) {
     for e in entries.flatten() {
         let name = e.file_name();
         let name = name.to_string_lossy();
-        let ours = name.starts_with("mdm-crash-") && name.ends_with(".port");
+        let ours = name.starts_with("cdo-crash-") && name.ends_with(".port");
         let old = e
             .metadata()
             .and_then(|m| m.modified())
@@ -537,7 +537,7 @@ mod tests {
         std::thread::JoinHandle<Result<(), String>>,
     ) {
         let heard = Arc::new(Mutex::new(Heard::default()));
-        let socket = dir.join("mdm-crash-1.sock");
+        let socket = dir.join("cdo-crash-1.sock");
         let served = {
             let (socket, handler) = (
                 socket.clone(),
@@ -590,10 +590,10 @@ mod tests {
             p
         };
         let day = Duration::from_secs(24 * 3600);
-        let stale = file("mdm-crash-11.port", day * 2);
-        let fresh = file("mdm-crash-12.port", Duration::from_secs(60));
+        let stale = file("cdo-crash-11.port", day * 2);
+        let fresh = file("cdo-crash-12.port", Duration::from_secs(60));
         let other = file("someone-else.port", day * 2);
-        sweep_old_port_files(&dir.path().join("mdm-crash-13.port"));
+        sweep_old_port_files(&dir.path().join("cdo-crash-13.port"));
         assert!(!stale.exists());
         assert!(fresh.exists());
         assert!(other.exists());

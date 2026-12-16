@@ -1,6 +1,6 @@
 /*! Vitrine modal v1.0.0 · https://github.com/anefzaoui/vitrine-modal · GPL-3.0-or-later. Copies elsewhere are synced from that repository, unmodified. */
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Ahmed Nefzaoui and the Vitrine contributors.
+// Copyright (C) 2026 Pointers and the Vitrine contributors.
 // Modals on the browser's own <dialog> (showModal: the page behind is inert, the focus stays
 // inside, the top layer stacks one over another). Vitrine adds what the element lacks: entry and
 // exit transitions, a click on the backdrop and Escape that close (each can be turned off), the

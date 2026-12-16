@@ -63,7 +63,7 @@ pub fn current() -> Formats {
         .unwrap()
         .unwrap_or_else(|| effective(&Regional::default()));
     // Android: the phone's region is asked of the activity, which may not answer yet when the
-    // settings are read at the start, and the person may change it while MDM runs: the
+    // settings are read at the start, and the person may change it while CDO runs: the
     // system's formats are read again (the answer is kept 2 s, `android::region_formats`).
     #[cfg(target_os = "android")]
     if !f.custom {

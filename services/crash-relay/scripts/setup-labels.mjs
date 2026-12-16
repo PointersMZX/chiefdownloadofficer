@@ -6,12 +6,12 @@
 
 import { spawnSync } from 'node:child_process';
 
-const repo = process.argv[2] ?? 'anefzaoui/misterdownloadmanager';
+const repo = process.argv[2] ?? 'PointersMZX/chiefdownloadofficer';
 const labels = [
   ['automatic report', 'c5def5', 'Filed by the crash reporter, with the user’s consent'],
-  ['crash report', 'b60205', 'MDM crashed'],
-  ['freeze report', 'fbca04', 'MDM’s window stopped responding'],
-  ['error report', 'd93f0b', 'MDM hit an internal error'],
+  ['crash report', 'b60205', 'CDO crashed'],
+  ['freeze report', 'fbca04', 'CDO’s window stopped responding'],
+  ['error report', 'd93f0b', 'CDO hit an internal error'],
   ['bug', 'd73a4a', 'Something isn’t working'],
   ['Windows', '0078d4', 'Windows'],
   ['Linux', 'f9d0c4', 'Linux'],

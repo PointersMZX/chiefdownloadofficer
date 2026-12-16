@@ -96,7 +96,7 @@ class Headings(unittest.TestCase):
     def test_no_id(self):
         self.assertEqual(make.no_id("Proxy / Socks {#proxy}"), "Proxy / Socks")
         self.assertEqual(make.no_id("Proxy / Socks"), "Proxy / Socks")
-        self.assertEqual(make.no_id("Start MDM with Windows {#launch-on-startup} "), "Start MDM with Windows")
+        self.assertEqual(make.no_id("Start CDO with Windows {#launch-on-startup} "), "Start CDO with Windows")
 
 
 class Crop(unittest.TestCase):

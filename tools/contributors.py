@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The people who make MDM possible, from GitHub's public record: everyone who opened a pull
+"""The people who make CDO possible, from GitHub's public record: everyone who opened a pull
 request (merged or not) or an issue, or commented on one. One module for every place that thanks
 them: the website (tools/website/build.py: the home page, /contributors.html, each release on the
 News page), the README (`readme` below) and each release's notes on GitHub (`thanks`, run by
@@ -44,8 +44,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "release"))
-import version as mdm_version  # noqa: E402  (tools/release/version.py: versions' order)
-REPO = "anefzaoui/misterdownloadmanager"
+import version as cdo_version  # noqa: E402  (tools/release/version.py: versions' order)
+REPO = "PointersMZX/chiefdownloadofficer"
 MAINTAINER = "anefzaoui"
 API = "https://api.github.com"
 # The README's round avatars (`readme`), committed: GitHub can't round an image in a README.
@@ -68,7 +68,7 @@ def _token() -> str:
 def _get(url: str) -> tuple[object, dict]:
     """One GET of the API, as (JSON, headers). Waits out a short secondary rate limit (up to a
     minute, three times) and GitHub's own passing errors; raises on anything else."""
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "misterdownloadmanager-contributors",
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "chiefdownloadofficer-contributors",
                "X-GitHub-Api-Version": "2022-11-28"}
     if _token():
         headers["Authorization"] = f"Bearer {_token()}"
@@ -166,7 +166,7 @@ def releases(repo: str = REPO) -> list[dict] | None:
 def vparts(v: str) -> tuple:
     """A version's order: SemVer's, as tools/release/version.py has it (a pre-release before its
     release)."""
-    return mdm_version.sort_key(v)
+    return cdo_version.sort_key(v)
 
 
 def window(rels: list[dict], tag: str) -> tuple[str, str]:
@@ -256,7 +256,7 @@ def for_release(tag: str, rels: list[dict] | None = None) -> list[dict] | None:
 # At most this many avatars in a release's notes: each is about 160 characters, and GitHub refuses
 # notes over 125,000 (tools/release/notes.py); 0.6.0 thanked 972 people (165,019 characters).
 MAX_FACES = 100
-SITE = "https://misterdownloadmanager.com"
+SITE = "https://chiefdownloadofficer.com"
 
 
 def thanks_markdown(people: list[dict], tag: str = "") -> str:
@@ -318,7 +318,7 @@ def refresh_readme() -> int:
     for p in people:
         name = f"{p['login'].lower()}.png"
         keep.add(name)
-        req = urllib.request.Request(avatar(p["avatar"], README_SIZE), headers={"User-Agent": "misterdownloadmanager-contributors"})
+        req = urllib.request.Request(avatar(p["avatar"], README_SIZE), headers={"User-Agent": "chiefdownloadofficer-contributors"})
         with urllib.request.urlopen(req, timeout=20) as r:
             png = round_png(r.read(), README_SIZE)
         target = README_AVATARS / name

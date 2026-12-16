@@ -1,4 +1,4 @@
-//! The interface language (M16, D-019). craft-i18n reads MDM's catalogs (`i18n/<locale>.tsv`,
+//! The interface language (M16, D-019). craft-i18n reads CDO's catalogs (`i18n/<locale>.tsv`,
 //! embedded at build time) and looks the English source text up: a missing translation is the
 //! English itself. The language follows Windows' display language until the user picks one in
 //! View → Language; numbers are grouped and pointed as the interface language writes them
@@ -326,9 +326,9 @@ fn file_name_in(name: &str, rtl: bool) -> String {
     }
 }
 
-/// Whether text `s` is laid out right to left where interface text goes (MDM's own drawing,
+/// Whether text `s` is laid out right to left where interface text goes (CDO's own drawing,
 /// [`crate::winui`]): in a right-to-left interface, unless every letter it has outside its
-/// isolates is a left-to-right one (#2731). That is text MDM doesn't translate, shown alone: a
+/// isolates is a left-to-right one (#2731). That is text CDO doesn't translate, shown alone: a
 /// site's English error, an address, a Latin name, an English text with no translation yet. It
 /// reads in its own direction, as it does inside a translated sentence (where [`fmt`] isolates
 /// it), so its brackets and full stop stay at its end. Text with a right-to-left letter is
@@ -414,8 +414,8 @@ fn lines_of_paragraph_in(lines: Vec<String>, rtl: bool) -> Vec<String> {
     out
 }
 
-/// Text MDM hands to the system to draw (#919): a window's title (the taskbar, its preview and
-/// tip, Alt+Tab), the notification-area icon's tip, a file dialog's title. MDM's own drawing
+/// Text CDO hands to the system to draw (#919): a window's title (the taskbar, its preview and
+/// tip, Alt+Tab), the notification-area icon's tip, a file dialog's title. CDO's own drawing
 /// keeps a file name or a number apart from the sentence around it with Unicode's isolates
 /// (FSI, LRI, RLI … PDI: [`isolate`], [`ltr`], [`fmt`]), which Unicode added in 2013 and
 /// Windows 10's shell draws as boxes. They go:
@@ -425,7 +425,7 @@ fn lines_of_paragraph_in(lines: Vec<String>, rtl: bool) -> Vec<String> {
 /// - elsewhere each isolate becomes the older controls that keep the same order, which Windows
 ///   has drawn as nothing since Windows 2000 (its text boxes offer them under "Insert Unicode
 ///   control character"): an embedding (LRE U+202A or RLE U+202B … PDF U+202C) in the value's
-///   own direction, so a Hebrew name with a Latin ".txt" reads as it does in MDM, and the
+///   own direction, so a Hebrew name with a Latin ".txt" reads as it does in CDO, and the
 ///   surrounding text's mark (LRM U+200E, RLM U+200F) on each side of it, so a number or a
 ///   bracket next to it stays on its own side ("71%" before an English name in an Arabic
 ///   title). The text outside every isolate takes the interface's direction, which the first
@@ -629,7 +629,7 @@ pub fn info(code: &str) -> Option<Info> {
         })
 }
 
-/// The code of Windows' display language as MDM offers it (English when none fits).
+/// The code of Windows' display language as CDO offers it (English when none fits).
 pub fn system_code() -> &'static str {
     base().code(base().system_lang())
 }
@@ -703,7 +703,7 @@ mod tests {
         assert_eq!(sentence_start_in("", "en"), "");
     }
 
-    /// Every catalog unpacked, as one [`I18n`] of its own (MDM unpacks one language).
+    /// Every catalog unpacked, as one [`I18n`] of its own (CDO unpacks one language).
     fn every_catalog() -> I18n {
         let codes: Vec<&str> = RANGES.iter().map(|r| r.0).collect();
         let catalogs = RANGES.iter().map(|&(code, _, _)| {
@@ -818,7 +818,7 @@ mod tests {
         assert_eq!(ltr("12:30"), format!("{LRI}12:30{PDI}"));
     }
 
-    /// #2731: text MDM doesn't translate, drawn alone where interface text goes (a site's English
+    /// #2731: text CDO doesn't translate, drawn alone where interface text goes (a site's English
     /// error, an address, a Latin name), reads in its own direction in a right-to-left
     /// interface: its brackets and its full stop stay at its end. Interface text with a
     /// right-to-left word keeps the interface's direction, even when it starts with a Latin one.
@@ -928,7 +928,7 @@ mod tests {
     }
 
     /// #919: what goes to the system has no isolate (Windows 10's taskbar drew them as boxes),
-    /// and reads in the same order as MDM's own drawing of it.
+    /// and reads in the same order as CDO's own drawing of it.
     #[test]
     fn text_for_the_system_has_no_isolates_and_keeps_its_order() {
         let name = |n: &str| isolate(n);
@@ -941,8 +941,8 @@ mod tests {
         // No isolate: untouched, in any direction.
         for rtl in [false, true] {
             assert_eq!(
-                os_text_in("Mister Download Manager", rtl),
-                "Mister Download Manager"
+                os_text_in("Chief Download Officer", rtl),
+                "Chief Download Officer"
             );
             assert_eq!(os_text_in("مدير التنزيل", rtl), "مدير التنزيل");
         }
@@ -964,7 +964,7 @@ mod tests {
             // Counts in an Arabic tip, one per line (the notification area's icon).
             (
                 format!(
-                    "Mister Download Manager\n{}",
+                    "Chief Download Officer\n{}",
                     fmt(
                         "{n} تنزيلات، {speed}",
                         &[("n", &ltr("3")), ("speed", &ltr("1.2 MB/s"))]
@@ -983,11 +983,11 @@ mod tests {
                 "{os:?}"
             );
             for line in text.split('\n').zip(os.split('\n')) {
-                let mdm = shown(line.0, Some(*rtl));
-                assert_eq!(shown(line.1, Some(*rtl)), mdm, "{text:?} as {os:?}");
+                let cdo = shown(line.0, Some(*rtl));
+                assert_eq!(shown(line.1, Some(*rtl)), cdo, "{text:?} as {os:?}");
                 // A shell that finds the direction itself, from the first letter, too.
                 if line.1.chars().any(|c| matches!(c, '\u{200E}' | '\u{200F}')) {
-                    assert_eq!(shown(line.1, None), mdm, "{text:?} as {os:?}, by itself");
+                    assert_eq!(shown(line.1, None), cdo, "{text:?} as {os:?}, by itself");
                 }
             }
             // Given its own result, it gives it back.

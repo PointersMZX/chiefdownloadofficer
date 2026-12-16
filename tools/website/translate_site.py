@@ -18,7 +18,7 @@ with the reason; one that fails twice stays English on the page (sitei18n falls 
 listed in target/site-i18n/<lang>.failures.json. Each run's spending is appended to
 target/site-i18n/runs.jsonl.
 
-The key: OPENROUTER_API_KEY, else %USERPROFILE%\\.mdm-dev\\openrouter.key (never in the repo).
+The key: OPENROUTER_API_KEY, else %USERPROFILE%\\.cdo-dev\\openrouter.key (never in the repo).
 Needs: pip install markdown babel (the English build and tools/i18n/translate.py's helpers).
 """
 from __future__ import annotations
@@ -50,7 +50,7 @@ MODEL = tr.MODEL
 BATCH_ITEMS = 30
 BATCH_WORDS = 1400
 # Names that stay as they are (the app's list, and the site's own).
-KEEP = sorted(set(tr.KEEP + ["macOS", "Linux", "Rust", "YouTube", "Vimeo", "Tonec", "Ahmed Nefzaoui",
+KEEP = sorted(set(tr.KEEP + ["macOS", "Linux", "Rust", "YouTube", "Vimeo", "Tonec", "Pointers",
                              "Statcounter", "OpenRouter", "Gemini", "Homebrew", "AppImage", "Flatpak",
                              "Chromium", "Vivaldi", "Safari", "MCP", "GPL",
                              # The other download managers idm-alternative.html compares.
@@ -62,9 +62,9 @@ KEEP = sorted(set(tr.KEEP + ["macOS", "Linux", "Rust", "YouTube", "Vimeo", "Tone
                              "SignPath Foundation", "SignPath.io", "SignPath"]), key=len, reverse=True)
 # Kept names a language writes in its own script instead (the maintainer's spelling of his name).
 OWN_SPELLING = {
-    "ar": {"Ahmed Nefzaoui": "أحمد نفزاوي"},
-    "fa": {"Ahmed Nefzaoui": "احمد نفزاوی"},
-    "bn": {"Ahmed Nefzaoui": "আহমেদ নেফজাউই"},
+    "ar": {"Pointers": "أحمد نفزاوي"},
+    "fa": {"Pointers": "احمد نفزاوی"},
+    "bn": {"Pointers": "আহমেদ নেফজাউই"},
 }
 # The spellings the model falls back to in these scripts, whatever it is told (ویندوز for Windows):
 # written back as the name the page uses everywhere else before the answer is checked.
@@ -113,8 +113,8 @@ def latin_digits(text: str) -> str:
 # Gemini 2.5 Flash on OpenRouter, $ per million tokens: for --dry-run's estimate.
 PRICE_IN, PRICE_OUT = 0.30, 2.50
 
-RULES = """You translate the website of Mister Download Manager (MDM) from English into {english}
-({native}, language code {code}). MDM is a free, open-source download manager for Windows, Linux
+RULES = """You translate the website of Chief Download Officer (CDO) from English into {english}
+({native}, language code {code}). CDO is a free, open-source download manager for Windows, Linux
 and macOS. It looks and works like Internet Download Manager (IDM), the
 paid download manager many people know, but it is a separate program, written from scratch.
 
@@ -128,8 +128,8 @@ How to write:
 - The neutral, polite register usual for software websites in this language. {variant}
 - A heading or page title stays short. A button or link label stays short.
 
-Input: a JSON object. "page" is the page's title; "ui" lists names of MDM's own menus, buttons,
-windows and settings with their translation in MDM itself; "terms" gives this language's settled
+Input: a JSON object. "page" is the page's title; "ui" lists names of CDO's own menus, buttons,
+windows and settings with their translation in CDO itself; "terms" gives this language's settled
 translation of terms the texts contain (use them); "items" are the texts. Each item has
 "id", "text" (what you translate), "where" it appears (heading, paragraph, button, list item, table
 cell, page title, page description for search results, image description, ...) and "section" (the
@@ -145,10 +145,10 @@ Rules:
 2. Keep these names exactly as written: {keep}. Keep file names, extensions, web addresses,
    code, command-line options, version numbers, sizes and units (MB, GB, KB/sec), keyboard keys
    (Ctrl, Alt, Shift, Enter, Delete, F2...) and arrows (→).{spell}
-3. When a text names a part of MDM (a menu, a button, a window, a setting; often in bold or joined
-   with →), use MDM's own translation from "ui" when it is there.
+3. When a text names a part of CDO (a menu, a button, a window, a setting; often in bold or joined
+   with →), use CDO's own translation from "ui" when it is there.
 4. Numbers in Latin digits 0-9. HTML entities like &amp; and &lt; stay as they are.
-5. IDM and Internet Download Manager belong to another company (Tonec). Never suggest MDM is IDM
+5. IDM and Internet Download Manager belong to another company (Tonec). Never suggest CDO is IDM
    or made by its makers.
 6. No line breaks, notes, explanations or quotes around the translation.
 """
@@ -164,18 +164,18 @@ def upcoming() -> bool:
 
 
 def build_english(released: bool = False) -> None:
-    env = dict(os.environ, MDM_SITE_NO_STATS="1")
-    env.pop("MDM_SITE_RELEASED", None)
+    env = dict(os.environ, CDO_SITE_NO_STATS="1")
+    env.pop("CDO_SITE_RELEASED", None)
     if released:
-        env["MDM_SITE_RELEASED"] = "1"
+        env["CDO_SITE_RELEASED"] = "1"
     # Only English: the catalogs being translated mustn't decide what the English pages are.
-    env["MDM_SITE_ENGLISH_ONLY"] = "1"
+    env["CDO_SITE_ENGLISH_ONLY"] = "1"
     # The star ratings' sheet (build.py rate_sheet) is on the pages, so its words are translated
     # (and kept) before the ratings service is set up: a local address that answers nothing (the
     # sheet then shows the last known numbers) and Turnstile's public test key.
-    if not os.environ.get("MDM_RATINGS_API"):
-        env["MDM_RATINGS_API"] = "http://127.0.0.1:9/api/ratings"
-        env["MDM_TURNSTILE_SITEKEY"] = "1x00000000000000000000AA"
+    if not os.environ.get("CDO_RATINGS_API"):
+        env["CDO_RATINGS_API"] = "http://127.0.0.1:9/api/ratings"
+        env["CDO_TURNSTILE_SITEKEY"] = "1x00000000000000000000AA"
     subprocess.run([sys.executable, str(HERE / "build.py")], check=True, env=env,
                    stdout=subprocess.DEVNULL)
 
@@ -273,7 +273,7 @@ def why_not(code: str, row: dict, text) -> str | None:
 # ---- The run -----------------------------------------------------------------------------------------
 
 def ui_terms(code: str) -> list[tuple[str, str]]:
-    """MDM's own interface texts in `code` (its app catalog), menu marks and dots dropped, the
+    """CDO's own interface texts in `code` (its app catalog), menu marks and dots dropped, the
     longest first: the "ui" list a batch gets the ones it mentions from."""
     terms = {}
     for (context, source), (text, _machine) in tr.read_catalog(code).items():
@@ -402,7 +402,7 @@ def run_language(code: str, rows: dict[str, dict], key: str, spend: tr.Spend, wo
 SITE_REVIEW = """You are now the native reviewer of these translations, before they ship. Each item
 also has its "draft". Fix every draft a careful native reviewer would change: a wrong meaning, wrong
 grammar or agreement, an unnatural or word-for-word sentence, the wrong register, a term that isn't
-the settled one in "terms" or MDM's own name in "ui". Keep a draft that is already right exactly as
+the settled one in "terms" or CDO's own name in "ui". Keep a draft that is already right exactly as
 it is: never rewrite for taste. Every rule above still holds (tags, names, numbers).
 
 Output one JSON object mapping every item's "id" to its final text (a string). Nothing else.
@@ -502,7 +502,7 @@ def main() -> int:
         build_english()
     rows = collect()
     if not args.no_build and upcoming():
-        # Between releases, the site of release day too (build.py MDM_SITE_RELEASED: the banner
+        # Between releases, the site of release day too (build.py CDO_SITE_RELEASED: the banner
         # says "is here", the new files are out): its words are translated before that day, and
         # a run never drops them from the catalogs as unused (save(keep=...)). The English
         # site is built again as it is today afterwards.

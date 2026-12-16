@@ -1,6 +1,6 @@
 [package]
-name = "mdm-app"
-description = "Mister Download Manager, desktop app (egui)"
+name = "cdo-app"
+description = "Chief Download Officer, desktop app (egui)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,22 +9,22 @@ authors.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "misterdownloadmanager"
+name = "chiefdownloadofficer"
 path = "src/main.rs"
 
 [features]
 default = ["browser-connection"]
-# The engine's browser-like connection (#668), for sites that refuse MDM's own as a program's.
+# The engine's browser-like connection (#668), for sites that refuse CDO's own as a program's.
 # Built from BoringSSL's C sources: tools/dev/check-cross.ps1, which can't cross-compile those,
 # checks the workspace without it.
-browser-connection = ["mdm-engine/browser-connection"]
-# Update now's end-to-end tests only, never in a release (see mdm-tools): a test key for a fake
-# release (MDM_TEST_UPDATE_KEY), `/show update-now` (Update now in the window `/show updates`
-# opens), and MDM_TEST_UPDATE_HOLD (seconds the update waits before it's put in place, to see and
+browser-connection = ["cdo-engine/browser-connection"]
+# Update now's end-to-end tests only, never in a release (see cdo-tools): a test key for a fake
+# release (CDO_TEST_UPDATE_KEY), `/show update-now` (Update now in the window `/show updates`
+# opens), and CDO_TEST_UPDATE_HOLD (seconds the update waits before it's put in place, to see and
 # close the window meanwhile). tools/lab/update runs them.
-test-update = ["mdm-tools/test-update"]
+test-update = ["cdo-tools/test-update"]
 # The Android platform calls (src/android.rs) on this system too, for their tests:
-# `cargo test -p mdm-app --features android-core --lib android`.
+# `cargo test -p cdo-app --features android-core --lib android`.
 android-core = []
 # The Android app's Google Play edition (edition.rs): no YouTube, no yt-dlp, no self-updating.
 # Its Gradle build turns it on for the `play` flavor; every other build is the full edition.
@@ -42,20 +42,20 @@ egui_extras.workspace = true
 skrifa.workspace = true
 image.workspace = true
 craft-i18n.workspace = true
-# misterdownloadmanager-cli's commands: its launcher runs this program for them (main.rs).
-mdm-cli.workspace = true
-mdm-engine.workspace = true
-mdm-extract.workspace = true
-mdm-geo.workspace = true
-mdm-ipc.workspace = true
+# chiefdownloadofficer-cli's commands: its launcher runs this program for them (main.rs).
+cdo-cli.workspace = true
+cdo-engine.workspace = true
+cdo-extract.workspace = true
+cdo-geo.workspace = true
+cdo-ipc.workspace = true
 # The remote control (#141): a paired phone adds and controls downloads over the local network.
-mdm-remote.workspace = true
-# The aria2-compatible RPC server (#2171): aria2's programs hand downloads to MDM.
-mdm-aria2.workspace = true
-mdm-tools.workspace = true
-mdm-torrent.workspace = true
+cdo-remote.workspace = true
+# The aria2-compatible RPC server (#2171): aria2's programs hand downloads to CDO.
+cdo-aria2.workspace = true
+cdo-tools.workspace = true
+cdo-torrent.workspace = true
 # The version and the update check's order (help.rs).
-mdm-version.workspace = true
+cdo-version.workspace = true
 open.workspace = true
 reqwest.workspace = true
 serde.workspace = true
@@ -65,20 +65,20 @@ tokio.workspace = true
 url.workspace = true
 percent-encoding.workspace = true
 # rfd on desktops; on Android the Android app's pickers (crates/filedialog).
-rfd = { package = "mdm-filedialog", path = "../filedialog" }
+rfd = { package = "cdo-filedialog", path = "../filedialog" }
 # Options → Remote → Pair a device's QR code of the address (#141; Nayuki's, no dependencies).
 qrcodegen = "1.8.0"
 # Line breaks between characters keep a letter and its marks together (Thai, Khmer, Indic).
 unicode-segmentation = "1.13.3"
-# The text MDM hands to the system: isolates made into marks by each letter's direction (#919).
+# The text CDO hands to the system: isolates made into marks by each letter's direction (#919).
 unicode-bidi = "0.3.18"
 # An unfinished download's package (#2698, partpack.rs): a ZIP of stored entries; the crate is
-# already in the tree through mdm-extract, mdm-crash and mdm-tools.
+# already in the tree through cdo-extract, cdo-crash and cdo-tools.
 zip = { version = "9.1.3", default-features = false }
 # Crash and freeze reports: the monitor, minidumps, symbolicated stacks, release logs.
-mdm-cnl.workspace = true
-mdm-crash.workspace = true
-mdm-debrid.workspace = true
+cdo-cnl.workspace = true
+cdo-crash.workspace = true
+cdo-debrid.workspace = true
 tracing.workspace = true
 # Unpacks the translation catalogs (i18n.rs, packed by build.rs); already in the tree through
 # reqwest's brotli support.
@@ -105,13 +105,13 @@ raw-window-handle = "0.6"
 # The share sheet for a downloaded file from the browser popup's list (win32.rs `share_file`,
 # #1496): DataTransferManager through its desktop interop, a StorageFile for the path; with its
 # companions for WinRT's collections and asynchronous calls (already in the tree through it).
-# Why MDM can't connect (#2545, win32.rs `netcheck`): Security Center's products through WMI and
+# Why CDO can't connect (#2545, win32.rs `netcheck`): Security Center's products through WMI and
 # Windows Firewall's rules (INetFwPolicy2), COM interfaces windows-sys doesn't have.
 # Networking.Connectivity: whether the internet connection is metered (win32.rs `network_state`,
 # #2577: no sharing on a metered one).
 windows = { version = "0.62", default-features = false, features = ["std", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dxgi", "Win32_Foundation", "Win32_UI_Shell", "Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant", "Win32_System_Wmi", "Win32_NetworkManagement_WindowsFirewall", "Foundation", "Foundation_Collections", "ApplicationModel_DataTransfer", "Storage", "Storage_Streams", "Networking", "Networking_Connectivity"] }
 windows-collections = { version = "0.3.2", default-features = false, features = ["std"] }
-# The Recycle Bin's progress sink (win32.rs `recycle`, #2661): a COM object of MDM's own, made
+# The Recycle Bin's progress sink (win32.rs `recycle`, #2661): a COM object of CDO's own, made
 # with windows-rs's `implement` macro, which names this crate (already in the tree through it).
 windows-core = { version = "0.62", default-features = false, features = ["std"] }
 windows-future = { version = "0.3.2", default-features = false, features = ["std"] }
@@ -129,7 +129,7 @@ wgpu = { version = "30.0", default-features = false, features = ["dx12", "wgsl"]
 # The notification-area icon and its menu (tray.rs); Android has none (tray/none.rs).
 [target.'cfg(not(any(target_os = "linux", target_os = "android")))'.dependencies]
 tray-icon = "0.27.0"
-# Windows and macOS: the system's font for a script MDM's font lists don't name (theme.rs,
+# Windows and macOS: the system's font for a script CDO's font lists don't name (theme.rs,
 # #1125). Linux asks fontconfig for any script already (`fc-match :charset=`).
 egui_system_font_provider.workspace = true
 
@@ -151,7 +151,7 @@ zbus = { version = "5.19.0", default-features = false, features = ["async-io", "
 # #156); already in the tree through winit. Its pure-Rust connection; RandR supplies monitor bounds for menu placement;
 # SHAPE and XFIXES a drawn frame's shadow margin and the compositor watch (unix.rs csd).
 x11rb = { version = "0.14.0", default-features = false, features = ["randr", "shape", "xfixes"] }
-# Whether a Wayland screen is scaled, for the windows' system MDM chooses (unix.rs x11_fit,
+# Whether a Wayland screen is scaled, for the windows' system CDO chooses (unix.rs x11_fit,
 # #624); already in the tree through winit.
 wayland-client = "0.31.15"
 # The Xlib display winit opened, for Xlib to return from a lost connection (unix.rs
@@ -170,8 +170,8 @@ objc2-core-foundation = { version = "0.3.2", default-features = false, features 
 # .torrent files and magnet links Finder hands over as Apple events (unix.rs open_events, #698).
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSGeometry", "objc2-core-foundation", "NSAppleEventDescriptor", "NSAppleEventManager", "NSNotification", "NSURL", "NSArray", "NSFileManager", "NSError"] }
 # The share sheet for a downloaded file from the browser popup's list (unix.rs share_file, #1496):
-# the sharing service picker, from a window of MDM's own at the pointer. The downloads' progress
-# on MDM's Dock icon (unix.rs dock_progress, #1777): the Dock tile, the icon and a bar on it.
+# the sharing service picker, from a window of CDO's own at the pointer. The downloads' progress
+# on CDO's Dock icon (unix.rs dock_progress, #1777): the Dock tile, the icon and a bar on it.
 # Finished downloads dragged out of the list (unix.rs mac_drag, #1210): a dragging session of
 # the files' URLs.
 objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSWorkspace", "NSImage", "NSImageRep", "NSBitmapImageRep", "NSGraphicsContext", "NSGraphics", "objc2-core-foundation", "NSSharingService", "NSWindow", "NSView", "NSResponder", "NSEvent", "NSColor", "NSApplication", "NSDockTile", "NSControl", "NSImageView", "NSProgressIndicator", "NSDragging", "NSDraggingItem", "NSDraggingSession", "NSPasteboard"] }
@@ -199,8 +199,8 @@ libc = "0.2.191"
 brotli = "9.1.1"
 
 [target.'cfg(windows)'.build-dependencies]
-# Embeds the exe icon and version info (build.rs, mdm-version's winres).
-mdm-version = { workspace = true, features = ["winres"] }
+# Embeds the exe icon and version info (build.rs, cdo-version's winres).
+cdo-version = { workspace = true, features = ["winres"] }
 
 [dev-dependencies]
 rcgen.workspace = true
@@ -208,7 +208,7 @@ tempfile.workspace = true
 # secrets.rs's test that no secret reaches the log.
 tracing-subscriber.workspace = true
 # The command line's tests (tests/cli_*.rs) download from it.
-mdm-labserver.workspace = true
+cdo-labserver.workspace = true
 # The aria2 RPC's test (tests/aria2_rpc.rs): JSON over HTTP, and a WebSocket client.
 futures.workspace = true
 reqwest = { workspace = true, features = ["json"] }

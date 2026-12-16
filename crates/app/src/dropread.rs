@@ -1,4 +1,4 @@
-//! What was dropped on MDM, looked at beside the window.
+//! What was dropped on CDO, looked at beside the window.
 //!
 //! A dropped internet shortcut (a Windows `.url`, a Linux desktop's `.desktop` link, #2684) is a
 //! file to read, and a dropped list of addresses (.txt, .ef2, .htm, .csv) a file to look for: both

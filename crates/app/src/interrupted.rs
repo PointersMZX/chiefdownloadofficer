@@ -1,6 +1,6 @@
-//! The downloads that were running when MDM ended without stopping them, saved beside the list
+//! The downloads that were running when CDO ended without stopping them, saved beside the list
 //! (`resume.json`) to go on at the next start. Android ends the app itself (the activity closed,
-//! the app swiped away, the process killed). On every system MDM ends itself to start again when
+//! the app swiped away, the process killed). On every system CDO ends itself to start again when
 //! its window's graphics device is lost (a driver reset or update: renderer.rs `start_again`,
 //! #2278): the downloads aren't the window's, and the new copy carries them on.
 
@@ -13,7 +13,7 @@ use std::sync::Mutex;
 static RUNNING: Mutex<Vec<u64>> = Mutex::new(Vec::new());
 
 fn file() -> Option<PathBuf> {
-    mdm_ipc::data_dir().map(|d| d.join("resume.json"))
+    cdo_ipc::data_dir().map(|d| d.join("resume.json"))
 }
 
 /// The app's downloads running now (each frame, from `App::tick`). Kept in place: a frame whose
@@ -92,11 +92,11 @@ fn take_in(path: &Path) -> Vec<u64> {
 }
 
 /// The queues running when Android ended the app (`resume-queues.json`), to run on at the next
-/// start with their downloads: a queue the Scheduler started while MDM was closed goes on when
-/// MDM's screen opens, which starts the app again in a new process (#2515).
+/// start with their downloads: a queue the Scheduler started while CDO was closed goes on when
+/// CDO's screen opens, which starts the app again in a new process (#2515).
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 fn queues_file() -> Option<PathBuf> {
-    mdm_ipc::data_dir().map(|d| d.join("resume-queues.json"))
+    cdo_ipc::data_dir().map(|d| d.join("resume-queues.json"))
 }
 
 /// Queues `names` run on at the next start ([`take_queues`]).

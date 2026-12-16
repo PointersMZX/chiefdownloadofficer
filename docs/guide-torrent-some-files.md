@@ -33,6 +33,6 @@ A magnet link has to find peers before it knows its files. **Add torrent** shows
 ## Next steps
 
 - [Torrents: adding, finding files, priorities →](torrents.md#add-a-torrent)
-- [How do I stop MDM from seeding after a torrent finishes? →](guide-stop-seeding.md)
-- [Why does Windows Firewall ask about MDM when a torrent starts? →](guide-torrent-firewall.md)
+- [How do I stop CDO from seeding after a torrent finishes? →](guide-stop-seeding.md)
+- [Why does Windows Firewall ask about CDO when a torrent starts? →](guide-torrent-firewall.md)
 - [All how-to guides →](how-to.md)

@@ -4,7 +4,7 @@
      languages — is the thing that failed. Written as i18n/ar.tsv writes: plain letters, no
      tashkeel, the same words for the same things ("حاول مرة أخرى", "الحافظة"). -->
 <resources>
-    <string name="startup_failed_title">تعذر تشغيل MDM</string>
+    <string name="startup_failed_title">تعذر تشغيل CDO</string>
     <string name="startup_failed_body">توقف محرك التطبيق قبل أن يرسم نافذته. تبين التفاصيل أدناه أين توقف، وتساعد على إصلاح المشكلة.</string>
     <string name="startup_stage">توقف عند: %1$s</string>
     <!-- Arabic counts 3 to 10 with a plural (ثوان), 11 to 99 and 100 and up with a singular (ثانية). -->
@@ -21,7 +21,7 @@
     <string name="startup_copy">نسخ التفاصيل</string>
     <string name="startup_copied">تم نسخ التفاصيل إلى الحافظة</string>
     <string name="startup_share">مشاركة السجل</string>
-    <string name="startup_share_subject">تعذر تشغيل MDM</string>
+    <string name="startup_share_subject">تعذر تشغيل CDO</string>
     <string name="startup_details_title">تفاصيل تقنية</string>
     <string name="startup_stage_initializing">البدء</string>
     <string name="startup_stage_native_library">تحميل المكتبة الأصلية للتطبيق</string>

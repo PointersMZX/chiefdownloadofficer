@@ -238,7 +238,7 @@ pub fn galley(p: &Painter, font: FontId, s: &str, color: Color32) -> std::sync::
 }
 
 /// The banner atop a first-start window (the browser extension's offer, the video helpers):
-/// MDM's logo at the start side, a bold headline, and a muted subline that wraps. 84 px tall, and
+/// CDO's logo at the start side, a bold headline, and a muted subline that wraps. 84 px tall, and
 /// taller by what a long translation's extra lines need: that extra is returned, for the window
 /// to add to its height and to move what is below the banner down by (it is known from the frame
 /// before: [`crate::dialogs::grow_extra`] under `key`).
@@ -258,7 +258,7 @@ pub fn banner(
     // `r` gives the rect where it is on screen (mirrored in RTL): the logo at the start side.
     p.rect_filled(r(o, 0.0, 0.0, w, h), 0.0, FIELD());
     fill_l(p, o.x, o.y + h, o.x + w - 1.0, o.y + h, FIELD_EDGE());
-    egui::Image::new(egui::include_image!("../assets/icons/app/mdm-48.png"))
+    egui::Image::new(egui::include_image!("../assets/icons/app/cdo-48.png"))
         .paint_at(ui, r(o, 18.0, 18.0, 48.0, 48.0));
     // The headline on one line: cut with "..." at the far edge (a long translation), whole on
     // hover.
@@ -597,7 +597,7 @@ fn paint_galley(
     drawn
 }
 
-/// `MDM_FIT_AUDIT=<file>` (a check for translations, beyond IDM): every distinct text drawn past
+/// `CDO_FIT_AUDIT=<file>` (a check for translations, beyond IDM): every distinct text drawn past
 /// the edge of what its painter may show (the window, a box), and every two texts drawn over each
 /// other in one window, are appended to the file, so a run through the windows in each language
 /// lists what doesn't fit. Off otherwise (one env lookup).
@@ -615,7 +615,7 @@ fn fit_audit(p: &Painter, drawn: Rect, text: &str) {
     )>;
     static AUDIT: OnceLock<Option<Audit>> = OnceLock::new();
     let Some(audit) = AUDIT.get_or_init(|| {
-        let path = std::env::var_os("MDM_FIT_AUDIT")?;
+        let path = std::env::var_os("CDO_FIT_AUDIT")?;
         let file = std::fs::OpenOptions::new()
             .create(true)
             .append(true)
@@ -1253,7 +1253,7 @@ pub fn wrap_lines_font(p: &Painter, font: FontId, s: &str, room: f32) -> Vec<Str
                     n = k + 1;
                 }
                 let latin = |k: usize| g[k].chars().all(|c| c.is_ascii_alphanumeric());
-                // Not inside a Latin word ("Mister Download Manager" in Japanese): before it.
+                // Not inside a Latin word ("Chief Download Officer" in Japanese): before it.
                 if n > 0
                     && n < g.len()
                     && latin(n - 1)
@@ -3013,7 +3013,7 @@ pub fn edit(ui: &mut Ui, rc: Rect, value: &mut String, enabled: bool, masked: bo
 }
 
 /// [`edit`] for a file name (Download video's File name, #2685): its line is laid out in the
-/// direction MDM draws text in ([`name_direction`]), not egui's, which takes the direction of the
+/// direction CDO draws text in ([`name_direction`]), not egui's, which takes the direction of the
 /// first letter. An Arabic name in a left-to-right window was laid out right to left, its
 /// extension ahead of it at the box's left (`mp4.` before the name); now the name reads right to
 /// left inside a left-to-right line and its extension follows it on the right, as in the
@@ -3218,7 +3218,7 @@ fn edit_text_laid(
     } else {
         align
     };
-    // A file name's line in the direction MDM draws text in (#2685), as egui would lay it out
+    // A file name's line in the direction CDO draws text in (#2685), as egui would lay it out
     // otherwise: aligned in the box, its spaces kept while typing, a line's height.
     let mut name_layouter = |ui: &Ui, buf: &dyn egui::TextBuffer, _wrap: f32| {
         let text = buf.as_str().to_owned();
@@ -3606,7 +3606,7 @@ fn readonly_box(
     }
 }
 
-/// `s` without the isolates MDM wraps a value in to keep its direction apart from the text
+/// `s` without the isolates CDO wraps a value in to keep its direction apart from the text
 /// around it ([`crate::i18n::ltr`], [`crate::i18n::isolate`]: LRI, RLI, FSI, PDI): the value
 /// itself, for the clipboard. Only those: the older marks and overrides (U+200E/F, U+202A–202E)
 /// can be part of the value (a file name holding a right-to-left override) and are copied as
@@ -3828,7 +3828,7 @@ fn select_line(ui: &mut Ui, line: &SelectLine<'_>) -> (Response, Rect, bool) {
     } else {
         line.color
     };
-    // Ctrl+C: what is selected, or all of it ([`readonly_copy`]), through MDM's own clipboard
+    // Ctrl+C: what is selected, or all of it ([`readonly_copy`]), through CDO's own clipboard
     // (an off-screen run never touches it).
     let copy = focused && ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Copy)));
     if copy {
@@ -5385,7 +5385,7 @@ pub fn number_in(value: &str, min: u64, max: u64) -> u64 {
 }
 
 /// A time typed in a box (a video's part, #1662): `h:mm:ss`, `m:ss` or seconds
-/// ([`mdm_tools::part::parse_time`]), digits and colons only; Up / Down step it by a second,
+/// ([`cdo_tools::part::parse_time`]), digits and colons only; Up / Down step it by a second,
 /// Page Up / Down by ten, within `0..=max` (the video's length, when known). Left, a time it can
 /// read is written as the window shows times (`hours`: `0:01:30` beside a video of an hour or
 /// more) and brought within `max`. `ok`: the caller's word on it (it may be fine alone and wrong
@@ -5419,15 +5419,15 @@ pub fn time_field(
             0
         };
         if step != 0 {
-            let now = i64::from(mdm_tools::part::parse_time(value).unwrap_or(0));
+            let now = i64::from(cdo_tools::part::parse_time(value).unwrap_or(0));
             let next = (now + step).clamp(0, i64::from(max)) as u32;
-            *value = mdm_tools::part::clock(next, hours);
+            *value = cdo_tools::part::clock(next, hours);
         }
     }
     if resp.lost_focus()
-        && let Some(t) = mdm_tools::part::parse_time(value)
+        && let Some(t) = cdo_tools::part::parse_time(value)
     {
-        *value = mdm_tools::part::clock(t.min(max), hours);
+        *value = cdo_tools::part::clock(t.min(max), hours);
     }
     if enabled && !ok {
         error_frame(ui.painter(), rc);
@@ -5540,7 +5540,7 @@ pub fn multiline_readonly(ui: &mut Ui, rc: Rect, value: &str, id: &str) -> Respo
         let ctx = ui.ctx().clone();
         let text_id = ui.unique_id().with("text");
         let focused = ui.memory(|m| m.has_focus(text_id));
-        // Ctrl+C: what is selected, or all of it, through MDM's own clipboard.
+        // Ctrl+C: what is selected, or all of it, through CDO's own clipboard.
         if focused && ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Copy))) {
             crate::copy_text(&ctx, readonly_copy(&ctx, text_id, value));
         }
@@ -6828,7 +6828,7 @@ pub fn auto_repeat(ui: &Ui, resp: &Response) -> bool {
 
 /// A browser's logo before its name (the extension's window, the first start's setup, Options'
 /// browser list), in English rect `rc` (mirrored in a right-to-left interface): the browser
-/// `name` (as MDM lists it) and, when known, its `program` tell which (browsericons.rs). One MDM
+/// `name` (as CDO lists it) and, when known, its `program` tell which (browsericons.rs). One CDO
 /// has none for gets a neutral globe in `ink`, never another browser's logo.
 pub fn browser_icon(
     ui: &Ui,
@@ -6847,7 +6847,7 @@ pub fn browser_icon(
 pub const MARK: f32 = 16.0;
 
 /// The icon before a drop-down list's item (#2008: [`combo_light_icons`], [`combo_icon`],
-/// [`drop_list_icons`]): the same icon the thing has elsewhere in MDM.
+/// [`drop_list_icons`]): the same icon the thing has elsewhere in CDO.
 #[derive(Clone, PartialEq)]
 pub enum ItemIcon {
     /// A small icon by key: a category's or a queue's, as the Categories tree and the
@@ -6858,7 +6858,7 @@ pub enum ItemIcon {
 }
 
 /// Draws `icon` in the screen rect `rc` ([`MARK`] points square) on whole pixels; `ink` colours a
-/// one-colour icon (a browser MDM has no logo for). Greyed when not `enabled`, as its label is.
+/// one-colour icon (a browser CDO has no logo for). Greyed when not `enabled`, as its label is.
 pub fn item_icon(ui: &Ui, p: &Painter, icon: &ItemIcon, rc: Rect, ink: Color32, enabled: bool) {
     use egui::emath::GuiRounding as _;
     let rc = rc.round_to_pixels(ui.ctx().pixels_per_point());
@@ -7035,7 +7035,7 @@ pub fn marked_text_right(
 
 /// A download's status icon before its status (#2008: the download list's Status column, the
 /// notification area's panel, the Scheduler's files), [`MARK`] points square at English `min`:
-/// the active theme's own `st-*` icon where its set has one, else MDM's
+/// the active theme's own `st-*` icon where its set has one, else CDO's
 /// (`crate::icons::StatusIcon`, in the state's colour). `on_selection`: drawn on a selected
 /// row's accent fill, where a one-colour icon takes the selection's text colour.
 pub fn status_icon(
@@ -7453,7 +7453,7 @@ pub fn saved_name(was: &str, picked: &std::path::Path) -> std::path::PathBuf {
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let mut name = mdm_engine::naming::sanitize(&typed);
+    let mut name = cdo_engine::naming::sanitize(&typed);
     if ext(&name).is_none()
         && let Some(e) = ext(was)
     {
@@ -7514,7 +7514,7 @@ struct PickStarter;
 
 impl egui::Plugin for PickStarter {
     fn debug_name(&self) -> &'static str {
-        "mdm-system-dialogs"
+        "cdo-system-dialogs"
     }
 
     fn on_begin_pass(&mut self, ui: &mut Ui) {
@@ -7548,7 +7548,7 @@ impl egui::Plugin for PickStarter {
 /// It starts once every menu is closed (#615): a menu item is chosen in a frame that still
 /// draws its menu, whose window closes only at the end of the next frame. On macOS the dialog
 /// runs in a modal loop on the app's main thread (rfd hands it there), which began before that
-/// frame: the menu's window stayed on top of every window until MDM quit. Every system dialog
+/// frame: the menu's window stayed on top of every window until CDO quit. Every system dialog
 /// starts here, so every menu item that opens one closes its menus first, on every system. And
 /// each is counted open while it runs (`crash::system_dialog`): the freeze watchdog doesn't take
 /// the time macOS's window thread spends in it for a frozen window (#1192).
@@ -8262,7 +8262,7 @@ pub fn combo_light_named(
 
 /// [`combo_light`] whose items start with `icons` (one per item, by index; none past its end),
 /// on its face and in its list (#2008): Options' category, Download Later's queue, Sites Logins'
-/// browser. The same icon each thing has elsewhere in MDM.
+/// browser. The same icon each thing has elsewhere in CDO.
 pub fn combo_light_icons(
     ui: &mut Ui,
     rc: Rect,
@@ -9061,7 +9061,7 @@ pub mod caption {
                         );
                         let uri: &'static str = Box::leak(
                             format!(
-                                "bytes://mdm/caption-glyph/{}-{}-{}-{}.svg",
+                                "bytes://cdo/caption-glyph/{}-{}-{}-{}.svg",
                                 key.0, key.1, key.2, key.3
                             )
                             .into_boxed_str(),
@@ -9168,7 +9168,7 @@ pub mod caption {
         static FRAME_MAX: std::cell::Cell<(bool, bool)> = const { std::cell::Cell::new((false, false)) };
     }
 
-    /// Whether a picture (MDM_TEST_CAPTION_STATE, [`crate::test_caption_state`]) wants `b` drawn
+    /// Whether a picture (CDO_TEST_CAPTION_STATE, [`crate::test_caption_state`]) wants `b` drawn
     /// under the pointer, pressed.
     fn test_state(b: CaptionButton) -> (bool, bool) {
         let name = match b {
@@ -10057,7 +10057,7 @@ pub mod caption {
         title: &str,
         buttons: &[(CaptionButton, bool)],
     ) -> TitleBar {
-        // MDM_TEST_ACTIVE: every bar drawn as the active window's (pictures of windows off the
+        // CDO_TEST_ACTIVE: every bar drawn as the active window's (pictures of windows off the
         // screens, which never have the focus).
         let active =
             crate::test_active() || ui.ctx().input(|i| i.viewport().focused) != Some(false);
@@ -10112,7 +10112,7 @@ pub mod caption {
         // Without an icon, the title keeps a little room from the bar's start.
         let icon_w = if st.icon { CAPTION_ICON_W } else { 12.0 };
         if st.icon {
-            let src = egui::include_image!("../assets/icons/app/mdm-32.png");
+            let src = egui::include_image!("../assets/icons/app/cdo-32.png");
             match canvas.as_mut() {
                 // As egui's Image::paint_at would draw it: the picture in the icon's box on
                 // whole pixels, resampled here rather than by each renderer's filter.
@@ -10263,7 +10263,7 @@ pub mod caption {
         FRAME_CLIP.with(|c| c.set(Some((window, [t, t, b, b]))));
     }
 
-    /// The frame MDM draws round a window where no system frame is (client-side decorations,
+    /// The frame CDO draws round a window where no system frame is (client-side decorations,
     /// theme API step 8; docs/themes.md): `f`'s rings round `window` (points, the window inside
     /// its shadow's margin) from the frame's own boxes (`FrameApply::strips`, as every system
     /// paints them), and its painted shadow in the margin between `window` and `outer` (the whole
@@ -10912,7 +10912,7 @@ mod tests {
     /// extension kept or replaced as typed, the same on every system.
     #[test]
     fn a_name_typed_in_the_save_dialog_is_the_one_saved() {
-        let dir = std::env::temp_dir().join("mdm-1088");
+        let dir = std::env::temp_dir().join("cdo-1088");
         let was = "MPC-BE.1.9.3.x86.7z";
         // As a dialog answers, the name whole after the folder (`join` would read `a:` as a
         // drive on Windows).
@@ -12860,7 +12860,7 @@ example.org"; // values typed in, not texts to translate
         }
     }
 
-    /// D2527 review: Copy takes off only the isolates MDM wraps a value in; a value that holds a
+    /// D2527 review: Copy takes off only the isolates CDO wraps a value in; a value that holds a
     /// right-to-left override (or a mark of its own) is copied byte for byte. (One the value
     /// leaves open gets its closing PDF from the isolate around it, [`crate::i18n::ltr`], so it
     /// can't spill over the text after it: a value shown as it is keeps even that.)

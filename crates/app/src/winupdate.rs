@@ -1,7 +1,7 @@
-//! Windows 7's yt-dlp needs a Windows update (mdm_tools' `winupdate`): on a Windows 7 SP1 whose
+//! Windows 7's yt-dlp needs a Windows update (cdo_tools' `winupdate`): on a Windows 7 SP1 whose
 //! kernel32 lacks `AddDllDirectory` (win32.rs), the yt-dlp built for Windows 7 can't start. Where
-//! MDM offers or uses that yt-dlp (the first start's Video helpers, Helpers, Download video), it
-//! says so and offers "Install the Windows update": a confirmation first, then MDM downloads
+//! CDO offers or uses that yt-dlp (the first start's Video helpers, Helpers, Download video), it
+//! says so and offers "Install the Windows update": a confirmation first, then CDO downloads
 //! Microsoft's own package through its engine (its SHA-256 pinned), and runs Windows Update
 //! Standalone Installer (`wusa.exe`) on it with Windows' administrator prompt, its own windows
 //! shown: nothing silent, the prompt never bypassed. How it ended is said as it is (installed, a
@@ -43,7 +43,7 @@ pub enum Stage {
 static STAGE: Mutex<Stage> = Mutex::new(Stage::Idle);
 
 /// What `wusa.exe` (or the prompt before it) answered, as said to the person: `missing`, whether
-/// the functions yt-dlp needs are still missing in this run of MDM (they can't come until Windows
+/// the functions yt-dlp needs are still missing in this run of CDO (they can't come until Windows
 /// restarts, since its kernel32 is loaded already).
 pub fn ended(answer: Result<u32, String>, missing: bool) -> Ended {
     /// Windows Update's "installed, restart to finish" (ERROR_SUCCESS_REBOOT_REQUIRED and
@@ -67,11 +67,11 @@ pub fn ended(answer: Result<u32, String>, missing: bool) -> Ended {
     }
 }
 
-/// Whether the yt-dlp of MDM's Windows 7 build can't start on this Windows until the update is in:
+/// Whether the yt-dlp of CDO's Windows 7 build can't start on this Windows until the update is in:
 /// the Windows 7 build, `AddDllDirectory` missing, and no update installed in this run that
 /// brought it (one needing a restart still counts).
 pub fn needed() -> bool {
-    if !mdm_tools::update::WINDOWS_7 {
+    if !cdo_tools::update::WINDOWS_7 {
         return false;
     }
     static MISSING: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -83,7 +83,7 @@ fn missing_here() -> bool {
     // Tests only (feature `test-update`): the Windows 7 build's prompt on a Windows that has the
     // functions (its screenshots off the screens).
     #[cfg(feature = "test-update")]
-    if std::env::var_os("MDM_TEST_NO_DLL_DIRECTORIES").is_some() {
+    if std::env::var_os("CDO_TEST_NO_DLL_DIRECTORIES").is_some() {
         return true;
     }
     crate::win32::dll_directories_missing()
@@ -120,7 +120,7 @@ pub fn offerable() -> bool {
 
 /// The button that starts it, the same everywhere.
 pub fn button_label() -> &'static str {
-    // i18n: button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+    // i18n: button where CDO's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
     crate::i18n::mark("Install the Windows update")
 }
 
@@ -137,12 +137,12 @@ pub fn status() -> String {
             &[("kb", kb)],
         ),
         Stage::Downloading(Some(f)) => fmt(
-            // i18n: Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+            // i18n: Windows 7: CDO is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
             t("Downloading Microsoft's {kb}... {percent}%"),
             &[("kb", kb), ("percent", &format!("{:.0}", f * 100.0))],
         ),
         Stage::Downloading(None) => fmt(
-            // i18n: Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+            // i18n: Windows 7: CDO is starting to download Microsoft's update; {kb} = its number
             t("Downloading Microsoft's {kb}..."),
             &[("kb", kb)],
         ),
@@ -200,17 +200,17 @@ pub fn failed() -> bool {
     )
 }
 
-/// Microsoft's package for this Windows (64-bit or 32-bit Windows, whatever MDM's build).
-fn package() -> &'static mdm_tools::winupdate::Package {
+/// Microsoft's package for this Windows (64-bit or 32-bit Windows, whatever CDO's build).
+fn package() -> &'static cdo_tools::winupdate::Package {
     #[cfg(windows)]
     let os_64_bit = crate::win32::windows_is_64_bit();
     #[cfg(unix)]
     let os_64_bit = cfg!(target_pointer_width = "64");
-    mdm_tools::winupdate::package(os_64_bit)
+    cdo_tools::winupdate::package(os_64_bit)
 }
 
 /// "Install the Windows update" pressed: asks first, then downloads, installs and says how it
-/// ended, then installs yt-dlp again (`after`, with MDM's tools folder). Does nothing while one is
+/// ended, then installs yt-dlp again (`after`, with CDO's tools folder). Does nothing while one is
 /// under way.
 pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
     {
@@ -227,24 +227,24 @@ pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
     rt.spawn(async move {
         let package = package();
         let text = crate::i18n::fmt(
-            // i18n: the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+            // i18n: the confirmation before CDO installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
             crate::i18n::t(
-                "yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?",
+                "yt-dlp needs Microsoft's update {kb} for Windows 7. CDO downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?",
             ),
             &[("kb", package.kb)],
         );
-        // i18n: the title of the confirmation before MDM installs Microsoft's update on Windows 7
+        // i18n: the title of the confirmation before CDO installs Microsoft's update on Windows 7
         let title = crate::i18n::mark("Install a Windows update");
         if !crate::dialogs::confirm(title, text).await {
             set(Stage::Idle, &ctx);
             return;
         }
-        let Some(dir) = mdm_tools::tools_dir() else {
+        let Some(dir) = cdo_tools::tools_dir() else {
             set(Stage::Done(Ended::Failed("no tools folder".into())), &ctx);
             return;
         };
         set(Stage::Downloading(None), &ctx);
-        let progress = Arc::new(mdm_tools::update::Progress::default());
+        let progress = Arc::new(cdo_tools::update::Progress::default());
         let watch = {
             let (progress, ctx) = (progress.clone(), ctx.clone());
             tokio::spawn(async move {
@@ -261,13 +261,13 @@ pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
             })
         };
         let net = crate::settings::own_net();
-        let got = mdm_tools::winupdate::fetch(&dir, package, &net, Some(&progress)).await;
+        let got = cdo_tools::winupdate::fetch(&dir, package, &net, Some(&progress)).await;
         watch.abort();
         // Held open from its check until Windows' installer ends: nobody can change or replace
         // the file in between (others may only read it, as the installer does).
         let held = got.and_then(|msu| {
             let mut file = open_held(&msu)?;
-            mdm_tools::winupdate::check(&mut file, package)?;
+            cdo_tools::winupdate::check(&mut file, package)?;
             Ok((msu, file))
         });
         let (msu, held) = match held {
@@ -291,10 +291,10 @@ pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context) {
         let retry = matches!(end, Ended::Installed | Ended::Restart);
         set(Stage::Done(end), &ctx);
         // yt-dlp again: installed now (it runs at once, or after the restart).
-        if retry && mdm_tools::installed(&dir).is_none() {
-            let now = mdm_tools::autoupdate::unix_now();
+        if retry && cdo_tools::installed(&dir).is_none() {
+            let now = cdo_tools::autoupdate::unix_now();
             if let Err(e) =
-                mdm_tools::autoupdate::install_own(&dir, mdm_tools::autoupdate::Tool::YtDlp, &net, now)
+                cdo_tools::autoupdate::install_own(&dir, cdo_tools::autoupdate::Tool::YtDlp, &net, now)
                     .await
             {
                 tracing::warn!("yt-dlp after the Windows update: {e}");
@@ -318,13 +318,13 @@ fn open_held(path: &std::path::Path) -> std::io::Result<std::fs::File> {
 }
 
 /// Windows Update Standalone Installer on `msu`, with the administrator prompt, its windows shown:
-/// System32's, as Windows names its folder (win32.rs `system_folder`, mdm_tools' `wusa`, which
-/// says why not Sysnative's for a 32-bit MDM).
+/// System32's, as Windows names its folder (win32.rs `system_folder`, cdo_tools' `wusa`, which
+/// says why not Sysnative's for a 32-bit CDO).
 #[cfg(windows)]
 fn install(msu: &std::path::Path) -> Result<u32, String> {
     let system =
         crate::win32::system_folder().ok_or("Windows' System32 folder couldn't be found")?;
-    let wusa = mdm_tools::winupdate::wusa(&system);
+    let wusa = cdo_tools::winupdate::wusa(&system);
     tracing::info!("Windows Update Standalone Installer: {}", wusa.display());
     crate::win32::run_elevated(&wusa, &format!("\"{}\"", msu.display()), true)
 }
@@ -372,7 +372,7 @@ mod tests {
     #[test]
     fn only_windows_7_s_build_asks() {
         // This build (not Windows 7's) never needs it, whatever its Windows.
-        if !mdm_tools::update::WINDOWS_7 {
+        if !cdo_tools::update::WINDOWS_7 {
             assert!(!needed());
         }
     }

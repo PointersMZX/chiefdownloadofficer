@@ -15,11 +15,11 @@
 #   tools/android/smoke.sh [--release] <full.apk> <play.apk> <out folder>
 #
 # --release: the release build (.github/workflows/android-release.yml), with its own package
-# (com.misterdownloadmanager.android, not .debug) and none of a debug build's test extras: each
+# (com.chiefdownloadofficer.android, not .debug) and none of a debug build's test extras: each
 # edition's first start, one download from the lab server handed over as a second launch of the
 # app hands one to the running copy, and no crash.
 #
-# Needs adb with one emulator, the lab server (mdm-labserver's `labserver`) listening on the
+# Needs adb with one emulator, the lab server (cdo-labserver's `labserver`) listening on the
 # host's 127.0.0.1:8090 (the emulator's 10.0.2.2), and ffprobe on the host. --release needs root on the emulator (a
 # google_apis image: `su`, else `adb root`) to read the app's storage: a release build isn't
 # debuggable (no `run-as`).
@@ -35,18 +35,18 @@ PLAY_APK=$2
 OUT=$3
 mkdir -p "$OUT"
 
-PKG=com.misterdownloadmanager.android.debug
-[ "$RELEASE" = 1 ] && PKG=com.misterdownloadmanager.android
-# Every adb call bounded, `wait_for`, MDM's transfer job.
+PKG=com.chiefdownloadofficer.android.debug
+[ "$RELEASE" = 1 ] && PKG=com.chiefdownloadofficer.android
+# Every adb call bounded, `wait_for`, CDO's transfer job.
 . "$(dirname "$0")/device.sh"
 # The app's own storage (getFilesDir()/mdm: the list, the settings, the logs, ipc.json).
-APPDATA=/data/user/0/$PKG/files/mdm
-ACTIVITY=com.misterdownloadmanager.android.MainActivity
-TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
-TEST_QUEUE=com.misterdownloadmanager.android.TEST_QUEUE
+APPDATA=/data/user/0/$PKG/files/cdo
+ACTIVITY=com.chiefdownloadofficer.android.MainActivity
+TEST=com.chiefdownloadofficer.android.TEST_DOWNLOAD
+TEST_QUEUE=com.chiefdownloadofficer.android.TEST_QUEUE
 # 48 MB at 256 KB/s over one connection: still running for the steps that look at it (the
 # notification, the turned and tablet screens), and over before the queue starts. The lab server's rate
-# is per connection, so without max_conns MDM's several connections finished it in ~20 s, before
+# is per connection, so without max_conns CDO's several connections finished it in ~20 s, before
 # the second look at the notification (CI run 46209215041). Its `&` must reach the device's shell
 # quoted (`device_arg`): unquoted, that shell ended the command there and the address lost
 # `max_conns=1` (CI run 46213153221: 16 MB in 8 s).
@@ -54,7 +54,7 @@ FILE_URL="http://10.0.2.2:8090/gen/48M/smoke.bin?rate=256K&max_conns=1"
 # The queue's files: 4 MB at 64 KB/s a connection, several seconds each.
 QUEUE_FILES=5
 # Where the app saves (its category folders, made by the app as a download needs one).
-DL=/sdcard/Download/MisterDownloadManager
+DL=/sdcard/Download/ChiefDownloadOfficer
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -114,12 +114,12 @@ keep_evidence() {
 }
 trap keep_evidence EXIT
 
-# MDM's transfer job (`transfer_job`, device.sh) ends itself a few seconds after its last
+# CDO's transfer job (`transfer_job`, device.sh) ends itself a few seconds after its last
 # download. Uninstalling the app while it still runs crashed the emulator's system process
 # (Android 14, API 34): JobNotificationCoordinator.removeNotificationAssociation cancels the job's
 # notification for a package already gone ("SecurityException: Caller ... cannot post for pkg
 # ..."), so `adb uninstall` answered "Failure calling service package: Broken pipe (32)" (CI run
-# 46252670770). An Android bug, not MDM's; the test waits as a user would for the job to end, and
+# 46252670770). An Android bug, not CDO's; the test waits as a user would for the job to end, and
 # a job that never ends fails it.
 #
 # Then it waits for Android to let go of the edition's files in the shared Download folder. The
@@ -136,7 +136,7 @@ uninstall_app() {
   local since
   wait_for 30 no_transfer_job || {
     adb shell dumpsys jobscheduler "$PKG" > "$OUT/$1-jobs-at-uninstall.txt" 2>&1 || true
-    fail "MDM's transfer job still runs 30 s after the $1 edition's last download (see $1-jobs-at-uninstall.txt)"
+    fail "CDO's transfer job still runs 30 s after the $1 edition's last download (see $1-jobs-at-uninstall.txt)"
   }
   # The device's clock, as logcat writes it: MediaProvider's lines from here on are this uninstall's.
   since=$(adb shell date "$(device_arg '+%m-%d %H:%M:%S.000')" | tr -d '\r')
@@ -165,7 +165,7 @@ in_downloads() {
   grep -q "/$name\$" <<< "$files"
 }
 
-# The resume states the app keeps in its own storage (files/mdm/states), one per line: none is
+# The resume states the app keeps in its own storage (files/cdo/states), one per line: none is
 # left once its download is done.
 states() { as_app ls "$APPDATA/states" 2>/dev/null | tr -d '\r' || true; }
 
@@ -205,7 +205,7 @@ queue_done() {
     END { n = 0; for (k in seen) n++; print n }'
 }
 
-# The app's log (files/mdm/logs/mdm.log).
+# The app's log (files/cdo/logs/mdm.log).
 app_log() {
   as_app cat "$APPDATA/logs/mdm.log" 2>/dev/null || true
 }
@@ -273,7 +273,7 @@ no_crash() {
 }
 
 # The release build takes no test extras: a download is handed over as a second launch of the
-# app hands one to the running copy (mdm_ipc: one JSON line with the token from the app's
+# app hands one to the running copy (cdo_ipc: one JSON line with the token from the app's
 # ipc.json, to its loopback port, here through `adb forward`), with no Download File Info (`/n`).
 HAND_OVER='
 import json, socket, sys
@@ -344,7 +344,7 @@ video_pick() {
 # The finished video's path, once the video download titled `$1` is over as `<$1>.<$2>`
 # (`smoke video merge.mp4`): that file is there under its own name, and nothing else of its
 # title is left beside it. yt-dlp downloads the picture and the sound as parts named after the
-# title (`smoke video merge.f1280.mp4`, `smoke video merge.faud-English.mp4`, MDM's pieces of
+# title (`smoke video merge.f1280.mp4`, `smoke video merge.faud-English.mp4`, CDO's pieces of
 # them), merges them into `.temp.mp4`, gives that its name and then removes the parts; an audio
 # extraction encodes into the final name itself (`smoke video mp3.mp3`) and removes its source
 # after. Waiting for "a file of that name" took a part for the result: the picture's part (its
@@ -441,7 +441,7 @@ echo "== relaunched by Android (a configuration change it doesn't hand over): th
 # debug build's TEST_RELAUNCH relaunches it as Android does (Activity.recreate).
 first_pid=$(adb shell pidof "$PKG" | tr -d '
 ')
-adb shell am start -n "$PKG/$ACTIVITY" --ez com.misterdownloadmanager.android.TEST_RELAUNCH true
+adb shell am start -n "$PKG/$ACTIVITY" --ez com.chiefdownloadofficer.android.TEST_RELAUNCH true
 relaunched() {
   local now
   now=$(adb shell pidof "$PKG" | tr -d '
@@ -569,11 +569,11 @@ shot 09-queue-done-in-background
 adb shell cmd statusbar collapse
 
 # The phone's browser (BrowserActivity): it opens, and its ad blocker downloads EasyList and
-# EasyPrivacy with MDM's engine and compiles them. Advisory: the lists come from easylist.to over
+# EasyPrivacy with CDO's engine and compiles them. Advisory: the lists come from easylist.to over
 # the runner's network, which a test shouldn't fail on; the result is in the log either way
 # (`the ad blocker: loaded in N ms (M rules compiled)`, or why the lists weren't downloaded).
 echo "== the browser: it opens, and its block lists download (advisory)"
-adb shell am start -n "$PKG/$ACTIVITY" --ez com.misterdownloadmanager.android.OPEN_BROWSER true
+adb shell am start -n "$PKG/$ACTIVITY" --ez com.chiefdownloadofficer.android.OPEN_BROWSER true
 lists=""
 for _ in $(seq 1 60); do
   lists=$(adb logcat -d | grep -E "the ad blocker: loaded in .* \([1-9][0-9]* rules compiled\)" | tail -n 1 || true)
@@ -581,7 +581,7 @@ for _ in $(seq 1 60); do
   sleep 2
 done
 shot 10-browser
-adb logcat -d | grep -E "mdm-browser|the ad blocker" > "$OUT/browser-log.txt" || true
+adb logcat -d | grep -E "cdo-browser|the ad blocker" > "$OUT/browser-log.txt" || true
 if [ -n "$lists" ]; then
   echo "browser: block lists downloaded and compiled: ${lists#*: }"
 else
@@ -610,7 +610,7 @@ started=$SECONDS
 first_start play
 left=$((15 - (SECONDS - started)))
 [ "$left" -le 0 ] || sleep "$left"
-# The test extra, a Share of a text with the link, a link opened with MDM (with its type, as a
+# The test extra, a Share of a text with the link, a link opened with CDO (with its type, as a
 # browser hands a download over): three refusals, each said, nothing downloaded.
 adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(device_arg "https://www.youtube.com/watch?v=aqz-KE-bpKQ")"
 adb shell am start -n "$PKG/$ACTIVITY" -a android.intent.action.SEND -t text/plain \
@@ -650,7 +650,7 @@ echo "play: both downloads under their names, nothing left beside them or in the
 shot 11-play-downloads-done
 
 echo "== the Play edition: a video, merged and made an MP3 by the APK's own ffmpeg"
-# Its yt-dlp (the APK's) looks the HLS stream up; MDM downloads its picture and its sound; the
+# Its yt-dlp (the APK's) looks the HLS stream up; CDO downloads its picture and its sound; the
 # APK's ffmpeg merges them into an MP4 (as on the desktop: yt-dlp's merger), then makes the sound
 # of a second download an MP3 (yt-dlp's ExtractAudio: decoding AAC, encoding with LAME).
 adb shell am start -n "$PKG/$ACTIVITY"

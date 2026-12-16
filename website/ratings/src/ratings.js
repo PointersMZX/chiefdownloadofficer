@@ -1,4 +1,4 @@
-// Mister Download Manager's own star ratings (misterdownloadmanager.com): what the Worker
+// Chief Download Officer's own star ratings (chiefdownloadofficer.com): what the Worker
 // (worker.js) does, over a D1 database. ../README.md says how it is set up and deployed.
 //
 //   GET    /api/ratings                        -> {average, count, distribution, mine}

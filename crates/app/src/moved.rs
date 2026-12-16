@@ -1,5 +1,5 @@
-//! "Saved somewhere else" (#2544): when MDM couldn't write where it wanted and found another
-//! place that works (mdm_ipc::writable), it says so calmly, once, with the place, Open folder,
+//! "Saved somewhere else" (#2544): when CDO couldn't write where it wanted and found another
+//! place that works (cdo_ipc::writable), it says so calmly, once, with the place, Open folder,
 //! and for a download, what to do next time. Not an error: everything goes on.
 
 use std::path::{Path, PathBuf};
@@ -71,15 +71,15 @@ impl Notice {
     /// The helpers went to `place`: `original` can't be written.
     pub fn helpers(original: &Path, place: &Path) -> Self {
         let text = fmt(
-            // i18n: a start's notice: MDM's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+            // i18n: a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
             t(
-                "MDM can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and MDM goes back to its own folder once it can write there again.",
+                "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again.",
             ),
             &[("folder", &shown(original)), ("place", &shown(place))],
         );
         Notice::new(
             Kind::Helpers,
-            // i18n: title of the window that says MDM keeps its helper programs in another folder than its own
+            // i18n: title of the window that says CDO keeps its helper programs in another folder than its own
             crate::i18n::mark("Helpers' folder"),
             text,
             place,
@@ -92,7 +92,7 @@ impl Notice {
         let text = fmt(
             // i18n: a start's notice in a portable copy (one that keeps its list and settings in a "data" folder next to it): that folder can't be written (a write-protected USB stick, or a folder such as Program Files); {folder} and {place} = folders' paths
             t(
-                "This portable copy can't write to its data folder ({folder}): the drive may be write-protected, or the folder is one only administrators can change, such as Program Files. MDM keeps its list and settings in {place} for now. To keep them next to MDM, move it to a folder you can write to, or turn off the drive's write protection.",
+                "This portable copy can't write to its data folder ({folder}): the drive may be write-protected, or the folder is one only administrators can change, such as Program Files. CDO keeps its list and settings in {place} for now. To keep them next to CDO, move it to a folder you can write to, or turn off the drive's write protection.",
             ),
             &[("folder", &shown(original)), ("place", &shown(place))],
         );
@@ -116,7 +116,7 @@ impl Notice {
     ) -> Self {
         let text = fmt(
             // i18n: a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-            t("MDM can't save into {folder}, so {name} is downloading to {place} instead."),
+            t("CDO can't save into {folder}, so {name} is downloading to {place} instead."),
             &[
                 ("name", &crate::i18n::isolate(name)),
                 ("folder", &shown(original)),
@@ -182,30 +182,30 @@ impl Notice {
 
 /// Whether a download that failed with `e` may have failed because its folder can't be written
 /// ([`refused`] then asks the folder). No disk work: asked on the window's thread.
-pub fn may_be_unwritable(e: &mdm_engine::Error) -> bool {
+pub fn may_be_unwritable(e: &cdo_engine::Error) -> bool {
     use std::io::ErrorKind;
     match e {
-        mdm_engine::Error::Io(io) => matches!(
+        cdo_engine::Error::Io(io) => matches!(
             io.kind(),
             ErrorKind::PermissionDenied | ErrorKind::ReadOnlyFilesystem
         ),
-        mdm_engine::Error::DestinationUnavailable(_) => true,
+        cdo_engine::Error::DestinationUnavailable(_) => true,
         _ => false,
     }
 }
 
 /// Where download `id` (`name`), whose folder `dir` refused it, goes instead: the first of the
-/// usual places a test write proves (mdm_ipc::writable `download_places`), and its new path
+/// usual places a test write proves (cdo_ipc::writable `download_places`), and its new path
 /// there. None, each step logged: `dir` doesn't refuse now ([`refused`]), or no place works.
 /// Disk work (a folder on a share may take its time): on a thread of its own, never the
 /// window's.
 pub fn elsewhere(id: u64, dir: &Path, name: &str) -> Option<(PathBuf, PathBuf)> {
     let why = refused(dir)?;
     tracing::warn!("download {id}: {why}");
-    let places = mdm_ipc::writable::download_places();
-    match mdm_ipc::writable::find_writable(&places, mdm_ipc::writable::probe) {
+    let places = cdo_ipc::writable::download_places();
+    match cdo_ipc::writable::find_writable(&places, cdo_ipc::writable::probe) {
         Ok((_, place)) => {
-            let dest = mdm_engine::naming::unique_path(&place, name);
+            let dest = cdo_engine::naming::unique_path(&place, name);
             Some((place, dest))
         }
         Err(tried) => {
@@ -223,7 +223,7 @@ pub fn refused(dir: &Path) -> Option<String> {
     use std::io::ErrorKind;
     // Proved by a write now, and only a refusal counts: a folder that can be written now (a
     // moment's lock) isn't moved from, and one that isn't there (a drive or share gone) waits.
-    let (step, err) = mdm_ipc::writable::try_write(dir).err()?;
+    let (step, err) = cdo_ipc::writable::try_write(dir).err()?;
     let refused = matches!(
         err.kind(),
         ErrorKind::PermissionDenied
@@ -240,7 +240,7 @@ mod tests {
     use std::sync::Arc;
 
     /// What the app asks of a failed download, both halves at once.
-    fn unwritable(e: &mdm_engine::Error, dir: &Path) -> Option<String> {
+    fn unwritable(e: &cdo_engine::Error, dir: &Path) -> Option<String> {
         if may_be_unwritable(e) {
             refused(dir)
         } else {
@@ -251,13 +251,13 @@ mod tests {
     #[test]
     fn only_a_refused_write_moves_a_download() {
         let tmp = tempfile::tempdir().unwrap();
-        let denied = mdm_engine::Error::Io(Arc::new(std::io::Error::from(
+        let denied = cdo_engine::Error::Io(Arc::new(std::io::Error::from(
             std::io::ErrorKind::PermissionDenied,
         )));
         // A folder that can be written now (a moment's lock): not moved.
         assert!(unwritable(&denied, tmp.path()).is_none());
         // Another failure: not ours.
-        assert!(unwritable(&mdm_engine::Error::DiskFull, tmp.path()).is_none());
+        assert!(unwritable(&cdo_engine::Error::DiskFull, tmp.path()).is_none());
         #[cfg(unix)]
         {
             // A folder its user can't write to (root writes anywhere: not asked then).
@@ -265,9 +265,9 @@ mod tests {
             let ro = tmp.path().join("ro");
             std::fs::create_dir(&ro).unwrap();
             std::fs::set_permissions(&ro, std::fs::Permissions::from_mode(0o555)).unwrap();
-            if mdm_ipc::writable::probe(&ro).is_err() {
+            if cdo_ipc::writable::probe(&ro).is_err() {
                 assert!(unwritable(&denied, &ro).is_some());
-                let unavailable = mdm_engine::Error::DestinationUnavailable(ro.join("sub"));
+                let unavailable = cdo_engine::Error::DestinationUnavailable(ro.join("sub"));
                 assert!(unwritable(&unavailable, &ro.join("sub")).is_some());
             }
             std::fs::set_permissions(&ro, std::fs::Permissions::from_mode(0o755)).unwrap();
@@ -287,7 +287,7 @@ mod tests {
             return;
         };
         let gone = PathBuf::from(format!(r"{letter}:\no-such-drive\folder"));
-        let e = mdm_engine::Error::DestinationUnavailable(gone.clone());
+        let e = cdo_engine::Error::DestinationUnavailable(gone.clone());
         assert!(unwritable(&e, &gone).is_none());
     }
 

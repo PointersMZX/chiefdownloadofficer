@@ -1,8 +1,8 @@
-// GitHub as the MDM crash reporter app (a GitHub App: Issues read/write, Metadata read, on this
+// GitHub as the CDO crash reporter app (a GitHub App: Issues read/write, Metadata read, on this
 // one repository). Its private key lives only in the Worker's secrets.
 
 const API = 'https://api.github.com';
-const UA = 'mdm-crash-relay';
+const UA = 'cdo-crash-relay';
 
 function b64url(bytes) {
   let s = '';

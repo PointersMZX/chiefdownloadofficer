@@ -3,7 +3,7 @@
 # users see, or a `Roadmap: none (<why>)` line; a changelog entry (a file in changes/) likewise,
 # as a warning; screenshots for a change people see on screen; an issue for an outside author's
 # new feature; no local private path in the description. A bot's pull request is skipped, except
-# MDM's own agents'.
+# CDO's own agents'.
 #
 # It runs at once on every pull request, forks included, without waiting for a maintainer to
 # approve the fork's runs: an outside contributor sees a red check, and what to fix, as soon as

@@ -1,12 +1,12 @@
-# MDM's crash relay
+# CDO's crash relay
 
-A Cloudflare Worker that files MDM's crash, freeze and internal-error reports on GitHub, for the
-users who agreed to send them automatically (#2707). MDM posts a small, structured report here;
-the Worker checks it and files it as a GitHub App. **MDM itself holds no token or secret**: only
+A Cloudflare Worker that files CDO's crash, freeze and internal-error reports on GitHub, for the
+users who agreed to send them automatically (#2707). CDO posts a small, structured report here;
+the Worker checks it and files it as a GitHub App. **CDO itself holds no token or secret**: only
 this Worker can post, with the App's private key kept in its secrets.
 
 ```
-MDM ──HTTPS POST /v1/report──▶ Worker ──checks──▶ GitHub App ──▶ one issue per signature
+CDO ──HTTPS POST /v1/report──▶ Worker ──checks──▶ GitHub App ──▶ one issue per signature
                                   └─ the user's optional note ─▶ D1 (private, never on GitHub)
 ```
 
@@ -15,8 +15,8 @@ MDM ──HTTPS POST /v1/report──▶ Worker ──checks──▶ GitHub App
 1. **Checks it** (`src/validate.js`): only the known fields, each with a strict shape and length;
    no free text, URLs, paths, e-mail or IP addresses. Anything else is refused (400).
 2. **Checks the stack against the release** (`src/symbols.js`): CI publishes, beside each
-   release's symbols, `MisterDownloadManager-<version>-functions-<platform>.json`
-   (`tools/installer/symbols.py`). A frame in one of MDM's programs must fall inside one of its
+   release's symbols, `ChiefDownloadOfficer-<version>-functions-<platform>.json`
+   (`tools/installer/symbols.py`). A frame in one of CDO's programs must fall inside one of its
    functions and name one of them; the signature must come from the stack. A version without
    that file is no release: the answer is **held** (202), and nothing of it is kept, not even
    its note, so made-up versions cost no write.
@@ -46,7 +46,7 @@ MDM ──HTTPS POST /v1/report──▶ Worker ──checks──▶ GitHub App
    days, notes after 180.
 
 Answers: `200 {"status":"filed","issue":N}`, `200 {"status":"duplicate",…}`,
-`202 {"status":"held"}`, `400 {"error":…}` (MDM doesn't send it again), `429`/`503` (MDM tries
+`202 {"status":"held"}`, `400 {"error":…}` (CDO doesn't send it again), `429`/`503` (CDO tries
 again later).
 
 ## The report (schema 1)
@@ -56,12 +56,12 @@ again later).
   "schema": 1,
   "id": "32 hex digits, random per report",
   "kind": "crash | freeze | panic",
-  "signature": "freeze in misterdownloadmanager::winui::combo_edit",
-  "mdm": { "version": "0.6.0", "build": "181b4027f" },
+  "signature": "freeze in chiefdownloadofficer::winui::combo_edit",
+  "cdo": { "version": "0.6.0", "build": "181b4027f" },
   "os": { "name": "Windows | Linux | macOS | Android", "version": "Windows 11 Pro 24H2 (26100)", "arch": "x86_64 | aarch64 | x86 | arm" },
   "renderer": "Direct3D 12 on NVIDIA GeForce RTX 3060",
   "freeze": { "seconds": 9, "verdict": "running | waiting | starved | over | unknown" },
-  "frames": [{ "module": "misterdownloadmanager.exe", "offset": 4660, "function": "misterdownloadmanager::winui::combo_edit" }],
+  "frames": [{ "module": "chiefdownloadofficer.exe", "offset": 4660, "function": "chiefdownloadofficer::winui::combo_edit" }],
   "note": "optional, the user's own words: private"
 }
 ```
@@ -83,13 +83,13 @@ npm run dev                   # wrangler dev on 127.0.0.1:8787 (never another ad
 On GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App** (under the account
 that owns the repository).
 
-- Name: `MDM crash reporter` (shown as the issues' author, `mdm-crash-reporter[bot]`).
+- Name: `CDO crash reporter` (shown as the issues' author, `cdo-crash-reporter[bot]`).
 - Homepage: the repository's address. Webhook: **off** (untick *Active*).
 - Repository permissions: **Issues: Read and write**, **Metadata: Read-only**. Nothing else;
   no account permissions, no events.
 - *Where can this GitHub App be installed?* **Only on this account.**
 - Create it, note its **App ID**, then **Generate a private key** (a `.pem` file downloads).
-- **Install App** → only select repositories → `misterdownloadmanager`.
+- **Install App** → only select repositories → `chiefdownloadofficer`.
 
 ### 2. Labels
 
@@ -102,23 +102,23 @@ node scripts/setup-labels.mjs        # with the maintainer's own gh login; exist
 A Cloudflare API token (**My Profile → API Tokens → Create Token → Custom token**) with:
 **Account → Workers Scripts: Edit**, **Account → Workers KV Storage: Edit**, **Account → D1: Edit**,
 **Account → Account Settings: Read**, and **Zone → Workers Routes: Edit** and **Zone → DNS: Edit**
-for misterdownloadmanager.com (the Custom Domain). The token that deployed the ratings service
+for chiefdownloadofficer.com (the Custom Domain). The token that deployed the ratings service
 already has these, if it was kept. Then, in this folder:
 
 ```
 npm ci
 $env:CLOUDFLARE_API_TOKEN = "<token>"; $env:CLOUDFLARE_ACCOUNT_ID = "<account id>"
-npx wrangler d1 create mdm-crash-relay        # put its database_id in wrangler.toml
-npx wrangler d1 migrations apply mdm-crash-relay --remote
+npx wrangler d1 create cdo-crash-relay        # put its database_id in wrangler.toml
+npx wrangler d1 migrations apply cdo-crash-relay --remote
 npx wrangler kv namespace create INDEX       # put its id in wrangler.toml
 npx wrangler secret put GITHUB_APP_ID           # pasted when asked
 npx wrangler secret put GITHUB_APP_PRIVATE_KEY  # Get-Content <file>.pem -Raw | npx wrangler secret put GITHUB_APP_PRIVATE_KEY
 npx wrangler deploy
 ```
 
-It answers at `https://crash.misterdownloadmanager.com` (a Custom Domain on the site's zone, as
-the ratings service; Cloudflare makes its DNS record and certificate), the address MDM sends to
-(`crates/crash/src/auto.rs`, `RELAY_URL`; `MDM_CRASH_RELAY_URL` overrides it for tests). Delete
+It answers at `https://crash.chiefdownloadofficer.com` (a Custom Domain on the site's zone, as
+the ratings service; Cloudflare makes its DNS record and certificate), the address CDO sends to
+(`crates/crash/src/auto.rs`, `RELAY_URL`; `CDO_CRASH_RELAY_URL` overrides it for tests). Delete
 the `.pem` after storing it.
 
 ## Reading the notes and held reports
@@ -126,8 +126,8 @@ the `.pem` after storing it.
 Notes (the users' own words) and held reports never reach GitHub. With the token set as above:
 
 ```
-npx wrangler d1 execute mdm-crash-relay --remote --command "SELECT datetime(at, 'unixepoch') AS at, issue, signature, version, note FROM notes ORDER BY at DESC LIMIT 50"
-npx wrangler d1 execute mdm-crash-relay --remote --command "SELECT datetime(at, 'unixepoch') AS at, why, report FROM held ORDER BY at DESC LIMIT 50"
+npx wrangler d1 execute cdo-crash-relay --remote --command "SELECT datetime(at, 'unixepoch') AS at, issue, signature, version, note FROM notes ORDER BY at DESC LIMIT 50"
+npx wrangler d1 execute cdo-crash-relay --remote --command "SELECT datetime(at, 'unixepoch') AS at, why, report FROM held ORDER BY at DESC LIMIT 50"
 ```
 
 Notes are kept 180 days, held reports 30.

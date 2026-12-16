@@ -2,11 +2,11 @@
 
 [← Back to docs index](README.md)
 
-Look the video up in MDM's video window, pick a line in its list (a resolution such as 1080p or 2160p, or one of the **Audio only** lines for the sound alone), and choose **MP4** or **MKV** in the box after **File name**. Then click **Download Now**. ffmpeg, which MDM offers to install, makes the MP3 and joins the best qualities.
+Look the video up in CDO's video window, pick a line in its list (a resolution such as 1080p or 2160p, or one of the **Audio only** lines for the sound alone), and choose **MP4** or **MKV** in the box after **File name**. Then click **Download Now**. ffmpeg, which CDO offers to install, makes the MP3 and joins the best qualities.
 
 ## Open the video window
 
-- Paste the video's page address into **Add URL** (**Ctrl+N**). MDM sees that it is a video page and opens the video window, already looking it up.
+- Paste the video's page address into **Add URL** (**Ctrl+N**). CDO sees that it is a video page and opens the video window, already looking it up.
 - Or open **Tasks → Download video from a page**, paste the address into **Page address** and click **Look up**.
 - Or, in the browser, open the menu on the **Download video** button (the arrow next to it) and choose **All qualities and subtitles...**.
 
@@ -24,7 +24,7 @@ Which line to pick:
 - The first line is the best the site has. AV1 makes the smallest file.
 - **Most compatible (H.264 + AAC)**, second in the list, plays on the most devices, video editors and older TVs.
 - `HDR` looks washed out on a screen without HDR.
-- Without ffmpeg, only the qualities that come with their sound are listed: on Linux and macOS, install it when MDM offers it; on Windows it is already there.
+- Without ffmpeg, only the qualities that come with their sound are listed: on Linux and macOS, install it when CDO offers it; on Windows it is already there.
 
 ## Download only the sound (MP3, M4A, Opus, FLAC)
 
@@ -45,11 +45,11 @@ The box after **File name** chooses the file:
 - **MP4**, the default, plays on the most devices, editors and TVs.
 - **MKV** copies every stream as it comes, with the subtitles you chose as tracks of their own. Nothing is encoded again.
 
-MDM keeps your choice for the next video, a playlist's videos, and the button in the browser. The box needs ffmpeg; without it, it is greyed.
+CDO keeps your choice for the next video, a playlist's videos, and the button in the browser. The box needs ffmpeg; without it, it is greyed.
 
 ## Next steps
 
 - [Choose the quality: every detail →](video.md#choose-the-quality)
 - [How do I download a video's subtitles? →](guide-video-subtitles.md)
-- [Why can't MDM download a YouTube video? →](guide-youtube-video-fails.md)
+- [Why can't CDO download a YouTube video? →](guide-youtube-video-fails.md)
 - [All how-to guides →](how-to.md)

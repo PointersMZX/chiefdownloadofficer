@@ -2,7 +2,7 @@
 # Minimize amber and Maximize green, each a bright top over a darker middle with light coming back
 # at the bottom (shaded toward the theme's gloss), under a one-pixel edge a little darker than the
 # face. Their glyphs show only under the pointer. While the window isn't the active one, or a
-# button is greyed, the buttons are the theme's button colour faded into the bar. MDM's own Hide
+# button is greyed, the buttons are the theme's button colour faded into the bar. CDO's own Hide
 # button is a plain picture in the bar, as a toolbar's, tinted under the pointer.
 
 [caption]

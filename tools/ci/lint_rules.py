@@ -42,9 +42,9 @@ ROOT = Path(__file__).resolve().parents[2]
 # checkout's tools/release.
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "tools" / "release")]
 try:
-    import changelog as mdm_changelog  # noqa: E402
+    import changelog as cdo_changelog  # noqa: E402
 except ImportError:  # only the changelog rule needs it, and says so
-    mdm_changelog = None
+    cdo_changelog = None
 
 ALLOWLIST = "tools/ci/lint_allowlist.txt"
 # The checker and its tests quote the very patterns they look for.
@@ -241,14 +241,14 @@ def check_loopback(tree: Tree) -> Iterator[Finding]:
                               "a test or tool server that may listen beyond 127.0.0.1", line)
 
 
-# ---- #9 a started MDM has its own data folder ------------------------------------------------
+# ---- #9 a started CDO has its own data folder ------------------------------------------------
 
 LAUNCH = re.compile(
-    r"CARGO_BIN_EXE_misterdownloadmanager(?:-cli)?\b(?!-)"
-    r"|cargo\s+run\b[^\n]*?-p\s+mdm-(?:app|cli)\b"
-    r"|[\\/](?:debug|release)[\\/]misterdownloadmanager(?:-cli)?(?:\.exe)?\b(?!-)"
-    r"|MacOS[\\/]misterdownloadmanager(?:-cli)?\b(?!-)")
-DATA_DIR = re.compile(r"MDM_DATA_DIR|--data\b")
+    r"CARGO_BIN_EXE_chiefdownloadofficer(?:-cli)?\b(?!-)"
+    r"|cargo\s+run\b[^\n]*?-p\s+cdo-(?:app|cli)\b"
+    r"|[\\/](?:debug|release)[\\/]chiefdownloadofficer(?:-cli)?(?:\.exe)?\b(?!-)"
+    r"|MacOS[\\/]chiefdownloadofficer(?:-cli)?\b(?!-)")
+DATA_DIR = re.compile(r"CDO_DATA_DIR|--data\b")
 LAUNCH_EXT = (".rs", ".py", ".mjs", ".js", ".cjs", ".ps1", ".psm1", ".sh")
 
 
@@ -262,7 +262,7 @@ def check_data_dir(tree: Tree) -> Iterator[Finding]:
         for n, line in enumerate(text.splitlines(), 1):
             if LAUNCH.search(line):
                 yield Finding("data-dir", path, n,
-                              "starts MDM, and the file never sets MDM_DATA_DIR (or --data)", line)
+                              "starts CDO, and the file never sets CDO_DATA_DIR (or --data)", line)
                 break
 
 
@@ -684,12 +684,12 @@ jane john joe foo bar test tester admin administrator public default runneradmin
 """.split())
 PROFILE = re.compile(r"(?i)(?<![\w$%])[a-z]:[\\/]{1,2}users[\\/]{1,2}([^\\/\s\"'`<>|:*?]+)[\\/]")
 PRIVATE_PATHS = [
-    ("a maintainer's scratch folder", re.compile(r"(?i)(?<![\w$%])[a-z]:[\\/]{1,2}mdm-wt\b")),
+    ("a maintainer's scratch folder", re.compile(r"(?i)(?<![\w$%])[a-z]:[\\/]{1,2}cdo-wt\b")),
     ("a maintainer's private notes file", re.compile(r"(?i)\bnotes[\\/]CLAUDE\.private\b")),
     ("a developer key folder's absolute path",
-     re.compile(r"(?i)(?:(?<![\w$%])[a-z]:|/home/[^/\s]+|/Users/[^/\s]+)[\\/][^\s\"'`]*?\.mdm-dev\b")),
+     re.compile(r"(?i)(?:(?<![\w$%])[a-z]:|/home/[^/\s]+|/Users/[^/\s]+)[\\/][^\s\"'`]*?\.cdo-dev\b")),
     ("a file in the repository's git-ignored key folder",
-     re.compile(r"(?:^|[\s\"'`(=,])(?:\.[\\/])?k[\\/](?=[\w.-])|misterdownloadmanager[\\/]k[\\/]")),
+     re.compile(r"(?:^|[\s\"'`(=,])(?:\.[\\/])?k[\\/](?=[\w.-])|chiefdownloadofficer[\\/]k[\\/]")),
 ]
 
 
@@ -707,7 +707,7 @@ def private_paths(line: str) -> list[str]:
 
 VENDORED = re.compile(r"^website/vendor/|\.min\.(?:js|css)$")
 # A file without any of these can't hold one (most files: skipped without reading each line).
-PRIVATE_HINT = re.compile(r"(?i)users|mdm-wt|CLAUDE\.private|\.mdm-dev|(?<![\w.%$-])k[\\/]")
+PRIVATE_HINT = re.compile(r"(?i)users|cdo-wt|CLAUDE\.private|\.cdo-dev|(?<![\w.%$-])k[\\/]")
 
 
 def check_private_path(tree: Tree) -> Iterator[Finding]:
@@ -908,16 +908,16 @@ FRAGMENT_WHERE = re.compile(r"^changes/[^:\s]+?:(?:(\d+):)?\s*")
 
 
 def check_changelog(tree: Tree) -> Iterator[Finding]:
-    if mdm_changelog is None:
+    if cdo_changelog is None:
         yield Finding("changelog", "tools/release/changelog.py", 0,
                       "the changelog's reader isn't there (nor beside lint_rules.py)")
         return
-    folder = mdm_changelog.FOLDER + "/"
+    folder = cdo_changelog.FOLDER + "/"
     for path in tree.paths():
         if not path.startswith(folder):
             continue
         name = path[len(folder):]
-        if name in mdm_changelog.NOT_FRAGMENTS:
+        if name in cdo_changelog.NOT_FRAGMENTS:
             continue
         if "/" in name:
             yield Finding("changelog", path, 0, f"a file in a folder of {folder}; fragments sit "
@@ -928,26 +928,26 @@ def check_changelog(tree: Tree) -> Iterator[Finding]:
             yield Finding("changelog", path, 0, "not a UTF-8 text file", name)
             continue
         try:
-            mdm_changelog.parse_fragment(name, text)
-        except mdm_changelog.FragmentError as e:
+            cdo_changelog.parse_fragment(name, text)
+        except cdo_changelog.FragmentError as e:
             m = FRAGMENT_WHERE.match(str(e))
             n = int(m.group(1)) if m and m.group(1) else 0
             what = str(e)[m.end():] if m else str(e)
             yield Finding("changelog", path, n, what, tree.lines(path)[n - 1] if n else name)
-    text = tree.text(mdm_changelog.CHANGELOG)
+    text = tree.text(cdo_changelog.CHANGELOG)
     if text is None:
         return
     try:
-        log = mdm_changelog.Changelog.parse(text)
-    except mdm_changelog.FragmentError as e:
-        yield Finding("changelog", mdm_changelog.CHANGELOG, 0, str(e))
+        log = cdo_changelog.Changelog.parse(text)
+    except cdo_changelog.FragmentError as e:
+        yield Finding("changelog", cdo_changelog.CHANGELOG, 0, str(e))
         return
     stray = log.body_entries()
     for n, line in stray[:3]:
-        yield Finding("changelog", mdm_changelog.CHANGELOG, n,
+        yield Finding("changelog", cdo_changelog.CHANGELOG, n,
                       "an entry written in CHANGELOG.md's [Unreleased]", line)
     if len(stray) > 3:
-        yield Finding("changelog", mdm_changelog.CHANGELOG, 0,
+        yield Finding("changelog", cdo_changelog.CHANGELOG, 0,
                       f"and {len(stray) - 3} more lines like these in [Unreleased]")
 
 
@@ -985,9 +985,9 @@ RULES = [
          "listen on 127.0.0.1 (Rust `127.0.0.1:0`, Node `.listen(port, \"127.0.0.1\")`, Python "
          "`(\"127.0.0.1\", port)`); an address that is only a value under test is marked."),
     Rule("data-dir", check_data_dir,
-         "an MDM started without its own data folder reads and rewrites the real user's settings "
+         "an CDO started without its own data folder reads and rewrites the real user's settings "
          "and download list.",
-         "set MDM_DATA_DIR to a folder of the script's or test's own (or pass --data <folder>); "
+         "set CDO_DATA_DIR to a folder of the script's or test's own (or pass --data <folder>); "
          "a file that only names the program, or starts something else, is marked."),
     Rule("delete-path", check_delete_path,
          "a delete with a relative path or a wildcard removes whatever the current folder holds "
@@ -1042,7 +1042,7 @@ RULES = [
          "used in another sense is fine, this is a reminder only.",
          diff=True, level="warning"),
     Rule("bidi-join", check_bidi_join,
-         "in a right-to-left language, text MDM doesn't translate (a site's error, a name, an "
+         "in a right-to-left language, text CDO doesn't translate (a site's error, a name, an "
          "address, a size) joined to a translated sentence takes the sentence's direction: an "
          "English error's brackets move to its other end, a size's number to the wrong side of "
          "its unit.",

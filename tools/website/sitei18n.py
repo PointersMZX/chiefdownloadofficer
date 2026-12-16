@@ -656,7 +656,7 @@ def translate_jsonld(doc: str, cat: Catalog, missing) -> str:
 
 HREFLANG = {c: h for c, h, *_ in LANGS}
 # An address of one of the site's own pages in structured data: (origin, path).
-LD_PAGE = re.compile(r"^(https://misterdownloadmanager\.com)(/(?:[\w./-]*/)?(?:[\w.-]+\.html)?)$")
+LD_PAGE = re.compile(r"^(https://chiefdownloadofficer\.com)(/(?:[\w./-]*/)?(?:[\w.-]+\.html)?)$")
 
 
 # ---- Strings outside the pages: the scripts' and the language menu's -------------------------------
@@ -848,7 +848,7 @@ def localize(out: Path, site: str, langs_wanted: list[str] | None = None,
             if js:
                 blob = json.dumps(js, ensure_ascii=False).replace("</", "<\\/")
                 doc = doc.replace('<script src="/main.js"',
-                                  f'<script>window.MDM_I18N={blob};</script>\n  <script src="/main.js"', 1)
+                                  f'<script>window.CDO_I18N={blob};</script>\n  <script src="/main.js"', 1)
             target = file_of(out, lang_path(path, code))
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(doc, "utf-8", newline="\n")

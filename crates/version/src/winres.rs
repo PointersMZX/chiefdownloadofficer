@@ -1,6 +1,6 @@
 //! A Windows program's icon and version info, embedded by its build script (feature `winres`,
 //! build-dependencies only): the app and its helper programs (the command line's launcher, the
-//! browser connection, the MCP server) all show MDM's icon in Explorer, the taskbar and Task
+//! browser connection, the MCP server) all show CDO's icon in Explorer, the taskbar and Task
 //! Manager, and the same version numbers in their Properties.
 
 use crate::Version;
@@ -15,7 +15,7 @@ pub fn embed(icon: &str, description: &str) {
     }
     println!("cargo:rerun-if-changed={icon}");
     let mut res = winresource::WindowsResource::new();
-    // The four numbers Windows compares (`0.5.65535.1` for 0.6.0-pre.1, `0.6.0.0` for 0.6.0: a
+    // The four numbers Windows compares (`0.5.65535.1` for 0.6.0-beta.1, `0.6.0.0` for 0.6.0: a
     // release is never older than its pre-releases); the texts say the version itself.
     let v = Version::current();
     let [a, b, c, d] = v.win4().map(u64::from);
@@ -25,12 +25,12 @@ pub fn embed(icon: &str, description: &str) {
         .set("FileVersion", &v.display())
         .set("ProductVersion", &v.display());
     res.set_icon(icon)
-        .set("ProductName", "Mister Download Manager")
+        .set("ProductName", "Chief Download Officer")
         .set("FileDescription", description)
-        .set("CompanyName", "Ahmed Nefzaoui")
+        .set("CompanyName", "Pointers")
         .set(
             "LegalCopyright",
-            "Copyright (C) 2026 Ahmed Nefzaoui. GPL-3.0-or-later.",
+            "Copyright (C) 2026 Pointers. GPL-3.0-or-later.",
         );
     if let Err(e) = res.compile() {
         println!("cargo:warning=exe icon not embedded: {e}");

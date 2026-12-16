@@ -87,7 +87,7 @@ ARM = c.ARM_0101.format(attrs="")
 
 def patched(x86_arm=X86_ARM, arm=ARM):
     text = LIB.replace("    (x86)", x86_arm + "    (x86)").replace("    (other)", arm + "    (other)")
-    return "// MDM's copy.\n\n" + text
+    return "// CDO's copy.\n\n" + text
 
 
 def tree(lib):

@@ -14,7 +14,7 @@ official source and is checked against the checksum its source publishes.
   `rustls-platform-verifier-android` (the Gradle build checks).
 - **The helper programs** (Python, QuickJS), in both editions: from youtubedl-android's AAR on
   Maven Central, at build time, checked against `gradle/verification-metadata.xml`.
-- **ffmpeg** 9.1, in both editions: MDM's own build (`tools/ffmpeg/build.sh android-<abi>`), made
+- **ffmpeg** 9.1, in both editions: CDO's own build (`tools/ffmpeg/build.sh android-<abi>`), made
   from ffmpeg's source and its libraries' (LAME, Opus, libvpx, OpenH264, dav1d, OpenSSL), each
   pinned by its SHA-256, with the NDK the app builds with; LGPL 3 or later (OpenSSL is Apache
   2.0), its licences in the APK's `assets/licenses/ffmpeg`.
@@ -28,6 +28,6 @@ official source and is checked against the checksum its source publishes.
   it (`tools/android/toolchain.mjs`), kept in `~/.gradle/mdm`. Gradle itself, when
   `tools/android/preflight.mjs --fix` downloads it, is checked against its pinned SHA-256 the
   same way.
-- **The launcher icon** (`app/src/main/res/mipmap-*`): MDM's own
-  (`crates/app/assets/icons/app/mdm-256.png`), scaled to each density by
+- **The launcher icon** (`app/src/main/res/mipmap-*`): CDO's own
+  (`crates/app/assets/icons/app/cdo-256.png`), scaled to each density by
   `tools/android/icons.py`.

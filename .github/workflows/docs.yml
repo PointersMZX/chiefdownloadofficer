@@ -1,4 +1,4 @@
-# The docs and the website's words: spelling (crate-ci/typos, with MDM's own words in
+# The docs and the website's words: spelling (crate-ci/typos, with CDO's own words in
 # .typos.toml) and every link inside them (tools/ci/lint_rules.py's doc-links rule: other pages,
 # headings, pictures) on each pull request and push that changes them. CI (ci.yml) skips a change
 # to the docs or the website alone, so they are checked here.

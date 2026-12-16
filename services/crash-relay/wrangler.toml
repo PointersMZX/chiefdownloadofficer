@@ -1,16 +1,16 @@
-# MDM's crash relay (README.md). No secrets here: the GitHub App's id and private key are Worker
+# CDO's crash relay (README.md). No secrets here: the GitHub App's id and private key are Worker
 # secrets (`wrangler secret put`), set once at deploy.
-name = "mdm-crash-relay"
+name = "cdo-crash-relay"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 # Served only at its own address on the site's domain (a Custom Domain), as the ratings service
 # is; no address on Cloudflare's shared Workers domain, no preview addresses.
 workers_dev = false
 preview_urls = false
-routes = [{ pattern = "crash.misterdownloadmanager.com", custom_domain = true }]
+routes = [{ pattern = "crash.chiefdownloadofficer.com", custom_domain = true }]
 
 [vars]
-REPO = "anefzaoui/misterdownloadmanager"
+REPO = "PointersMZX/chiefdownloadofficer"
 # New issues a day at most; past it, reports are held privately (README).
 MAX_NEW_ISSUES_PER_DAY = "20"
 # Reports held back by that cap, kept for the maintainer; past it, only answered.
@@ -22,8 +22,8 @@ MAX_NOTES_PER_DAY = "200"
 # free tier takes far more writes a day than KV's, with atomic counters.
 [[d1_databases]]
 binding = "DB"
-database_name = "mdm-crash-relay"
-# The id `npx wrangler d1 create mdm-crash-relay` prints (README.md).
+database_name = "cdo-crash-relay"
+# The id `npx wrangler d1 create cdo-crash-relay` prints (README.md).
 database_id = "SET_AT_DEPLOY"
 migrations_dir = "migrations"
 

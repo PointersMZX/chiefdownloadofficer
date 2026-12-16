@@ -57,7 +57,7 @@ def main():
         with open(args.manifest, encoding="utf-8") as f:
             text = f.read()
     else:
-        req = urllib.request.Request(MANIFEST, headers={"User-Agent": "mdm-ci-win7-toolchain"})
+        req = urllib.request.Request(MANIFEST, headers={"User-Agent": "cdo-ci-win7-toolchain"})
         with urllib.request.urlopen(req, timeout=60) as r:
             text = r.read().decode("utf-8")
     pin = current()

@@ -1,4 +1,4 @@
-// A report as MDM sends it (crates/crash/src/auto.rs), checked field by field. Anything unknown,
+// A report as CDO sends it (crates/crash/src/auto.rs), checked field by field. Anything unknown,
 // too long or shaped like text is refused: nothing a sender writes reaches GitHub except these
 // fields, reduced to the Worker's own words (osLabel, rendererLabel) and rendered by its template.
 
@@ -78,9 +78,9 @@ export function validate(raw) {
   str(p.id, /^[0-9a-f]{32}$/, 'id');
   if (!Object.hasOwn(KINDS, p.kind)) refuse('unknown kind');
 
-  exactKeys(p.mdm, ['version', 'build'], [], 'mdm');
-  str(p.mdm.version, VERSION, 'mdm.version', 24);
-  str(p.mdm.build, /^[0-9a-f]{7,40}$/, 'mdm.build', 40);
+  exactKeys(p.cdo, ['version', 'build'], [], 'mdm');
+  str(p.mdm.version, VERSION, 'cdo.version', 24);
+  str(p.mdm.build, /^[0-9a-f]{7,40}$/, 'cdo.build', 40);
 
   exactKeys(p.os, ['name', 'version', 'arch'], [], 'os');
   if (!Object.hasOwn(OS_NAMES, p.os.name)) refuse('os.name: unknown');

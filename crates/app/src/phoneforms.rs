@@ -33,7 +33,7 @@ pub(crate) fn name_ok(name: &str) -> Result<String, String> {
         return Err(crate::i18n::t("A file name can't hold / or \\").to_owned());
     }
     // Nothing, dots only, or a control character: no name a folder can hold.
-    if !mdm_engine::folder::plain_name(name) {
+    if !cdo_engine::folder::plain_name(name) {
         // i18n: Move/Rename on a phone: the file name field is empty
         return Err(crate::i18n::t("Type the file's name").to_owned());
     }

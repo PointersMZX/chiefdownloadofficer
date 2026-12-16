@@ -5,7 +5,7 @@
 #   tools/dev/verify.sh [--base origin/main] [--fast] [--only STEP]
 #
 # STEP: changes fmt clippy test rules catalog addon website smoke. Stops at the first failure.
-# Everything listens on 127.0.0.1 only, MDM runs with its own MDM_DATA_DIR, the lab server and the
+# Everything listens on 127.0.0.1 only, CDO runs with its own CDO_DATA_DIR, the lab server and the
 # temporary folder are removed on exit (also on Ctrl+C). CARGO_BUILD_JOBS defaults to 2 and cargo
 # runs at the lowest priority (nice 19). No build-slot locks here: those are one computer's habit.
 set -u
@@ -23,7 +23,7 @@ while [ $# -gt 0 ]; do
 done
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
-run=$(mktemp -d "${TMPDIR:-/tmp}/mdm-verify-XXXXXX")
+run=$(mktemp -d "${TMPDIR:-/tmp}/cdo-verify-XXXXXX")
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-2}"
 server_pid=""
 results=()      # "name|state|seconds|detail"
@@ -35,7 +35,7 @@ website=0
 
 cleanup() {
   if [ -n "$server_pid" ]; then kill "$server_pid" 2>/dev/null; wait "$server_pid" 2>/dev/null; fi
-  case "$run" in */mdm-verify-*) rm -rf -- "$run" ;; esac
+  case "$run" in */cdo-verify-*) rm -rf -- "$run" ;; esac
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
@@ -141,11 +141,11 @@ step_addon() {
 }
 step_website() {
   ensure_scope; [ "$website" = 1 ] || [ "$only" = website ] || { echo "SKIP: website/ and docs/ did not change"; return 0; }
-  MDM_SITE_PREVIEW=1 python3 -I "$root/tools/website/build.py" >"$run/website.log" 2>&1 && echo "the website builds (MDM_SITE_PREVIEW=1, English preview)"
+  CDO_SITE_PREVIEW=1 python3 -I "$root/tools/website/build.py" >"$run/website.log" 2>&1 && echo "the website builds (CDO_SITE_PREVIEW=1, English preview)"
 }
 step_smoke() {
   [ "$fast" = 1 ] && { echo "SKIP: --fast"; return 0; }
-  cd "$root" && lowprio cargo build -p mdm-labserver -p mdm-app >"$run/smoke.log" 2>&1 || return 1
+  cd "$root" && lowprio cargo build -p cdo-labserver -p cdo-app >"$run/smoke.log" 2>&1 || return 1
   local target debug port url size=3145728 got
   target=$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
   debug="$target/debug"
@@ -161,8 +161,8 @@ step_smoke() {
   grep -q FILES "$run/root.html" || { echo "GET / of the lab server does not list its faults"; return 1; }
   url="http://127.0.0.1:$port/gen/$size/verify-smoke.bin?seed=7"
   mkdir -p "$run/data" "$run/download"
-  MDM_DATA_DIR="$run/data" MDM_OFFSCREEN=1 timeout 180 "$debug/misterdownloadmanager" --cli get "$url" -o "$run/download" >>"$run/smoke.log" 2>&1 \
-    || { echo "mdm-app --cli get failed"; return 1; }
+  CDO_DATA_DIR="$run/data" CDO_OFFSCREEN=1 timeout 180 "$debug/chiefdownloadofficer" --cli get "$url" -o "$run/download" >>"$run/smoke.log" 2>&1 \
+    || { echo "cdo-app --cli get failed"; return 1; }
   got=$(find "$run/download" -type f ! -name '*.part' | head -n 1)
   [ -n "$got" ] || { echo "no file arrived"; return 1; }
   [ "$(wc -c <"$got" | tr -d ' ')" = "$size" ] || { echo "wrong size: expected $size"; return 1; }

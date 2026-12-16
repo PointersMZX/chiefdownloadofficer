@@ -22,7 +22,7 @@ fn end_labels() -> [&'static str; 3] {
         crate::i18n::t("Stop sharing"),
         // i18n: Share limits, what happens once a limit is reached: the torrent goes from the download list; its files stay
         crate::i18n::t("Remove it from the list"),
-        // i18n: Share limits, what happens once a limit is reached: the torrent goes from the list and the files MDM made for it are deleted
+        // i18n: Share limits, what happens once a limit is reached: the torrent goes from the list and the files CDO made for it are deleted
         crate::i18n::t("Remove it and its files"),
     ]
 }
@@ -178,7 +178,7 @@ impl ShareLimits {
                         crate::i18n::fmt(
                             // i18n: asked once, when "Remove it and its files" is chosen in Share limits; {name} is the torrent's name
                             crate::i18n::t(
-                                "When {name} reaches a share limit, it will be taken off the list and the files MDM made for it deleted from the disk. Files that were already there stay. Do that?",
+                                "When {name} reaches a share limit, it will be taken off the list and the files CDO made for it deleted from the disk. Files that were already there stay. Do that?",
                             ),
                             &[("name", &crate::i18n::isolate(&self.name))],
                         ),

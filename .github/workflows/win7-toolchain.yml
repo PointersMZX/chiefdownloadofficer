@@ -37,7 +37,7 @@ jobs:
   newest:
     name: newest nightly
     # The owner's repository only (a fork's copy would open issues in the fork for nothing).
-    if: github.repository == 'anefzaoui/misterdownloadmanager'
+    if: github.repository == 'PointersMZX/chiefdownloadofficer'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -99,12 +99,12 @@ jobs:
 
       - name: Build
         shell: pwsh
-        run: ./tools/win7/cargo.ps1 -Arch ${{ matrix.arch }} build --release --no-default-features -p mdm-app -p mdm-nmhost -p mdm-cli -p mdm-mcp
+        run: ./tools/win7/cargo.ps1 -Arch ${{ matrix.arch }} build --release --no-default-features -p cdo-app -p cdo-nmhost -p cdo-cli -p cdo-mcp
 
       - name: Windows 7 has every function the programs import
         shell: pwsh
         run: |
-          $programs = "misterdownloadmanager", "misterdownloadmanager-nmhost", "misterdownloadmanager-cli", "misterdownloadmanager-mcp" |
+          $programs = "chiefdownloadofficer", "chiefdownloadofficer-nmhost", "chiefdownloadofficer-cli", "chiefdownloadofficer-mcp" |
             ForEach-Object { "target/$env:TARGET/release/$_.exe" }
           python tools/win7/imports.py check @programs
           if ($LASTEXITCODE) { throw "a program imports a function Windows 7 doesn't have" }
@@ -114,7 +114,7 @@ jobs:
 
       - name: Tests
         shell: pwsh
-        run: ./tools/win7/cargo.ps1 -Arch ${{ matrix.arch }} test --workspace --no-default-features --features mdm-crash/native-symbols
+        run: ./tools/win7/cargo.ps1 -Arch ${{ matrix.arch }} test --workspace --no-default-features --features cdo-crash/native-symbols
 
   propose:
     name: propose the new pin

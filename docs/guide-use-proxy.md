@@ -1,8 +1,8 @@
-# How do I use a proxy or my VPN with MDM?
+# How do I use a proxy or my VPN with CDO?
 
 [← Back to docs index](README.md)
 
-Open **Options → Proxy / Socks**, choose **Manual proxy/socks configuration**, and fill in **Proxy server address**, **Port** and **Type:** (**HTTP**, **HTTPS**, **SOCKS5** or **SOCKS4**). **Test** checks it. A VPN app usually needs nothing in MDM; to make sure MDM never goes around it, choose the VPN's adapter in **Network adapter**, which then works as a kill switch.
+Open **Options → Proxy / Socks**, choose **Manual proxy/socks configuration**, and fill in **Proxy server address**, **Port** and **Type:** (**HTTP**, **HTTPS**, **SOCKS5** or **SOCKS4**). **Test** checks it. A VPN app usually needs nothing in CDO; to make sure CDO never goes around it, choose the VPN's adapter in **Network adapter**, which then works as a kill switch.
 
 ## Use your own proxy
 
@@ -17,7 +17,7 @@ Open **Options → Proxy / Socks**, choose **Manual proxy/socks configuration**,
 ![Options, Proxy / Socks, with Manual proxy/socks configuration, Test and Network adapter ringed](images/help/howto-proxy.webp)
 *Manual proxy/socks configuration for your own proxy; Network adapter for a VPN.*
 
-A SOCKS proxy carries every connection: downloads, FTP, video pages and MDM's own update check. With **Look up site names through the proxy** ticked (the default), your own DNS never sees which sites you visit.
+A SOCKS proxy carries every connection: downloads, FTP, video pages and CDO's own update check. With **Look up site names through the proxy** ticked (the default), your own DNS never sees which sites you visit.
 
 Common setups:
 
@@ -32,12 +32,12 @@ To follow Windows' own proxy settings instead, choose **Use system settings**.
 
 ## Download only through your VPN
 
-A VPN app carries all the computer's traffic, so MDM goes through it already. To make sure MDM never goes around it:
+A VPN app carries all the computer's traffic, so CDO goes through it already. To make sure CDO never goes around it:
 
 1. On the **Proxy / Socks** page, open **Network adapter** and choose your VPN's adapter (**Any (the system chooses)** is the default).
 2. Click **OK**.
 
-Every connection MDM opens then goes out through that adapter, or not at all. When the VPN disconnects, downloads stop with a message saying the adapter is not connected, and start again when it is back: nothing leaves through your normal connection.
+Every connection CDO opens then goes out through that adapter, or not at all. When the VPN disconnects, downloads stop with a message saying the adapter is not connected, and start again when it is back: nothing leaves through your normal connection.
 
 ## Torrents through the proxy
 
@@ -51,5 +51,5 @@ Torrents use a proxy only when it is a **SOCKS5** one and **Use the proxy** is o
 
 - [Proxy / Socks: every setting →](options.md#proxy--socks)
 - [Site rules →](connections-and-speed.md#site-rules)
-- [MDM can't connect, but the browser can →](troubleshooting.md#cant-connect)
+- [CDO can't connect, but the browser can →](troubleshooting.md#cant-connect)
 - [All how-to guides →](how-to.md)

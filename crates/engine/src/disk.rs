@@ -188,7 +188,7 @@ mod imp {
     /// is one): the free space plus the purgeable space the system frees on demand, as Finder
     /// shows it. Asked of the folder's volume only. `target_vendor` rather than `target_os =
     /// "macos"`, as for the file system's name below: the key is on iOS (11+) too. It needs macOS
-    /// 10.13; the macOS build asks for 11.0 (build-macos.sh).
+    /// 10.13; the macOS build asks for 11.0.
     #[cfg(target_vendor = "apple")]
     #[allow(unsafe_code)] // One call and its key; the engine's other unsafe code is in `crate::sparse`.
     mod apple {

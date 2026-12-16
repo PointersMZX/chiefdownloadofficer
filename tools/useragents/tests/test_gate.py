@@ -347,7 +347,7 @@ class Publish(unittest.TestCase):
     def test_the_file_stays_readable_by_older_builds(self):
         self.gate(all_ok())
         data = json.loads(self.file.read_text(encoding="utf-8"))
-        # What MDM 0.6's parser needs (crates/tools/src/agents.rs, List and Agent); the rest
+        # What CDO 0.6's parser needs (crates/tools/src/agents.rs, List and Agent); the rest
         # are fields it ignores (agents::tests::a_list_with_fields_it_doesnt_know_is_read).
         self.assertEqual(data["version"], 1)
         for a in data["agents"]:
@@ -384,7 +384,7 @@ class RateLimits(unittest.TestCase):
         return gate.judge(CANDS, VIDEOS, runs, ENVS, {}, DAY)
 
     def test_the_6_december_run_publishes(self):
-        # https://github.com/anefzaoui/misterdownloadmanager/issues/2656: three candidates got a
+        # https://github.com/PointersMZX/chiefdownloadofficer/issues/2656: three candidates got a
         # 429 from Instagram on the macOS runner only, after the baseline (asked first) passed.
         # Each passed the same video on the other systems: not counted.
         mac = run()

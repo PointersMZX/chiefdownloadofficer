@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launch screen before Android 12: the app's page colour, MDM's icon in its middle. -->
+<!-- The launch screen before Android 12: the app's page colour, CDO's icon in its middle. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/mdm_page" />
+    <item android:drawable="@color/cdo_page" />
     <item
         android:width="96dp"
         android:height="96dp"

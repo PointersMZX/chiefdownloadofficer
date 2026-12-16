@@ -1,8 +1,8 @@
-# How do I make MDM extract ZIP and RAR files by itself?
+# How do I make CDO extract ZIP and RAR files by itself?
 
 [← Back to docs index](README.md)
 
-Open **Options → Archives** and tick **Extract archives when their download completes**. Every archive MDM downloads (ZIP, 7z, RAR, tar, gz, xz) is then extracted as soon as it is in, a split archive once its last volume is. 7z and RAR archives need 7-Zip, which MDM finds by itself when it is installed. **Then move the archives to the Recycle Bin** clears the archive away after a good extraction.
+Open **Options → Archives** and tick **Extract archives when their download completes**. Every archive CDO downloads (ZIP, 7z, RAR, tar, gz, xz) is then extracted as soon as it is in, a split archive once its last volume is. 7z and RAR archives need 7-Zip, which CDO finds by itself when it is installed. **Then move the archives to the Recycle Bin** clears the archive away after a good extraction.
 
 ## Steps
 
@@ -19,7 +19,7 @@ The page also says whether 7-Zip was found. **Use another program...** chooses a
 
 ## Archives with a password
 
-**Archive passwords...** on the same page keeps the passwords MDM tries on an encrypted archive before it asks you, one per line.
+**Archive passwords...** on the same page keeps the passwords CDO tries on an encrypted archive before it asks you, one per line.
 
 ## Is the file damaged?
 

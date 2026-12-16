@@ -1,4 +1,4 @@
-// MDM's version numbers: 0.6.0, 0.6.0-pre.2.
+// CDO's version numbers: 0.6.0, 0.6.0-pre.2.
 
 export const VERSION = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?:-([a-z]{1,8})\.(\d{1,3}))?$/;
 

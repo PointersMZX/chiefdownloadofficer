@@ -1,5 +1,5 @@
 //! A timed walk through the download list, for measuring how it keeps up with a long list
-//! (#2726): off-screen test copies started with `MDM_TEST_LIST_BENCH=1` only; anything else
+//! (#2726): off-screen test copies started with `CDO_TEST_LIST_BENCH=1` only; anything else
 //! never gets past [`on`]. Once the list first has rows, the copy logs (`list bench:` lines in
 //! its log) the wall-clock time it was drawn, then times its own frames (each frame's logic and
 //! UI, the window thread's work) while it does what a user does with a long list, one step a
@@ -52,11 +52,11 @@ thread_local! {
     static BENCH: RefCell<Option<Bench>> = const { RefCell::new(None) };
 }
 
-/// Is the walk on (an off-screen copy with `MDM_TEST_LIST_BENCH=1`)?
+/// Is the walk on (an off-screen copy with `CDO_TEST_LIST_BENCH=1`)?
 fn on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| {
-        crate::offscreen() && std::env::var_os("MDM_TEST_LIST_BENCH").is_some_and(|v| v == "1")
+        crate::offscreen() && std::env::var_os("CDO_TEST_LIST_BENCH").is_some_and(|v| v == "1")
     })
 }
 

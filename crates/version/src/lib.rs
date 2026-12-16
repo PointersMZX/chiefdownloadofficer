@@ -1,9 +1,9 @@
-//! MDM's version, from its one source (Cargo.toml's `[workspace.package] version`), and the
+//! CDO's version, from its one source (Cargo.toml's `[workspace.package] version`), and the
 //! forms each consumer needs. `tools/release/version.py` is the same definition for the scripts;
 //! both, and the extension's `displayVersion`, are tested against
 //! `tools/release/version-cases.json`.
 //!
-//! The format is `X.Y.Z` for a release and `X.Y.Z-pre.N` for main between releases: each
+//! The format is `X.Y.Z` for a release and `X.Y.Z-beta.N` for main between releases: each
 //! number at most four digits without leading zeros, `N` from 1. So every number derived from it
 //! stays at most 65535, which Chrome, Firefox (AMO), Safari and Windows all take.
 
@@ -13,13 +13,13 @@ use std::fmt;
 #[cfg(all(windows, feature = "winres"))]
 pub mod winres;
 
-/// The running version, as Cargo.toml has it (`0.6.0-pre.1`, `0.6.0`).
+/// The running version, as Cargo.toml has it (`0.6.0-beta.1`, `0.6.0`).
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// The largest number a part of a Windows version or a Chrome add-on version takes.
 const TOP: u16 = 65535;
 
-/// A version in MDM's format.
+/// A version in CDO's format.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Version {
     pub major: u16,
@@ -29,7 +29,7 @@ pub struct Version {
     pub pre: Option<u16>,
 }
 
-/// Why a text isn't a version in MDM's format.
+/// Why a text isn't a version in CDO's format.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Invalid(pub String);
 
@@ -37,7 +37,7 @@ impl fmt::Display for Invalid {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "{:?} isn't a version MDM uses: X.Y.Z or X.Y.Z-pre.N (numbers of at most four digits, \
+            "{:?} isn't a version CDO uses: X.Y.Z or X.Y.Z-beta.N (numbers of at most four digits, \
              no leading zeros, N from 1)",
             self.0
         )
@@ -56,12 +56,12 @@ fn number(s: &str) -> Option<u16> {
 }
 
 impl Version {
-    /// `X.Y.Z` or `X.Y.Z-pre.N`, nothing else.
+    /// `X.Y.Z` or `X.Y.Z-beta.N`, nothing else.
     pub fn parse(s: &str) -> Result<Version, Invalid> {
         let bad = || Invalid(s.to_owned());
         let (main, pre) = match s.split_once('-') {
             Some((main, rest)) => {
-                let n = rest.strip_prefix("pre.").ok_or_else(bad)?;
+                let n = rest.strip_prefix("beta.").ok_or_else(bad)?;
                 let n = number(n).filter(|&n| n > 0).ok_or_else(bad)?;
                 (main, Some(n))
             }
@@ -100,7 +100,7 @@ impl Version {
         self.pre.is_some()
     }
 
-    /// What people read: `0.6.0-pre.1`, `0.6.0`.
+    /// What people read: `0.6.0-beta.1`, `0.6.0`.
     pub fn display(&self) -> String {
         self.to_string()
     }
@@ -133,7 +133,7 @@ impl Version {
     }
 
     /// Windows' four numbers (the exe's FILEVERSION, the setup's VersionInfoVersion): `0.6.0.0`
-    /// for a release, `0.5.65535.1` for `0.6.0-pre.1`. They order as the versions do, so nothing
+    /// for a release, `0.5.65535.1` for `0.6.0-beta.1`. They order as the versions do, so nothing
     /// that compares file versions takes a release for older than its pre-releases.
     pub fn win4(&self) -> [u16; 4] {
         let n = self.numbers();
@@ -153,7 +153,7 @@ impl Version {
     /// The Debian package's version: `0.6.0~pre.1` sorts before `0.6.0`.
     pub fn deb(&self) -> String {
         match self.pre {
-            Some(n) => format!("{}~pre.{n}", self.base()),
+            Some(n) => format!("{}~beta.{n}", self.base()),
             None => self.base(),
         }
     }
@@ -182,9 +182,9 @@ impl Version {
             .collect::<Option<_>>()?;
         let v = match parts[..] {
             [a, b, c] => format!("{a}.{b}.{c}"),
-            [a, b, c, n] if c == TOP as u32 && b == TOP as u32 => format!("{}.0.0-pre.{n}", a + 1),
-            [a, b, c, n] if c == TOP as u32 => format!("{a}.{}.0-pre.{n}", b + 1),
-            [a, b, c, n] => format!("{a}.{b}.{}-pre.{n}", c + 1),
+            [a, b, c, n] if c == TOP as u32 && b == TOP as u32 => format!("{}.0.0-beta.{n}", a + 1),
+            [a, b, c, n] if c == TOP as u32 => format!("{a}.{}.0-beta.{n}", b + 1),
+            [a, b, c, n] => format!("{a}.{b}.{}-beta.{n}", c + 1),
             _ => return None,
         };
         Version::parse(&v).ok()
@@ -195,7 +195,7 @@ impl fmt::Display for Version {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{}.{}.{}", self.major, self.minor, self.patch)?;
         if let Some(n) = self.pre {
-            write!(f, "-pre.{n}")?;
+            write!(f, "-beta.{n}")?;
         }
         Ok(())
     }
@@ -211,9 +211,9 @@ pub fn is_pre(v: &str) -> bool {
 }
 
 /// `a` is a later version than `b`, by SemVer's precedence, for any version a release feed may
-/// name (not only MDM's format): the numbers (`1.0` is `1.0.0`), then a pre-release before its
+/// name (not only CDO's format): the numbers (`1.0` is `1.0.0`), then a pre-release before its
 /// release; a pre-release's parts compare numbers by value and words by ASCII, a number before a
-/// word, and fewer parts first (`0.6.0-pre` < `0.6.0-pre.1` < `0.6.0-pre.2` < `0.6.0-rc.1`).
+/// word, and fewer parts first (`0.6.0-pre` < `0.6.0-beta.1` < `0.6.0-pre.2` < `0.6.0-rc.1`).
 /// A number that isn't one counts as 0 (the update check refuses such a tag first:
 /// [`tag_version`]).
 pub fn newer(a: &str, b: &str) -> bool {
@@ -274,6 +274,6 @@ mod tests {
     fn newer_pads_and_orders() {
         assert!(!newer("1.0", "1.0.0") && !newer("1.0.0", "1.0"));
         assert!(!newer("1.0.0.0", "1.0.0"));
-        assert!(newer("v0.6.0", "0.6.0-pre.1"));
+        assert!(newer("v0.6.0", "0.6.0-beta.1"));
     }
 }

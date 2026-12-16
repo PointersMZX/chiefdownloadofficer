@@ -1,15 +1,15 @@
 ---
 name: What's new in 0.6
-title: What's new in Mister Download Manager 0.6
-description: Everything new in Mister Download Manager 0.6, grouped by what it does for you: downloads that don't die, videos in the quality you pick, torrents, Android, Send to, site rules and more.
+title: What's new in Chief Download Officer 0.6
+description: Everything new in Chief Download Officer 0.6, grouped by what it does for you: downloads that don't die, videos in the quality you pick, torrents, Android, Send to, site rules and more.
 since: 0.6
 ---
 
 <!-- Source text for the "What's new in 0.6" page. The builder PR reads this file (see the note at the end). -->
 
 Version 0.6 is in the source code now and not in the download yet. Each item below is marked
-**Coming in 0.6**, and the mark drops by itself on release day. Items that are what MDM already
-is are marked **Already in MDM**. Nothing here is a promise
+**Coming in 0.6**, and the mark drops by itself on release day. Items that are what CDO already
+is are marked **Already in CDO**. Nothing here is a promise
 for every site: sites change.
 
 
@@ -19,13 +19,13 @@ A download that stops is not lost.
 
 ### Other addresses for one file {#f01}
 
-Give a download extra places to get the same file and MDM pulls from all of them at once, dropping any that turn out different or keep failing. You give the addresses yourself.
+Give a download extra places to get the same file and CDO pulls from all of them at once, dropping any that turn out different or keep failing. You give the addresses yourself.
 
 *Coming in 0.6* · Windows, macOS, Linux, command line · [Mirrors](/features/mirrors.html)
 
 ### Dead links, brought back {#f02}
 
-When a link stops working (it expired), one click opens a small window that waits while you start the download again on the page, and MDM carries on from where it stopped.
+When a link stops working (it expired), one click opens a small window that waits while you start the download again on the page, and CDO carries on from where it stopped.
 
 *Coming in 0.6* · Windows, macOS, Linux, browser add-on · [Browser extension](/features/browser-extension.html)
 
@@ -37,7 +37,7 @@ Links that vanish after one use, and downloads a site makes when you send a form
 
 ### Sites that turn programs away {#f04}
 
-When a site's check turns MDM away, MDM asks again the way your browser does, with your browser's cookies for that site only, and downloads on.
+When a site's check turns CDO away, CDO asks again the way your browser does, with your browser's cookies for that site only, and downloads on.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Acceleration and resume](/features/acceleration.html)
 
@@ -71,9 +71,9 @@ Save a stopped download's data so far in one file, import it on another computer
 
 *Coming in 0.6* · Windows, macOS, Linux · [The download list (help)](/help/download-list.html)
 
-### Why MDM can't connect, and the fix {#f103}
+### Why CDO can't connect, and the fix {#f103}
 
-When your browser connects and MDM can't, MDM finds what is in the way (an antivirus, a firewall rule, a proxy, DNS or a VPN) and shows the steps for that very program.
+When your browser connects and CDO can't, CDO finds what is in the way (an antivirus, a firewall rule, a proxy, DNS or a VPN) and shows the steps for that very program.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Connection check](/features/connection-check.html)
 
@@ -149,19 +149,19 @@ yt-dlp, gallery-dl and ffmpeg update themselves in the background, so a page tha
 
 ### Tools you already have are found {#f28}
 
-If yt-dlp, ffmpeg or gallery-dl are already installed on your PC, MDM uses them; Helpers can switch to MDM's own copy.
+If yt-dlp, ffmpeg or gallery-dl are already installed on your PC, CDO uses them; Helpers can switch to CDO's own copy.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Video downloads](/features/video.html)
 
 ### Your own yt-dlp settings {#f29}
 
-Tick one box and yt-dlp's own config file applies to MDM's video downloads too.
+Tick one box and yt-dlp's own config file applies to CDO's video downloads too.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Video downloads](/features/video.html)
 
 ### YouTube look-ups use Node.js {#f30}
 
-MDM installs Node.js, or uses yours, so YouTube look-ups are quick and list every quality.
+CDO installs Node.js, or uses yours, so YouTube look-ups are quick and list every quality.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Video downloads](/features/video.html)
 
@@ -173,7 +173,7 @@ Videos from LuluStream, MediaFire links, WeTransfer transfers, TikTok, Instagram
 
 ### Video errors in plain words {#f33}
 
-When a page cannot be read, MDM says why in words, not in a tool's message.
+When a page cannot be read, CDO says why in words, not in a tool's message.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Video downloads](/features/video.html)
 
@@ -185,7 +185,7 @@ Download only a video's subtitles, keep a video as MKV with every track as it co
 
 ### Videos that need you signed in {#f105}
 
-MDM uses your browser's cookies for that site, or a cookies.txt you exported. They never leave your computer.
+CDO uses your browser's cookies for that site, or a cookies.txt you exported. They never leave your computer.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Video downloads](/features/video.html)
 
@@ -195,7 +195,7 @@ Add a torrent, tick the files, keep it all in your list.
 
 ### Torrents never overwrite your files {#f08}
 
-Before a torrent starts, MDM makes its files itself, and deleting a torrent removes only what MDM made.
+Before a torrent starts, CDO makes its files itself, and deleting a torrent removes only what CDO made.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Torrents](/features/torrents.html)
 
@@ -207,7 +207,7 @@ Torrents resume fast after Wi-Fi or sleep, unlock their files when paused, skip 
 
 ### Magnet links clicked in a page {#f10}
 
-A magnet link you click in a web page reaches MDM and opens Add torrent.
+A magnet link you click in a web page reaches CDO and opens Add torrent.
 
 *Coming in 0.6* · browser add-on · [Browser extension](/features/browser-extension.html)
 
@@ -225,7 +225,7 @@ Old torrents whose own trackers went quiet find people again: add your own track
 
 ### Watch it while it downloads {#f13}
 
-Open a video or song in your player while MDM is still downloading it, from the start, in order, with no waiting for the end. Videos and songs only.
+Open a video or song in your player while CDO is still downloading it, from the start, in order, with no waiting for the end. Videos and songs only.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Preview while downloading](/features/preview-while-downloading.html)
 
@@ -255,7 +255,7 @@ Torrents can use encrypted connections to peers and web seeds, and stop once eno
 
 ### A watched folder, and peers and trackers by hand {#f108}
 
-A folder MDM watches for .torrent files. Add or ban a peer by its address, and add, edit or remove a torrent's trackers.
+A folder CDO watches for .torrent files. Add or ban a peer by its address, and add, edit or remove a torrent's trackers.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Torrents](/features/torrents.html)
 
@@ -271,7 +271,7 @@ The Android app, Send to, and the remote.
 
 ### An Android app {#f34}
 
-MDM on your phone: downloads that keep going in the background, video, torrents, queues and a browser, laid out for a finger. Not released yet. Comes with 0.6.0; Android 8.0 or later.
+CDO on your phone: downloads that keep going in the background, video, torrents, queues and a browser, laid out for a finger. Not released yet. Comes with 0.6.0; Android 8.0 or later.
 
 *Coming in 0.6* · Android · [Android](/android.html)
 
@@ -283,13 +283,13 @@ Two editions: the Google Play one does not download from YouTube; the APK from G
 
 ### A browser with ads blocked {#f36}
 
-MDM's own browser on Android blocks ads and trackers, hands downloads to MDM with the right name and sign-in, and shows Video found on pages that play a video. Not released yet.
+CDO's own browser on Android blocks ads and trackers, hands downloads to CDO with the right name and sign-in, and shows Video found on pages that play a video. Not released yet.
 
 *Coming in 0.6* · Android · [Android](/android.html)
 
 ### Sign in once for videos that need it {#f37}
 
-On the phone, Sign in with MDM's browser, then Signed in, try again looks the video up with that site's cookies, kept only in the app.
+On the phone, Sign in with CDO's browser, then Signed in, try again looks the video up with that site's cookies, kept only in the app.
 
 *Coming in 0.6* · Android · [Android](/android.html)
 
@@ -311,11 +311,11 @@ Right-click a download, choose Send to, and it downloads on the other device ins
 
 *Coming in 0.6* · Windows, macOS, Linux, Android · [Send to](/features/send-to.html)
 
-### Control MDM from your phone's browser {#f41}
+### Control CDO from your phone's browser {#f41}
 
 Paste a link on your phone's browser and the computer downloads it; nothing is installed on the phone.
 
-*Already in MDM* · Windows, macOS, Linux · [Remote control](/features/remote.html)
+*Already in CDO* · Windows, macOS, Linux · [Remote control](/features/remote.html)
 
 ### The Android app on the website {#f42}
 
@@ -341,19 +341,19 @@ Many connections, a speed limit that shows, pop-ups that wait.
 
 ### Videos downloaded the fast way {#f26}
 
-A video's picture and sound come down through MDM's own downloader, many connections at once, under your speed limit; sites that send videos in pieces too. Speed depends on the site and your line.
+A video's picture and sound come down through CDO's own downloader, many connections at once, under your speed limit; sites that send videos in pieces too. Speed depends on the site and your line.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Video downloads](/features/video.html)
 
 ### Smaller, faster video helpers {#f31}
 
-MDM's own ffmpeg is about a tenth of the size and videos are looked up faster.
+CDO's own ffmpeg is about a tenth of the size and videos are looked up faster.
 
 *Coming in 0.6* · Windows, Android · [Video downloads](/features/video.html)
 
 ### Many connections, kindly {#f43}
 
-MDM asks a server only for what it needs, the end of a download no longer waits on a quiet connection, and a server that allows one connection keeps it.
+CDO asks a server only for what it needs, the end of a download no longer waits on a quiet connection, and a server that allows one connection keeps it.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Acceleration and resume](/features/acceleration.html)
 
@@ -365,7 +365,7 @@ A held-back download says by how much, and the status bar and the tray say a lim
 
 ### Pop-ups wait while you play {#f45}
 
-While a full-screen game, video, presentation or the locked screen is on, MDM's windows wait and show when you are back. Full-screen detection differs from one system to the next.
+While a full-screen game, video, presentation or the locked screen is on, CDO's windows wait and show when you are back. Full-screen detection differs from one system to the next.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Notification area](/features/tray.html)
 
@@ -395,7 +395,7 @@ Progress windows can open minimized or not at all, and Windows' animation settin
 
 ### Light on the PC {#f50}
 
-An idle MDM no longer redraws twice a second, uses less processor and memory in fast downloads, and does not freeze on slow disks.
+An idle CDO no longer redraws twice a second, uses less processor and memory in fast downloads, and does not freeze on slow disks.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Download manager news](/news.html)
 
@@ -435,7 +435,7 @@ The video button sits beside the video, can be smaller or moved, hides in full s
 
 ### Folders as downloads {#f53}
 
-Give MDM an FTP folder or an Index of page and it lists every file in it, in a package that keeps the folder tree.
+Give CDO an FTP folder or an Index of page and it lists every file in it, in a package that keeps the folder tree.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Folders, Drive, GitHub and ZIPs](/features/pick-files.html)
 
@@ -447,7 +447,7 @@ Paste a shared Drive folder, a Hugging Face model or a GitHub release and pick t
 
 ### Only some files from inside a ZIP {#f55}
 
-For a ZIP on a web server, tick just the files you need and MDM fetches only those, not the whole archive.
+For a ZIP on a web server, tick just the files you need and CDO fetches only those, not the whole archive.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Folders, Drive, GitHub and ZIPs](/features/pick-files.html)
 
@@ -459,7 +459,7 @@ Say once, per site, what to do: its own proxy or none, its User-Agent, headers, 
 
 ### A site's own certificate, allowed by you {#f57}
 
-For a NAS or router with a self-made certificate, MDM asks Continue once or Always for this site, showing the certificate's fingerprint.
+For a NAS or router with a self-made certificate, CDO asks Continue once or Always for this site, showing the certificate's fingerprint.
 
 *Coming in 0.6* · Windows, macOS, Linux, Android · [Site rules](/features/site-rules.html)
 
@@ -471,7 +471,7 @@ Choose HTTP, HTTPS, SOCKS5 or SOCKS4 proxies, used for every kind of download in
 
 ### Archive passwords {#f59}
 
-Keep the passwords you use again and again; MDM tries them on an encrypted archive before asking.
+Keep the passwords you use again and again; CDO tries them on an encrypted archive before asking.
 
 *Coming in 0.6* · Windows, macOS, Linux, Android · [Archives](/features/archives.html)
 
@@ -489,7 +489,7 @@ A link site's Click'n'Load button sends its links, with their archive password, 
 
 ### Links from the clipboard, any shape {#f62}
 
-Copy a forum post or a list and MDM finds every link and opens them in Link grabber, ticked and sorted.
+Copy a forum post or a list and CDO finds every link and opens them in Link grabber, ticked and sorted.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Batch downloads](/features/batch.html)
 
@@ -531,7 +531,7 @@ Choose and order columns (including Save To and Download duration) in a Columns 
 
 ### Your own font and size {#f69}
 
-Draw all of MDM's text in a font file of your own at a size from 75 to 150 percent, apart from zooming windows.
+Draw all of CDO's text in a font file of your own at a size from 75 to 150 percent, apart from zooming windows.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Accessibility](/features/accessibility.html)
 
@@ -541,9 +541,9 @@ Drag finished downloads from the list to a folder, a player or a chat. Windows o
 
 *Coming in 0.6* · Windows · [The download list (help)](/help/download-list.html)
 
-### A shortcut to show or hide MDM {#f71}
+### A shortcut to show or hide CDO {#f71}
 
-Press a key combination to bring MDM to the front or hide it. Windows and macOS only.
+Press a key combination to bring CDO to the front or hide it. Windows and macOS only.
 
 *Coming in 0.6* · Windows, macOS · [Notification area](/features/tray.html)
 
@@ -561,7 +561,7 @@ Status icons, category icons and browsers' own logos in the lists, in every look
 
 ### The add-on's recent downloads {#f74}
 
-The add-on's popup lists MDM's newest downloads with progress and a search, and remembers paired servers.
+The add-on's popup lists CDO's newest downloads with progress and a search, and remembers paired servers.
 
 *Coming in 0.6* · browser add-on · [Browser extension](/features/browser-extension.html)
 
@@ -573,7 +573,7 @@ Cra, Dia and Helium are recognised with their own logo and set-up. On macOS too.
 
 ### aria2 RPC {#f76}
 
-Programs made for aria2 (AriaNg, add-ons, NAS dashboards, scripts) send their downloads to MDM unchanged.
+Programs made for aria2 (AriaNg, add-ons, NAS dashboards, scripts) send their downloads to CDO unchanged.
 
 *Coming in 0.6* · Windows, macOS, Linux, server · [aria2 RPC](/features/aria2-rpc.html)
 
@@ -597,31 +597,31 @@ The command line gains add, start-queue, stop-queue and more resume options; the
 
 ### Server settings for categories {#f80}
 
-A headless or Docker MDM can be given custom categories through a setting.
+A headless or Docker CDO can be given custom categories through a setting.
 
 *Coming in 0.6* · server · [Server mode](/features/server.html)
 
 ### The menu bar on the Mac {#f81}
 
-With launch at login MDM waits in the Mac's menu bar; a right-click lists downloads with their percentage. On macOS, not yet tried on a real Mac.
+With launch at login CDO waits in the Mac's menu bar; a right-click lists downloads with their percentage. On macOS, not yet tried on a real Mac.
 
 *Coming in 0.6* · macOS · [Windows, Mac and Linux](/features/systems.html)
 
 ### Runs on more computers {#f82}
 
-Files for Windows on ARM, 32-bit Windows 10 and Linux on ARM, and MDM starts on the very first Windows 10 and on older graphics cards. Files for these computers; still new.
+Files for Windows on ARM, 32-bit Windows 10 and Linux on ARM, and CDO starts on the very first Windows 10 and on older graphics cards. Files for these computers; still new.
 
 *Coming in 0.6* · Windows, Linux · [Windows, Mac and Linux](/features/systems.html)
 
 ### Works without a graphics card {#f83}
 
-On a server or virtual machine MDM offers a lighter software renderer instead of a busy processor.
+On a server or virtual machine CDO offers a lighter software renderer instead of a busy processor.
 
 *Coming in 0.6* · Windows · [Windows, Mac and Linux](/features/systems.html)
 
-### The setup checks MDM can run {#f84}
+### The setup checks CDO can run {#f84}
 
-The Windows setup tests MDM and, if a Microsoft component is missing, says so in plain words and offers Microsoft's own installer.
+The Windows setup tests CDO and, if a Microsoft component is missing, says so in plain words and offers Microsoft's own installer.
 
 *Coming in 0.6* · Windows · [Windows, Mac and Linux](/features/systems.html)
 
@@ -639,7 +639,7 @@ The Luna look is closer to XP's bright title bar, buttons and progress blocks.
 
 ### Statistics {#f113}
 
-How much, how fast, from which sites and how reliably MDM downloaded, today, this month or all time. It stays on your computer.
+How much, how fast, from which sites and how reliably CDO downloaded, today, this month or all time. It stays on your computer.
 
 *Coming in 0.6* · Windows, macOS, Linux · [The download list (help)](/help/download-list.html)
 
@@ -663,7 +663,7 @@ A finished file deleted with its download goes to the Recycle Bin (the Trash on 
 
 ### A Scheduler you can resize, and exit when done {#f117}
 
-The Scheduler window resizes and selects files with a box. MDM can exit when all downloads finish, after a countdown you can cancel.
+The Scheduler window resizes and selects files with a box. CDO can exit when all downloads finish, after a countdown you can cancel.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Scheduler and queues](/features/scheduler.html)
 
@@ -679,7 +679,7 @@ No ads, no account, no trial. Open source, in 87 languages.
 
 ### 87 languages {#f86}
 
-MDM speaks 87 languages, with Sinhala new and Russian, Chinese and Bangla read over by native speakers. Sinhala is machine translated for now.
+CDO speaks 87 languages, with Sinhala new and Russian, Chinese and Bangla read over by native speakers. Sinhala is machine translated for now.
 
 *Coming in 0.6* · Windows, macOS, Linux, Android · [Languages](/features/languages.html)
 
@@ -687,19 +687,19 @@ MDM speaks 87 languages, with Sinhala new and Russian, Chinese and Bangla read o
 
 No ads, no account, no trial, no sign-up.
 
-*Already in MDM* · Windows, macOS, Linux, Android · [Questions and answers](/faq/#is-it-free)
+*Already in CDO* · Windows, macOS, Linux, Android · [Questions and answers](/faq/#is-it-free)
 
 ### Open source (GPL-3.0) {#f88}
 
 The code is public, and downloads can be checked against the release's signed checksums.
 
-*Already in MDM* · Windows, macOS, Linux, Android · [Licence](/license.html)
+*Already in CDO* · Windows, macOS, Linux, Android · [Licence](/license.html)
 
 ### Measured, not claimed {#f89}
 
 A public, repeatable benchmark against IDM 6.42 for seven scenarios.
 
-*Already in MDM* · Windows · [Benchmark](/benchmark.html)
+*Already in CDO* · Windows · [Benchmark](/benchmark.html)
 
 ### Contributors are credited {#f90}
 
@@ -721,13 +721,13 @@ The FAQ and Troubleshooting explain a helper install that times out, and why an 
 
 ### Translate in your browser {#f121}
 
-Every language's texts are on Weblate: rewrite a poor translation or approve a good one, and the change comes back to MDM.
+Every language's texts are on Weblate: rewrite a poor translation or approve a good one, and the change comes back to CDO.
 
 *Coming in 0.6* · other · [Languages](/features/languages.html)
 
 ### Crash reports, sent for you if you want {#f122}
 
-MDM can send a crash report by itself, only if you choose that.
+CDO can send a crash report by itself, only if you choose that.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Crash reports](/features/crash-reports.html)
 
@@ -755,7 +755,7 @@ The site shows live download counts and the stores' and its own star ratings.
 
 ### The film on the site {#f97}
 
-The home page and README show MDM's one-minute film.
+The home page and README show CDO's one-minute film.
 
 *Coming in 0.6* · other
 
@@ -763,6 +763,6 @@ The home page and README show MDM's one-minute film.
 Note for the builder PR:
 - Each "### title {#fNN}" block is one item (id = INVENTORY.tsv). The line under it is the plain promise; the
   italic line is the tag, the platforms and the link.
-- "Coming in 0.6" is the site's usual coming mark (tag dropped when UPCOMING is out); "Already in MDM" never gets one.
+- "Coming in 0.6" is the site's usual coming mark (tag dropped when UPCOMING is out); "Already in CDO" never gets one.
 - Group order is the home blocks' order; the last group holds site and developer items.
 -->

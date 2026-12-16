@@ -1,5 +1,5 @@
 //! Downloads → Statistics... and Help → Statistics... (#2434): how much, how fast, from where
-//! and how reliably MDM downloaded, from its own statistics record (stats.rs), for a period:
+//! and how reliably CDO downloaded, from its own statistics record (stats.rs), for a period:
 //! today, the last 7 or 30 days, this year or all time. The record is read off the window's
 //! thread as the window opens; nothing in it leaves the computer. Reset statistics... empties
 //! the record (after a question); with the record off (Options → General → Keep download
@@ -470,7 +470,7 @@ fn sources_page(ui: &mut Ui, o: Pos2, s: &Summary) {
         .map(|(k, b, n)| (k.label().to_owned(), *b, *n))
         .collect();
     rows(ui, o, 292.0, 536.0, 102.0, &kinds, "stats-kind");
-    // i18n: Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+    // i18n: Statistics window, Where from: the sites CDO downloaded the most data from (host names only)
     heading(ui, o, 24.0, 252.0, crate::i18n::t("Top sites"));
     // i18n: Statistics window, Where from: the column of a site's average speed
     let speed_head = crate::i18n::t("Average speed");

@@ -1,15 +1,15 @@
-//! The browser's quality menu over a video (the extension's button, crates/nmhost): MDM looks
+//! The browser's quality menu over a video (the extension's button, crates/nmhost): CDO looks
 //! the video up with yt-dlp on a thread of its own and answers at once with a token
 //! (`video_lookup`); the browser asks how it goes (`video_poll`) and sends the choice made there
-//! (`video_pick`), a place in the list MDM offered, which MDM downloads with its own selector for
+//! (`video_pick`), a place in the list CDO offered, which CDO downloads with its own selector for
 //! it and the look-up's own browser context.
 //!
 //! Faster than a look-up and a download each running yt-dlp on the page:
-//! - an HLS playlist or a DASH manifest MDM can read exactly as yt-dlp would is read by MDM itself
-//!   (`mdm_tools::manifest`), and its qualities offered a second and more sooner; yt-dlp looks
+//! - an HLS playlist or a DASH manifest CDO can read exactly as yt-dlp would is read by CDO itself
+//!   (`cdo_tools::manifest`), and its qualities offered a second and more sooner; yt-dlp looks
 //!   it up at the same time, for the download;
 //! - yt-dlp's look-up is kept as it answered (`InfoSlot`), and the download chosen from it
-//!   starts from it instead of reading the page again (`mdm_tools::video::Preloaded`);
+//!   starts from it instead of reading the page again (`cdo_tools::video::Preloaded`);
 //! - a second click on the same video, with exactly the same browser context, shares the first
 //!   one's look-up while it runs or once it found the video ([`Lookups::share`]).
 //!
@@ -22,9 +22,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 
-use mdm_ipc::api::{VideoChoice, VideoLookupAnswer, VideoNotice, VideoSubtitle, lookup};
-use mdm_tools::resolve::{Choice, Looked, Video};
-use mdm_tools::video::{InfoSlot, LOOKUP_WAIT, Preloaded, Subs};
+use cdo_ipc::api::{VideoChoice, VideoLookupAnswer, VideoNotice, VideoSubtitle, lookup};
+use cdo_tools::resolve::{Choice, Looked, Video};
+use cdo_tools::video::{InfoSlot, LOOKUP_WAIT, Preloaded, Subs};
 
 use crate::videodlg::VideoAdd;
 
@@ -48,7 +48,7 @@ pub enum Found {
     Looking,
     /// A video, with the choices offered for it (none: nothing this can download).
     Video(Video, Vec<Choice>),
-    /// A list of videos (a playlist, a channel): chosen from in MDM's window.
+    /// A list of videos (a playlist, a channel): chosen from in CDO's window.
     List,
     /// yt-dlp's error.
     Failed(String),
@@ -76,7 +76,7 @@ impl Missing {
 }
 
 /// yt-dlp's program, whether ffmpeg is there (the qualities that need merging are offered), and
-/// whether yt-dlp is the system's own copy (which MDM never updates automatically).
+/// whether yt-dlp is the system's own copy (which CDO never updates automatically).
 pub struct Known {
     pub exe: PathBuf,
     pub merge: bool,
@@ -87,7 +87,7 @@ pub struct Known {
 pub enum Helpers {
     /// Known already from the shared status.
     Known(Known),
-    /// Not known yet (the browser started MDM for this look-up, before the first read of them was
+    /// Not known yet (the browser started CDO for this look-up, before the first read of them was
     /// in): the look-up's own thread waits for them, never the window's.
     Later(Box<dyn FnOnce() -> Result<Known, Missing> + Send>),
 }
@@ -119,8 +119,8 @@ pub fn helpers_for(
 
 /// What the menu says when the helpers weren't known in time.
 fn no_helpers_yet() -> String {
-    // i18n: the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
-    crate::i18n::t("MDM couldn't check its helpers in time. Try again in a moment.").to_owned()
+    // i18n: the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+    crate::i18n::t("CDO couldn't check its helpers in time. Try again in a moment.").to_owned()
 }
 
 /// yt-dlp's program, whether ffmpeg is there, and whether yt-dlp is the system's copy, from
@@ -144,7 +144,7 @@ impl Found {
             Ok(Looked::Video(v)) => {
                 let preferred = crate::settings::sound_language();
                 let choices =
-                    mdm_tools::resolve::choices_by_language(&v, merge, preferred.as_deref());
+                    cdo_tools::resolve::choices_by_language(&v, merge, preferred.as_deref());
                 Found::Video(v, choices)
             }
             Ok(Looked::List(_)) => Found::List,
@@ -167,7 +167,7 @@ struct Search {
     address: String,
     /// The browser's request context it came with ([`context_of`]): yt-dlp's, then its
     /// download's.
-    context: mdm_ipc::Command,
+    context: cdo_ipc::Command,
     /// The browser's cookie store it came from.
     store_id: Option<String>,
     created: Instant,
@@ -200,7 +200,7 @@ struct Key {
     private: bool,
     store_id: Option<String>,
     cookies: Option<String>,
-    jar: Vec<mdm_ipc::BrowserCookie>,
+    jar: Vec<cdo_ipc::BrowserCookie>,
     referer: Option<String>,
     origin: Option<String>,
     user_agent: Option<String>,
@@ -208,7 +208,7 @@ struct Key {
 }
 
 impl Key {
-    fn of(context: &mdm_ipc::Command, store_id: &Option<String>, merge: bool) -> Key {
+    fn of(context: &cdo_ipc::Command, store_id: &Option<String>, merge: bool) -> Key {
         Key {
             address: context.video_page.clone().unwrap_or_default(),
             private: context.private,
@@ -248,8 +248,8 @@ pub struct Job {
     pub token: String,
     pub address: String,
     /// yt-dlp's view of the look-up's browser context.
-    pub browser: mdm_tools::proc::FromBrowser,
-    pub external_subs: Vec<mdm_ipc::ExternalSub>,
+    pub browser: cdo_tools::proc::FromBrowser,
+    pub external_subs: Vec<cdo_ipc::ExternalSub>,
     pub found: Shared,
     pub info: InfoSlot,
     /// The qualities that need merging are offered (ffmpeg is there), once its helpers are
@@ -264,7 +264,7 @@ pub struct Job {
 #[derive(Debug)]
 pub struct Picked {
     pub address: String,
-    pub context: mdm_ipc::Command,
+    pub context: cdo_ipc::Command,
     pub video: Video,
     pub choice: Choice,
     /// Subtitle language picked in the browser overlay (`Some("")` = None, `Some(code)` = track).
@@ -281,7 +281,7 @@ pub struct Lookups {
     /// The look-ups a click may share, at most [`KEPT`], for [`TTL`] after they began.
     recent: Vec<Recent>,
     running: Arc<AtomicUsize>,
-    /// Options' subtitles (`settings.video_subs`), for the one preselected; None while MDM
+    /// Options' subtitles (`settings.video_subs`), for the one preselected; None while CDO
     /// starts, before its list is read ([`Menu::starting`]).
     sub_pref: Option<Subs>,
 }
@@ -312,8 +312,8 @@ impl Lookups {
     /// shared (what it offers isn't known before).
     pub fn start(
         &mut self,
-        ask: &mdm_ipc::VideoLookup,
-        cmd: &mdm_ipc::Command,
+        ask: &cdo_ipc::VideoLookup,
+        cmd: &cdo_ipc::Command,
         helpers: Helpers,
         rt: tokio::runtime::Handle,
         now: Instant,
@@ -351,8 +351,8 @@ impl Lookups {
     /// never shared: the click looks it up again. None: nothing to share.
     pub fn share(
         &mut self,
-        ask: &mdm_ipc::VideoLookup,
-        cmd: &mdm_ipc::Command,
+        ask: &cdo_ipc::VideoLookup,
+        cmd: &cdo_ipc::Command,
         merge: bool,
         now: Instant,
     ) -> Option<String> {
@@ -380,7 +380,7 @@ impl Lookups {
             merge_external_subs(v, &context.external_subs);
         }
         self.make_room();
-        let token = mdm_ipc::random_token();
+        let token = cdo_ipc::random_token();
         self.searches.insert(
             token.clone(),
             Search {
@@ -403,11 +403,11 @@ impl Lookups {
     pub fn for_dialog(
         &self,
         page: &str,
-        cmd: &mdm_ipc::Command,
+        cmd: &cdo_ipc::Command,
         merge: bool,
         now: Instant,
     ) -> Option<(Shared, InfoSlot)> {
-        let address = mdm_tools::pages::video_address(page);
+        let address = cdo_tools::pages::video_address(page);
         let referer = if address == page {
             cmd.referer.as_ref()
         } else {
@@ -438,8 +438,8 @@ impl Lookups {
     #[cfg(test)]
     pub fn begin(
         &mut self,
-        ask: &mdm_ipc::VideoLookup,
-        cmd: &mdm_ipc::Command,
+        ask: &cdo_ipc::VideoLookup,
+        cmd: &cdo_ipc::Command,
         merge: bool,
         now: Instant,
     ) -> Option<Job> {
@@ -450,8 +450,8 @@ impl Lookups {
     /// waited for on its thread, [`Helpers::Later`]); a click shares it only when it is known.
     fn open(
         &mut self,
-        ask: &mdm_ipc::VideoLookup,
-        cmd: &mdm_ipc::Command,
+        ask: &cdo_ipc::VideoLookup,
+        cmd: &cdo_ipc::Command,
         merge: Option<bool>,
         system_ytdlp: Option<bool>,
         now: Instant,
@@ -465,7 +465,7 @@ impl Lookups {
         self.running.fetch_add(1, Ordering::SeqCst);
         let running = Running(self.running.clone());
         self.make_room();
-        let token = mdm_ipc::random_token();
+        let token = cdo_ipc::random_token();
         let context = context_of(ask, cmd);
         let address = context.video_page.clone().unwrap_or_default();
         let store_id = store(&ask.store_id);
@@ -536,7 +536,7 @@ impl Lookups {
         self.prune(now);
         match (self.searches.get(token), &self.sub_pref) {
             (Some(s), Some(pref)) => answer(token, s, pref),
-            // MDM is starting: until Options are read (their subtitles and the interface's
+            // CDO is starting: until Options are read (their subtitles and the interface's
             // language, which the answer is in), it is `pending`; the browser asks again.
             (Some(_), None) => VideoLookupAnswer::pending(token),
             (None, _) => VideoLookupAnswer::of(lookup::GONE),
@@ -548,7 +548,7 @@ impl Lookups {
     /// same cookie store. Taken once: the look-up is forgotten then.
     pub fn pick(
         &mut self,
-        pick: &mdm_ipc::VideoPick,
+        pick: &cdo_ipc::VideoPick,
         private: bool,
         now: Instant,
     ) -> Option<Picked> {
@@ -599,7 +599,7 @@ impl Lookups {
 /// The look-ups, shared by the window (`App::lookups`: a choice, Download video's window, the
 /// clock's pruning) and the app's command channel, where the browser's look-ups and its
 /// questions about them are answered as they arrive ([`answer_here`]). They need no window, and
-/// waited for one: the app takes commands on its frames, and a look-up sent as MDM started,
+/// waited for one: the app takes commands on its frames, and a look-up sent as CDO started,
 /// before the first frame (seconds on a slow computer), outlasted the channel's 2 s; the
 /// browser was told `busy` while the look-up, taken at the first frame, ran for nobody.
 #[derive(Clone, Default)]
@@ -627,7 +627,7 @@ impl Menu {
     /// for the look-up's thread. None for anything else (a choice: the window adds it).
     pub fn answer(
         &self,
-        cmd: &mdm_ipc::Command,
+        cmd: &cdo_ipc::Command,
         rt: &tokio::runtime::Handle,
         headless: bool,
         helpers: impl FnOnce() -> Result<Helpers, Missing>,
@@ -650,7 +650,7 @@ impl Menu {
     }
 }
 
-/// The app's command channel, for each question as it arrives (lib.rs, `mdm_ipc::serve_answering`):
+/// The app's command channel, for each question as it arrives (lib.rs, `cdo_ipc::serve_answering`):
 /// the quality menu's look-ups and questions about them answered here, on the channel's thread,
 /// whatever the window does ([`Menu::answer`], the helpers as the shared status has them, as
 /// `App::quality_menu` takes them); everything else (None) for the window, in its turn: the
@@ -658,7 +658,7 @@ impl Menu {
 /// menu's), a choice made in the menu.
 pub fn answer_here(
     menu: &Menu,
-    cmd: &mdm_ipc::Command,
+    cmd: &cdo_ipc::Command,
     rt: &tokio::runtime::Handle,
 ) -> Option<String> {
     answer_here_with(menu, cmd, rt, || {
@@ -673,7 +673,7 @@ pub fn answer_here(
 /// [`answer_here`], a look-up's helpers from `helpers` (a test's own).
 fn answer_here_with(
     menu: &Menu,
-    cmd: &mdm_ipc::Command,
+    cmd: &cdo_ipc::Command,
     rt: &tokio::runtime::Handle,
     helpers: impl FnOnce() -> Result<Helpers, Missing>,
 ) -> Option<String> {
@@ -681,7 +681,7 @@ fn answer_here_with(
         return None;
     }
     menu.answer(cmd, rt, false, helpers)
-        .map(|a| mdm_ipc::api::line(&a))
+        .map(|a| cdo_ipc::api::line(&a))
 }
 
 /// A cookie store's name, none when blank.
@@ -701,9 +701,9 @@ fn cut(s: &str, max: usize) -> String {
 /// Download video window keeps the click's): the address looked up (as the window looks it up,
 /// `pages::video_address`), the page's referrer, cookies and User-Agent, whether from a private
 /// window, and the page's title (a video yt-dlp knows only by its address is named by it, #345).
-pub fn context_of(ask: &mdm_ipc::VideoLookup, cmd: &mdm_ipc::Command) -> mdm_ipc::Command {
-    mdm_ipc::Command {
-        video_page: Some(mdm_tools::pages::video_address(&ask.address)),
+pub fn context_of(ask: &cdo_ipc::VideoLookup, cmd: &cdo_ipc::Command) -> cdo_ipc::Command {
+    cdo_ipc::Command {
+        video_page: Some(cdo_tools::pages::video_address(&ask.address)),
         video_title: ask
             .title
             .as_deref()
@@ -725,7 +725,7 @@ pub fn context_of(ask: &mdm_ipc::VideoLookup, cmd: &mdm_ipc::Command) -> mdm_ipc
 }
 
 /// Append browser-discovered external subtitles (`ext:0`, `ext:1`, ...) into `v.subtitles`.
-pub(crate) fn merge_external_subs(v: &mut Video, subs: &[mdm_ipc::ExternalSub]) {
+pub(crate) fn merge_external_subs(v: &mut Video, subs: &[cdo_ipc::ExternalSub]) {
     for (i, sub) in subs.iter().enumerate() {
         let code = format!("ext:{i}");
         if v.subtitles.iter().any(|t| t.code == code) {
@@ -753,7 +753,7 @@ pub(crate) fn merge_external_subs(v: &mut Video, subs: &[mdm_ipc::ExternalSub]) 
             ),
         };
         v.subtitles
-            .push(mdm_tools::resolve::Track { code, name: label });
+            .push(cdo_tools::resolve::Track { code, name: label });
     }
 }
 
@@ -763,7 +763,7 @@ fn menu_subtitles(
     choices: &[Choice],
     pref: &Subs,
 ) -> (Vec<VideoSubtitle>, Option<String>) {
-    let all_tracks = mdm_tools::resolve::sub_choices(v, crate::i18n::code());
+    let all_tracks = cdo_tools::resolve::sub_choices(v, crate::i18n::code());
     if all_tracks.is_empty() {
         return (Vec::new(), None);
     }
@@ -771,7 +771,7 @@ fn menu_subtitles(
         let s = crate::videodlg::default_subs(v, c, pref);
         s.langs
             .first()
-            .filter(|l| l.as_str() != mdm_tools::video::ALL_UPLOADERS)
+            .filter(|l| l.as_str() != cdo_tools::video::ALL_UPLOADERS)
             .cloned()
     });
     let mut out: Vec<VideoSubtitle> = Vec::new();
@@ -799,17 +799,17 @@ fn menu_subtitles(
 /// The title video `v`, looked up at `address` with the browser's `context`, is offered and
 /// saved under, as the Download video window names it: the page's when yt-dlp knows it only by
 /// that address (#345), else yt-dlp's.
-fn title_of<'a>(v: &'a Video, address: &str, context: &'a mdm_ipc::Command) -> &'a str {
+fn title_of<'a>(v: &'a Video, address: &str, context: &'a cdo_ipc::Command) -> &'a str {
     crate::videodlg::page_title(context, v, address).unwrap_or(&v.title)
 }
 
-/// Choice `c` of video `v` as the browser's quality menu shows it: its label in MDM's language,
+/// Choice `c` of video `v` as the browser's quality menu shows it: its label in CDO's language,
 /// and what the menu's line says beside it (#755: height, codec, frame rate, range; #801: an
 /// about size; #1439: the most compatible one; #1961: its sound's language, the original
 /// marked, when the video's comes in several).
 fn menu_choice(v: &Video, c: &Choice, silent: bool) -> VideoChoice {
     let language = c.language.as_deref().map(|code| {
-        let original = mdm_tools::resolve::sound_languages(v)
+        let original = cdo_tools::resolve::sound_languages(v)
             .iter()
             .any(|l| l.original && l.code == code);
         crate::videodlg::sound_language_name(code, original)
@@ -819,22 +819,22 @@ fn menu_choice(v: &Video, c: &Choice, silent: bool) -> VideoChoice {
         label: crate::videodlg::choice_label(&c.label),
         ext: c.ext.clone(),
         size: c.size,
-        audio: mdm_tools::resolve::is_audio(c),
+        audio: cdo_tools::resolve::is_audio(c),
         height: c.height,
         fps: c.fps,
         kbps: c.kbps,
-        original: mdm_tools::resolve::original_sound(&c.selector),
+        original: cdo_tools::resolve::original_sound(&c.selector),
         codec: c.codec.clone(),
         range: c.range.clone(),
         approx: c.approx && c.size.is_some(),
-        compatible: mdm_tools::resolve::is_compatible(c),
+        compatible: cdo_tools::resolve::is_compatible(c),
         silent,
     }
 }
 
 /// The choices look-up `s`'s menu is offered for video `v` (`choices`, as the Download video
 /// window has them), each with whether it is the picture alone: then, when it asked for them
-/// (#1735), the pictures without their sound ([`mdm_tools::resolve::silent_choices`], with
+/// (#1735), the pictures without their sound ([`cdo_tools::resolve::silent_choices`], with
 /// ffmpeg when `merge`). A menu picks by place in this list, so the others keep theirs, and an
 /// older one, which never asks, sees the list it always had.
 fn offered<'a>(
@@ -849,7 +849,7 @@ fn offered<'a>(
         .collect();
     if silent {
         out.extend(
-            mdm_tools::resolve::silent_choices(v, merge)
+            cdo_tools::resolve::silent_choices(v, merge)
                 .into_iter()
                 .map(|c| (std::borrow::Cow::Owned(c), true)),
         );
@@ -859,7 +859,7 @@ fn offered<'a>(
 }
 
 /// What the menu says with video `v`'s choices, as the Download video window says it (#852:
-/// YouTube looked up without a JavaScript runtime), with its help page in MDM's language.
+/// YouTube looked up without a JavaScript runtime), with its help page in CDO's language.
 fn notice(v: &Video) -> Option<VideoNotice> {
     v.needs_js_runtime.then(runtime_notice)
 }
@@ -880,13 +880,13 @@ fn runtime_notice() -> VideoNotice {
 fn outdated_system_ytdlp_notice() -> VideoNotice {
     VideoNotice {
         text: crate::videodlg::outdated_system_ytdlp_note().to_owned(),
-        // i18n: link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
+        // i18n: link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp: opens the help page that explains how CDO updates its own helpers
         link: crate::i18n::t("How to fix it").to_owned(),
         url: crate::help::page_url(crate::videodlg::HELPER_UPDATES_HELP, crate::i18n::code()),
     }
 }
 
-/// The answer for look-up `token` as it stands: the choices labelled in MDM's language, an
+/// The answer for look-up `token` as it stands: the choices labelled in CDO's language, an
 /// error in its words (as the Download video window says them).
 fn answer(token: &str, s: &Search, sub_pref: &Subs) -> VideoLookupAnswer {
     match &*lock(&s.found) {
@@ -920,11 +920,11 @@ fn answer(token: &str, s: &Search, sub_pref: &Subs) -> VideoLookupAnswer {
         Found::Failed(e) => {
             let message =
                 crate::videodlg::request_error(e, &crate::videodlg::from_browser(&s.context));
-            let notice = if mdm_tools::proc::runtime_missing_failure(e) {
+            let notice = if cdo_tools::proc::runtime_missing_failure(e) {
                 Some(runtime_notice())
             } else if s.system_ytdlp.get().copied().unwrap_or(false)
-                && mdm_tools::autoupdate::outdated(mdm_tools::autoupdate::Tool::YtDlp, e)
-                && !mdm_tools::helpers_frozen()
+                && cdo_tools::autoupdate::outdated(cdo_tools::autoupdate::Tool::YtDlp, e)
+                && !cdo_tools::helpers_frozen()
             {
                 Some(outdated_system_ytdlp_notice())
             } else {
@@ -940,19 +940,19 @@ fn answer(token: &str, s: &Search, sub_pref: &Subs) -> VideoLookupAnswer {
 
 /// The download choice `p` adds, into `folder` (the Video category's), or `music` (the Music
 /// category's, None when the user deleted it) for a sound-only choice, listed under that category
-/// as the Download video window does (#611): MDM's own selector for it, the file named as the
+/// as the Download video window does (#611): CDO's own selector for it, the file named as the
 /// Download video window names it, the subtitles that window would preselect from `pref`
 /// (settings.video_subs, not changed by it), started now unless `start_now` is false (Options:
 /// only add to the queue), from the look-up's own yt-dlp answer (its first run), in the file
 /// the window last chose (`container`, settings.video_container, #2667: an MKV for a video when
-/// the look-up had ffmpeg). None for an address MDM can't take.
+/// the look-up had ffmpeg). None for an address CDO can't take.
 pub fn video_add(
     p: Picked,
     folder: &Path,
     music: Option<&Path>,
     start_now: bool,
     pref: &Subs,
-    container: mdm_tools::video::Container,
+    container: cdo_tools::video::Container,
 ) -> Option<VideoAdd> {
     let page = url::Url::parse(&p.address)
         .ok()
@@ -964,7 +964,7 @@ pub fn video_add(
         container,
     );
     let (category, folder) = match music {
-        Some(m) if mdm_tools::resolve::is_audio(&p.choice) => (crate::model::Category::Music, m),
+        Some(m) if cdo_tools::resolve::is_audio(&p.choice) => (crate::model::Category::Music, m),
         _ => (crate::model::Category::Video, folder),
     };
     let offered = menu_subtitles(&p.video, std::slice::from_ref(&p.choice), pref).0;
@@ -993,7 +993,7 @@ pub fn video_add(
     Some(VideoAdd {
         page,
         selector: p.choice.selector.clone(),
-        dest: folder.join(mdm_engine::naming::sanitize(name.trim())),
+        dest: folder.join(cdo_engine::naming::sanitize(name.trim())),
         category,
         size: p.choice.size,
         start_now,
@@ -1027,7 +1027,7 @@ impl Drop for Ended {
         if matches!(*found, Found::Looking) {
             // yt-dlp's words for an end without an answer.
             *found = Found::Failed(
-                mdm_tools::proc::ProcError::Failed {
+                cdo_tools::proc::ProcError::Failed {
                     tool: "yt-dlp".into(),
                     message: "it stopped without saying why".into(),
                 }
@@ -1040,14 +1040,14 @@ impl Drop for Ended {
 
 /// yt-dlp's look-up as `videodlg::look_up_kept` makes it: what it found, and its answer as it
 /// gave it.
-type Kept = (Result<Looked, String>, Option<mdm_tools::proc::LookedUp>);
+type Kept = (Result<Looked, String>, Option<cdo_tools::proc::LookedUp>);
 
-/// A look-up's two readings at once, the first answer taking the menu: MDM's own of a stream's
+/// A look-up's two readings at once, the first answer taking the menu: CDO's own of a stream's
 /// playlists (`fast`, on the runtime `rt`, 5 s at most; preferred, and much the quicker), and
 /// yt-dlp's (`slow`, on this thread), started at once whatever the other does (a slow playlist
 /// server never holds it up) and kept for the download either way (`info`). An answer once
 /// written stays (the browser may be showing its choices, and picks by place in them); a
-/// failure of yt-dlp's waits for MDM's reading, which may still bring the video.
+/// failure of yt-dlp's waits for CDO's reading, which may still bring the video.
 fn settle(
     found: &Shared,
     info: &InfoSlot,
@@ -1094,12 +1094,12 @@ fn waited(wait: Box<dyn FnOnce() -> Result<Known, Missing> + Send>) -> Result<Kn
 /// Run `job` with `helpers` on a thread of its own, as the Download video window looks a
 /// video up (`rt`: a plain file's size from its server, and an HLS stream's playlists): its
 /// helpers waited for there when they aren't known yet ([`Helpers::Later`]), its state written
-/// when yt-dlp answers (within its 90 s, twice that without the cookies), or sooner when MDM
+/// when yt-dlp answers (within its 90 s, twice that without the cookies), or sooner when CDO
 /// reads the stream itself ([`settle`]), its place given back as the thread ends. A look-up
 /// forgotten meanwhile (10 minutes, or 20 newer ones) ends all the same, with nothing to read it.
 pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::Result<()> {
     std::thread::Builder::new()
-        .name("mdm-video-lookup".into())
+        .name("cdo-video-lookup".into())
         .spawn(move || {
             let Job {
                 address,
@@ -1134,7 +1134,7 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
             // Before anything is found: a choice taken from it reads it (`Lookups::pick`).
             let _ = merged.set(merge);
             let _ = sys.set(system_ytdlp);
-            // A stream's playlist MDM reads exactly as yt-dlp would (as Options' proxy, or a
+            // A stream's playlist CDO reads exactly as yt-dlp would (as Options' proxy, or a
             // site rule's for its address, #1960, and the browser's request for it); none for
             // anything else.
             let fast = {
@@ -1144,18 +1144,18 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
                 if let Some(proxy) = url::Url::parse(&address)
                     .ok()
                     .as_ref()
-                    .and_then(mdm_tools::proc::site_proxy)
+                    .and_then(cdo_tools::proc::site_proxy)
                 {
                     opts.proxy = proxy;
                 }
                 async move {
-                    let mut v = mdm_tools::manifest::fetch(&address, &browser, &opts).await?;
+                    let mut v = cdo_tools::manifest::fetch(&address, &browser, &opts).await?;
                     merge_external_subs(&mut v, &ext);
                     Some(v)
                 }
             };
             // yt-dlp's look-up all the same (the click asked for the video): kept for the
-            // download, and the menu's answer when MDM can't read the stream.
+            // download, and the menu's answer when CDO can't read the stream.
             settle(&found, &info, merge, &rt, fast, || {
                 let (mut res, kept) = crate::videodlg::look_up_kept(&exe, &address, &browser, &rt);
                 if let Ok(Looked::Video(v)) = &mut res {
@@ -1171,11 +1171,11 @@ pub fn run(job: Job, helpers: Helpers, rt: tokio::runtime::Handle) -> std::io::R
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mdm_ipc::{Command, VideoLookup, VideoPick};
+    use cdo_ipc::{Command, VideoLookup, VideoPick};
 
     #[test]
     fn browser_menu_notice_is_reserved_for_a_missing_javascript_runtime() {
-        let mut video = mdm_tools::resolve::parse(
+        let mut video = cdo_tools::resolve::parse(
             br#"{"title":"A film","formats":[
             {"format_id":"video","ext":"mp4","height":720,"vcodec":"avc1","acodec":"none"},
             {"format_id":"audio","ext":"m4a","vcodec":"none","acodec":"mp4a"}] }"#,
@@ -1230,7 +1230,7 @@ mod tests {
 
     /// The look-up's thread, as yt-dlp answers it.
     fn answered(job: &Job, json: &str) {
-        let v = mdm_tools::resolve::parse_looked(json.as_bytes()).unwrap();
+        let v = cdo_tools::resolve::parse_looked(json.as_bytes()).unwrap();
         *lock(&job.found) = Found::of(Ok(v), false);
     }
 
@@ -1250,7 +1250,7 @@ mod tests {
         ask.silent = true;
         let new = l.begin(&ask, &sent(false, "b=2"), true, now).unwrap();
         for job in [&old, &new] {
-            let v = mdm_tools::resolve::parse_looked(DASH.as_bytes()).unwrap();
+            let v = cdo_tools::resolve::parse_looked(DASH.as_bytes()).unwrap();
             *lock(&job.found) = Found::of(Ok(v), true);
         }
         let before = l.poll(&old.token, now).choices;
@@ -1291,7 +1291,7 @@ mod tests {
             picked.choice.selector,
             "136/bv[height=720][vcodec^=avc1]/bv[height=720]"
         );
-        assert!(!mdm_tools::resolve::is_audio(&picked.choice));
+        assert!(!cdo_tools::resolve::is_audio(&picked.choice));
     }
 
     #[test]
@@ -1346,7 +1346,7 @@ mod tests {
         assert!(ready.choices.iter().all(|c| !c.audio), "videos");
         assert_eq!(ready.notice, None, "nothing lacked");
         assert_eq!(l.poll(&b.token, now).state, lookup::PENDING, "its own");
-        // The choice takes the look-up's context and MDM's selector for that place.
+        // The choice takes the look-up's context and CDO's selector for that place.
         let p = l
             .pick(&pick(&a.token, 1, Some("firefox-container-1")), false, now)
             .unwrap();
@@ -1513,7 +1513,7 @@ mod tests {
         let now = Instant::now();
         let base = || {
             let mut cmd = sent(false, "a=1");
-            cmd.cookie_jar = vec![mdm_ipc::BrowserCookie {
+            cmd.cookie_jar = vec![cdo_ipc::BrowserCookie {
                 name: "sid".into(),
                 value: "1".into(),
                 domain: ".cdn.test".into(),
@@ -1672,14 +1672,14 @@ mod tests {
         assert!(!info.pending());
     }
 
-    /// MDM's reading of a stream and yt-dlp's run at once: yt-dlp starts at once however slow
-    /// the stream's server, the first answer takes the menu and stays, MDM's reading wins
+    /// CDO's reading of a stream and yt-dlp's run at once: yt-dlp starts at once however slow
+    /// the stream's server, the first answer takes the menu and stays, CDO's reading wins
     /// against a yt-dlp that failed; yt-dlp's answer is kept for the download either way.
     #[test]
     fn the_two_readings_run_at_once() {
         let rt = tokio::runtime::Runtime::new().unwrap();
         let video = |title: &str| {
-            mdm_tools::resolve::parse(
+            cdo_tools::resolve::parse(
                 STREAM
                     .replace("\"master\"", &format!("{title:?}"))
                     .as_bytes(),
@@ -1689,7 +1689,7 @@ mod tests {
         let ytdlp = |title: &str| -> Kept {
             (
                 Ok(Looked::Video(video(title))),
-                Some(mdm_tools::proc::LookedUp {
+                Some(cdo_tools::proc::LookedUp {
                     json: STREAM.as_bytes().to_vec(),
                     without_cookies: false,
                     warnings: Vec::new(),
@@ -1713,12 +1713,12 @@ mod tests {
                 std::thread::yield_now();
             }
         };
-        // MDM's reading, its answer at once (none for "").
+        // CDO's reading, its answer at once (none for "").
         let reading = |title: &'static str| {
             let v = (!title.is_empty()).then(|| video(title));
             async move { v }
         };
-        // MDM's reading held until the test lets it go (`go`), its end told (`ended`).
+        // CDO's reading held until the test lets it go (`go`), its end told (`ended`).
         let held = |title: &'static str| {
             let v = (!title.is_empty()).then(|| video(title));
             let (go, gate) = tokio::sync::oneshot::channel::<()>();
@@ -1733,11 +1733,11 @@ mod tests {
         };
         let fresh = || (Shared::default(), InfoSlot::new(Instant::now()));
 
-        // MDM's reading first: the menu's; yt-dlp's kept for the download.
+        // CDO's reading first: the menu's; yt-dlp's kept for the download.
         let (found, info) = fresh();
         settle(&found, &info, false, rt.handle(), reading("mine"), || {
-            // yt-dlp answers once MDM's reading has written its answer.
-            until("MDM's reading", &|| {
+            // yt-dlp answers once CDO's reading has written its answer.
+            until("CDO's reading", &|| {
                 !matches!(*lock(&found), Found::Looking)
             });
             ytdlp("yt-dlp's")
@@ -1745,7 +1745,7 @@ mod tests {
         assert_eq!(title(&found), "mine");
         assert!(!info.pending());
 
-        // yt-dlp first: its answer, which MDM's later reading doesn't replace.
+        // yt-dlp first: its answer, which CDO's later reading doesn't replace.
         let (found, info) = fresh();
         let (go, ended, mine) = held("mine");
         settle(&found, &info, false, rt.handle(), mine, || {
@@ -1753,13 +1753,13 @@ mod tests {
         });
         assert_eq!(title(&found), "yt-dlp's");
         go.send(()).unwrap();
-        until("MDM's reading to end", &|| {
+        until("CDO's reading to end", &|| {
             ended.load(Ordering::SeqCst) && rt.metrics().num_alive_tasks() == 0
         });
         assert_eq!(title(&found), "yt-dlp's", "stays");
         drop(info);
 
-        // yt-dlp failed first: MDM's reading still brings the video.
+        // yt-dlp failed first: CDO's reading still brings the video.
         let (found, info) = fresh();
         let (go, _, mine) = held("mine");
         settle(&found, &info, false, rt.handle(), mine, || {
@@ -1782,7 +1782,7 @@ mod tests {
         drop(info);
 
         // A slow playlist server never holds yt-dlp up: yt-dlp runs and its answer is written
-        // while MDM's reading is still waiting on the server.
+        // while CDO's reading is still waiting on the server.
         let (found, info) = fresh();
         let (go, ended, slow_server) = held("");
         let mut waited = None;
@@ -1790,10 +1790,10 @@ mod tests {
             waited = Some(ended.load(Ordering::SeqCst));
             ytdlp("yt-dlp's")
         });
-        assert_eq!(waited, Some(false), "yt-dlp waited for MDM's reading");
+        assert_eq!(waited, Some(false), "yt-dlp waited for CDO's reading");
         assert!(
             !ended.load(Ordering::SeqCst),
-            "settled only once MDM's reading ended"
+            "settled only once CDO's reading ended"
         );
         assert_eq!(title(&found), "yt-dlp's");
         drop(go);
@@ -1927,7 +1927,7 @@ mod tests {
     }
 
     /// What isn't a video to choose from is said: a list, nothing to download, yt-dlp's error
-    /// (in MDM's words when it has some).
+    /// (in CDO's words when it has some).
     #[test]
     fn lists_and_failures_are_said() {
         let mut l = Lookups::default();
@@ -1966,7 +1966,7 @@ mod tests {
         assert!(matches!(Found::of(Err("e".into()), true), Found::Failed(_)));
     }
 
-    /// The choice is added with MDM's selector for it, named after the page that played it,
+    /// The choice is added with CDO's selector for it, named after the page that played it,
     /// with the subtitles the window would preselect; started, or queued when Options say so.
     #[test]
     fn the_choice_is_added_as_the_window_would() {
@@ -1993,7 +1993,7 @@ mod tests {
         assert_eq!(add.page.as_str(), SRC);
         assert_eq!(
             add.selector, "hls-2500/b[height=720][vcodec^=avc1]/b[height=720]",
-            "MDM's own, never the browser's"
+            "CDO's own, never the browser's"
         );
         assert_eq!(add.dest, folder.join("A talk_ in Lisbon.mp4"));
         assert_eq!(add.size, Some(60 * 2500 * 125));
@@ -2077,8 +2077,8 @@ mod tests {
             {"format_id": "701", "ext": "mp4", "height": 1080, "fps": 60, "vcodec": "av01.0.09M.10", "acodec": "none", "dynamic_range": "HDR10", "filesize": 9000},
             {"format_id": "299", "ext": "mp4", "height": 1080, "fps": 60, "vcodec": "avc1", "acodec": "none", "dynamic_range": "SDR", "filesize": 8000},
             {"format_id": "136", "ext": "mp4", "height": 720, "fps": 30, "vcodec": "avc1", "acodec": "none", "filesize_approx": 7000}]}"#;
-        let v = mdm_tools::resolve::parse(V.as_bytes()).unwrap();
-        let a: Vec<VideoChoice> = mdm_tools::resolve::choices(&v, true)
+        let v = cdo_tools::resolve::parse(V.as_bytes()).unwrap();
+        let a: Vec<VideoChoice> = cdo_tools::resolve::choices(&v, true)
             .iter()
             .map(|c| menu_choice(&v, c, false))
             .collect();
@@ -2152,7 +2152,7 @@ mod tests {
         let a = l
             .begin(&look(PAGE, None, None), &sent(false, "a=1"), false, now)
             .unwrap();
-        let mut v = match mdm_tools::resolve::parse_looked(STREAM.as_bytes()).unwrap() {
+        let mut v = match cdo_tools::resolve::parse_looked(STREAM.as_bytes()).unwrap() {
             Looked::Video(v) => v,
             Looked::List(_) => unreachable!(),
         };
@@ -2169,7 +2169,7 @@ mod tests {
         );
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://misterdownloadmanager.com/")
+            notice.url.starts_with("https://chiefdownloadofficer.com/")
                 && notice.url.ends_with("/help/video.html#javascript-runtime"),
             "{}",
             notice.url
@@ -2205,8 +2205,8 @@ mod tests {
         assert!(plain.notice.is_none());
     }
 
-    /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while MDM
-    /// ran the system's copy tells the browser's video menu so, with its help link; MDM's own
+    /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while CDO
+    /// ran the system's copy tells the browser's video menu so, with its help link; CDO's own
     /// copy, a missing runtime (which keeps its own note) or a private video doesn't.
     #[test]
     fn a_failed_look_up_on_an_outdated_system_ytdlp_says_so_in_the_menu() {
@@ -2229,7 +2229,7 @@ mod tests {
         assert_eq!(notice.text, crate::videodlg::outdated_system_ytdlp_note());
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://misterdownloadmanager.com/")
+            notice.url.starts_with("https://chiefdownloadofficer.com/")
                 && notice.url.ends_with("/help/video.html#helper-updates"),
             "{}",
             notice.url
@@ -2245,7 +2245,7 @@ mod tests {
         // A refusal a newer yt-dlp can't help (private video): no notice.
         *lock(&a.found) = Found::Failed("yt-dlp failed: [youtube] x: Private video.".into());
         assert!(sys.poll(&a.token, now).notice.is_none());
-        // MDM's own yt-dlp (system_ytdlp = false): no system-copy notice.
+        // CDO's own yt-dlp (system_ytdlp = false): no system-copy notice.
         let mut own = Lookups::default();
         let b = own
             .begin(&look(PAGE, None, None), &sent(false, "a=1"), false, now)
@@ -2284,7 +2284,7 @@ mod tests {
         }
     }
 
-    /// A look-up that comes before the first read of the helpers (the browser started MDM for
+    /// A look-up that comes before the first read of the helpers (the browser started CDO for
     /// it) is answered at once, `pending`, never waiting on the window's thread (the read is held
     /// back meanwhile: a wait for it here would never end); its own thread waits for them, then
     /// goes on as they are: no yt-dlp; yt-dlp there, with ffmpeg's merged qualities; none known
@@ -2332,7 +2332,7 @@ mod tests {
         // yt-dlp's error, later.)
         static BOTH: Mutex<()> = Mutex::new(());
         let gate = BOTH.lock().unwrap();
-        let tool = |name: &str| mdm_tools::Installed {
+        let tool = |name: &str| cdo_tools::Installed {
             version: "1.0".into(),
             exe: PathBuf::from("C:/no/such/folder").join(name),
         };
@@ -2387,7 +2387,7 @@ mod tests {
 
     /// The command channel answers the menu's look-ups and the questions about them itself, as
     /// they arrive, with no window (one sent before the window's first frame waited for it, and
-    /// the browser was told `busy`): a look-up is `pending` with its token at once; while MDM is
+    /// the browser was told `busy`): a look-up is `pending` with its token at once; while CDO is
     /// still reading its list (Options' subtitles and language unknown) a found video is
     /// `pending` too, and `ready` once they are in. A choice, the aria2 RPC's questions and a
     /// paired device's are the window's.
@@ -2466,7 +2466,7 @@ mod tests {
         let mut l = Lookups::default();
         let now = Instant::now();
         let mut cmd = sent(false, "a=1");
-        cmd.external_subs = vec![mdm_ipc::ExternalSub {
+        cmd.external_subs = vec![cdo_ipc::ExternalSub {
             url: "https://cdn.test/subs/tr.vtt".into(),
             lang: Some("tr".into()),
             name: Some("Türkçe".into()),
@@ -2478,7 +2478,7 @@ mod tests {
                 let mut c = cmd.clone();
                 c.cookies = Some(format!("a={idx}"));
                 let job = l.begin(&look(SRC, None, None), &c, false, now).unwrap();
-                let mut v = mdm_tools::resolve::parse(STREAM.as_bytes()).unwrap();
+                let mut v = cdo_tools::resolve::parse(STREAM.as_bytes()).unwrap();
                 merge_external_subs(&mut v, &job.external_subs);
                 *lock(&job.found) = Found::of(Ok(Looked::Video(v)), false);
 

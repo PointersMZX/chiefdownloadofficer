@@ -103,7 +103,7 @@ class TheCheck(unittest.TestCase):
 
     def test_a_header_asking_for_newer_windows_fails(self):
         for wide in (True, False):
-            # MSVC's own defaults and MDM's GUI (/SUBSYSTEM:WINDOWS,5.02) pass.
+            # MSVC's own defaults and CDO's GUI (/SUBSYSTEM:WINDOWS,5.02) pass.
             for ok in ((6, 0), (6, 1), (5, 2)):
                 self.assertEqual(self.verdicts([], pe(ok, ok, wide)), [], ok)
             got = self.verdicts([], pe((10, 0), (6, 0), wide))

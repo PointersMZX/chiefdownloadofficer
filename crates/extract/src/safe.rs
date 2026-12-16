@@ -61,7 +61,7 @@ pub fn rel_path(name: &str, depth: usize) -> Result<PathBuf, &'static str> {
         if part.contains(':') {
             return Err("drive or stream name");
         }
-        let safe = mdm_engine::naming::sanitize(part);
+        let safe = cdo_engine::naming::sanitize(part);
         if safe.is_empty() {
             continue;
         }
@@ -396,7 +396,7 @@ impl Staging {
     pub fn new(dest: &Path) -> Result<Staging, Error> {
         fs::create_dir_all(dest)?;
         let n = NEXT.fetch_add(1, Ordering::Relaxed);
-        let path = dest.join(format!(".mdm-extract-{}-{n}", std::process::id()));
+        let path = dest.join(format!(".cdo-extract-{}-{n}", std::process::id()));
         if fs::symlink_metadata(&path).is_ok() {
             fs::remove_dir_all(&path)?;
         }
@@ -430,7 +430,7 @@ impl Staging {
         let mut report = Report::default();
         let mut placed = 0;
         if together {
-            let name = mdm_engine::naming::sanitize(base);
+            let name = cdo_engine::naming::sanitize(base);
             let name = if name.is_empty() {
                 "extracted".to_owned()
             } else {
@@ -551,7 +551,7 @@ fn scan(root: &Path, depth: usize) -> io::Result<Vec<(PathBuf, String, &'static 
 }
 
 /// Validate an entry path already written under `root` by an external tool.
-/// Unlike [`rel_path`], this does not compare against [`mdm_engine::naming::sanitize`]'s
+/// Unlike [`rel_path`], this does not compare against [`cdo_engine::naming::sanitize`]'s
 /// length clamp (`MAX_NAME = 230`), so valid 231..255-unit names already on disk are kept.
 pub(crate) fn check_extracted_rel(rel: &Path, depth: usize) -> Option<&'static str> {
     let mut parts = 0;
@@ -579,11 +579,11 @@ pub(crate) fn check_extracted_rel(rel: &Path, depth: usize) -> Option<&'static s
         if part.trim() != part
             || part.ends_with('.')
             || part.chars().any(|ch| {
-                mdm_engine::naming::is_format_char(ch)
+                cdo_engine::naming::is_format_char(ch)
                     || ch.is_control()
                     || r#"<>:"/\|?*"#.contains(ch)
             })
-            || mdm_engine::naming::is_windows_reserved(part)
+            || cdo_engine::naming::is_windows_reserved(part)
         {
             return Some("unsafe name");
         }
@@ -656,7 +656,7 @@ pub fn move_out(
     m.report.folder = dest.to_path_buf();
     let moved = (|| {
         let root = if together {
-            let name = mdm_engine::naming::sanitize(base);
+            let name = cdo_engine::naming::sanitize(base);
             let name = if name.is_empty() {
                 "extracted".to_owned()
             } else {

@@ -1,6 +1,6 @@
 /*! Vitrine v1.0.0 · https://github.com/anefzaoui/vitrine · GPL-3.0-or-later. Copies elsewhere are synced from that repository, unmodified. */
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Ahmed Nefzaoui and the Vitrine contributors.
+// Copyright (C) 2026 Pointers and the Vitrine contributors.
 // The lightbox: pictures (and videos) over the page, a group at a time. It opens by flying the
 // picture from its thumbnail (cropped thumbnails too) and closes back into it; goes through the
 // group by arrows, keys, swipes and the wheel; zooms by double-click or double-tap, pinch, wheel

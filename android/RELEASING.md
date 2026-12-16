@@ -1,17 +1,17 @@
 # Releasing the Android app
 
-How the maintainer builds, signs and checks a release of Mister Download Manager for Android.
+How the maintainer builds, signs and checks a release of Chief Download Officer for Android.
 Building from source for yourself needs none of this: see [README.md](README.md).
 
 ## What a release is
 
 | File | Edition | For |
 |---|---|---|
-| `MisterDownloadManager-<version>-android-play.aab` | `play` | Google Play (an app bundle: Play makes each phone's APK from it) |
-| `MisterDownloadManager-<version>-android-arm64-v8a.apk` | `full` | most phones (64-bit ARM) |
-| `MisterDownloadManager-<version>-android-armeabi-v7a.apk` | `full` | older 32-bit ARM phones |
-| `MisterDownloadManager-<version>-android-x86_64.apk` | `full` | the emulator, x86 Chromebooks and tablets |
-| `MisterDownloadManager-<version>-android-universal.apk` | `full` | any of them (all three, the largest) |
+| `ChiefDownloadOfficer-<version>-android-play.aab` | `play` | Google Play (an app bundle: Play makes each phone's APK from it) |
+| `ChiefDownloadOfficer-<version>-android-arm64-v8a.apk` | `full` | most phones (64-bit ARM) |
+| `ChiefDownloadOfficer-<version>-android-armeabi-v7a.apk` | `full` | older 32-bit ARM phones |
+| `ChiefDownloadOfficer-<version>-android-x86_64.apk` | `full` | the emulator, x86 Chromebooks and tablets |
+| `ChiefDownloadOfficer-<version>-android-universal.apk` | `full` | any of them (all three, the largest) |
 | `release-name.txt`, `release-notes.txt` | | the Play Console's release name and notes |
 | `SHA256SUMS.txt` | | every file's SHA-256 |
 
@@ -59,7 +59,7 @@ All in `tools/android/`, plain Node (20.12 or later) with no packages to install
 
 One key signs every release: the full edition's APKs, and the Play edition's app bundle as
 Google Play's **upload key** (Play App Signing keeps the key that signs what phones install).
-It is an RSA 4096 key, alias `mdm-release`, valid 30 years, in a PKCS12 keystore.
+It is an RSA 4096 key, alias `cdo-release`, valid 30 years, in a PKCS12 keystore.
 
 - It lives on the maintainer's computer only, in the keys folder git ignores (`k/` at the
   repository's root), beside a properties file:
@@ -67,11 +67,11 @@ It is an RSA 4096 key, alias `mdm-release`, valid 30 years, in a PKCS12 keystore
   ```properties
   storeFile=<the keystore, absolute or relative to this file>
   storePassword=...
-  keyAlias=mdm-release
+  keyAlias=cdo-release
   keyPassword=...
   ```
 
-- The build reads that file only through the `MDM_ANDROID_KEYSTORE_PROPS` environment variable,
+- The build reads that file only through the `CDO_ANDROID_KEYSTORE_PROPS` environment variable,
   never from the repository. `preflight.mjs --release` refuses a properties file or keystore
   inside the repository that git doesn't ignore.
 - It never goes to CI: no secret holds it or its password. CI builds unsigned releases, to
@@ -88,7 +88,7 @@ must print this certificate SHA-256 digest.
 ```
 SHA-256: C6:E3:0C:28:EF:5A:F7:5F:9B:DE:5B:73:43:76:93:7C:69:65:15:5E:EC:E7:B5:AD:0F:49:C6:3B:6E:91:C3:62
 SHA-1:   D8:FD:CF:B5:19:25:80:D2:52:E1:88:E0:59:D5:9B:1D:46:CF:2F:3D
-Owner:   CN=Ahmed Nefzaoui, O=Mister Download Manager, C=AE
+Owner:   CN=Pointers, O=Chief Download Officer, C=AE
 ```
 
 ```
@@ -138,7 +138,7 @@ computer's own debug key:
 node tools/android/build-android.mjs dev --install
 ```
 
-It writes `target/android-dev/MisterDownloadManager-<version>-android-play-arm64-v8a-dev.apk`
+It writes `target/android-dev/ChiefDownloadOfficer-<version>-android-play-arm64-v8a-dev.apk`
 and, with `--install`, puts it on the phone `adb` sees (USB debugging on; `--device <serial>`
 picks one of several). Its app id ends in `.debug`, so it installs beside a release, never over
 it. `--edition full`, `--abi x86_64` (the emulator) and `--cargo-profile` change what it builds;
@@ -178,7 +178,7 @@ There are two ways, with the same result: GitHub's runners build it and the main
 2. On the maintainer's computer, with the same commit checked out:
 
    ```sh
-   MDM_ANDROID_KEYSTORE_PROPS=<the properties file> node tools/android/sign-release.mjs --run latest
+   CDO_ANDROID_KEYSTORE_PROPS=<the properties file> node tools/android/sign-release.mjs --run latest
    ```
 
    (`--run <id>` for another run of this commit; `--out <dir>`, `target/android-release` by
@@ -223,12 +223,12 @@ From a clean checkout of the commit to release:
 
 ```sh
 node tools/android/preflight.mjs --release --fix
-MDM_ANDROID_KEYSTORE_PROPS=<the properties file> \
+CDO_ANDROID_KEYSTORE_PROPS=<the properties file> \
   node tools/android/build-android.mjs release --out <folder> --version-name 0.6.0
 node tools/android/verify-release.mjs <folder> --expect-cert c6e30c28ef5af75f9bde5b734376937c6965155eece7b5ad0f49c63b6e91c362
 ```
 
-PowerShell: `$env:MDM_ANDROID_KEYSTORE_PROPS = "<the properties file>"` first. `release` takes
+PowerShell: `$env:CDO_ANDROID_KEYSTORE_PROPS = "<the properties file>"` first. `release` takes
 `--abis` (all three by default), `--cargo-profile` (`release`: fat LTO, the smallest and
 fastest `libmdm.so`), `--unsigned` (no key: CI's; it adds `build-info.json`), `--native <dir>`
 (each edition's `libmdm.so` already built, as `<dir>/<edition>/<abi>/`: CI's) and, after `--`,

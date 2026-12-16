@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-Put the downloads in a queue, open the **Scheduler**, and on the queue's **Files in the queue** tab set **Download [N] files at the same time** to 1. Click **Apply**, then start the queue. MDM then downloads the queue's files one after the other, in the order the list shows. Downloads you start yourself with **Start Download** run at once, outside the queue.
+Put the downloads in a queue, open the **Scheduler**, and on the queue's **Files in the queue** tab set **Download [N] files at the same time** to 1. Click **Apply**, then start the queue. CDO then downloads the queue's files one after the other, in the order the list shows. Downloads you start yourself with **Start Download** run at once, outside the queue.
 
 ## Steps
 
@@ -18,9 +18,9 @@ Put the downloads in a queue, open the **Scheduler**, and on the queue's **Files
 
 The list in that tab shows the order they run in. Drag a file to the line where you want it, or use the arrow buttons, then click **Apply**.
 
-## Stop MDM from asking which queue
+## Stop CDO from asking which queue
 
-When you click **Download Later**, MDM asks which queue. To put every download in the **Main download queue** without asking, untick **Show queue selection panel on pressing "Download Later" button** in **Options → Downloads**. **Show queue selection panel on closing batch download dialogs** does the same for Link grabber and batch downloads.
+When you click **Download Later**, CDO asks which queue. To put every download in the **Main download queue** without asking, untick **Show queue selection panel on pressing "Download Later" button** in **Options → Downloads**. **Show queue selection panel on closing batch download dialogs** does the same for Link grabber and batch downloads.
 
 ## Add every new download to the queue
 
@@ -34,5 +34,5 @@ When a download in a running queue fails, it moves to the end of the queue and i
 
 - [Queues and the Scheduler →](queues-and-scheduler.md)
 - [Download overnight →](guide-download-overnight.md)
-- [How do I make MDM shut down the computer when downloads finish? →](guide-shut-down-when-done.md)
+- [How do I make CDO shut down the computer when downloads finish? →](guide-shut-down-when-done.md)
 - [All how-to guides →](how-to.md)

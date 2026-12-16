@@ -12,18 +12,18 @@ use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, r};
 
 /// The repository: problem reports, releases, source, licences.
-pub const REPO: &str = "https://github.com/anefzaoui/misterdownloadmanager";
-/// The creator's GitHub Sponsors page: Help → Support MDM, About's last line. The website, the
+pub const REPO: &str = "https://github.com/PointersMZX/chiefdownloadofficer";
+/// The creator's GitHub Sponsors page: Help → Support CDO, About's last line. The website, the
 /// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
 pub const SPONSORS: &str = "https://github.com/sponsors/anefzaoui";
 pub(crate) const LATEST: &str =
-    "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases/latest";
+    "https://api.github.com/repos/PointersMZX/chiefdownloadofficer/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
-const REPO_PATH: &str = "anefzaoui/misterdownloadmanager";
-/// The running version (`0.6.0-pre.1` between releases, `0.6.0` for one): mdm-version, from
+const REPO_PATH: &str = "PointersMZX/chiefdownloadofficer";
+/// The running version (`0.6.0-beta.1` between releases, `0.6.0` for one): cdo-version, from
 /// Cargo.toml's one line.
-pub const VERSION: &str = mdm_version::VERSION;
+pub const VERSION: &str = cdo_version::VERSION;
 
 /// The version About shows: [`VERSION`], or on Android the package's own `versionName` (the same
 /// version unless a build was given another, android/RELEASING.md).
@@ -37,15 +37,15 @@ pub fn shown_version() -> &'static str {
 pub fn shown_version() -> &'static str {
     VERSION
 }
-pub const COMMIT: &str = env!("MDM_COMMIT");
-/// While MDM runs, the automatic check comes again this often (it also checks at every start).
+pub const COMMIT: &str = env!("CDO_COMMIT");
+/// While CDO runs, the automatic check comes again this often (it also checks at every start).
 pub const CHECK_EVERY: i64 = 24 * 3600;
 /// The check at start waits this long (the window, the list and the downloads first).
 pub const CHECK_AFTER_START: std::time::Duration = std::time::Duration::from_secs(5);
 
 /// The official website: the home page and the user guide, docs/*.md made into pages by
 /// tools/website/build.py. GitHub (REPO) keeps what is GitHub's: issues, releases, the source.
-pub const SITE: &str = "https://misterdownloadmanager.com";
+pub const SITE: &str = "https://chiefdownloadofficer.com";
 
 /// The website's languages besides English, its folders (`/de/help/`): tools/website/sitei18n.py's
 /// LANGS, which a test keeps this list equal to. English is at the root.
@@ -93,7 +93,7 @@ pub(crate) fn contributors_page(lang: &str) -> String {
     format!("{SITE}{folder}/contributors.html")
 }
 
-/// The website's privacy policy (what MDM sends and keeps), in the language `lang` when the site
+/// The website's privacy policy (what CDO sends and keeps), in the language `lang` when the site
 /// has it: About's **Privacy policy** and the phone's Settings → Help. Google Play asks for it
 /// inside the app, not only on the store's listing.
 pub fn privacy_page(lang: &str) -> String {
@@ -102,7 +102,7 @@ pub fn privacy_page(lang: &str) -> String {
 }
 
 /// [`privacy_page`] in the browser, in the interface language. Never in an off-screen test run
-/// (MDM_OFFSCREEN), whose clicks come from scripts.
+/// (CDO_OFFSCREEN), whose clicks come from scripts.
 pub fn open_privacy() {
     if !crate::offscreen() {
         crate::launch::open(privacy_page(crate::i18n::code()));
@@ -111,7 +111,7 @@ pub fn open_privacy() {
 
 /// Open a page of the user guide on the website, in the interface language when the site has
 /// it (`doc` as page_url takes it: `"video.md"`, `"README.md#tutorials"`, `""` the home page).
-/// Never in an off-screen test run (MDM_OFFSCREEN), whose clicks come from scripts, not from a
+/// Never in an off-screen test run (CDO_OFFSCREEN), whose clicks come from scripts, not from a
 /// person at the browser.
 pub fn open_page(doc: &str) {
     if !crate::offscreen() {
@@ -119,8 +119,8 @@ pub fn open_page(doc: &str) {
     }
 }
 
-/// Help → Support MDM and About's link: the Sponsors page in the browser. Asked for only: MDM
-/// never brings it up by itself, and never in an off-screen test run (MDM_OFFSCREEN), whose
+/// Help → Support CDO and About's link: the Sponsors page in the browser. Asked for only: CDO
+/// never brings it up by itself, and never in an off-screen test run (CDO_OFFSCREEN), whose
 /// clicks come from scripts, not from a person at the browser.
 pub fn support() {
     if !crate::offscreen() {
@@ -129,7 +129,7 @@ pub fn support() {
 }
 
 /// A new GitHub issue on the Bug report form (.github/ISSUE_TEMPLATE/bug.yml), filled with
-/// what MDM knows: its version, the system and its version, how it was installed, the
+/// what CDO knows: its version, the system and its version, how it was installed, the
 /// language. The parameters are the form's field ids (all text fields: GitHub's page drops a
 /// dropdown's value from the address).
 pub fn report_problem() {
@@ -148,7 +148,7 @@ pub fn report_problem() {
         });
 }
 
-/// The Bug report form's fields MDM fills in: (field id, value).
+/// The Bug report form's fields CDO fills in: (field id, value).
 fn report_fields() -> Vec<(&'static str, String)> {
     #[cfg(windows)]
     let os_version = crate::win32::windows_version();
@@ -174,12 +174,12 @@ fn report_fields() -> Vec<(&'static str, String)> {
     // The processor of a Windows or Linux build other than x64's (Windows on ARM, 32-bit, Linux
     // on ARM): a bug may be its build's alone. The Mac's is in "os" already. Windows 7's build
     // (docs/windows-7.md) says so too.
-    let processor = match mdm_tools::update::Arch::THIS {
-        Some(mdm_tools::update::Arch::Arm64) if !cfg!(target_os = "macos") => ", ARM64",
-        Some(mdm_tools::update::Arch::X86) => ", 32-bit",
+    let processor = match cdo_tools::update::Arch::THIS {
+        Some(cdo_tools::update::Arch::Arm64) if !cfg!(target_os = "macos") => ", ARM64",
+        Some(cdo_tools::update::Arch::X86) => ", 32-bit",
         _ => "",
     };
-    let windows_7 = if mdm_tools::update::WINDOWS_7 {
+    let windows_7 = if cdo_tools::update::WINDOWS_7 {
         ", Windows 7 build"
     } else {
         ""
@@ -193,7 +193,7 @@ fn report_fields() -> Vec<(&'static str, String)> {
     ];
     fields.push((
         "install",
-        mdm_tools::update::Install::detect().label().to_owned(),
+        cdo_tools::update::Install::detect().label().to_owned(),
     ));
     fields
 }
@@ -248,7 +248,7 @@ fn check_against(rt: &tokio::runtime::Handle, ctx: &egui::Context, current: &'st
 fn settled(joined: Result<Result<Found, String>, tokio::task::JoinError>) -> Result<Found, String> {
     joined.unwrap_or_else(|e| {
         tracing::warn!("the update check stopped: {e}");
-        Err(crate::i18n::t("Mister Download Manager hit an internal error").to_owned())
+        Err(crate::i18n::t("Chief Download Officer hit an internal error").to_owned())
     })
 }
 
@@ -262,19 +262,19 @@ struct Sources {
 }
 
 async fn latest(current: &str) -> Result<Found, String> {
-    // MDM_UPDATE_FEED: another address for the latest release (tests of Update now, as
-    // MDM_DATA_DIR is for a separate list); MDM_UPDATE_WEB and MDM_UPDATE_RAW: other addresses
+    // CDO_UPDATE_FEED: another address for the latest release (tests of Update now, as
+    // CDO_DATA_DIR is for a separate list); CDO_UPDATE_WEB and CDO_UPDATE_RAW: other addresses
     // for GitHub's pages and files (tests of the way around the API's rate limit: the lab
     // server's fake GitHub, `/gh/web` and `/gh/raw`).
     let var = |name: &str, default: &str| std::env::var(name).unwrap_or_else(|_| default.into());
     let sources = Sources {
-        feed: var("MDM_UPDATE_FEED", LATEST),
-        web: var("MDM_UPDATE_WEB", mdm_tools::github::WEB),
-        raw: var("MDM_UPDATE_RAW", mdm_tools::github::RAW),
+        feed: var("CDO_UPDATE_FEED", LATEST),
+        web: var("CDO_UPDATE_WEB", cdo_tools::github::WEB),
+        raw: var("CDO_UPDATE_RAW", cdo_tools::github::RAW),
     };
-    // Options' proxy, DNS and network adapter, as MDM's own downloads have them (#36, #35,
+    // Options' proxy, DNS and network adapter, as CDO's own downloads have them (#36, #35,
     // #1558: a SOCKS proxy too), within 20 s a step.
-    let net = mdm_engine::Options {
+    let net = cdo_engine::Options {
         connect_timeout: Duration::from_secs(20),
         read_timeout: Duration::from_secs(20),
         ..crate::settings::own_net()
@@ -282,17 +282,17 @@ async fn latest(current: &str) -> Result<Found, String> {
     let client_for = |url: &str, follow: bool| -> Result<reqwest::Client, String> {
         let url = url::Url::parse(url).map_err(|e| e.to_string())?;
         if follow {
-            mdm_engine::http_client(&net, &url)
+            cdo_engine::http_client(&net, &url)
         } else {
-            mdm_engine::hop_client(&net, &url)
+            cdo_engine::hop_client(&net, &url)
         }
         .map_err(|e| e.to_string())
     };
     let client = client_for(&sources.feed, true)?;
     // GitHub's pages are read without following their redirects: where `releases/latest` sends
-    // MDM is the answer (mdm_tools::github::latest_tag).
+    // CDO is the answer (cdo_tools::github::latest_tag).
     let pages = |url: &str| client_for(url, false);
-    let install = mdm_tools::update::Install::detect();
+    let install = cdo_tools::update::Install::detect();
     fetch(&client, &pages, &sources, current, install).await
 }
 
@@ -306,10 +306,10 @@ async fn fetch(
     pages: &(dyn Fn(&str) -> Result<reqwest::Client, String> + Sync),
     sources: &Sources,
     current: &str,
-    install: mdm_tools::update::Install,
+    install: cdo_tools::update::Install,
 ) -> Result<Found, String> {
-    use mdm_tools::github::Api;
-    let body = match mdm_tools::github::api_get(client, &sources.feed).await {
+    use cdo_tools::github::Api;
+    let body = match cdo_tools::github::api_get(client, &sources.feed).await {
         Ok(Api::Answer(body)) => body,
         Ok(Api::RateLimited(refusal)) => {
             return match from_pages(pages, sources, current, install).await {
@@ -323,11 +323,11 @@ async fn fetch(
             };
         }
         // No release published yet: nothing newer than this.
-        Err(mdm_tools::Error::Http(e)) if e.status() == Some(reqwest::StatusCode::NOT_FOUND) => {
+        Err(cdo_tools::Error::Http(e)) if e.status() == Some(reqwest::StatusCode::NOT_FOUND) => {
             return Ok(Found::Latest);
         }
-        Err(mdm_tools::Error::Http(e)) => {
-            // A connection MDM makes anyway, to a server that is up: when it fails, the network
+        Err(cdo_tools::Error::Http(e)) => {
+            // A connection CDO makes anyway, to a server that is up: when it fails, the network
             // check works out why (#2545).
             crate::netcheck::note(&sources.feed, &e);
             return Err(e.to_string());
@@ -346,9 +346,9 @@ async fn from_pages(
     pages: &(dyn Fn(&str) -> Result<reqwest::Client, String> + Sync),
     sources: &Sources,
     current: &str,
-    install: mdm_tools::update::Install,
+    install: cdo_tools::update::Install,
 ) -> Result<Found, String> {
-    use mdm_tools::github;
+    use cdo_tools::github;
     let client = pages(&github::latest_page(&sources.web, REPO_PATH))?;
     let tag = github::latest_tag(&client, &sources.web, REPO_PATH)
         .await
@@ -421,9 +421,9 @@ fn changelog_section(text: &str, version: &str) -> Option<(String, String)> {
 
 /// The version a release's tag names (`v0.5.2` → `0.5.2`), or why there is none.
 fn version_of(tag: &str) -> Result<&str, String> {
-    // A number MDM can't read ("next", "1.x") would compare as 0 and pass for older: no answer
+    // A number CDO can't read ("next", "1.x") would compare as 0 and pass for older: no answer
     // is better than a wrong one.
-    mdm_version::tag_version(tag).ok_or_else(|| {
+    cdo_version::tag_version(tag).ok_or_else(|| {
         // i18n: why updates could not be checked: the newest release on the site has no number
         crate::i18n::t("the release has no version").to_owned()
     })
@@ -459,9 +459,9 @@ fn parse_release(json: &str, current: &str) -> Result<Found, String> {
 }
 
 /// `a` is a later version than `b`: SemVer's order (a pre-release before its release,
-/// `0.6.0-pre.1` < `0.6.0-pre.2` < `0.6.0`), mdm-version's.
+/// `0.6.0-beta.1` < `0.6.0-beta.2` < `0.6.0`), cdo-version's.
 pub fn newer(a: &str, b: &str) -> bool {
-    mdm_version::newer(a, b)
+    cdo_version::newer(a, b)
 }
 
 /// Help → Check for updates... (and the automatic check when it finds one).
@@ -470,7 +470,7 @@ pub struct Updates {
     result: Option<Result<Found, String>>,
     /// Update now: the release file on its way (crate::update).
     job: Option<crate::update::Job>,
-    /// What Update now came to, when it didn't close MDM.
+    /// What Update now came to, when it didn't close CDO.
     status: Option<UpdateStatus>,
     /// Update now pressed by a test (`/show update-now`, feature `test-update`).
     press: bool,
@@ -530,7 +530,7 @@ impl Updates {
     }
 
     /// `weekly`: the automatic check (its switch is here, under the answer). `Done(true)`:
-    /// the update is going in place, MDM closes for it (and starts again).
+    /// the update is going in place, CDO closes for it (and starts again).
     pub fn show(
         &mut self,
         ctx: &egui::Context,
@@ -541,8 +541,8 @@ impl Updates {
             self.result = Some(r);
             self.slot = None;
         }
-        let install = mdm_tools::update::Install::detect();
-        // The release file arrived (checked) and is in place (on the job's thread): MDM closes
+        let install = cdo_tools::update::Install::detect();
+        // The release file arrived (checked) and is in place (on the job's thread): CDO closes
         // once the new copy (or the installer) has started.
         if let Some(res) = self.job.as_ref().and_then(crate::update::Job::result) {
             self.job = None;
@@ -592,7 +592,7 @@ impl Updates {
                     Some(Ok(Found::Latest)) => {
                         let line = crate::i18n::fmt(
                             crate::i18n::t(
-                                "You have the latest version of Mister Download Manager ({version}).",
+                                "You have the latest version of Chief Download Officer ({version}).",
                             ),
                             &[("version", VERSION)],
                         );
@@ -614,14 +614,14 @@ impl Updates {
                     Some(Ok(Found::Newer(rel))) => {
                         let line = if self.switch {
                             crate::i18n::t(
-                                // i18n: Check for updates, offered once by the copy of MDM made for Windows 7 when it runs on Windows 10 or 11: what it is
-                                "This copy of Mister Download Manager is made for Windows 7, and this PC runs a newer Windows.",
+                                // i18n: Check for updates, offered once by the copy of CDO made for Windows 7 when it runs on Windows 10 or 11: what it is
+                                "This copy of Chief Download Officer is made for Windows 7, and this PC runs a newer Windows.",
                             )
                             .to_owned()
                         } else {
                             crate::i18n::fmt(
                                 crate::i18n::t(
-                                    "Mister Download Manager {version} is available (released {date}).",
+                                    "Chief Download Officer {version} is available (released {date}).",
                                 ),
                                 &[("version", &rel.version), ("date", &rel.date)],
                             )
@@ -646,9 +646,9 @@ impl Updates {
                                 ),
                                 &[("version", &rel.version)],
                             )
-                        } else if install == mdm_tools::update::Install::System {
+                        } else if install == cdo_tools::update::Install::System {
                             crate::i18n::fmt(
-                                // i18n: Check for updates, under the new version's line, when MDM was installed by the Linux system's package manager (pacman, ...), which MDM can't update itself
+                                // i18n: Check for updates, under the new version's line, when CDO was installed by the Linux system's package manager (pacman, ...), which CDO can't update itself
                                 crate::i18n::t(
                                     "You have version {version}, from your system's package manager: update it there.",
                                 ),
@@ -724,19 +724,19 @@ impl Updates {
                 });
                 // The switch's button: what it does, instead of Update now.
                 let update_label = if self.switch {
-                    // i18n: button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+                    // i18n: button: replace CDO's Windows 7 copy with the regular one (the list and settings stay), then restart
                     crate::i18n::mark("Switch now")
                 } else {
                     // i18n: button: download and install the new version, then restart
                     crate::i18n::mark("Update now")
                 };
                 // Another package manager's copy: no Update now nor Download, the notes only.
-                let managed = install == mdm_tools::update::Install::System;
+                let managed = install == cdo_tools::update::Install::System;
                 let close_label = if self.job.is_some() {
                     // i18n: button: stop downloading the update
                     crate::i18n::mark("Cancel")
                 } else if download.is_some() && !managed && self.switch {
-                    // i18n: button: keep MDM's Windows 7 copy (the offer to switch isn't made again)
+                    // i18n: button: keep CDO's Windows 7 copy (the offer to switch isn't made again)
                     crate::i18n::mark("Not now")
                 } else if download.is_some() && !managed {
                     // i18n: button: not now (download the update later)
@@ -832,7 +832,7 @@ impl Updates {
                         ui,
                         o + vec2(11.0, bottom + 4.0),
                         weekly,
-                        // i18n: check box in the update window: look for a new version every time MDM starts
+                        // i18n: check box in the update window: look for a new version every time CDO starts
                         "Check for updates at every start",
                         true,
                         Some(o.x + status_right),
@@ -973,9 +973,9 @@ fn link_texts(line: &str) -> String {
 // ---------------------------------------------------------------------------------------------
 // About
 
-/// MDM's maintainer and his GitHub profile: About's credit line on Android. A name: never
+/// CDO's maintainer and his GitHub profile: About's credit line on Android. A name: never
 /// translated.
-pub(crate) const AUTHOR: (&str, &str) = ("Ahmed Nefzaoui", "https://github.com/anefzaoui");
+pub(crate) const AUTHOR: (&str, &str) = ("Pointers", "https://github.com/anefzaoui");
 
 /// A template's text and its `{name}` placeholders, in its order: `("Made by ", None)`,
 /// `("author", Some(..))`... (a translation may put them the other way round).
@@ -1016,7 +1016,7 @@ impl About {
         window(
             ctx,
             "about",
-            "About Mister Download Manager",
+            "About Chief Download Officer",
             [
                 420.0,
                 236.0 + extra + crate::app::phone::phone_buttons_extra(ctx, 1),
@@ -1027,22 +1027,22 @@ impl About {
                 let p = ui.painter().clone();
                 let ink = winui::TEXT();
                 egui::Image::from_bytes(
-                    "bytes://mdm-48.png",
-                    include_bytes!("../assets/icons/app/mdm-48.png"),
+                    "bytes://cdo-48.png",
+                    include_bytes!("../assets/icons/app/cdo-48.png"),
                 )
                 .paint_at(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
                 winui::text(
                     &p,
                     o.x + 80.0,
                     o.y + 28.0,
-                    crate::i18n::t("Mister Download Manager"),
+                    crate::i18n::t("Chief Download Officer"),
                     ink,
                 );
                 spoken_line(
                     ui,
                     r(o, 80.0, 14.0, 324.0, 18.0),
                     "about-name",
-                    crate::i18n::t("Mister Download Manager"),
+                    crate::i18n::t("Chief Download Officer"),
                 );
                 let version = crate::i18n::fmt(
                     crate::i18n::t("Version {version} ({commit})"),
@@ -1075,11 +1075,11 @@ impl About {
                 let mut below = o.y + 72.0 + 13.0 * lines as f32;
                 // Who makes it: the maintainer and the contributors, each a link (his GitHub
                 // profile; the website's contributors page in this language). On Android (and in
-                // the phone's preview on a desktop, MDM_PHONE).
+                // the phone's preview on a desktop, CDO_PHONE).
                 if cfg!(target_os = "android") || crate::app::phone::active(ui.ctx()) {
-                    // i18n: About on Android: who makes MDM; {author} is the maintainer's name and {contributors} the word "contributors", both shown as links (keep both placeholders)
+                    // i18n: About on Android: who makes CDO; {author} is the maintainer's name and {contributors} the word "contributors", both shown as links (keep both placeholders)
                     let template = crate::i18n::t("{author} and {contributors}");
-                    // i18n: About on Android: the link to the website's list of the people who contributed to MDM, in "{author} and {contributors}"
+                    // i18n: About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
                     let contributors = crate::i18n::mark("contributors");
                     let base = below + 6.0;
                     let mut x = o.x + 80.0;
@@ -1124,7 +1124,7 @@ impl About {
                     place("Source code"),
                     place("Contributors"),
                     place("Licenses and credits"),
-                    // i18n: About's link: the website's privacy policy (what MDM sends and keeps)
+                    // i18n: About's link: the website's privacy policy (what CDO sends and keeps)
                     place("Privacy policy"),
                 );
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
@@ -1153,14 +1153,14 @@ impl About {
                 if winui::link(ui, &p, privacy.0, privacy.1, "Privacy policy", "privacy") {
                     open_privacy();
                 }
-                // Its own row under them: the creator's Sponsors page (Help → Support MDM).
+                // Its own row under them: the creator's Sponsors page (Help → Support CDO).
                 y += 22.0;
                 if winui::link(
                     ui,
                     &p,
                     o.x + 80.0,
                     y,
-                    "Support MDM on GitHub Sponsors",
+                    "Support CDO on GitHub Sponsors",
                     "support",
                 ) {
                     support();
@@ -1381,7 +1381,7 @@ impl TellFriend {
     pub(crate) fn message() -> String {
         crate::i18n::fmt(
             crate::i18n::t(
-                "I download with Mister Download Manager: fast, free, and it looks like the download manager you already know. {link}",
+                "I download with Chief Download Officer: fast, free, and it looks like the download manager you already know. {link}",
             ),
             &[("link", SITE)],
         )
@@ -1507,7 +1507,7 @@ impl TellFriend {
                             .collect::<String>()
                             .replace('+', "%20")
                     };
-                    let subject = crate::i18n::t("Mister Download Manager");
+                    let subject = crate::i18n::t("Chief Download Officer");
                     let opened = open::that_detached(format!(
                         "mailto:?subject={}&body={}",
                         enc(subject),
@@ -1556,11 +1556,11 @@ mod tests {
         assert!(!newer("0.1.0-beta", "0.1.0"));
         assert!(!newer("0.0.9", "0.1.0"));
         // Numbered pre-releases (main between releases): tools/release/version-cases.json has
-        // the rest, tested in mdm-version.
-        assert!(newer("0.6.0-pre.2", "0.6.0-pre.1"));
-        assert!(newer("0.6.0-pre.10", "0.6.0-pre.2"));
-        assert!(newer("0.6.0-pre.1", "0.5.2"));
-        assert!(!newer("0.6.0-pre.1", "0.6.0"));
+        // the rest, tested in cdo-version.
+        assert!(newer("0.6.0-beta.2", "0.6.0-beta.1"));
+        assert!(newer("0.6.0-beta.10", "0.6.0-beta.2"));
+        assert!(newer("0.6.0-beta.1", "0.5.2"));
+        assert!(!newer("0.6.0-beta.1", "0.6.0"));
     }
 
     /// What the update check answers a pre-release (main's builds) and a release, by the tag
@@ -1573,25 +1573,25 @@ mod tests {
         let latest =
             |tag: &str, current: &str| parse_release(&feed(tag), current).unwrap() == Found::Latest;
         assert!(
-            latest("v0.5.2", "0.6.0-pre.1"),
+            latest("v0.5.2", "0.6.0-beta.1"),
             "an older release isn't offered"
         );
-        assert!(!latest("v0.6.0", "0.6.0-pre.1"), "its release is");
+        assert!(!latest("v0.6.0", "0.6.0-beta.1"), "its release is");
         assert!(
-            latest("v0.6.0-pre.1", "0.6.0-pre.1"),
+            latest("v0.6.0-beta.1", "0.6.0-beta.1"),
             "the same build isn't"
         );
         assert!(
-            !latest("v0.6.0-pre.2", "0.6.0-pre.1"),
+            !latest("v0.6.0-beta.2", "0.6.0-beta.1"),
             "a later pre-release is newer"
         );
         assert!(
-            latest("v0.6.0-pre.1", "0.6.0"),
+            latest("v0.6.0-beta.1", "0.6.0"),
             "a release is never offered its pre-release"
         );
         assert!(!latest("v0.6.0", "0.5.2"));
         assert!(
-            !latest("v0.6.0-rc.1", "0.6.0-pre.1"),
+            !latest("v0.6.0-rc.1", "0.6.0-beta.1"),
             "SemVer: rc after pre"
         );
     }
@@ -1729,7 +1729,7 @@ mod tests {
 
     #[test]
     fn the_check_reads_the_feed_and_fails_softly() {
-        use mdm_tools::update::Install;
+        use cdo_tools::update::Install;
         let rt = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()
@@ -1789,7 +1789,7 @@ mod tests {
     /// check says GitHub refused too many requests from this network.
     #[test]
     fn a_rate_limited_check_reads_the_release_pages() {
-        use mdm_tools::update::{Arch, Install};
+        use cdo_tools::update::{Arch, Install};
         let files = tempfile::tempdir().unwrap();
         let repo = files.path().join("gh").join(REPO_PATH);
         let release = repo.join("v9.9.9");
@@ -1812,7 +1812,7 @@ mod tests {
             .build()
             .unwrap();
         rt.block_on(async {
-            let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
+            let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
                 files: Some(files.path().to_owned()),
                 ..Default::default()
             })
@@ -1925,7 +1925,7 @@ mod tests {
                 .iter()
                 .any(|s| form.contains(s.as_str()))
         };
-        for install in mdm_tools::update::Install::ALL {
+        for install in cdo_tools::update::Install::ALL {
             assert!(named(install.label()), "{}", install.label());
         }
         for option in [
@@ -1945,22 +1945,22 @@ mod tests {
         let at = |doc, lang| page_url(doc, lang);
         assert_eq!(
             at("README.md", "en"),
-            "https://misterdownloadmanager.com/help/"
+            "https://chiefdownloadofficer.com/help/"
         );
         assert_eq!(
             at("README.md#tutorials", "en"),
-            "https://misterdownloadmanager.com/help/#tutorials"
+            "https://chiefdownloadofficer.com/help/#tutorials"
         );
         assert_eq!(
             at("video.md", "de"),
-            "https://misterdownloadmanager.com/de/help/video.html"
+            "https://chiefdownloadofficer.com/de/help/video.html"
         );
         assert_eq!(
             at("queues-and-scheduler.md#the-scheduler-window", "ar"),
-            "https://misterdownloadmanager.com/ar/help/queues-and-scheduler.html#the-scheduler-window"
+            "https://chiefdownloadofficer.com/ar/help/queues-and-scheduler.html#the-scheduler-window"
         );
-        assert_eq!(at("", "fr"), "https://misterdownloadmanager.com/fr/");
-        assert_eq!(at("", "en"), "https://misterdownloadmanager.com/");
+        assert_eq!(at("", "fr"), "https://chiefdownloadofficer.com/fr/");
+        assert_eq!(at("", "en"), "https://chiefdownloadofficer.com/");
         // The site's folders: its own codes, a region read as its language, else English.
         for (lang, folder) in [
             ("pt-br", "/pt-br"),
@@ -1976,7 +1976,7 @@ mod tests {
         ] {
             assert_eq!(
                 at("options.md", lang),
-                format!("https://misterdownloadmanager.com{folder}/help/options.html"),
+                format!("https://chiefdownloadofficer.com{folder}/help/options.html"),
                 "{lang}"
             );
         }
@@ -2027,21 +2027,21 @@ mod tests {
         // page_url's pages do.
         assert_eq!(
             contributors_page("en"),
-            "https://misterdownloadmanager.com/contributors.html"
+            "https://chiefdownloadofficer.com/contributors.html"
         );
         assert_eq!(
             contributors_page("de"),
-            "https://misterdownloadmanager.com/de/contributors.html"
+            "https://chiefdownloadofficer.com/de/contributors.html"
         );
         // A regional code reads its base language.
         assert_eq!(
             contributors_page("es-mx"),
-            "https://misterdownloadmanager.com/es/contributors.html"
+            "https://chiefdownloadofficer.com/es/contributors.html"
         );
         // The site has Simplified Chinese only.
         assert_eq!(
             contributors_page("zh-hant"),
-            "https://misterdownloadmanager.com/contributors.html"
+            "https://chiefdownloadofficer.com/contributors.html"
         );
     }
 
@@ -2050,14 +2050,14 @@ mod tests {
     /// extension window's tutorial and help sections, and every website help address written in
     /// a crate or in the browser extension.
     fn linked_docs() -> Vec<String> {
-        let mut docs = vec![mdm_ipc::extension::GUIDE_DOC.to_owned()];
+        let mut docs = vec![cdo_ipc::extension::GUIDE_DOC.to_owned()];
         // The sections Options' Test browser integration opens (extension::checks' reasons).
         for why in ["options", "not-installed"] {
-            docs.push(mdm_ipc::extension::help_doc(why));
+            docs.push(cdo_ipc::extension::help_doc(why));
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
         let site =
-            regex::Regex::new(r"https://misterdownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
+            regex::Regex::new(r"https://chiefdownloadofficer\.com/help/([\w.-]*)(#[\w-]+)?")
                 .unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];
@@ -2131,14 +2131,14 @@ mod tests {
         }
     }
 
-    /// The same pages on a built website: `python tools/website/build.py` (MDM_SITE_PREVIEW=1
-    /// is enough, English), then `MDM_SITE_DIR=target/site cargo test -p mdm-app --
+    /// The same pages on a built website: `python tools/website/build.py` (CDO_SITE_PREVIEW=1
+    /// is enough, English), then `CDO_SITE_DIR=target/site cargo test -p cdo-app --
     /// --ignored linked_help_pages_are_on_the_built_site`: each page is a file there, with its
     /// section's id.
     #[test]
-    #[ignore = "needs the website built, in MDM_SITE_DIR"]
+    #[ignore = "needs the website built, in CDO_SITE_DIR"]
     fn linked_help_pages_are_on_the_built_site() {
-        let out = std::path::PathBuf::from(std::env::var("MDM_SITE_DIR").expect("MDM_SITE_DIR"));
+        let out = std::path::PathBuf::from(std::env::var("CDO_SITE_DIR").expect("CDO_SITE_DIR"));
         for doc in linked_docs() {
             let url = page_url(&doc, "en");
             let path = url.strip_prefix(SITE).unwrap();

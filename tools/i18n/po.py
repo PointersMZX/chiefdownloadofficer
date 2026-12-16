@@ -68,7 +68,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 I18N = ROOT / "i18n"
 PO_DIR = I18N / "po"
-POT = PO_DIR / "mdm.pot"
+POT = PO_DIR / "cdo.pot"
 PLURALS = ("@plural", "@msgplural")
 WEBLATE = "https://hosted.weblate.org/projects/mister-download-manager/"
 # Where babel's CLDR is older than craft-i18n's (translate.py's NEWER_CLDR).
@@ -248,7 +248,7 @@ def translate_py():
 
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here))
-    spec = importlib.util.spec_from_file_location("mdm_translate", here / "translate.py")
+    spec = importlib.util.spec_from_file_location("cdo_translate", here / "translate.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -331,11 +331,11 @@ def wanted(key, row, forms):
 
 def render_pot(en):
     header = header_block(
-        [("Project-Id-Version", "Mister Download Manager"),
-         ("Report-Msgid-Bugs-To", "https://github.com/anefzaoui/misterdownloadmanager/issues"),
+        [("Project-Id-Version", "Chief Download Officer"),
+         ("Report-Msgid-Bugs-To", "https://github.com/PointersMZX/chiefdownloadofficer/issues"),
          ("Language", ""), ("MIME-Version", "1.0"), ("Content-Type", "text/plain; charset=UTF-8"),
          ("Content-Transfer-Encoding", "8bit"), ("Plural-Forms", "nplurals=2; plural=(n != 1);")],
-        ["# Mister Download Manager: every English text of the interface, made from i18n/en.tsv",
+        ["# Chief Download Officer: every English text of the interface, made from i18n/en.tsv",
          "# by tools/i18n/po.py: the template Weblate starts a new language from."])
     body = [entry(key, cols, notes, [""] * (2 if key[0] in PLURALS else 1), False)
             for key, cols, notes in en]
@@ -348,12 +348,12 @@ def render_po(code, english_name, native, en, catalog, old_header):
         used = {len(r["text"].split("|")) for k, r in catalog.rows.items() if k[0] in PLURALS}
         forms = plural_forms(code, used.pop() if len(used) == 1 else None)
         header = header_block(
-            [("Project-Id-Version", "Mister Download Manager"),
-             ("Report-Msgid-Bugs-To", "https://github.com/anefzaoui/misterdownloadmanager/issues"),
+            [("Project-Id-Version", "Chief Download Officer"),
+             ("Report-Msgid-Bugs-To", "https://github.com/PointersMZX/chiefdownloadofficer/issues"),
              ("Language", code), ("MIME-Version", "1.0"),
              ("Content-Type", "text/plain; charset=UTF-8"), ("Content-Transfer-Encoding", "8bit"),
              ("Plural-Forms", forms)],
-            [f"# Mister Download Manager in {english_name} ({native}), made from i18n/{code}.tsv by",
+            [f"# Chief Download Officer in {english_name} ({native}), made from i18n/{code}.tsv by",
              f"# tools/i18n/po.py. Translate it on {WEBLATE},",
              f"# or edit i18n/{code}.tsv (see CONTRIBUTING.md)."])
     forms = nplurals(header)

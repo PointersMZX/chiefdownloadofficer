@@ -1,6 +1,6 @@
 """The phone's design tokens for Android's own views (the browser's chrome, the launch screen):
-android/app/src/main/res/values{,-night}/mdm_tokens.xml, read from crates/app/src/phonekit.rs's
-`LIGHT` and `DARK` palettes (its `Tones`, MDM's fixed palette) and its sizes. Run after changing
+android/app/src/main/res/values{,-night}/cdo_tokens.xml, read from crates/app/src/phonekit.rs's
+`LIGHT` and `DARK` palettes (its `Tones`, CDO's fixed palette) and its sizes. Run after changing
 either:  python -I tools/android/phone-tokens.py  (--check: compare only, as CI does)
 """
 import pathlib
@@ -27,7 +27,7 @@ def palette(name):
 
 def tones(dark):
     t = palette("DARK" if dark else "LIGHT")
-    # The browser's Kotlin side reads text in the accent as `mdm_primary_text`: MDM's blue reads
+    # The browser's Kotlin side reads text in the accent as `cdo_primary_text`: CDO's blue reads
     # at 4.5:1 on every container itself now, so it is `primary`.
     t["primary_text"] = t["primary"]
     return t
@@ -55,13 +55,13 @@ def write(dark):
         "     by hand. -->",
         "<resources>",
     ]
-    lines += [f'    <color name="mdm_{k}">#{r:02X}{g:02X}{b:02X}</color>' for k, (r, g, b) in t.items()]
+    lines += [f'    <color name="cdo_{k}">#{r:02X}{g:02X}{b:02X}</color>' for k, (r, g, b) in t.items()]
     if not dark:
-        lines += [f'    <dimen name="mdm_{k}">{v}dp</dimen>' for k, v in DIMENS.items()]
-        lines += [f'    <dimen name="mdm_type_{k}">{v}sp</dimen>' for k, v in TYPE.items()]
+        lines += [f'    <dimen name="cdo_{k}">{v}dp</dimen>' for k, v in DIMENS.items()]
+        lines += [f'    <dimen name="cdo_type_{k}">{v}sp</dimen>' for k, v in TYPE.items()]
     lines.append("</resources>")
     folder = "values-night" if dark else "values"
-    out = ROOT / "android/app/src/main/res" / folder / "mdm_tokens.xml"
+    out = ROOT / "android/app/src/main/res" / folder / "cdo_tokens.xml"
     text = "\n".join(lines) + "\n"
     if CHECK:
         if out.read_text(encoding="utf-8") != text:

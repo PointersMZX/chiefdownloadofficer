@@ -4,7 +4,7 @@
 
 use std::net::IpAddr;
 
-use mdm_engine::net::Adapter;
+use cdo_engine::net::Adapter;
 
 /// [`chosen`]'s choice for this computer only: other devices can't reach it (tests, a reverse
 /// proxy on the same computer).
@@ -90,8 +90,8 @@ pub fn host_name() -> Option<String> {
     (!name.is_empty() && name.len() <= 63).then_some(name)
 }
 
-/// The computer's name as people know it (`OFFICE-PC`, `nas`), for the other MDMs (#2141): the
-/// name it pairs under and announces. "Mister Download Manager" when the system names none.
+/// The computer's name as people know it (`OFFICE-PC`, `nas`), for the other CDOs (#2141): the
+/// name it pairs under and announces. "Chief Download Officer" when the system names none.
 pub fn display_name() -> String {
     let name = std::env::var("COMPUTERNAME")
         .ok()
@@ -100,7 +100,7 @@ pub fn display_name() -> String {
         .map(|n| crate::devices::clean_name(&n))
         .unwrap_or_default();
     if name.is_empty() {
-        "Mister Download Manager".to_owned()
+        "Chief Download Officer".to_owned()
     } else {
         name
     }

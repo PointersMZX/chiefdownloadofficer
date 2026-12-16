@@ -8,9 +8,9 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use mdm_engine::hub::{self, Apis, HubError, Kind, Package, Site, Source};
-use mdm_engine::{Destination, Download, Error, Options, Request};
-use mdm_labserver::{Config, LabServer, hub as lab};
+use cdo_engine::hub::{self, Apis, HubError, Kind, Package, Site, Source};
+use cdo_engine::{Destination, Download, Error, Options, Request};
+use cdo_labserver::{Config, LabServer, hub as lab};
 use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 fn opts() -> Options {

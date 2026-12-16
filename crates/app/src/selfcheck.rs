@@ -1,6 +1,6 @@
-//! What MDM needs to run on this computer, and whether it is there (#2544): one table of checks
-//! ([`NEEDS`]), asked by `misterdownloadmanager --self-check` (Windows' setup runs it as its last
-//! step, tools/installer/mdm.iss) and, for its cheap rows ([`Need::at_start`]), by the app at
+//! What CDO needs to run on this computer, and whether it is there (#2544): one table of checks
+//! ([`NEEDS`]), asked by `chiefdownloadofficer --self-check` (Windows' setup runs it as its last
+//! step, tools/installer/cdo.iss) and, for its cheap rows ([`Need::at_start`]), by the app at
 //! every start, off the window's thread, whose window offers the fix (startcheck.rs).
 //!
 //! `--self-check` opens no window and never reads or writes the data folder, the settings or the
@@ -8,7 +8,7 @@
 //! standard output, the result in words a program reads ([`line`]):
 //!
 //! ```text
-//! mdm-self-check/1 code=0 missing= runtime=ok libraries=skipped renderer=ok helpers=skipped
+//! cdo-self-check/1 code=0 missing= runtime=ok libraries=skipped renderer=ok helpers=skipped
 //! ```
 //!
 //! and, on standard error, one line per check saying what it found, in English (as the log is),
@@ -16,27 +16,27 @@
 //!
 //! | Code | Meaning |
 //! |---|---|
-//! | 0 | everything MDM needs is there |
+//! | 0 | everything CDO needs is there |
 //! | 10 | `runtime`: Microsoft's Visual C++ runtime (Windows) |
-//! | 11 | `libraries`: the system libraries MDM's window needs (Linux) |
+//! | 11 | `libraries`: the system libraries CDO's window needs (Linux) |
 //! | 12 | `renderer`: no way to draw the windows (Windows: Direct3D 12, on a card or on WARP) |
 //! | 13 | `helpers`: the helpers' folder can't be used (only at the app's start: `--self-check` never opens the data folder) |
 //! | 20 | a check couldn't finish (it took too long, or failed): nothing is known missing |
 //!
 //! Several missing: the code of the first in [`NEEDS`]' order (what can be installed comes
 //! first); the line lists them all. A check that doesn't apply on this system says `skipped`.
-//! Each check's code is its own and never reused: setup's table (mdm.iss `InitNeeds`) maps them.
+//! Each check's code is its own and never reused: setup's table (cdo.iss `InitNeeds`) maps them.
 //!
 //! A program that can't start at all can't say why: Windows ends it with its loader's code
 //! (`0xC0000135`, a library not found; `0xC000007B`, the wrong library, #785), which setup reads
-//! as `runtime`. Since 0.6.0 MDM's programs carry the C runtime inside (.cargo/config.toml), so
+//! as `runtime`. Since 0.6.0 CDO's programs carry the C runtime inside (.cargo/config.toml), so
 //! that is a safety net.
 //!
-//! Testing: `MDM_SELF_CHECK_TEST` (read only by `--self-check`) makes the checks it names report
+//! Testing: `CDO_SELF_CHECK_TEST` (read only by `--self-check`) makes the checks it names report
 //! missing without being asked (`runtime`, `renderer,runtime`...), and `cannot-start` ends the
 //! program as Windows' loader ends one whose library is missing (`0xC0000135`; elsewhere 127, a
 //! shell's "can't run"): setup's every path can be tried on a computer that lacks nothing.
-//! Off-screen test copies' `MDM_TEST_NO_HARDWARE=1` and `MDM_TEST_NO_SOFTWARE=1` (renderer.rs)
+//! Off-screen test copies' `CDO_TEST_NO_HARDWARE=1` and `CDO_TEST_NO_SOFTWARE=1` (renderer.rs)
 //! take the renderer's adapters away for real.
 
 use std::io::Write as _;
@@ -47,10 +47,10 @@ use std::time::{Duration, Instant};
 pub const ARG: &str = "--self-check";
 
 /// The testing variable (see the module's documentation).
-pub const TEST_VAR: &str = "MDM_SELF_CHECK_TEST";
+pub const TEST_VAR: &str = "CDO_SELF_CHECK_TEST";
 
 /// The line's first word: its format's version. A key added keeps it; a changed meaning bumps it.
-const FORMAT: &str = "mdm-self-check/1";
+const FORMAT: &str = "cdo-self-check/1";
 
 /// Everything is there.
 pub const OK: u8 = 0;
@@ -68,7 +68,7 @@ const CANNOT_START: i32 = 0xC000_0135_u32 as i32;
 #[cfg(not(windows))]
 const CANNOT_START: i32 = 127;
 
-/// One thing MDM needs.
+/// One thing CDO needs.
 pub struct Need {
     /// Its name in the line, in [`TEST_VAR`], in setup's table and in the settings' list of
     /// checks the user turned off (`start_checks_off`).
@@ -137,7 +137,7 @@ impl Found {
 
 /// Everything checked, in this order (it decides the exit code when several are missing: what
 /// setup can install first). A new check (#1380's Windows 7 updates, the network) is one more
-/// row here, with a code of its own; one in mdm.iss `InitNeeds` when setup acts on it, and its
+/// row here, with a code of its own; one in cdo.iss `InitNeeds` when setup acts on it, and its
 /// words in startcheck.rs `explain` when the app's start asks it.
 ///
 /// The network (#2545): `netcheck::self_check` (#2551) becomes a row here once it is on main,
@@ -155,7 +155,7 @@ pub const NEEDS: &[Need] = &[
     Need {
         id: "libraries",
         code: 11,
-        what: "the system libraries MDM's window needs",
+        what: "the system libraries CDO's window needs",
         // The app asks them itself before its window opens, and says what is missing (lib.rs).
         at_start: false,
         in_self_check: true,
@@ -164,7 +164,7 @@ pub const NEEDS: &[Need] = &[
     Need {
         id: "renderer",
         code: 12,
-        what: "a way to draw MDM's windows",
+        what: "a way to draw CDO's windows",
         at_start: false,
         in_self_check: true,
         check: renderer,
@@ -322,7 +322,7 @@ pub fn code(results: &[(&Need, Found)]) -> u8 {
     OK
 }
 
-/// The line on standard output: `mdm-self-check/1 code=<n> missing=<ids> <id>=<word>...`, the
+/// The line on standard output: `cdo-self-check/1 code=<n> missing=<ids> <id>=<word>...`, the
 /// missing ones separated by commas (none: empty). Words: ok, missing, unknown, skipped.
 pub fn line(results: &[(&Need, Found)], code: u8) -> String {
     let missing: Vec<&str> = results
@@ -337,7 +337,7 @@ pub fn line(results: &[(&Need, Found)], code: u8) -> String {
     s
 }
 
-/// Microsoft's Visual C++ runtime: inside MDM's programs since 0.6.0 (#785). A program built
+/// Microsoft's Visual C++ runtime: inside CDO's programs since 0.6.0 (#785). A program built
 /// without it that got this far found it; one that can't find it doesn't start, and Windows'
 /// loader says so in its exit code (setup reads that). Linux and macOS: the C library is the
 /// system's own, part of every installation.
@@ -354,7 +354,7 @@ fn runtime() -> Found {
     Found::Skipped("the system's own C library")
 }
 
-/// Linux: the libraries the window system MDM would choose needs (#265), found as the app finds
+/// Linux: the libraries the window system CDO would choose needs (#265), found as the app finds
 /// them (unix.rs `window_libraries_missing`, without the saved View → Window system choice: the
 /// settings aren't read). Windows and macOS: their own, part of every installation; a program
 /// whose library is missing doesn't start (setup reads Windows' loader's code).
@@ -372,7 +372,7 @@ fn libraries() -> Found {
 }
 
 /// Windows: Direct3D 12 on a graphics card or on Microsoft's software renderer (WARP), asked as a
-/// start asks it (renderer.rs `probe`). Without it MDM still tries OpenGL, which can't be asked
+/// start asks it (renderer.rs `probe`). Without it CDO still tries OpenGL, which can't be asked
 /// without a window; Windows 10 and 11 have WARP, so none at all means Direct3D itself is broken
 /// or the graphics driver is. Linux and macOS draw with OpenGL by default, which needs the
 /// display's connection to ask: not checked here.
@@ -388,21 +388,21 @@ fn renderer() -> Found {
     Found::Skipped("OpenGL is asked when the window opens")
 }
 
-/// The helpers' folder (`tools` in the data folder): where MDM downloads and keeps yt-dlp, ffmpeg,
+/// The helpers' folder (`tools` in the data folder): where CDO downloads and keeps yt-dlp, ffmpeg,
 /// Node.js and Mesa's llvmpipe, and runs them from. It must be there or makeable, take a file
 /// ([`helpers_in`]), and, on Linux and macOS, let programs run (a drive mounted `noexec` doesn't:
 /// unix.rs `mounted_noexec`). Windows can't tell whether a policy or an antivirus would stop a
 /// program there without running one: not asked.
 fn helpers() -> Found {
     // Where they belong: the start check finds another place itself when this one fails
-    // (startcheck.rs, mdm_ipc::writable).
-    match mdm_tools::own_tools_dir() {
+    // (startcheck.rs, cdo_ipc::writable).
+    match cdo_tools::own_tools_dir() {
         Some(dir) => helpers_in(&dir),
-        None => Lack::missing("no-data-folder", "MDM has no data folder"),
+        None => Lack::missing("no-data-folder", "CDO has no data folder"),
     }
 }
 
-/// [`helpers_in`] as a test of a place for mdm_ipc::writable: why it can't be used.
+/// [`helpers_in`] as a test of a place for cdo_ipc::writable: why it can't be used.
 pub fn helpers_usable(dir: &std::path::Path) -> Result<(), String> {
     match helpers_in(dir) {
         Found::Missing(l) => Err(l.detail),
@@ -416,8 +416,8 @@ pub fn helpers_in(dir: &std::path::Path) -> Found {
     if let Err(e) = std::fs::create_dir_all(dir) {
         return Lack::missing("not-writable", format!("{shown} can't be made: {e}"));
     }
-    let probe = dir.join(format!(".mdm-write-check-{}", std::process::id()));
-    if let Err(e) = std::fs::write(&probe, b"MDM") {
+    let probe = dir.join(format!(".cdo-write-check-{}", std::process::id()));
+    if let Err(e) = std::fs::write(&probe, b"CDO") {
         return Lack::missing("not-writable", format!("{shown} takes no file: {e}"));
     }
     let _ = std::fs::remove_file(&probe);
@@ -470,7 +470,7 @@ mod tests {
         assert_eq!(code(&results), OK);
         assert_eq!(
             line(&results, OK),
-            "mdm-self-check/1 code=0 missing= runtime=ok libraries=ok renderer=ok helpers=ok"
+            "cdo-self-check/1 code=0 missing= runtime=ok libraries=ok renderer=ok helpers=ok"
         );
     }
 
@@ -493,7 +493,7 @@ mod tests {
         assert_eq!(code(&results), 12);
         assert_eq!(
             line(&results, 12),
-            "mdm-self-check/1 code=12 missing=renderer runtime=ok libraries=skipped renderer=missing"
+            "cdo-self-check/1 code=12 missing=renderer runtime=ok libraries=skipped renderer=missing"
         );
     }
 

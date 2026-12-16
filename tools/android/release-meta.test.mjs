@@ -18,7 +18,7 @@ function unreleasedOf(text) {
 
 test("changes/ reads as changelog.py reads it (changelog-cases.json)", () => {
   for (const c of CASES.cases) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "mdm-changes-"));
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "cdo-changes-"));
     try {
       const log = c.changelog ?? CASES.changelog;
       fs.mkdirSync(path.join(root, "changes"));
@@ -36,7 +36,7 @@ test("changes/ reads as changelog.py reads it (changelog-cases.json)", () => {
 });
 
 test("Play notes of a pre-release come from the fragments in changes/", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "mdm-changes-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cdo-changes-"));
   try {
     fs.mkdirSync(path.join(root, "changes"));
     fs.writeFileSync(path.join(root, "CHANGELOG.md"), CASES.changelog);

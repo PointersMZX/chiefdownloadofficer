@@ -1,8 +1,8 @@
 //! The text of a report, in the manner of Minecraft's: what happened, the stack of the thread that
-//! crashed or froze, what MDM was doing, the system, then every other thread and the modules.
-//! English on purpose: it is read by whoever fixes the bug, whatever language MDM speaks.
+//! crashed or froze, what CDO was doing, the system, then every other thread and the modules.
+//! English on purpose: it is read by whoever fixes the bug, whatever language CDO speaks.
 //!
-//! Nothing personal on purpose: the home folder shows as `~`, and MDM's state is counts only (no
+//! Nothing personal on purpose: the home folder shows as `~`, and CDO's state is counts only (no
 //! addresses or file names). A panic's message and the log can hold text the user typed; the
 //! report window shows all of it before anything is sent.
 
@@ -40,7 +40,7 @@ const SORRY: &[&str] = &[
 pub fn text(input: &Input, home: Option<&Path>) -> String {
     let kind = input.kind.unwrap_or(Kind::Crash);
     let mut s = String::new();
-    let _ = writeln!(s, "---- Mister Download Manager crash report ----");
+    let _ = writeln!(s, "---- Chief Download Officer crash report ----");
     let n = input.time.bytes().map(usize::from).sum::<usize>();
     let _ = writeln!(s, "// {}", SORRY[n % SORRY.len()]);
     let _ = writeln!(s);
@@ -109,7 +109,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
                             secs(b.wall_ms)
                         ),
                         (Some(Stuck::Starved), Some(b)) => format!(
-                            ". Its thread ran only {} of {} s, and not in a wait: the computer was too busy to run MDM, or slow to load it from disk{}. Most likely not a bug in MDM.",
+                            ". Its thread ran only {} of {} s, and not in a wait: the computer was too busy to run CDO, or slow to load it from disk{}. Most likely not a bug in CDO.",
                             secs(b.cpu_ms),
                             secs(b.wall_ms),
                             b.faults
@@ -132,17 +132,17 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
                 _ => {
                     let _ = writeln!(
                         s,
-                        "A dump asked for while MDM was running (a freeze or a panic): the window thread first."
+                        "A dump asked for while CDO was running (a freeze or a panic): the window thread first."
                     );
                 }
             }
-            // Pages read from disk meanwhile (macOS counts them for the whole of MDM): many
+            // Pages read from disk meanwhile (macOS counts them for the whole of CDO): many
             // mean the window waited for its own code or memory, read back from a slow disk;
             // none rule the disk out (#1515: stuck on a function's first instruction).
             if let Some(n) = input.notes.freeze.as_ref().and_then(|f| f.busy?.pageins) {
                 let _ = writeln!(
                     s,
-                    "{n} page-ins during the freeze (pages of MDM read from disk: its code or its memory)."
+                    "{n} page-ins during the freeze (pages of CDO read from disk: its code or its memory)."
                 );
             }
             // Where the frame was when the watchdog saw the freeze: what held it, when the
@@ -171,7 +171,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
         Kind::Exit => {
             let _ = writeln!(
                 s,
-                "MDM ended without closing normally, and no crash was caught (it may have been ended from outside, or the system stopped it)."
+                "CDO ended without closing normally, and no crash was caught (it may have been ended from outside, or the system stopped it)."
             );
         }
     }
@@ -202,9 +202,9 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
         let _ = writeln!(s);
     }
 
-    // What MDM was doing.
+    // What CDO was doing.
     if !input.log_tail.is_empty() {
-        let _ = writeln!(s, "-- What MDM was doing (its log) --");
+        let _ = writeln!(s, "-- What CDO was doing (its log) --");
         for l in &input.log_tail {
             let _ = writeln!(s, "{l}");
         }
@@ -214,7 +214,7 @@ pub fn text(input: &Input, home: Option<&Path>) -> String {
     // The system.
     let _ = writeln!(s, "-- System details --");
     if let Some(ss) = &input.notes.session {
-        let _ = writeln!(s, "MDM: {} ({})", ss.version, ss.commit);
+        let _ = writeln!(s, "CDO: {} ({})", ss.version, ss.commit);
         let _ = writeln!(s, "Installed with: {}", ss.install);
         let _ = writeln!(s, "System: {} ({})", ss.os_version, ss.arch);
         let _ = writeln!(s, "Language: {}", ss.language);
@@ -440,17 +440,17 @@ pub fn trimmed_function(f: &str) -> String {
 /// The kind in a sentence.
 pub fn description(kind: Kind, notes: &Notes) -> &'static str {
     match kind {
-        Kind::Crash => "MDM crashed",
-        Kind::Panic => "MDM hit an internal error and closed",
+        Kind::Crash => "CDO crashed",
+        Kind::Panic => "CDO hit an internal error and closed",
         Kind::Freeze if notes.recovered => "The window stopped responding (it recovered)",
         Kind::Freeze => "The window stopped responding",
-        Kind::Exit => "MDM closed unexpectedly",
+        Kind::Exit => "CDO closed unexpectedly",
     }
 }
 
 /// A short, stable name for the problem, the same for every report of it (it finds the issue
-/// already filed for it): the kind and the first of MDM's own functions on the stack that
-/// matters ("freeze in misterdownloadmanager::winui::combo_edit").
+/// already filed for it): the kind and the first of CDO's own functions on the stack that
+/// matters ("freeze in chiefdownloadofficer::winui::combo_edit").
 pub fn signature(kind: Kind, input: &Input) -> String {
     let main_module = main_module(input);
     // The freeze ended before the snapshot: its stack says nothing about it, and without this
@@ -458,7 +458,7 @@ pub fn signature(kind: Kind, input: &Input) -> String {
     if over_before_snapshot(kind, input) {
         return format!("{} over before the snapshot", kind.word());
     }
-    // A computer too busy to run MDM: one name for all of them, wherever the thread happened to be.
+    // A computer too busy to run CDO: one name for all of them, wherever the thread happened to be.
     if let Some(f) = input.notes.freeze.as_ref().filter(|_| kind == Kind::Freeze) {
         let top = key_thread(kind, input).and_then(|t| t.frames.first());
         if stuck(f, top, main_module) == Some(Stuck::Starved) {
@@ -512,7 +512,7 @@ pub enum Stuck {
     /// It hardly ran and sits in a wait: a deadlock, or a wait on the disk or the network.
     Waiting,
     /// It hardly ran, yet sits in ordinary code: the computer didn't give it time, or was loading
-    /// MDM's code from disk (a page fault stops a thread wherever it is).
+    /// CDO's code from disk (a page fault stops a thread wherever it is).
     Starved,
 }
 
@@ -538,7 +538,7 @@ pub fn stuck(
     match top.function.as_deref() {
         Some(n) if is_wait(n) => Some(Stuck::Waiting),
         Some(_) => (share <= STARVED_SHARE).then_some(Stuck::Starved),
-        // Unnamed (no symbols): MDM's own module is ordinary code; a system module where the
+        // Unnamed (no symbols): CDO's own module is ordinary code; a system module where the
         // thread hardly ran is almost always a wait (the system's waits live there).
         None if share > STARVED_SHARE => None,
         None if main.is_some() && top.module.as_deref() == main => Some(Stuck::Starved),
@@ -659,12 +659,12 @@ fn in_sleep_after_a_frame(frames: &[Frame]) -> bool {
 
 /// The first frame in the program's own code, past the system, Rust's standard library, locks,
 /// panics and the crash reporter itself: a function of the program's own crates first (named as
-/// its main module, the dump's first: "misterdownloadmanager", or MDM's `mdm_*` crates), else
+/// its main module, the dump's first: "chiefdownloadofficer", or CDO's `cdo_*` crates), else
 /// of any crate linked into it (egui, winit…).
 fn first_own_frame(frames: &[Frame], main_module: Option<&str>) -> Option<String> {
     let own_crate = main_module
         .map(|m| m.split('.').next().unwrap_or(m).replace('-', "_"))
-        .unwrap_or_else(|| "misterdownloadmanager".to_owned());
+        .unwrap_or_else(|| "chiefdownloadofficer".to_owned());
     let paths: Vec<String> = frames
         .iter()
         .filter(|f| main_module.is_none_or(|m| f.module.as_deref() == Some(m)))
@@ -677,7 +677,7 @@ fn first_own_frame(frames: &[Frame], main_module: Option<&str>) -> Option<String
         .iter()
         .find(|p| {
             let c = crate_of(p);
-            c == own_crate || (c.starts_with("mdm_") && c != "mdm_crash")
+            c == own_crate || (c.starts_with("cdo_") && c != "cdo_crash")
         })
         .or_else(|| paths.first())
         .cloned()
@@ -691,7 +691,7 @@ fn is_code(path: &str) -> bool {
         "alloc::",
         "parking_lot",
         "lock_api",
-        "mdm_crash::",
+        "cdo_crash::",
         "crash_handler",
         "minidumper",
         "backtrace",
@@ -813,9 +813,9 @@ mod tests {
     fn frame(f: &str) -> Frame {
         Frame {
             function: Some(f.to_owned()),
-            file: Some(r"D:\build\mdm\crates\app\src\winui.rs".to_owned()),
+            file: Some(r"D:\build\cdo\crates\app\src\winui.rs".to_owned()),
             line: Some(2088),
-            module: Some("misterdownloadmanager.exe".to_owned()),
+            module: Some("chiefdownloadofficer.exe".to_owned()),
             offset: 0x1234,
         }
     }
@@ -830,14 +830,14 @@ mod tests {
                     frames: vec![
                         frame("parking_lot::raw_rwlock::RawRwLock::lock_exclusive_slow"),
                         frame("egui::context::Context::write<egui::memory::Memory>"),
-                        frame("misterdownloadmanager::winui::combo_edit::{{closure}}"),
-                        frame("misterdownloadmanager::dialogs::AddUrl::show"),
+                        frame("chiefdownloadofficer::winui::combo_edit::{{closure}}"),
+                        frame("chiefdownloadofficer::dialogs::AddUrl::show"),
                     ],
                 },
                 Thread {
                     id: 2,
                     name: Some("watchdog".into()),
-                    frames: vec![frame("mdm_crash::client::dump")],
+                    frames: vec![frame("cdo_crash::client::dump")],
                 },
             ],
             ..Default::default()
@@ -860,7 +860,7 @@ mod tests {
                 }),
                 session: Some(Session {
                     version: "0.2.3".into(),
-                    exe: r"C:\Users\Someone\AppData\Local\MDM\mdm.exe".into(),
+                    exe: r"C:\Users\Someone\AppData\Local\CDO\cdo.exe".into(),
                     started: 1_793_505_000,
                     ..Default::default()
                 }),
@@ -871,12 +871,12 @@ mod tests {
         };
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in misterdownloadmanager::winui::combo_edit"
+            "freeze in chiefdownloadofficer::winui::combo_edit"
         );
         let t = text(&input, Some(Path::new(r"C:\Users\Someone")));
         assert!(t.contains("-- Window thread (frozen): main (1) --"));
         assert!(t.contains("at crates/app/src/winui.rs:2088"));
-        assert!(t.contains(r"Program: ~\AppData\Local\MDM\mdm.exe"));
+        assert!(t.contains(r"Program: ~\AppData\Local\CDO\cdo.exe"));
         assert!(!t.contains("Someone"));
         // The watchdog's thread is listed among the others.
         assert!(t.contains("-- Thread watchdog (2) --"));
@@ -963,12 +963,12 @@ mod tests {
         }
     }
 
-    /// The window thread stopped in ordinary code of MDM's (#57: App::dialogs, 0 downloads).
+    /// The window thread stopped in ordinary code of CDO's (#57: App::dialogs, 0 downloads).
     fn stopped_in_own_code() -> Analysis {
         let mut a = frozen();
         a.threads[0].frames = vec![
-            frame("misterdownloadmanager::app::App::dialogs"),
-            frame("misterdownloadmanager::app::impl$2::ui"),
+            frame("chiefdownloadofficer::app::App::dialogs"),
+            frame("chiefdownloadofficer::app::impl$2::ui"),
         ];
         a
     }
@@ -984,16 +984,16 @@ mod tests {
         let t = text(&input, None);
         assert!(t.contains("Its thread ran only 0.4 of 7.5 s, and not in a wait"));
         assert!(t.contains("(12000 page faults meanwhile)"));
-        assert!(t.contains("Most likely not a bug in MDM."));
-        // Without symbols, MDM's own module counts as ordinary code, a system one as a wait.
+        assert!(t.contains("Most likely not a bug in CDO."));
+        // Without symbols, CDO's own module counts as ordinary code, a system one as a wait.
         let mut bare = stopped_in_own_code();
         bare.modules = vec![crate::analyze::ModuleInfo {
-            name: "misterdownloadmanager.exe".into(),
+            name: "chiefdownloadofficer.exe".into(),
             ..Default::default()
         }];
         bare.threads[0].frames[0].function = None;
         let f = freeze_with(&bare, 400).notes.freeze.unwrap();
-        let main = Some("misterdownloadmanager.exe");
+        let main = Some("chiefdownloadofficer.exe");
         assert_eq!(
             stuck(&f, bare.threads[0].frames.first(), main),
             Some(Stuck::Starved)
@@ -1003,7 +1003,7 @@ mod tests {
             stuck(&f, bare.threads[0].frames.first(), main),
             Some(Stuck::Waiting)
         );
-        // #663: in the C runtime's memcmp, under MDM's own code: no wait there, so starved.
+        // #663: in the C runtime's memcmp, under CDO's own code: no wait there, so starved.
         bare.threads[0].frames[0].module = Some("VCRUNTIME140.dll".into());
         assert_eq!(
             stuck(&f, bare.threads[0].frames.first(), main),
@@ -1016,9 +1016,9 @@ mod tests {
     }
 
     /// #1515: a macOS freeze, its window thread found as the dump's first (the main thread, no
-    /// id), stopped on the first instruction of one of MDM's functions: how little it ran, and
-    /// how many pages MDM read from disk meanwhile, are both said. Without page-ins (Windows,
-    /// Linux, an older MDM) the line isn't there.
+    /// id), stopped on the first instruction of one of CDO's functions: how little it ran, and
+    /// how many pages CDO read from disk meanwhile, are both said. Without page-ins (Windows,
+    /// Linux, an older CDO) the line isn't there.
     #[test]
     fn a_macos_freeze_says_how_much_it_ran_and_its_page_ins() {
         let mut a = stopped_in_own_code();
@@ -1042,7 +1042,7 @@ mod tests {
         assert!(
             t.contains(
                 "
-812 page-ins during the freeze (pages of MDM read from disk: its code or its memory).
+812 page-ins during the freeze (pages of CDO read from disk: its code or its memory).
 "
             ),
             "{t}"
@@ -1075,7 +1075,7 @@ mod tests {
     }
 
     /// #355, as reported: the dump was written 7 s after it was asked for, when the window thread
-    /// was back in the event loop. Not a deadlock, not "in misterdownloadmanager::app".
+    /// was back in the event loop. Not a deadlock, not "in chiefdownloadofficer::app".
     #[test]
     fn a_freeze_over_before_the_snapshot_says_so() {
         let mut a = frozen();
@@ -1091,8 +1091,8 @@ mod tests {
                 "winit::platform_impl::windows::event_loop::EventLoop::wait_for_messages<enum2$<eframe::native::winit_integration::UserEvent> >",
             ),
             frame("eframe::run_native"),
-            frame("misterdownloadmanager::app"),
-            frame("misterdownloadmanager::main"),
+            frame("chiefdownloadofficer::app"),
+            frame("chiefdownloadofficer::main"),
         ];
         let input = freeze_with(&a, 0);
         assert_eq!(
@@ -1112,7 +1112,7 @@ mod tests {
     /// #574 and #613, as reported (0.5.0 and 0.5.2, the window hidden in the notification area,
     /// just after the computer woke): the dump came when the window answered again, and found its
     /// thread in eframe's 10 ms pause after the frame. Not "a deadlock in
-    /// misterdownloadmanager::app" nor "in ntdll.dll".
+    /// chiefdownloadofficer::app" nor "in ntdll.dll".
     #[test]
     fn a_freeze_whose_snapshot_found_the_pause_after_a_frame_says_so() {
         let system = |module: &str, offset: u64| Frame {
@@ -1135,8 +1135,8 @@ mod tests {
                 "eframe::native::run::impl$1::new_events<eframe::native::wgpu_integration::WgpuWinitApp>()",
             ),
             frame("eframe::run_native()"),
-            frame("misterdownloadmanager::app()"),
-            frame("misterdownloadmanager::main()"),
+            frame("chiefdownloadofficer::app()"),
+            frame("chiefdownloadofficer::main()"),
         ];
         let mut input = freeze_with(&a, 0);
         input.notes.freeze.as_mut().unwrap().step = "the tray icon".into();
@@ -1164,15 +1164,15 @@ mod tests {
             "freeze over before the snapshot"
         );
 
-        // A sleep of MDM's own, inside a frame, is the frame's: still a freeze in MDM.
+        // A sleep of CDO's own, inside a frame, is the frame's: still a freeze in CDO.
         a.threads[0].frames = vec![
             frame("std::thread::functions::sleep()"),
-            frame("misterdownloadmanager::app::App::tick()"),
+            frame("chiefdownloadofficer::app::App::tick()"),
             frame("eframe::native::wgpu_integration::impl$3::run_ui_and_paint()"),
         ];
         assert_eq!(
             signature(Kind::Freeze, &freeze_with(&a, 0)),
-            "freeze in misterdownloadmanager::app::App::tick"
+            "freeze in chiefdownloadofficer::app::App::tick"
         );
     }
 
@@ -1182,7 +1182,7 @@ mod tests {
         let input = freeze_with(&a, 10);
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in misterdownloadmanager::winui::combo_edit"
+            "freeze in chiefdownloadofficer::winui::combo_edit"
         );
         assert!(
             text(&input, None).contains("Its thread was waiting (it ran 0.0 of 7.5 s): a deadlock")
@@ -1195,7 +1195,7 @@ mod tests {
         let input = freeze_with(&a, 7_300);
         assert_eq!(
             signature(Kind::Freeze, &input),
-            "freeze in misterdownloadmanager::app::App::dialogs"
+            "freeze in chiefdownloadofficer::app::App::dialogs"
         );
         assert!(
             text(&input, None)
@@ -1208,7 +1208,7 @@ mod tests {
             t.contains("finished. Its thread ran 3.5 of 7.5 s.\n"),
             "{t}"
         );
-        // Not measured (an older MDM, macOS): the old sentence.
+        // Not measured (an older CDO, macOS): the old sentence.
         let mut input = freeze_with(&a, 0);
         input.notes.freeze.as_mut().unwrap().busy = None;
         assert!(text(&input, None).contains("never finished (a deadlock or an endless loop)."));
@@ -1238,12 +1238,12 @@ mod tests {
     #[test]
     fn function_names_lose_generics_and_closures() {
         assert_eq!(
-            trim_function("misterdownloadmanager::winui::combo_edit::{{closure}}"),
-            "misterdownloadmanager::winui::combo_edit"
+            trim_function("chiefdownloadofficer::winui::combo_edit::{{closure}}"),
+            "chiefdownloadofficer::winui::combo_edit"
         );
         assert_eq!(
-            trim_function("mdm_engine::job::Job<alloc::string::String>::run"),
-            "mdm_engine::job::Job::run"
+            trim_function("cdo_engine::job::Job<alloc::string::String>::run"),
+            "cdo_engine::job::Job::run"
         );
     }
 }

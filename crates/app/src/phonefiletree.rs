@@ -32,7 +32,7 @@ use egui::{Id, Rect, Sense, Ui, pos2, vec2};
 
 use crate::app::phone::Ico;
 use crate::phonekit::{self as kit, Type, dp};
-pub use mdm_torrent::FilePriority;
+pub use cdo_torrent::FilePriority;
 
 /// What a file holds, by its extension, for the quick filters.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -386,7 +386,7 @@ impl FileTree {
         };
         // Off-screen test copies (screenshots, nothing typed): a search typed in already.
         if crate::offscreen()
-            && let Ok(q) = std::env::var("MDM_TEST_FILE_SEARCH")
+            && let Ok(q) = std::env::var("CDO_TEST_FILE_SEARCH")
         {
             tree.query = q;
             tree.apply_query();

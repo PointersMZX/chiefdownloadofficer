@@ -40,14 +40,14 @@ impl Probe for System {
     }
 }
 
-/// Off-screen test runs only (MDM_OFFSCREEN): MDM_LAB_METERED names a file whose first
+/// Off-screen test runs only (CDO_OFFSCREEN): CDO_LAB_METERED names a file whose first
 /// character says the connection is metered ("1") or not (anything else), read at each look,
 /// so a test turns a metered connection on and off without touching the system's network.
 fn lab() -> Option<Option<NetState>> {
     if !crate::offscreen() {
         return None;
     }
-    let file = std::env::var_os("MDM_LAB_METERED")?;
+    let file = std::env::var_os("CDO_LAB_METERED")?;
     let metered = std::fs::read_to_string(file).is_ok_and(|s| s.starts_with('1'));
     Some(Some(NetState {
         metered,
@@ -71,7 +71,7 @@ pub fn system() -> Option<NetState> {
     }
     // macOS tells whether a path is "expensive" (a phone's hotspot) or "constrained" (Low Data
     // Mode) only through Network.framework's NWPathMonitor, a C API with blocks and no Rust
-    // binding among MDM's: not told, so nothing counts as metered there.
+    // binding among CDO's: not told, so nothing counts as metered there.
     #[cfg(not(any(windows, target_os = "android", target_os = "linux")))]
     {
         None

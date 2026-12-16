@@ -1,6 +1,6 @@
 //! The aria2 RPC (#2171) end to end: the real app, headless, with its own data and download
 //! folders, its aria2 RPC on a free port of 127.0.0.1 (it listens nowhere else: a test copy is
-//! held to 127.0.0.1, `MDM_LOOPBACK_ONLY`), downloads from the lab server (127.0.0.1 too), driven
+//! held to 127.0.0.1, `CDO_LOOPBACK_ONLY`), downloads from the lab server (127.0.0.1 too), driven
 //! with plain JSON-RPC over HTTP and a WebSocket as aria2's programs drive aria2: add, see it
 //! finish, pause, unpause, remove, results cleared, a paused add kept with its GID across a
 //! restart.
@@ -13,11 +13,11 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use futures::{SinkExt, StreamExt};
-use mdm_labserver::{Config, Faults, LabServer};
+use cdo_labserver::{Config, Faults, LabServer};
 use serde_json::{Value, json};
 use tokio_tungstenite::tungstenite::Message;
 
-const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
+const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
 const SECRET: &str = "integration-test-secret";
 /// A deadlock breaker for waits on the app, never the time a check is about.
 const STUCK: Duration = Duration::from_secs(120);
@@ -43,7 +43,7 @@ fn free_port() -> u16 {
 }
 
 /// The app, headless, and its output line by line. Ended when dropped unless it quit: a check
-/// that fails never leaves a headless MDM running.
+/// that fails never leaves a headless CDO running.
 struct Running {
     child: Child,
     lines: Receiver<String>,
@@ -95,8 +95,8 @@ impl Running {
     fn quit(mut self, data: &Path) -> Vec<String> {
         let _ = Command::new(APP)
             .arg("/exit")
-            .env("MDM_DATA_DIR", data)
-            .env("MDM_OFFSCREEN", "1")
+            .env("CDO_DATA_DIR", data)
+            .env("CDO_OFFSCREEN", "1")
             .status();
         // Its output ends when it does.
         loop {
@@ -128,13 +128,13 @@ fn launch(data: &Path, downloads: &Path, port: u16) -> Running {
         .arg(data)
         .arg("--downloads")
         .arg(downloads)
-        .env("MDM_DATA_DIR", data)
-        .env("MDM_REMOTE", "off")
-        .env("MDM_LOOPBACK_ONLY", "1")
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_ARIA2", "on")
-        .env("MDM_ARIA2_PORT", port.to_string())
-        .env("MDM_ARIA2_SECRET", SECRET);
+        .env("CDO_DATA_DIR", data)
+        .env("CDO_REMOTE", "off")
+        .env("CDO_LOOPBACK_ONLY", "1")
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_ARIA2", "on")
+        .env("CDO_ARIA2_PORT", port.to_string())
+        .env("CDO_ARIA2_SECRET", SECRET);
     Running::start(command)
 }
 
@@ -329,7 +329,7 @@ async fn aria2_programs_drive_mdm() {
     .await;
     rpc.status_until(kept, "paused", Duration::from_secs(10))
         .await;
-    // Cleared results stay in MDM's list, and out of aria2's view.
+    // Cleared results stay in CDO's list, and out of aria2's view.
     assert_eq!(rpc.ok("aria2.purgeDownloadResult", json!([])).await, "OK");
     assert_eq!(
         rpc.call("aria2.tellStatus", json!([gid])).await["error"]["code"],
@@ -378,7 +378,7 @@ async fn aria2_programs_drive_mdm() {
     assert!(file.exists(), "a cleared result keeps its file");
 }
 
-/// Without `MDM_ARIA2_SECRET`, a headless run makes a secret and keeps it in the data folder's
+/// Without `CDO_ARIA2_SECRET`, a headless run makes a secret and keeps it in the data folder's
 /// `aria2-secret`, readable by its user only, and says where it is: its output, often kept in a
 /// server's logs, never holds the secret itself.
 #[tokio::test(flavor = "multi_thread")]
@@ -392,13 +392,13 @@ async fn a_server_keeps_its_secret_out_of_its_output() {
         .arg(data.path())
         .arg("--downloads")
         .arg(downloads.path())
-        .env("MDM_DATA_DIR", data.path())
-        .env("MDM_REMOTE", "off")
-        .env("MDM_LOOPBACK_ONLY", "1")
-        .env("MDM_OFFSCREEN", "1")
-        .env("MDM_ARIA2", "on")
-        .env("MDM_ARIA2_PORT", port.to_string())
-        .env_remove("MDM_ARIA2_SECRET");
+        .env("CDO_DATA_DIR", data.path())
+        .env("CDO_REMOTE", "off")
+        .env("CDO_LOOPBACK_ONLY", "1")
+        .env("CDO_OFFSCREEN", "1")
+        .env("CDO_ARIA2", "on")
+        .env("CDO_ARIA2_PORT", port.to_string())
+        .env_remove("CDO_ARIA2_SECRET");
     let mut app = Running::start(command);
     let url = tokio::task::block_in_place(|| app.listening());
     assert_eq!(url, format!("http://127.0.0.1:{port}/jsonrpc"));

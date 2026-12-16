@@ -13,7 +13,7 @@ use crate::winui::{self, ButtonKind, LIGHT_BG, LIGHT_DISABLED, LIGHT_TEXT, r};
 
 /// Run beside the window: make missing directories, preserving every existing file.
 /// Attempt all categories even if one destination is unavailable. Only absolute folders are
-/// made: a relative one would land wherever MDM happened to start (a download into such a
+/// made: a relative one would land wherever CDO happened to start (a download into such a
 /// category makes its own folder when it saves).
 pub fn initialize_folders(paths: &[std::path::PathBuf]) -> Result<(), String> {
     let mut errors = Vec::new();
@@ -668,7 +668,7 @@ mod tests {
     fn initial_folders_make_no_relative_folder() {
         let root = tempfile::tempdir().unwrap();
         let made = root.path().join("Music");
-        let relative = std::path::PathBuf::from("mdm-relative-category-test");
+        let relative = std::path::PathBuf::from("cdo-relative-category-test");
         initialize_folders(&[relative.clone(), made.clone()]).unwrap();
         assert!(made.is_dir());
         assert!(

@@ -1,4 +1,4 @@
-//! Pairing that proves who's who (#2141): SPAKE2 over the code one MDM shows and the other
+//! Pairing that proves who's who (#2141): SPAKE2 over the code one CDO shows and the other
 //! types, with both certificates' fingerprints bound into the key confirmation.
 //!
 //! The code never crosses the network. Each side derives the same key only if it used the same
@@ -17,10 +17,10 @@
 use aws_lc_rs::hmac;
 
 /// The receiver's role in SPAKE2 (`B`) and the sender's (`A`), as identities in the exchange.
-const SENDER: &[u8] = b"mdm-send-to-device sender";
-const RECEIVER: &[u8] = b"mdm-send-to-device receiver";
+const SENDER: &[u8] = b"cdo-send-to-device sender";
+const RECEIVER: &[u8] = b"cdo-send-to-device receiver";
 /// The version of this exchange, in its transcript.
-const VERSION: &[u8] = b"mdm-pair-v1";
+const VERSION: &[u8] = b"cdo-pair-v1";
 
 /// The code as both sides use it: its digits only ("1234 5678" and "12345678" are one code).
 pub fn code_digits(code: &str) -> String {

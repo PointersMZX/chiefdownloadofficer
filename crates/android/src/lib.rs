@@ -1,7 +1,7 @@
-//! `libmdm.so`: Mister Download Manager on Android. The Android project (android/) runs it in a
+//! `libmdm.so`: Chief Download Officer on Android. The Android project (android/) runs it in a
 //! GameActivity (`MainActivity`), whose native thread starts here, in [`android_main`]: the app's
 //! folders are set, HTTPS is given Android's certificate checks, the helper programs the APK
-//! carries are unpacked, and then the app runs as on the desktop (`mdm_app::android::run`).
+//! carries are unpacked, and then the app runs as on the desktop (`cdo_app::android::run`).
 
 #![cfg(target_os = "android")]
 // `android_main` is an exported C function and the activity's folders come through JNI: this
@@ -23,7 +23,7 @@ fn android_main(app: AndroidApp) {
     android_logger::init_once(
         android_logger::Config::default()
             .with_max_level(log::LevelFilter::Info)
-            .with_tag("mdm"),
+            .with_tag("cdo"),
     );
     // The activity hears how the start-up goes (android/…/Startup.kt): a stage, the first frame,
     // or why it stopped. Set before anything can fail, and independent of the Host, which
@@ -31,7 +31,7 @@ fn android_main(app: AndroidApp) {
     // before it, and the old `ready` call through the Host found none and was lost: the launch
     // screen stayed, the blue window).
     install_reporter(&app);
-    mdm_app::android::set_startup_reporter(Box::new(report));
+    cdo_app::android::set_startup_reporter(Box::new(report));
     if let Some(reporter) = REPORTER.get() {
         reporter.stage("engine-starting");
     }
@@ -56,7 +56,7 @@ fn start(app: AndroidApp) {
             log::error!("the activity's folders: {e}");
             // The stage names are StartupMachine's (Startup.kt shows them in the phone's
             // language): the folders are part of starting the engine.
-            report(mdm_app::android::StartupReport::Failed {
+            report(cdo_app::android::StartupReport::Failed {
                 stage: "engine-starting",
                 why: &e,
             });
@@ -66,20 +66,20 @@ fn start(app: AndroidApp) {
     // The list, settings and logs: the app's private files; downloads: the phone's Download
     // folder; yt-dlp's Python, ffmpeg, QuickJS and 7-Zip from the APK, unpacked.
     use_folders(&folders);
-    report(mdm_app::android::StartupReport::Stage("ui-initializing"));
-    if let Err(e) = mdm_app::android::run(app) {
+    report(cdo_app::android::StartupReport::Stage("ui-initializing"));
+    if let Err(e) = cdo_app::android::run(app) {
         log::error!("the app stopped: {e}");
-        if !mdm_app::android::ending() {
-            report(mdm_app::android::StartupReport::Failed {
+        if !cdo_app::android::ending() {
+            report(cdo_app::android::StartupReport::Failed {
                 stage: "ui-initializing",
                 why: &e.to_string(),
             });
         }
-    } else if !mdm_app::android::ending() {
+    } else if !cdo_app::android::ending() {
         // The window loop ended without the activity asking it to: the interface would stay as
         // it was drawn, with nothing behind it.
         log::warn!("the engine stopped before the window closed");
-        report(mdm_app::android::StartupReport::Failed {
+        report(cdo_app::android::StartupReport::Failed {
             stage: "ui-initializing",
             why: "the engine stopped before the window closed",
         });
@@ -174,9 +174,9 @@ impl Reporter {
     }
 }
 
-/// mdm_app's start-up reports, made into the activity's calls.
-fn report(report: mdm_app::android::StartupReport<'_>) {
-    use mdm_app::android::StartupReport;
+/// cdo_app's start-up reports, made into the activity's calls.
+fn report(report: cdo_app::android::StartupReport<'_>) {
+    use cdo_app::android::StartupReport;
     let Some(reporter) = REPORTER.get() else {
         return;
     };
@@ -205,7 +205,7 @@ fn folders(app: &AndroidApp) -> Result<Folders, String> {
     let data = app
         .internal_data_path()
         .ok_or("no internal data folder")?
-        .join("mdm");
+        .join("cdo");
     // SAFETY: android-activity's JavaVM and its activity, a global reference that outlives this.
     let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) };
     vm.attach_current_thread(|env| -> jni::errors::Result<Result<Folders, String>> {
@@ -217,7 +217,7 @@ fn folders(app: &AndroidApp) -> Result<Folders, String> {
 }
 
 /// A context's folders (the activity's, or the application's for a start without a screen,
-/// [`Java_com_misterdownloadmanager_android_Headless_nativeStart`]), `data` the app's own, and
+/// [`Java_com_chiefdownloadofficer_android_Headless_nativeStart`]), `data` the app's own, and
 /// HTTPS given Android's own certificate checks (and the user's CAs).
 fn context_folders<'local>(
     env: &mut Env<'local>,
@@ -239,14 +239,14 @@ fn context_folders<'local>(
 }
 
 /// Where the app keeps its files once its folders are known: the list, settings and logs in its
-/// private files, downloads in the phone's Download folder (MDM's own folder in it), and the
+/// private files, downloads in the phone's Download folder (CDO's own folder in it), and the
 /// helpers the APK carries unpacked on a thread of their own.
 fn use_folders(folders: &Folders) {
-    mdm_ipc::set_data_dir(folders.data.clone());
+    cdo_ipc::set_data_dir(folders.data.clone());
     if let Some(public) = &folders.downloads {
-        mdm_app::android::set_downloads_dir(public.join("MisterDownloadManager"));
+        cdo_app::android::set_downloads_dir(public.join("ChiefDownloadOfficer"));
     }
-    mdm_tools::android::init(&folders.native_lib, &folders.data, &folders.cache);
+    cdo_tools::android::init(&folders.native_lib, &folders.data, &folders.cache);
 }
 
 /// `context.getFilesDir().getAbsolutePath()`: android-activity's `internal_data_path`.
@@ -274,10 +274,10 @@ fn files_dir(env: &mut Env, context: &JObject) -> jni::errors::Result<PathBuf> {
 /// `Headless.nativeStart(context, platform, at, start)`: the Scheduler's alarm went off with no
 /// app running in this process (#2515, android/…/Alarms.kt): the app starts without a screen,
 /// for the queue that starts at `start` (its alarm set for `at`; seconds since 1970, UTC), in
-/// MDM's foreground download service, on a thread of its own
-/// ([`mdm_app::android::run_headless`]). 1 once it is on its way, 0 when it couldn't start.
+/// CDO's foreground download service, on a thread of its own
+/// ([`cdo_app::android::run_headless`]). 1 once it is on its way, 0 when it couldn't start.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_Headless_nativeStart<'local>(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_Headless_nativeStart<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     context: JObject<'local>,
@@ -288,15 +288,15 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_Headless_nativeSta
     android_logger::init_once(
         android_logger::Config::default()
             .with_max_level(log::LevelFilter::Info)
-            .with_tag("mdm"),
+            .with_tag("cdo"),
     );
     env.with_env(|env| -> jni::errors::Result<jni::sys::jint> {
         let host = JavaHost {
             vm: env.get_java_vm()?,
             platform: env.new_global_ref(&platform)?,
         };
-        mdm_app::android::set_host(std::sync::Arc::new(host));
-        let data = files_dir(env, &context)?.join("mdm");
+        cdo_app::android::set_host(std::sync::Arc::new(host));
+        let data = files_dir(env, &context)?.join("cdo");
         let folders = match context_folders(env, context, data)? {
             Ok(f) => f,
             Err(e) => {
@@ -309,7 +309,7 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_Headless_nativeSta
             .name("headless".into())
             .spawn(move || {
                 let outcome =
-                    std::panic::catch_unwind(|| mdm_app::android::run_headless(at, start));
+                    std::panic::catch_unwind(|| cdo_app::android::run_headless(at, start));
                 match outcome {
                     Ok(Ok(())) => {}
                     Ok(Err(e)) => log::error!("the app didn't start for the queue: {e}"),
@@ -326,21 +326,21 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_Headless_nativeSta
 
 /// `Headless.nativeAlarm(at, start)`: the Scheduler's alarm went off while the app runs in this
 /// process (its screen open or in the background): it is ticked through the start
-/// ([`mdm_app::android::alarm`]).
+/// ([`cdo_app::android::alarm`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_Headless_nativeAlarm(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_Headless_nativeAlarm(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     at: jni::sys::jlong,
     start: jni::sys::jlong,
 ) {
-    mdm_app::android::alarm(at, start);
+    cdo_app::android::alarm(at, start);
 }
 
 /// `MainActivity.nativeStartQueue(name)`: a queue's due notice tapped
-/// ([`mdm_app::android::start_queue_asked`]).
+/// ([`cdo_app::android::start_queue_asked`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeStartQueue<
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeStartQueue<
     'local,
 >(
     mut env: jni::EnvUnowned<'local>,
@@ -349,7 +349,7 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
 ) {
     env.with_env(|env| -> jni::errors::Result<()> {
         let name = name.try_to_string(env)?;
-        mdm_app::android::start_queue_asked(&name);
+        cdo_app::android::start_queue_asked(&name);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
@@ -424,37 +424,37 @@ fn cache_dir(env: &mut Env, context: &JObject) -> jni::errors::Result<PathBuf> {
 /// `MainActivity.nativeBack()`: the system's back gesture or button reached the activity's back
 /// dispatcher (Android 13 and later send no key for it); the app closes the window in front.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeBack(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeBack(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
 ) {
-    mdm_app::android::back_pressed();
+    cdo_app::android::back_pressed();
 }
 
 /// `MainActivity.nativeEnding()`: the activity is being destroyed. Its native side then waits for
-/// `android_main` to return, so the app closes first (`mdm_app::android::activity_ending`).
+/// `android_main` to return, so the app closes first (`cdo_app::android::activity_ending`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeEnding(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeEnding(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
 ) {
-    mdm_app::android::activity_ending();
+    cdo_app::android::activity_ending();
 }
 
 /// `MainActivity.nativeDetached()`: the activity is destroyed while downloads run, and the app
-/// goes on without a screen (`mdm_app::android::activity_detached`).
+/// goes on without a screen (`cdo_app::android::activity_detached`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeDetached(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeDetached(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
 ) {
-    mdm_app::android::activity_detached();
+    cdo_app::android::activity_detached();
 }
 
 /// `MainActivity.nativeHost(platform)`: Kotlin's `Platform` (the keystore, exact alarms, wake
 /// locks and the downloads' foreground service), given to the app as its host once per process.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeHost<'local>(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeHost<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     platform: JObject<'local>,
@@ -464,7 +464,7 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
             vm: env.get_java_vm()?,
             platform: env.new_global_ref(&platform)?,
         };
-        mdm_app::android::set_host(std::sync::Arc::new(host));
+        cdo_app::android::set_host(std::sync::Arc::new(host));
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
@@ -525,7 +525,7 @@ impl JavaHost {
     }
 }
 
-impl mdm_app::android::Host for JavaHost {
+impl cdo_app::android::Host for JavaHost {
     fn keychain(
         &self,
         op: &str,
@@ -536,7 +536,7 @@ impl mdm_app::android::Host for JavaHost {
         self.call("keychain", [Some(op), Some(service), Some(account), secret])
     }
 
-    fn wake_at(&self, alarm: Option<&mdm_app::android::Alarm>) -> Result<(), String> {
+    fn wake_at(&self, alarm: Option<&cdo_app::android::Alarm>) -> Result<(), String> {
         // `at,start` (seconds since 1970, UTC), the queue, and its notices' words (JSON).
         let times = alarm.map(|a| format!("{},{}", a.at, a.start));
         let kind = self.call(
@@ -548,11 +548,11 @@ impl mdm_app::android::Host for JavaHost {
                 None,
             ],
         )?;
-        // Settings → Alarms & reminders doesn't allow MDM's exact alarms (#2476).
+        // Settings → Alarms & reminders doesn't allow CDO's exact alarms (#2476).
         if kind.as_deref() == Some("inexact") {
             log::info!(
-                "the start time's alarm is inexact (Alarms & reminders is off for MDM): \
-                 with MDM closed it offers a notice"
+                "the start time's alarm is inexact (Alarms & reminders is off for CDO): \
+                 with CDO closed it offers a notice"
             );
         }
         Ok(())
@@ -651,19 +651,19 @@ impl mdm_app::android::Host for JavaHost {
 }
 
 /// `MainActivity.nativeEditorAction()`: the soft keyboard's action key (Done, Go), which the
-/// app takes as Enter (`mdm_app::android::editor_action`).
+/// app takes as Enter (`cdo_app::android::editor_action`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeEditorAction(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeEditorAction(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
 ) {
-    mdm_app::android::editor_action();
+    cdo_app::android::editor_action();
 }
 
 /// `MainActivity.nativeSelection(what, text)`: the text selection toolbar's tap, or a text an
-/// app gave back for the selection (`mdm_app::android::selection_action`).
+/// app gave back for the selection (`cdo_app::android::selection_action`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeSelection<
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeSelection<
     'local,
 >(
     mut env: jni::EnvUnowned<'local>,
@@ -678,96 +678,96 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
         } else {
             Some(text.try_to_string(env)?)
         };
-        mdm_app::android::selection_action(&what, text);
+        cdo_app::android::selection_action(&what, text);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
 }
 
-/// `MainActivity.nativeLinks(text)`: text another app handed MDM (Share, or a link opened with
-/// it); its links go to the app ([`mdm_app::android::links_given`]).
+/// `MainActivity.nativeLinks(text)`: text another app handed CDO (Share, or a link opened with
+/// it); its links go to the app ([`cdo_app::android::links_given`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeLinks<'local>(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeLinks<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     text: JString<'local>,
 ) {
     env.with_env(|env| -> jni::errors::Result<()> {
         let text = text.try_to_string(env)?;
-        mdm_app::android::links_given(&text);
+        cdo_app::android::links_given(&text);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
 }
 
 /// `StopReceiver.nativeStopAll()`: the service's notification's Stop All. The downloads stop at
-/// once, the app in front or not (`mdm_app::android::notices`).
+/// once, the app in front or not (`cdo_app::android::notices`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_StopReceiver_nativeStopAll(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_StopReceiver_nativeStopAll(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
 ) {
-    mdm_app::android::notices::stop_all();
+    cdo_app::android::notices::stop_all();
 }
 
 /// `StopReceiver.nativeResume(id)`: a paused download's notification's Resume (the window
-/// resumes it, `mdm_app::android::notices::take_resumes`).
+/// resumes it, `cdo_app::android::notices::take_resumes`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_StopReceiver_nativeResume(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_StopReceiver_nativeResume(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     id: jni::sys::jlong,
 ) {
     if let Ok(id) = u64::try_from(id) {
-        mdm_app::android::notices::resume(id);
+        cdo_app::android::notices::resume(id);
     }
 }
 
 /// `StopReceiver.nativeCancel(id)`: a download's notification's Cancel.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_StopReceiver_nativeCancel(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_StopReceiver_nativeCancel(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     id: jni::sys::jlong,
 ) {
     if let Ok(id) = u64::try_from(id) {
-        mdm_app::android::notices::cancel(id);
+        cdo_app::android::notices::cancel(id);
     }
 }
 
 /// `StopReceiver.nativeStop(id)`: a download's own notification's Stop.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_StopReceiver_nativeStop(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_StopReceiver_nativeStop(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     id: jni::sys::jlong,
 ) {
     // A notification's id is a download's; a negative one is none of them.
     if let Ok(id) = u64::try_from(id) {
-        mdm_app::android::notices::stop(id);
+        cdo_app::android::notices::stop(id);
     }
 }
 
-/// `MainActivity.nativeFile(path)`: a `.torrent` another app handed MDM, copied into the app's
-/// cache ([`mdm_app::android::file_given`]).
+/// `MainActivity.nativeFile(path)`: a `.torrent` another app handed CDO, copied into the app's
+/// cache ([`cdo_app::android::file_given`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeFile<'local>(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeFile<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     path: JString<'local>,
 ) {
     env.with_env(|env| -> jni::errors::Result<()> {
         let path = path.try_to_string(env)?;
-        mdm_app::android::file_given(&path);
+        cdo_app::android::file_given(&path);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
 }
 
 /// `MainActivity.nativeTestDownload(url)`: the emulator's smoke test, in a debug build only
-/// (`MainActivity` checks): `url` downloaded at once ([`mdm_app::android::test_download`]).
+/// (`MainActivity` checks): `url` downloaded at once ([`cdo_app::android::test_download`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeTestDownload<
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeTestDownload<
     'local,
 >(
     mut env: jni::EnvUnowned<'local>,
@@ -776,7 +776,7 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
 ) {
     env.with_env(|env| -> jni::errors::Result<()> {
         let url = url.try_to_string(env)?;
-        mdm_app::android::test_download(&url);
+        cdo_app::android::test_download(&url);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
@@ -784,9 +784,9 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
 
 /// `MainActivity.nativeTestQueue(urls)`: the emulator's queue test, in a debug build only
 /// (`MainActivity` checks): the addresses (separated by spaces) added to the main queue, which
-/// starts ([`mdm_app::android::test_queue`]).
+/// starts ([`cdo_app::android::test_queue`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeTestQueue<
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeTestQueue<
     'local,
 >(
     mut env: jni::EnvUnowned<'local>,
@@ -795,7 +795,7 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
 ) {
     env.with_env(|env| -> jni::errors::Result<()> {
         let urls = urls.try_to_string(env)?;
-        mdm_app::android::test_queue(&urls);
+        cdo_app::android::test_queue(&urls);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
@@ -803,22 +803,22 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
 
 /// `MainActivity.nativeDisplay(density, fontScale, animatorScale)`: the display's density, the
 /// user's font scale and the animations' scale (0: "Remove animations"), at the start and at
-/// each configuration change ([`mdm_app::android::display_changed`]).
+/// each configuration change ([`cdo_app::android::display_changed`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeDisplay(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeDisplay(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     density: jni::sys::jfloat,
     font_scale: jni::sys::jfloat,
     animator_scale: jni::sys::jfloat,
 ) {
-    mdm_app::android::display_changed(density, font_scale, animator_scale);
+    cdo_app::android::display_changed(density, font_scale, animator_scale);
 }
 
 /// `MainActivity.nativeInsets(top, bottom, left, right)`: the system bars' and the cutout's
-/// insets over the window, in pixels ([`mdm_app::android::insets_changed`]).
+/// insets over the window, in pixels ([`cdo_app::android::insets_changed`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeInsets(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeInsets(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     top: jni::sys::jint,
@@ -826,28 +826,28 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
     left: jni::sys::jint,
     right: jni::sys::jint,
 ) {
-    mdm_app::android::insets_changed(top, bottom, left, right);
+    cdo_app::android::insets_changed(top, bottom, left, right);
 }
 
 /// `MainActivity.nativeKeyboard(px)`: the soft keyboard's height over the window
-/// ([`mdm_app::android::keyboard_changed`]).
+/// ([`cdo_app::android::keyboard_changed`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeKeyboard(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeKeyboard(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     px: jni::sys::jint,
 ) {
-    mdm_app::android::keyboard_changed(px);
+    cdo_app::android::keyboard_changed(px);
 }
 
 /// `MainActivity.nativeVisible(visible)`: `onStart` (true) and `onStop` (false)
-/// ([`mdm_app::android::visible_changed`]).
+/// ([`cdo_app::android::visible_changed`]).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeVisible(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_MainActivity_nativeVisible(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     visible: jni::sys::jint,
 ) {
     // An int (1 in front, 0 not): jboolean's Rust type differs between jni-sys versions.
-    mdm_app::android::visible_changed(visible != 0);
+    cdo_app::android::visible_changed(visible != 0);
 }

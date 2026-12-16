@@ -86,7 +86,7 @@ PINS = [
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "mdm-ci-check"})
+    req = urllib.request.Request(url, headers={"User-Agent": "cdo-ci-check"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
@@ -109,7 +109,7 @@ def files_of(data, prefix):
 
 
 def without_changes(text):
-    """lib.rs without MDM's header comment and arms; the arms taken out, in order."""
+    """lib.rs without CDO's header comment and arms; the arms taken out, in order."""
     lines = text.splitlines(keepends=True)
     i = 0
     while i < len(lines) and lines[i].startswith("//"):

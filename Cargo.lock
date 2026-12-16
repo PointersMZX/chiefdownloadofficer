@@ -1268,6 +1268,456 @@ dependencies = [
 ]
 
 [[package]]
+name = "cdo-adblock"
+version = "0.10.0-beta.1"
+dependencies = [
+ "adblock",
+ "serde_json",
+]
+
+[[package]]
+name = "cdo-android"
+version = "0.10.0-beta.1"
+dependencies = [
+ "accesskit_winit",
+ "android_logger",
+ "cdo-adblock",
+ "cdo-app",
+ "cdo-ipc",
+ "cdo-tools",
+ "eframe",
+ "egui-winit",
+ "jni 0.22.4",
+ "log",
+ "rustls-platform-verifier",
+ "tracing",
+]
+
+[[package]]
+name = "cdo-app"
+version = "0.10.0-beta.1"
+dependencies = [
+ "arboard",
+ "base64 0.23.1",
+ "brotli 9.1.3",
+ "brotli-decompressor 6.4.1",
+ "cdo-aria2",
+ "cdo-cli",
+ "cdo-cnl",
+ "cdo-crash",
+ "cdo-debrid",
+ "cdo-engine",
+ "cdo-extract",
+ "cdo-filedialog",
+ "cdo-geo",
+ "cdo-ipc",
+ "cdo-labserver",
+ "cdo-remote",
+ "cdo-tools",
+ "cdo-torrent",
+ "cdo-version",
+ "chrono",
+ "craft-atomic",
+ "craft-i18n",
+ "dirs 7.0.0",
+ "eframe",
+ "egui",
+ "egui-wgpu",
+ "egui-winit",
+ "egui_extras",
+ "egui_system_font_provider",
+ "futures",
+ "image",
+ "libc",
+ "md-5",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "open",
+ "percent-encoding",
+ "qrcodegen",
+ "raw-window-handle",
+ "rcgen",
+ "regex",
+ "reqwest 0.13.5",
+ "roxmltree 0.20.0",
+ "security-framework",
+ "serde",
+ "serde_json",
+ "skrifa",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite",
+ "toml",
+ "tracing",
+ "tracing-subscriber",
+ "tray-icon",
+ "unicode-bidi",
+ "unicode-segmentation",
+ "url",
+ "wayland-client",
+ "wgpu",
+ "windows",
+ "windows-collections",
+ "windows-core",
+ "windows-future",
+ "windows-sys 0.101.0",
+ "winit",
+ "x11rb 0.14.0",
+ "zbus",
+ "zip",
+]
+
+[[package]]
+name = "cdo-aria2"
+version = "0.10.0-beta.1"
+dependencies = [
+ "axum",
+ "base64 0.23.1",
+ "cdo-ipc",
+ "cdo-remote",
+ "futures",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "cdo-cli"
+version = "0.10.0-beta.1"
+dependencies = [
+ "anyhow",
+ "cdo-engine",
+ "cdo-ipc",
+ "cdo-tools",
+ "cdo-torrent",
+ "cdo-version",
+ "clap",
+ "ctrlc",
+ "reqwest 0.13.5",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+]
+
+[[package]]
+name = "cdo-cnl"
+version = "0.10.0-beta.1"
+dependencies = [
+ "aes",
+ "axum",
+ "base64 0.23.1",
+ "reqwest 0.13.5",
+ "tokio",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "cdo-crash"
+version = "0.10.0-beta.1"
+dependencies = [
+ "async-trait",
+ "breakpad-symbols",
+ "cdo-engine",
+ "chrono",
+ "crash-handler",
+ "getrandom 0.3.4",
+ "libc",
+ "minidump",
+ "minidump-processor",
+ "minidump-unwind",
+ "minidump-writer",
+ "minidumper",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "windows-sys 0.101.0",
+ "zip",
+]
+
+[[package]]
+name = "cdo-debrid"
+version = "0.10.0-beta.1"
+dependencies = [
+ "bytes",
+ "cdo-engine",
+ "cdo-labserver",
+ "chrono",
+ "futures",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+]
+
+[[package]]
+name = "cdo-engine"
+version = "0.10.0-beta.1"
+dependencies = [
+ "base64 0.23.1",
+ "brotli 9.1.3",
+ "brotli-decompressor 6.4.1",
+ "bytes",
+ "cap",
+ "cdo-labserver",
+ "cookie_store",
+ "core-foundation 0.10.1",
+ "core-foundation-sys",
+ "craft-atomic",
+ "crc32fast",
+ "flate2",
+ "futures",
+ "hex",
+ "hickory-resolver",
+ "http",
+ "httpdate",
+ "hyper-util",
+ "md-5",
+ "network-interface",
+ "percent-encoding",
+ "proptest",
+ "rcgen",
+ "reqwest 0.13.5",
+ "rquickjs",
+ "rustix 1.1.6",
+ "rustls",
+ "rustls-native-certs",
+ "rustls-platform-verifier",
+ "serde",
+ "serde_json",
+ "sha1 0.11.0",
+ "sha2 0.11.3",
+ "socket2",
+ "suppaftp",
+ "sysinfo",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tokio-socks",
+ "tokio-util",
+ "tower-layer",
+ "tower-service",
+ "unicode-segmentation",
+ "url",
+ "webpki-root-certs",
+ "webpki-roots",
+ "windows-registry",
+ "windows-sys 0.101.0",
+ "wreq",
+ "wreq-util",
+ "zstd",
+]
+
+[[package]]
+name = "cdo-extract"
+version = "0.10.0-beta.1"
+dependencies = [
+ "cdo-engine",
+ "crc32fast",
+ "flate2",
+ "lzma-rust2",
+ "tar",
+ "tempfile",
+ "tracing",
+ "zip",
+]
+
+[[package]]
+name = "cdo-filedialog"
+version = "0.10.0-beta.1"
+dependencies = [
+ "rfd",
+]
+
+[[package]]
+name = "cdo-geo"
+version = "0.10.0-beta.1"
+dependencies = [
+ "lzma-rust2",
+ "png 0.18.1",
+ "resvg 0.49.0",
+]
+
+[[package]]
+name = "cdo-ipc"
+version = "0.10.0-beta.1"
+dependencies = [
+ "craft-atomic",
+ "dirs 7.0.0",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "cdo-labserver"
+version = "0.10.0-beta.1"
+dependencies = [
+ "anyhow",
+ "aws-lc-rs",
+ "axum",
+ "base64 0.23.1",
+ "bytes",
+ "clap",
+ "crc32fast",
+ "flate2",
+ "futures",
+ "hex",
+ "http-range-header",
+ "httpdate",
+ "hyper-util",
+ "percent-encoding",
+ "rcgen",
+ "reqwest 0.13.5",
+ "rustls",
+ "serde",
+ "serde_json",
+ "serde_urlencoded",
+ "sha2 0.11.3",
+ "tempfile",
+ "time",
+ "tokio",
+ "tokio-rustls",
+ "url",
+]
+
+[[package]]
+name = "cdo-mcp"
+version = "0.10.0-beta.1"
+dependencies = [
+ "cdo-ipc",
+ "cdo-version",
+ "rmcp",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "cdo-nmhost"
+version = "0.10.0-beta.1"
+dependencies = [
+ "cdo-ipc",
+ "cdo-version",
+ "chrono",
+ "serde",
+ "serde_json",
+ "windows-sys 0.101.0",
+]
+
+[[package]]
+name = "cdo-remote"
+version = "0.10.0-beta.1"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "cdo-engine",
+ "cdo-ipc",
+ "hex",
+ "mdns-sd",
+ "rcgen",
+ "reqwest 0.13.5",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "spake2",
+ "tempfile",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "cdo-tools"
+version = "0.10.0-beta.1"
+dependencies = [
+ "aws-lc-rs",
+ "base64 0.23.1",
+ "bytes",
+ "cdo-engine",
+ "cdo-ipc",
+ "cdo-labserver",
+ "craft-atomic",
+ "flate2",
+ "futures",
+ "hex",
+ "lzma-rs",
+ "percent-encoding",
+ "reqwest 0.13.5",
+ "rustix 1.1.6",
+ "rustls-native-certs",
+ "serde",
+ "serde_json",
+ "sevenz-rust2",
+ "sha2 0.11.3",
+ "socket2",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+ "win32job",
+ "zip",
+]
+
+[[package]]
+name = "cdo-torrent"
+version = "0.10.0-beta.1"
+dependencies = [
+ "anyhow",
+ "cdo-engine",
+ "flate2",
+ "librqbit",
+ "librqbit-dualstack-sockets",
+ "reqwest 0.13.5",
+ "serde_json",
+ "socket2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+]
+
+[[package]]
+name = "cdo-version"
+version = "0.10.0-beta.1"
+dependencies = [
+ "serde_json",
+ "winresource",
+]
+
+[[package]]
 name = "cesu8"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4954,456 +5404,6 @@ checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
 dependencies = [
  "cfg-if",
  "digest 0.11.3",
-]
-
-[[package]]
-name = "mdm-adblock"
-version = "0.6.0"
-dependencies = [
- "adblock",
- "serde_json",
-]
-
-[[package]]
-name = "mdm-android"
-version = "0.6.0"
-dependencies = [
- "accesskit_winit",
- "android_logger",
- "eframe",
- "egui-winit",
- "jni 0.22.4",
- "log",
- "mdm-adblock",
- "mdm-app",
- "mdm-ipc",
- "mdm-tools",
- "rustls-platform-verifier",
- "tracing",
-]
-
-[[package]]
-name = "mdm-app"
-version = "0.6.0"
-dependencies = [
- "arboard",
- "base64 0.23.1",
- "brotli 9.1.3",
- "brotli-decompressor 6.4.1",
- "chrono",
- "craft-atomic",
- "craft-i18n",
- "dirs 7.0.0",
- "eframe",
- "egui",
- "egui-wgpu",
- "egui-winit",
- "egui_extras",
- "egui_system_font_provider",
- "futures",
- "image",
- "libc",
- "md-5",
- "mdm-aria2",
- "mdm-cli",
- "mdm-cnl",
- "mdm-crash",
- "mdm-debrid",
- "mdm-engine",
- "mdm-extract",
- "mdm-filedialog",
- "mdm-geo",
- "mdm-ipc",
- "mdm-labserver",
- "mdm-remote",
- "mdm-tools",
- "mdm-torrent",
- "mdm-version",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-core-foundation",
- "objc2-foundation 0.3.2",
- "open",
- "percent-encoding",
- "qrcodegen",
- "raw-window-handle",
- "rcgen",
- "regex",
- "reqwest 0.13.5",
- "roxmltree 0.20.0",
- "security-framework",
- "serde",
- "serde_json",
- "skrifa",
- "tempfile",
- "tokio",
- "tokio-tungstenite",
- "toml",
- "tracing",
- "tracing-subscriber",
- "tray-icon",
- "unicode-bidi",
- "unicode-segmentation",
- "url",
- "wayland-client",
- "wgpu",
- "windows",
- "windows-collections",
- "windows-core",
- "windows-future",
- "windows-sys 0.101.0",
- "winit",
- "x11rb 0.14.0",
- "zbus",
- "zip",
-]
-
-[[package]]
-name = "mdm-aria2"
-version = "0.6.0"
-dependencies = [
- "axum",
- "base64 0.23.1",
- "futures",
- "mdm-ipc",
- "mdm-remote",
- "reqwest 0.13.5",
- "serde",
- "serde_json",
- "tokio",
- "tokio-tungstenite",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "mdm-cli"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "clap",
- "ctrlc",
- "mdm-engine",
- "mdm-ipc",
- "mdm-tools",
- "mdm-torrent",
- "mdm-version",
- "reqwest 0.13.5",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-util",
- "url",
-]
-
-[[package]]
-name = "mdm-cnl"
-version = "0.6.0"
-dependencies = [
- "aes",
- "axum",
- "base64 0.23.1",
- "reqwest 0.13.5",
- "tokio",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "mdm-crash"
-version = "0.6.0"
-dependencies = [
- "async-trait",
- "breakpad-symbols",
- "chrono",
- "crash-handler",
- "getrandom 0.3.4",
- "libc",
- "mdm-engine",
- "minidump",
- "minidump-processor",
- "minidump-unwind",
- "minidump-writer",
- "minidumper",
- "reqwest 0.13.5",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "url",
- "windows-sys 0.101.0",
- "zip",
-]
-
-[[package]]
-name = "mdm-debrid"
-version = "0.6.0"
-dependencies = [
- "bytes",
- "chrono",
- "futures",
- "mdm-engine",
- "mdm-labserver",
- "reqwest 0.13.5",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "url",
-]
-
-[[package]]
-name = "mdm-engine"
-version = "0.6.0"
-dependencies = [
- "base64 0.23.1",
- "brotli 9.1.3",
- "brotli-decompressor 6.4.1",
- "bytes",
- "cap",
- "cookie_store",
- "core-foundation 0.10.1",
- "core-foundation-sys",
- "craft-atomic",
- "crc32fast",
- "flate2",
- "futures",
- "hex",
- "hickory-resolver",
- "http",
- "httpdate",
- "hyper-util",
- "md-5",
- "mdm-labserver",
- "network-interface",
- "percent-encoding",
- "proptest",
- "rcgen",
- "reqwest 0.13.5",
- "rquickjs",
- "rustix 1.1.6",
- "rustls",
- "rustls-native-certs",
- "rustls-platform-verifier",
- "serde",
- "serde_json",
- "sha1 0.11.0",
- "sha2 0.11.3",
- "socket2",
- "suppaftp",
- "sysinfo",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tokio-socks",
- "tokio-util",
- "tower-layer",
- "tower-service",
- "unicode-segmentation",
- "url",
- "webpki-root-certs",
- "webpki-roots",
- "windows-registry",
- "windows-sys 0.101.0",
- "wreq",
- "wreq-util",
- "zstd",
-]
-
-[[package]]
-name = "mdm-extract"
-version = "0.6.0"
-dependencies = [
- "crc32fast",
- "flate2",
- "lzma-rust2",
- "mdm-engine",
- "tar",
- "tempfile",
- "tracing",
- "zip",
-]
-
-[[package]]
-name = "mdm-filedialog"
-version = "0.6.0"
-dependencies = [
- "rfd",
-]
-
-[[package]]
-name = "mdm-geo"
-version = "0.6.0"
-dependencies = [
- "lzma-rust2",
- "png 0.18.1",
- "resvg 0.49.0",
-]
-
-[[package]]
-name = "mdm-ipc"
-version = "0.6.0"
-dependencies = [
- "craft-atomic",
- "dirs 7.0.0",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "tempfile",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "mdm-labserver"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "aws-lc-rs",
- "axum",
- "base64 0.23.1",
- "bytes",
- "clap",
- "crc32fast",
- "flate2",
- "futures",
- "hex",
- "http-range-header",
- "httpdate",
- "hyper-util",
- "percent-encoding",
- "rcgen",
- "reqwest 0.13.5",
- "rustls",
- "serde",
- "serde_json",
- "serde_urlencoded",
- "sha2 0.11.3",
- "tempfile",
- "time",
- "tokio",
- "tokio-rustls",
- "url",
-]
-
-[[package]]
-name = "mdm-mcp"
-version = "0.6.0"
-dependencies = [
- "mdm-ipc",
- "mdm-version",
- "rmcp",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "mdm-nmhost"
-version = "0.6.0"
-dependencies = [
- "chrono",
- "mdm-ipc",
- "mdm-version",
- "serde",
- "serde_json",
- "windows-sys 0.101.0",
-]
-
-[[package]]
-name = "mdm-remote"
-version = "0.6.0"
-dependencies = [
- "aws-lc-rs",
- "axum",
- "hex",
- "mdm-engine",
- "mdm-ipc",
- "mdns-sd",
- "rcgen",
- "reqwest 0.13.5",
- "rustls",
- "serde",
- "serde_json",
- "sha2 0.11.3",
- "spake2",
- "tempfile",
- "tokio",
- "tokio-rustls",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "mdm-tools"
-version = "0.6.0"
-dependencies = [
- "aws-lc-rs",
- "base64 0.23.1",
- "bytes",
- "craft-atomic",
- "flate2",
- "futures",
- "hex",
- "lzma-rs",
- "mdm-engine",
- "mdm-ipc",
- "mdm-labserver",
- "percent-encoding",
- "reqwest 0.13.5",
- "rustix 1.1.6",
- "rustls-native-certs",
- "serde",
- "serde_json",
- "sevenz-rust2",
- "sha2 0.11.3",
- "socket2",
- "tar",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
- "url",
- "win32job",
- "zip",
-]
-
-[[package]]
-name = "mdm-torrent"
-version = "0.6.0"
-dependencies = [
- "anyhow",
- "flate2",
- "librqbit",
- "librqbit-dualstack-sockets",
- "mdm-engine",
- "reqwest 0.13.5",
- "serde_json",
- "socket2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "url",
-]
-
-[[package]]
-name = "mdm-version"
-version = "0.6.0"
-dependencies = [
- "serde_json",
- "winresource",
 ]
 
 [[package]]

@@ -16,8 +16,8 @@ command takes them all again, light and dark:
     python tools/shots/make.py matrix          # every theme's window chrome, sheets and diffs (matrix.py)
 
 `shoot` runs tools/lab/docs-shots.ps1 twice (light, then dark) with the list's windows: the
-app's own instance with its own data folder and download folder (MDM_DATA_DIR), off the screens
-(MDM_OFFSCREEN=1), the lab server's neutral files, nothing clicked or typed. Each window's
+app's own instance with its own data folder and download folder (CDO_DATA_DIR), off the screens
+(CDO_OFFSCREEN=1), the lab server's neutral files, nothing clicked or typed. Each window's
 controls come with it (tools/lab/ui-rects.ps1, the app's accessibility tree), so the list names
 controls ("Start Download") instead of pixels, and a moved button needs no edit here. The raw
 pictures stay in target/shots/raw/.
@@ -116,11 +116,11 @@ def raw_name(take: str) -> str:
 def shoot(shots: list[dict], bin_dir: Path, work: str | None, extra: list[str], lang: str = "en") -> None:
     if os.name != "nt":
         sys.exit("shoot runs on Windows (tools/lab/docs-shots.ps1); `build` works anywhere")
-    exe = bin_dir / "misterdownloadmanager.exe"
+    exe = bin_dir / "chiefdownloadofficer.exe"
     server = bin_dir / "labserver.exe"
     for p in (exe, server):
         if not p.is_file():
-            sys.exit(f"{p} missing: cargo build --release -p mdm-app -p mdm-labserver")
+            sys.exit(f"{p} missing: cargo build --release -p cdo-app -p cdo-labserver")
     takes = []
     for s in shots:
         if s.get("take") and s["take"] not in takes:
@@ -618,7 +618,7 @@ def main() -> int:
     m = ap.add_argument_group("matrix")
     m.add_argument("--themes", default="", help="matrix: these themes (commas); every theme when empty")
     m.add_argument("--modes", default="light,dark", help="matrix: light, dark or both")
-    m.add_argument("--renderer", default="default", help="matrix: MDM_RENDERER values (commas); default: MDM's own choice")
+    m.add_argument("--renderer", default="default", help="matrix: CDO_RENDERER values (commas); default: CDO's own choice")
     m.add_argument("--zoom", default="1,1.25", help="matrix: display scales (commas)")
     m.add_argument("--states", default="rest", help="matrix: rest, hover:<button>, pressed:<button> (close, maximize, minimize, tray), comma-separated")
     # Also shoot and build: one language, a preview into target/shots/<lang>/ (the docs' pictures

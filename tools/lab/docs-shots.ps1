@@ -1,16 +1,16 @@
 # Screenshots for the README and docs/ (raw PNGs; `python tools/shots/make.py docs <run>` makes
 # docs/images/<name>.webp of them, tools/website/screens.py the site's). The published ones are taken on
 # GitHub's Windows runner (.github/workflows/docs-shots.yml), a stock Windows whose file icons are
-# Windows' own; a run here shows this PC's. At 1x: MDM_ZOOM=2 draws the content
+# Windows' own; a run here shows this PC's. At 1x: CDO_ZOOM=2 draws the content
 # twice as large but Windows keeps the title bar at the display's scale, out of proportion. Runs its
-# own Mister Download Manager instance (its own data folder, MDM_DATA_DIR) and its own labserver,
+# own Chief Download Officer instance (its own data folder, CDO_DATA_DIR) and its own labserver,
 # both addressed by process id: the user's own instance and anything else running are never
-# touched. Nothing shows on the screen: with MDM_OFFSCREEN=1 the app opens every window far off
+# touched. Nothing shows on the screen: with CDO_OFFSCREEN=1 the app opens every window far off
 # the screens, without focus, taskbar button, tray icon or sound, and PrintWindow captures them
 # there (cap-own.ps1). Dialogs open through the app's
 # own command line (/show <window>), so nothing is clicked or typed on the screen.
 #
-#   tools\lab\docs-shots.ps1 -Exe target\release\misterdownloadmanager.exe -Server target\release\labserver.exe
+#   tools\lab\docs-shots.ps1 -Exe target\release\chiefdownloadofficer.exe -Server target\release\labserver.exe
 #   tools\lab\docs-shots.ps1 ... -Lang ar -Only arabic-main
 param(
   [Parameter(Mandatory)][string]$Exe,
@@ -28,7 +28,7 @@ param(
   [string[]]$Only = @(),
   # Dark mode for every window (View → Always dark: Windows' own mode doesn't matter).
   [switch]$Dark,
-  # Where the main window opens instead of far off the screens (MDM_OFFSCREEN_AT, "x,y"): on a
+  # Where the main window opens instead of far off the screens (CDO_OFFSCREEN_AT, "x,y"): on a
   # machine nobody watches whose OpenGL is software (GitHub's runner, docs-shots.yml), which
   # draws nothing off the screens.
   [string]$At = "",
@@ -51,8 +51,8 @@ param(
   # ('"video_cookies":"firefox"': Options, Sites Logins, with a browser chosen).
   [string]$Settings = "",
   # A folder with Mesa's opengl32.dll (and libgallium_wgl.dll): the run's new data folder takes
-  # it as its installed Mesa, so MDM_RENDERER=llvmpipe draws with it (the theme matrix,
-  # tools/shots/matrix.py), and the run stops if MDM doesn't load it.
+  # it as its installed Mesa, so CDO_RENDERER=llvmpipe draws with it (the theme matrix,
+  # tools/shots/matrix.py), and the run stops if CDO doesn't load it.
   [string]$Mesa = ""
 )
 $ErrorActionPreference = "Stop"
@@ -115,12 +115,12 @@ function Wait-Until([scriptblock]$Test, [string]$What, [double]$Seconds = 30) {
     Start-Sleep -Milliseconds 100
   }
 }
-# After `/show theme:<id>`: waits until the window says the theme is on it. The app (MDM_LAB_THEME,
+# After `/show theme:<id>`: waits until the window says the theme is on it. The app (CDO_LAB_THEME,
 # theme.rs lab_report) writes the active theme's id to that file once a whole frame is drawn with
 # it; a theme that can't apply (unknown, unreadable file) leaves another id there, and the wait
 # ends in an error at the deadline instead of a picture of the previous theme.
 function Wait-Theme([string]$id, [double]$Seconds = 30) {
-  $file = $env:MDM_LAB_THEME
+  $file = $env:CDO_LAB_THEME
   $script:themeSeen = ""
   try {
     Wait-Until -What "theme '$id' on the window" -Seconds $Seconds -Test {
@@ -168,7 +168,7 @@ function Shot([int]$procId, [string]$title, [string]$name, [switch]$All) {
   "  $name.png  ($title)"
 }
 
-# MDM starts itself again when its renderer fails (a lost Direct3D device, renderer.rs): the
+# CDO starts itself again when its renderer fails (a lost Direct3D device, renderer.rs): the
 # shots go on in the new copy, ours too (our program, started after this run with /updated).
 $started = Get-Date
 function Ours { Get-CimInstance Win32_Process -Filter "Name='$(Split-Path -Leaf $Exe)'" |
@@ -176,18 +176,18 @@ function Ours { Get-CimInstance Win32_Process -Filter "Name='$(Split-Path -Leaf 
 function Follow {
   if (-not $script:app.HasExited) { return }
   $n = @(Ours | Where-Object { $_.CommandLine -like "*/updated*" })[0]
-  if (-not $n) { throw "MDM ended" }
-  Write-Warning "MDM started again (pid $($n.ProcessId)); the shots go on there"
+  if (-not $n) { throw "CDO ended" }
+  Write-Warning "CDO started again (pid $($n.ProcessId)); the shots go on there"
   $script:app = Get-Process -Id $n.ProcessId
-  Wait-Until -What "the main window of the new copy" -Seconds 30 -Test { @(Titles $script:app.Id | Where-Object { $_ -like "Mister Download Manager*" }).Count -gt 0 }
-  $script:main = @(Titles $script:app.Id | Where-Object { $_ -like "Mister Download Manager*" })[0]
+  Wait-Until -What "the main window of the new copy" -Seconds 30 -Test { @(Titles $script:app.Id | Where-Object { $_ -like "Chief Download Officer*" }).Count -gt 0 }
+  $script:main = @(Titles $script:app.Id | Where-Object { $_ -like "Chief Download Officer*" })[0]
 }
 $srv = $null; $app = $null
 try {
   if (Test-Path $work) { Remove-Item $work -Recurse -Force }
   New-Item -ItemType Directory -Force "$work\data", "$work\Downloads" | Out-Null
   if ($Mesa) {
-    # As MDM's own install leaves it (mdm_tools::mesa): tools\mesa\current.json naming the DLL.
+    # As CDO's own install leaves it (cdo_tools::mesa): tools\mesa\current.json naming the DLL.
     $gl = Join-Path (Resolve-Path $Mesa).Path "opengl32.dll"
     if (-not (Test-Path $gl)) { throw "no opengl32.dll in $Mesa" }
     New-Item -ItemType Directory -Force "$work\data\tools\mesa" | Out-Null
@@ -215,24 +215,24 @@ try {
   $srv = Start-Process -PassThru -WindowStyle Hidden $Server -ArgumentList "--bind 127.0.0.1:$Port"
   $base = if ($Port -eq 80) { "http://$UrlHost" } else { "http://${UrlHost}:$Port" }
   # /show crash-test:freeze for the crash report window's shot.
-  $env:MDM_CRASH_TEST = "1"
-  $env:MDM_DATA_DIR = "$work\data"
-  # Only when asked: MDM_ZOOM overrides View → Interface size (-Settings '"interface_size":150').
-  if ($Zoom -ne 1) { $env:MDM_ZOOM = $Zoom.ToString([Globalization.CultureInfo]::InvariantCulture) } else { Remove-Item Env:MDM_ZOOM -ErrorAction SilentlyContinue }
-  $env:MDM_OFFSCREEN = "1"
+  $env:CDO_CRASH_TEST = "1"
+  $env:CDO_DATA_DIR = "$work\data"
+  # Only when asked: CDO_ZOOM overrides View → Interface size (-Settings '"interface_size":150').
+  if ($Zoom -ne 1) { $env:CDO_ZOOM = $Zoom.ToString([Globalization.CultureInfo]::InvariantCulture) } else { Remove-Item Env:CDO_ZOOM -ErrorAction SilentlyContinue }
+  $env:CDO_OFFSCREEN = "1"
   # Off-screen windows never have the focus: every title bar is drawn as the active window's.
-  $env:MDM_TEST_ACTIVE = "1"
-  if ($At) { $env:MDM_OFFSCREEN_AT = $At }
+  $env:CDO_TEST_ACTIVE = "1"
+  if ($At) { $env:CDO_OFFSCREEN_AT = $At }
   # The app tells which theme is on its window (see Wait-Theme); off-screen runs only.
-  $env:MDM_LAB_THEME = (Join-Path $work "theme-applied.txt")
+  $env:CDO_LAB_THEME = (Join-Path $work "theme-applied.txt")
   # The Scheduler's "Once at" shows this day, not the day the pictures were taken (off-screen
   # runs only, scheduler.rs).
-  $env:MDM_LAB_TODAY = "2026-06-01"
+  $env:CDO_LAB_TODAY = "2026-06-01"
   $app = Start-Process -PassThru $Exe
-  Wait-Until -What "the main window" -Seconds 60 -Test { @(Titles $app.Id | Where-Object { $_ -like "Mister Download Manager*" }).Count -gt 0 }
-  $main = @(Titles $app.Id | Where-Object { $_ -like "Mister Download Manager*" })[0]
+  Wait-Until -What "the main window" -Seconds 60 -Test { @(Titles $app.Id | Where-Object { $_ -like "Chief Download Officer*" }).Count -gt 0 }
+  $main = @(Titles $app.Id | Where-Object { $_ -like "Chief Download Officer*" })[0]
   if ($Mesa -and -not ((Get-Process -Id $app.Id).Modules | Where-Object { $_.ModuleName -eq "libgallium_wgl.dll" })) {
-    throw "MDM isn't drawing with Mesa's llvmpipe (MDM_RENDERER=$env:MDM_RENDERER)"
+    throw "CDO isn't drawing with Mesa's llvmpipe (CDO_RENDERER=$env:CDO_RENDERER)"
   }
 
   # A list that looks used: finished files, one still coming in (rate-limited: the rate is per
@@ -244,7 +244,7 @@ try {
     @("ubuntu-26.04-desktop-amd64.iso", "6G", "?rate=256K")
   )
   foreach ($f in $files) {
-    # A demo .zip comes from /zipgen (a valid stored ZIP of that size), not /gen (random bytes): MDM tests every finished archive and would show the random one Damaged.
+    # A demo .zip comes from /zipgen (a valid stored ZIP of that size), not /gen (random bytes): CDO tests every finished archive and would show the random one Damaged.
     $route = if ($f[0] -like "*.zip") { "zipgen" } else { "gen" }
     & $Exe /d "$base/$route/$($f[1])/$($f[0])$($f[2])" /p "$work\Downloads" /n
     Start-Sleep -Milliseconds 400
@@ -253,13 +253,13 @@ try {
   # the main window.
   for ($i = 0; $i -lt 25; $i++) {
     Start-Sleep 1
-    [DS]::Of([uint32]$app.Id) | Where-Object { $_.Value -notlike "Mister Download Manager*" } |
+    [DS]::Of([uint32]$app.Id) | Where-Object { $_.Value -notlike "Chief Download Officer*" } |
       ForEach-Object { [DS]::PostMessage($_.Key, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
   }
   Start-Sleep 2
-  $main = @(Titles $app.Id | Where-Object { $_ -like "Mister Download Manager*" })[0]
+  $main = @(Titles $app.Id | Where-Object { $_ -like "Chief Download Officer*" })[0]
 
-  # Each window opened by name through the app's own command line (/show, mdm_ipc), so no
+  # Each window opened by name through the app's own command line (/show, cdo_ipc), so no
   # click or key ever goes to the screen. name = /show argument. These are the README's and the
   # site's pictures and the few docs pages not yet in the help's shot list; the help pages'
   # own come from tools/shots/shots.toml (-Show).
@@ -339,11 +339,11 @@ try {
     }
     if ($what -like "@menu:*") {
       & $Exe /show $what.Substring(6)
-      for ($i = 0; $i -lt 50 -and -not (@(Titles $app.Id) -like "misterdownloadmanager menu*"); $i++) { Start-Sleep -Milliseconds 200 }
+      for ($i = 0; $i -lt 50 -and -not (@(Titles $app.Id) -like "chiefdownloadofficer menu*"); $i++) { Start-Sleep -Milliseconds 200 }
       Start-Sleep -Milliseconds 1200
       Shot $app.Id "" $name -All
       # The menu's windows are ours: closed like any other.
-      Close-Ours $app.Id "misterdownloadmanager menu*"
+      Close-Ours $app.Id "chiefdownloadofficer menu*"
       Start-Sleep -Milliseconds 800
       continue
     }
@@ -352,10 +352,10 @@ try {
       # window(s) opened first ("@download:...+@open:combo-open:category"): every window of
       # ours composed, then the popup and those windows closed.
       & $Exe /show $what.Substring(6)
-      for ($i = 0; $i -lt 50 -and -not (@(Titles $app.Id) -like "misterdownloadmanager menu*"); $i++) { Start-Sleep -Milliseconds 200 }
+      for ($i = 0; $i -lt 50 -and -not (@(Titles $app.Id) -like "chiefdownloadofficer menu*"); $i++) { Start-Sleep -Milliseconds 200 }
       Start-Sleep -Milliseconds 1200
       Shot $app.Id "" $name -All
-      Close-Ours $app.Id "misterdownloadmanager menu*"
+      Close-Ours $app.Id "chiefdownloadofficer menu*"
       foreach ($w in $first) { Close-Ours $app.Id ([WildcardPattern]::Escape($w)) }
       Start-Sleep -Milliseconds 800
       continue
@@ -413,12 +413,12 @@ try {
     if ($Only.Count -eq 1) { Start-Sleep 10 }
     if (Want $name) { Shot $app.Id $main $name }
   }
-  # The crash report window, from a freeze on purpose (MDM_CRASH_TEST): last, as it leaves MDM
+  # The crash report window, from a freeze on purpose (CDO_CRASH_TEST): last, as it leaves CDO
   # frozen. The window is the crash monitor's, a process of its own, found by its title.
   $crashShot = if ($dark) { "crash-report-dark" } else { "crash-report" }
   if (Want $crashShot) {
     & $Exe /show "crash-test:freeze" | Out-Null
-    $title = "Mister Download Manager crash report"
+    $title = "Chief Download Officer crash report"
     $mon = 0
     for ($i = 0; $i -lt 60 -and -not $mon; $i++) {
       Start-Sleep -Milliseconds 500
@@ -438,7 +438,7 @@ try {
   # A copy started again by itself, and its crash monitor: ours as well.
   Ours | ForEach-Object { Stop-Process -Id $_.ProcessId -ErrorAction SilentlyContinue }
   if ($srv) { Stop-Process -Id $srv.Id -ErrorAction SilentlyContinue }
-  Remove-Item Env:MDM_DATA_DIR, Env:MDM_LAB_THEME, Env:MDM_LAB_TODAY, Env:MDM_ZOOM, Env:MDM_OFFSCREEN, Env:MDM_TEST_ACTIVE, Env:MDM_OFFSCREEN_AT, Env:MDM_CRASH_TEST -ErrorAction SilentlyContinue
+  Remove-Item Env:CDO_DATA_DIR, Env:CDO_LAB_THEME, Env:CDO_LAB_TODAY, Env:CDO_ZOOM, Env:CDO_OFFSCREEN, Env:CDO_TEST_ACTIVE, Env:CDO_OFFSCREEN_AT, Env:CDO_CRASH_TEST -ErrorAction SilentlyContinue
   # The downloads (a 6 GB file partly fetched) don't stay behind.
   Start-Sleep 1
   Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue

@@ -84,12 +84,12 @@ struct Form {
 }
 
 /// Today, as the Scheduler shows it: a queue without a date of its own shows today's in "Once
-/// at". Off-screen test runs only (MDM_OFFSCREEN): MDM_LAB_TODAY (`2026-06-01`) gives a fixed
+/// at". Off-screen test runs only (CDO_OFFSCREEN): CDO_LAB_TODAY (`2026-06-01`) gives a fixed
 /// day instead, so the help pages' pictures (tools/lab/docs-shots.ps1) never show the day they
 /// were taken.
 fn today() -> NaiveDate {
     if crate::offscreen()
-        && let Some(day) = std::env::var("MDM_LAB_TODAY")
+        && let Some(day) = std::env::var("CDO_LAB_TODAY")
             .ok()
             .and_then(|s| NaiveDate::parse_from_str(s.trim(), "%Y-%m-%d").ok())
     {
@@ -755,7 +755,7 @@ impl Scheduler {
             ui,
             at(228.0, 79.0),
             &mut f.start_on_startup,
-            "Start download on Mister Download Manager startup",
+            "Start download on Chief Download Officer startup",
             true,
         );
         winui::etched_h(&p, o.x + 228.0, o.y + 99.0, 399.0);
@@ -965,7 +965,7 @@ impl Scheduler {
             ui,
             at(228.0, 366.0 + DY),
             &mut f.exit,
-            "Exit Mister Download Manager when done",
+            "Exit Chief Download Officer when done",
             true,
         );
         // The drop-down as wide as its choices in this language need (#192), widening to the
@@ -1029,7 +1029,7 @@ impl Scheduler {
         if enabled {
             resp.on_hover_text(crate::i18n::t(
                 // i18n: tooltip on the Scheduler's "Wake the computer to run this queue"
-                "The computer is woken a minute before the start time and kept awake while the queue runs. Mister Download Manager has to be running (it can wait in the notification area).",
+                "The computer is woken a minute before the start time and kept awake while the queue runs. Chief Download Officer has to be running (it can wait in the notification area).",
             ));
         }
         // The line under it: a problem (in the error colour when it stops the wake), else when

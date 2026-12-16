@@ -50,7 +50,7 @@ pub struct ResumeState {
     /// browser's User-Agent (#372): a resume asks the same way.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub asked_as_mdm: bool,
-    /// Only MDM's own name (`Options::own_agent`) got past the site's bot check (#1422): a
+    /// Only CDO's own name (`Options::own_agent`) got past the site's bot check (#1422): a
     /// resume asks under it too.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub asked_as_own: bool,
@@ -543,17 +543,17 @@ mod place_tests {
     fn the_shared_storage_by_any_name_is_one_place() {
         let dir = Path::new("data").join("states");
         let at = |p: &str| state_path_in(Some(&dir), Path::new(p));
-        let real = at("/storage/emulated/0/Download/MisterDownloadManager/a.zip");
-        assert_eq!(at("/sdcard/Download/MisterDownloadManager/a.zip"), real);
+        let real = at("/storage/emulated/0/Download/ChiefDownloadOfficer/a.zip");
+        assert_eq!(at("/sdcard/Download/ChiefDownloadOfficer/a.zip"), real);
         assert_eq!(
-            at("/storage/self/primary/Download/MisterDownloadManager/a.zip"),
+            at("/storage/self/primary/Download/ChiefDownloadOfficer/a.zip"),
             real
         );
         assert_eq!(
-            at("/storage/emulated/0/Download/./MisterDownloadManager//a.zip"),
+            at("/storage/emulated/0/Download/./ChiefDownloadOfficer//a.zip"),
             real
         );
-        assert_ne!(at("/sdcardx/Download/MisterDownloadManager/a.zip"), real);
+        assert_ne!(at("/sdcardx/Download/ChiefDownloadOfficer/a.zip"), real);
     }
 
     /// A state written in the states' folder is read back from there, and replaced in place

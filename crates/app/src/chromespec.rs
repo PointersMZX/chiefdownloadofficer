@@ -18,7 +18,7 @@
 //! A colour is an expression over the theme's own colour roles, so a dark variant follows its
 //! seeds: `#rrggbb` / `#rrggbbaa`, a role's key (`caption.close`), `none` (nothing drawn), or
 //! `mix(a, b, t)`, `shade(a, dl)`, `chroma(a, dl, k)`, `fade(a, k)` and `or(a, b)` over them
-//! (`crate::derive`). A key MDM doesn't know or a value it can't read is named in a warning and
+//! (`crate::derive`). A key CDO doesn't know or a value it can't read is named in a warning and
 //! the base's value kept: a theme never gets half a title bar.
 //!
 //! Read from data so far: every look's layout, the faces of Windows 11's and Windows 8's flat
@@ -335,12 +335,12 @@ impl Face {
 }
 
 /// A button with tables of its own beside Close's (`minimize.<state>`, `maximize.<state>`,
-/// `tray.<state>`): Mac OS X's amber Minimize and green Maximize, and MDM's own Hide button.
+/// `tray.<state>`): Mac OS X's amber Minimize and green Maximize, and CDO's own Hide button.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Own {
     Minimize,
     Maximize,
-    /// Hide the window in the notification area (MDM's own button).
+    /// Hide the window in the notification area (CDO's own button).
     Tray,
 }
 
@@ -503,7 +503,7 @@ pub struct Frame {
     /// Close lost its top row under the border), wrong for outlined, hung ones, whose top edge
     /// then shows under the border as a second line.
     pub clear_system_border: bool,
-    /// How wide the frame is, in points, where MDM draws it round the window (where the system
+    /// How wide the frame is, in points, where CDO draws it round the window (where the system
     /// doesn't: Windows 7 without composition, a Linux desktop, theme API steps 7 and 8); 0:
     /// none of its own.
     // Read by the platforms' frame (steps 7 and 8); the tests read it until then.
@@ -527,7 +527,7 @@ pub struct Bar {
 pub enum Fallback {
     /// Square: nothing painted outside the window.
     Square,
-    /// Rounded by MDM, the outside of each corner painted in the frame's outer ring.
+    /// Rounded by CDO, the outside of each corner painted in the frame's outer ring.
     Paint,
 }
 
@@ -1875,7 +1875,7 @@ mod tests {
         assert_eq!(checked, 4 * 3 * 5);
     }
 
-    /// Mac OS X's Hide button (MDM's own), as its code painted it: no face at rest, the bar's
+    /// Mac OS X's Hide button (CDO's own), as its code painted it: no face at rest, the bar's
     /// hover and pressed tints under the pointer; its glyph the title's colour on the active
     /// window, the inactive title's while the window isn't the active one or the button is greyed.
     #[test]

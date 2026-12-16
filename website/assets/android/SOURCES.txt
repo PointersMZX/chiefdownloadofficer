@@ -1,4 +1,4 @@
-Pictures of MDM's Android app shown on the website (the home page's Android section and
+Pictures of CDO's Android app shown on the website (the home page's Android section and
 /android.html). They are the project's own: the eight screenshots made for its Google Play listing
 (the app's real screens, framed, each with its headline) and their contact sheet, resized and
 compressed for the web. Nothing in them comes from another app or download manager.

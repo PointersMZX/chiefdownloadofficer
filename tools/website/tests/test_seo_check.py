@@ -14,11 +14,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import seo_check  # noqa: E402
 
-SITE = "https://misterdownloadmanager.com"
+SITE = "https://chiefdownloadofficer.com"
 CRUMBS = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
     {"@type": "ListItem", "position": 2, "name": "Help", "item": SITE + "/help/"}]}
-APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MDM",
+APP = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CDO",
        "operatingSystem": "Windows 10, Android", "applicationCategory": "UtilitiesApplication",
        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
 
@@ -125,7 +125,7 @@ class SeoCheckTest(unittest.TestCase):
              "author": {"@type": "Person"}},
             {"@context": "https://schema.org", "@type": "TechArticle", "headline": "A guide",
              "author": {"@type": "Person", "name": "Ahmed"}, "dateModified": "yesterday"},
-            {"@context": "https://schema.org", "@type": "WebSite", "name": "MDM", "url": SITE + "/",
+            {"@context": "https://schema.org", "@type": "WebSite", "name": "CDO", "url": SITE + "/",
              "potentialAction": {"@type": "SearchAction"}},
         ):
             with self.subTest(broken=broken):

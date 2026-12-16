@@ -53,7 +53,7 @@ pub mod dp {
 static TEXT_SCALE: AtomicU32 = AtomicU32::new(0x3f80_0000);
 
 /// The font scale the phone's text is drawn at (`android.rs` gives Android's; the desktop's
-/// look at the phone's layout, `MDM_PHONE`, takes `MDM_FONT_SCALE`).
+/// look at the phone's layout, `CDO_PHONE`, takes `CDO_FONT_SCALE`).
 pub fn text_scale() -> f32 {
     let s = f32::from_bits(TEXT_SCALE.load(Ordering::Relaxed));
     if cfg!(target_os = "android") {
@@ -62,7 +62,7 @@ pub fn text_scale() -> f32 {
     static PREVIEW: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
     PREVIEW
         .get_or_init(|| {
-            std::env::var("MDM_FONT_SCALE")
+            std::env::var("CDO_FONT_SCALE")
                 .ok()
                 .and_then(|v| v.parse::<f32>().ok())
                 .filter(|v| (0.85..=2.0).contains(v))
@@ -221,11 +221,11 @@ impl Type {
     }
 }
 
-/// A page's tones: Material 3's colour roles, MDM's own palette (#2466). Fixed, light and dark:
-/// MDM's board blue (the logo's and the website's, #1F63D6) as primary, neutrals tinted toward
-/// the navy in both modes, MDM's green only for what starts a download. The desktop's theme (its
+/// A page's tones: Material 3's colour roles, CDO's own palette (#2466). Fixed, light and dark:
+/// CDO's board blue (the logo's and the website's, #1F63D6) as primary, neutrals tinted toward
+/// the navy in both modes, CDO's green only for what starts a download. The desktop's theme (its
 /// accent, Classic's Windows blue) no longer recolours the phone. `tools/android/phone-tokens.py`
-/// copies these into Android's own views (`mdm_tokens.xml`); the test below measures every pair.
+/// copies these into Android's own views (`cdo_tokens.xml`); the test below measures every pair.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Tones {
     /// The page's background, the app bar's, the list's.
@@ -250,7 +250,7 @@ pub struct Tones {
     pub outline: Color32,
     /// Dividers, bars' edges.
     pub outline_variant: Color32,
-    /// MDM's blue: state and navigation (switches, checks, a focused field, section headers,
+    /// CDO's blue: state and navigation (switches, checks, a focused field, section headers,
     /// text buttons, a progress bar's fill). Text in it reads at 4.5:1 on every container.
     pub primary: Color32,
     pub on_primary: Color32,
@@ -260,7 +260,7 @@ pub struct Tones {
     /// The navigation bar's indicator, a chosen chip, a tonal button.
     pub secondary_container: Color32,
     pub on_secondary_container: Color32,
-    /// MDM's green: only actions that start a download (Add link, Start download), and its ink.
+    /// CDO's green: only actions that start a download (Add link, Start download), and its ink.
     pub go: Color32,
     pub on_go: Color32,
     /// Done and good: Complete, a delivered mark, "Resume capability: Yes".
@@ -290,7 +290,7 @@ const fn hex(v: u32) -> Color32 {
     Color32::from_rgb((v >> 16) as u8, (v >> 8) as u8, v as u8)
 }
 
-/// The light palette (`values/mdm_tokens.xml`).
+/// The light palette (`values/cdo_tokens.xml`).
 pub const LIGHT: Tones = Tones {
     surface: hex(0xFBFCFE),
     container_low: hex(0xF4F6FA),
@@ -322,7 +322,7 @@ pub const LIGHT: Tones = Tones {
     inverse_primary: hex(0xA9C6FF),
 };
 
-/// The dark palette, on MDM's navy (`values-night/mdm_tokens.xml`).
+/// The dark palette, on CDO's navy (`values-night/cdo_tokens.xml`).
 pub const DARK: Tones = Tones {
     surface: hex(0x0C1A33),
     container_low: hex(0x0F1F3C),
@@ -841,7 +841,7 @@ pub fn radio(ui: &Ui, id: Id, c: Pos2, on: bool, enabled: bool) {
     }
 }
 
-/// A check box centred on `c` (18 dp, Material's): an outline while off; MDM's blue with a tick
+/// A check box centred on `c` (18 dp, Material's): an outline while off; CDO's blue with a tick
 /// while on; with a dash while `mixed` (some of what it stands for is chosen: a folder with
 /// some of its files). Its touch target is the caller's.
 pub fn check_box(ui: &Ui, c: Pos2, on: bool, mixed: bool, enabled: bool) {
@@ -908,9 +908,9 @@ pub fn divider(ui: &mut Ui, inset: f32) {
 
 /// A button's look.
 ///
-/// The phone's colour rule (#2466, the website's "green by law"): MDM's green fills only an
+/// The phone's colour rule (#2466, the website's "green by law"): CDO's green fills only an
 /// action that starts or restarts a download ([`Style::Go`]: Start download, Download now, a
-/// failed look-up's Try again), at most one a screen. A screen's other main action is MDM's
+/// failed look-up's Try again), at most one a screen. A screen's other main action is CDO's
 /// blue ([`Style::Primary`]: Move, Save, Get started, a dialog's OK), a deletion's red
 /// ([`Style::Danger`]); what changes state back and forth (Pause and Resume all, a queue's
 /// Start and Stop) is tonal, so it doesn't change colour as it changes what it does. Blue also
@@ -918,9 +918,9 @@ pub fn divider(ui: &mut Ui, inset: f32) {
 /// indicator, a focused field, section headers, text buttons.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Style {
-    /// The screen's one filled button when it isn't a download: MDM's blue.
+    /// The screen's one filled button when it isn't a download: CDO's blue.
     Primary,
-    /// MDM's green: an action that starts a download.
+    /// CDO's green: an action that starts a download.
     Go,
     /// A main action that deletes: the error colour's face.
     Danger,
@@ -1019,7 +1019,7 @@ pub fn button(
 }
 
 /// A folder as a person reads it on a phone: from the phone's storage, its parts parted by ›
-/// (Download › MisterDownloadManager), on the adding pages' Save to rows.
+/// (Download › ChiefDownloadOfficer), on the adding pages' Save to rows.
 pub fn shown_folder(path: &str) -> String {
     let p = path.trim().trim_end_matches('/');
     let rest = p
@@ -3004,13 +3004,13 @@ pub fn chip_width(ui: &Ui, label: &str, on: bool) -> f32 {
 }
 
 /// An extended floating action button whose end and bottom are at `corner` (screen): 56 dp
-/// tall, 16 dp corners, MDM's green go face with its icon and label, and its shadow: the
+/// tall, 16 dp corners, CDO's green go face with its icon and label, and its shadow: the
 /// screen's download action (Add link). Returns its response and its rect.
 pub fn fab(ui: &mut Ui, corner: Pos2, id: Id, ico: Ico, label: &str) -> (Response, Rect) {
     fab_with(ui, corner, id, ico, label, false, true)
 }
 
-/// [`fab`] for an action that isn't a download (New queue): MDM's blue container, so green
+/// [`fab`] for an action that isn't a download (New queue): CDO's blue container, so green
 /// stays for what starts a download.
 pub fn fab_blue(ui: &mut Ui, corner: Pos2, id: Id, ico: Ico, label: &str) -> (Response, Rect) {
     fab_with(ui, corner, id, ico, label, false, false)
@@ -3463,7 +3463,7 @@ impl Parts {
                     t("Delete"),
                     &crate::i18n::fmt(
                         t(
-                            "Are you sure you want to delete \"{name}\" from Mister Download Manager list of downloads?",
+                            "Are you sure you want to delete \"{name}\" from Chief Download Officer list of downloads?",
                         ),
                         &[("name", "big-buck-bunny.mkv")],
                     ),
@@ -3569,7 +3569,7 @@ impl Parts {
             ui,
             Id::unique("parts-r1"),
             &Row::new(tr("Save to"))
-                .summary("/storage/emulated/0/Download/MisterDownloadManager")
+                .summary("/storage/emulated/0/Download/ChiefDownloadOfficer")
                 .icon(Ico::Folder)
                 .trailing(Trailing::Chevron),
         );
@@ -3795,7 +3795,7 @@ impl Parts {
             Ico::Download,
             tr("No downloads yet"),
             tr(
-                "Share a link to Mister Download Manager from any app, or copy it and tap Add link.",
+                "Share a link to Chief Download Officer from any app, or copy it and tap Add link.",
             ),
             Some(tr("Add link")),
         );
@@ -4043,7 +4043,7 @@ mod tests {
         (x.max(y) + 0.05) / (x.min(y) + 0.05)
     }
 
-    /// MDM's palette, light and dark (#2466): every text pair reads at 4.5:1 or more, every
+    /// CDO's palette, light and dark (#2466): every text pair reads at 4.5:1 or more, every
     /// control's edge and a progress bar's fill at 3:1 (WCAG 1.4.3 and 1.4.11), on each surface
     /// it is drawn on.
     #[test]
@@ -4096,7 +4096,7 @@ mod tests {
         }
     }
 
-    /// Green by law (#2466): MDM's green fills only what starts or restarts a download, at
+    /// Green by law (#2466): CDO's green fills only what starts or restarts a download, at
     /// most one a screen. Each `Style::Go` in the app's code is one of those (Start download,
     /// Download now, a look-up's Try again, Redownload, a queue page's Start now, a grabber's
     /// Start, a download's or a torrent's Resume, a batch's Add, the video sheet's Download, the
@@ -4206,7 +4206,7 @@ mod tests {
         );
     }
 
-    /// The phone's colours are MDM's own: the desktop's theme (Classic's Windows blue, Emerald's
+    /// The phone's colours are CDO's own: the desktop's theme (Classic's Windows blue, Emerald's
     /// green...) doesn't reach them.
     #[test]
     fn the_palette_is_mdms_blue() {
@@ -4362,7 +4362,7 @@ mod tests {
         set_text_scale(5.0);
         let capped = Type::BodyLarge.line();
         set_text_scale(1.0);
-        if cfg!(target_os = "android") || std::env::var_os("MDM_FONT_SCALE").is_none() {
+        if cfg!(target_os = "android") || std::env::var_os("CDO_FONT_SCALE").is_none() {
             assert_eq!(base, 24.0);
             assert_eq!(big, 48.0);
             assert_eq!(capped, 48.0);

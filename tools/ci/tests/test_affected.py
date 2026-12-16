@@ -57,7 +57,7 @@ class GoldenCases(unittest.TestCase):
     def test_mcp_only_is_mdm_mcp_on_linux(self):
         d = run("crates/mcp/src/lib.rs")
         self.assertEqual(d.mode, "scoped")
-        self.assertEqual(d.cargo_args(), "-p mdm-mcp")
+        self.assertEqual(d.cargo_args(), "-p cdo-mcp")
         self.assertEqual(d.legs(), [{"os": "ubuntu-24.04"}])
         o = d.outputs()
         self.assertEqual((o["android"], o["fuzz"], o["extension"]), ("false", "false", "false"))
@@ -65,16 +65,16 @@ class GoldenCases(unittest.TestCase):
 
     def test_app_ui_change_runs_app_on_linux_and_windows(self):
         d = run("crates/app/src/dialogs.rs")
-        self.assertIn("mdm-app", d.affected)
+        self.assertIn("cdo-app", d.affected)
         self.assertEqual(sorted(leg["os"] for leg in d.legs()), ["ubuntu-24.04", "windows-latest"])
-        self.assertNotIn("mdm-engine", d.affected)
+        self.assertNotIn("cdo-engine", d.affected)
         self.assertEqual(d.outputs()["android"], "true")  # the phone app embeds the app
 
     def test_unix_rs_includes_macos(self):
         d = run("crates/app/src/unix.rs")
         self.assertIn("macos-latest", [leg["os"] for leg in d.legs()])
         # crates/crash/tests/in_frame.rs reads it.
-        self.assertIn("mdm-crash", d.affected)
+        self.assertIn("cdo-crash", d.affected)
 
     def test_cargo_lock_is_full(self):
         d = run("Cargo.lock", "crates/mcp/src/lib.rs")
@@ -94,7 +94,7 @@ class GoldenCases(unittest.TestCase):
             self.assertIn("rust", run(f).codeql_languages(), f)
         # A crate reached only through a file it reads, a crate's asset, another workflow or root
         # file (everything else runs): no Rust; JavaScript and the workflows as before.
-        for f in ("i18n/de.tsv", "docs/index.md", "crates/app/assets/icons/app/mdm-256.png",
+        for f in ("i18n/de.tsv", "docs/index.md", "crates/app/assets/icons/app/cdo-256.png",
                   "android/app/build.gradle.kts", "tools/ci/affected.py"):
             self.assertNotIn("rust", run(f).codeql_languages(), f)
         self.assertEqual(run(".github/workflows/android.yml").codeql_languages(),
@@ -110,7 +110,7 @@ class GoldenCases(unittest.TestCase):
 
     def test_a_catalog_runs_the_app(self):
         d = run("i18n/de.tsv")
-        self.assertIn("mdm-app", d.changed_crates)
+        self.assertIn("cdo-app", d.changed_crates)
         self.assertEqual(d.outputs()["translations"], "true")
         self.assertEqual(d.outputs()["extension"], "true")  # its locale files come from the catalogs
 
@@ -124,22 +124,22 @@ class GoldenCases(unittest.TestCase):
 class Closure(unittest.TestCase):
     def test_labserver_reaches_its_testers(self):
         d = run("crates/labserver/src/lib.rs")
-        for c in ("mdm-engine", "mdm-tools", "mdm-debrid", "mdm-app", "mdm-android", "mdm-cli"):
+        for c in ("cdo-engine", "cdo-tools", "cdo-debrid", "cdo-app", "cdo-android", "cdo-cli"):
             self.assertIn(c, d.affected)
-        self.assertNotIn("mdm-mcp", d.affected)
-        self.assertEqual(d.affected["mdm-engine"], "depends on mdm-labserver")
+        self.assertNotIn("cdo-mcp", d.affected)
+        self.assertEqual(d.affected["cdo-engine"], "depends on cdo-labserver")
 
     def test_ipc_reaches_mcp_and_nmhost(self):
         d = run("crates/ipc/src/lib.rs")
-        for c in ("mdm-mcp", "mdm-nmhost", "mdm-aria2", "mdm-app"):
+        for c in ("cdo-mcp", "cdo-nmhost", "cdo-aria2", "cdo-app"):
             self.assertIn(c, d.affected)
 
     def test_mcp_alone_is_itself(self):
-        self.assertEqual(set(run("crates/mcp/Cargo.toml").affected), {"mdm-mcp"})
+        self.assertEqual(set(run("crates/mcp/Cargo.toml").affected), {"cdo-mcp"})
 
     def test_a_deleted_file_counts_by_its_path(self):
         d = run("crates/geo/src/gone.rs")
-        self.assertIn("mdm-geo", d.changed_crates)
+        self.assertIn("cdo-geo", d.changed_crates)
 
     def test_every_crate_is_in_the_graph(self):
         names = {p["name"] for p in META["packages"]}
@@ -183,7 +183,7 @@ class Systems(unittest.TestCase):
 
     def test_win32_and_installer_and_nmhost(self):
         self.assertIn("windows", run("crates/nmhost/src/win32.rs").flags)
-        self.assertIn("windows", run("tools/installer/mdm.iss").flags)
+        self.assertIn("windows", run("tools/installer/cdo.iss").flags)
         self.assertNotIn("windows", run("tools/installer/build-linux.sh").flags)
         self.assertIn("macos", run("tools/installer/build-macos.sh").flags)
         self.assertIn("macos", run("tools/safari/selftest.sh").flags)
@@ -239,7 +239,7 @@ class OtherJobs(unittest.TestCase):
             self.assertEqual(run(f).outputs()["store"], "true", f)
         # Android runs, the audit doesn't: Kotlin, the app's Rust, the build tools; nor a full run
         # for something else (a Cargo.lock bump, another workflow).
-        for f in ("android/app/src/main/java/com/misterdownloadmanager/android/MainActivity.kt",
+        for f in ("android/app/src/main/java/com/chiefdownloadofficer/android/MainActivity.kt",
                   "android/app/src/main/res/values/colors.xml", "crates/app/src/phonekit.rs",
                   "tools/android/build-android.mjs", "Cargo.lock", ".github/workflows/ci.yml"):
             o = run(f).outputs()
@@ -254,10 +254,10 @@ class OtherJobs(unittest.TestCase):
 
 class Content(unittest.TestCase):
     def test_a_help_link_anywhere_is_the_apps(self):
-        diff = {"crates/mcp/src/lib.rs": ['+    let u = "https://misterdownloadmanager.com/help/x.html";']}
-        self.assertIn("mdm-app", run("crates/mcp/src/lib.rs", diff=diff).affected)
-        diff = {"extension/popup.js": ['+  open("https://misterdownloadmanager.com/help/");']}
-        self.assertIn("mdm-app", run("extension/popup.js", diff=diff).affected)
+        diff = {"crates/mcp/src/lib.rs": ['+    let u = "https://chiefdownloadofficer.com/help/x.html";']}
+        self.assertIn("cdo-app", run("crates/mcp/src/lib.rs", diff=diff).affected)
+        diff = {"extension/popup.js": ['+  open("https://chiefdownloadofficer.com/help/");']}
+        self.assertIn("cdo-app", run("extension/popup.js", diff=diff).affected)
 
 
 class FailsSafe(unittest.TestCase):
@@ -289,13 +289,13 @@ class FailsSafe(unittest.TestCase):
                                 str(files), "--github-output", "--summary"], cwd=ROOT, env=env,
                                capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(r.returncode, 0, r.stderr)
-            self.assertEqual(json.loads(r.stdout)["cargo_args"], "-p mdm-mcp")
+            self.assertEqual(json.loads(r.stdout)["cargo_args"], "-p cdo-mcp")
             lines = dict(ln.split("=", 1) for ln in out.read_text(encoding="utf-8").splitlines())
-            self.assertEqual(lines["cargo_args"], "-p mdm-mcp")
+            self.assertEqual(lines["cargo_args"], "-p cdo-mcp")
             self.assertEqual(json.loads(lines["matrix"]), [{"os": "ubuntu-24.04"}])
             self.assertEqual(lines["rust"], "true")
             text = summ.read_text(encoding="utf-8")
-            self.assertIn("mdm-mcp", text)
+            self.assertIn("cdo-mcp", text)
             self.assertIn("ubuntu-24.04", text)
 
     def test_outputs_are_single_lines(self):
@@ -407,13 +407,13 @@ class EveryReadIsMapped(unittest.TestCase):
 
     def test_the_scan_finds_the_known_reads(self):
         found = {(c, r) for c, _, r in reads()}
-        for want in [("mdm-app", "i18n"), ("mdm-app", ".github/ISSUE_TEMPLATE/bug.yml"),
-                     ("mdm-app", "tools/installer/build-linux.sh"), ("mdm-app", "docs"),
-                     ("mdm-crash", "crates/app/src/unix.rs"),
-                     ("mdm-ipc", "docs/automation-api.schema.json"),
-                     ("mdm-tools", "tools/release/ffmpeg-builds.txt"),
-                     ("mdm-tools", "tools/installer/mdm.iss"),
-                     ("mdm-engine", "fuzz/seeds/zip_directory/classic")]:
+        for want in [("cdo-app", "i18n"), ("cdo-app", ".github/ISSUE_TEMPLATE/bug.yml"),
+                     ("cdo-app", "tools/installer/build-linux.sh"), ("cdo-app", "docs"),
+                     ("cdo-crash", "crates/app/src/unix.rs"),
+                     ("cdo-ipc", "docs/automation-api.schema.json"),
+                     ("cdo-tools", "tools/release/ffmpeg-builds.txt"),
+                     ("cdo-tools", "tools/installer/cdo.iss"),
+                     ("cdo-engine", "fuzz/seeds/zip_directory/classic")]:
             self.assertIn(want, found)
 
     def test_every_read_is_mapped(self):

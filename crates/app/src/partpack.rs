@@ -8,9 +8,9 @@
 //!
 //! The file is a ZIP (the `zip` crate, already in the workspace) of two stored entries:
 //!
-//! - `mdm-unfinished.json`: `{ "mdm_unfinished": 1, "mdm_version": "0.6.0", "file_name",
+//! - `cdo-unfinished.json`: `{ "cdo_unfinished": 1, "cdo_version": "0.6.0", "file_name",
 //!   "referer", "page", "description", "resume": <the engine's resume state>, "private": ... }`.
-//!   The resume state is the engine's own (`mdm_engine::state::ResumeState`: the addresses, the
+//!   The resume state is the engine's own (`cdo_engine::state::ResumeState`: the addresses, the
 //!   size, the validators, the segments), its `dest` only the file's name: no folder of the
 //!   computer it came from.
 //! - `data.bin`: the bytes on disk of each segment, `[start, cursor)`, one after the other in the
@@ -40,22 +40,22 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 
-use mdm_engine::planner::SavedSegment;
-use mdm_engine::state::{ResumeState, state_path};
+use cdo_engine::planner::SavedSegment;
+use cdo_engine::state::{ResumeState, state_path};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::model::{Category, Item, Status};
 
-/// The format written now: `"mdm_unfinished": 1`. A file with a higher number is refused (its
+/// The format written now: `"cdo_unfinished": 1`. A file with a higher number is refused (its
 /// data may be laid out in a way this version can't read).
 pub const FORMAT: u64 = 1;
 /// The key that says a file is an unfinished download's package, its format's number.
-const TAG: &str = "mdm_unfinished";
+const TAG: &str = "cdo_unfinished";
 /// The package's extension: `<file name>.mdmpart`.
 pub const EXTENSION: &str = "mdmpart";
 /// Its entries.
-const MANIFEST: &str = "mdm-unfinished.json";
+const MANIFEST: &str = "cdo-unfinished.json";
 const DATA: &str = "data.bin";
 /// The largest description read; a real one is a few hundred bytes.
 const MAX_MANIFEST: u64 = 1 << 20;
@@ -92,9 +92,9 @@ impl Private {
 /// The package's description of the download.
 #[derive(Serialize, Deserialize)]
 struct Manifest {
-    mdm_unfinished: u64,
+    cdo_unfinished: u64,
     #[serde(default)]
-    mdm_version: Option<String>,
+    cdo_version: Option<String>,
     file_name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     referer: Option<String>,
@@ -107,7 +107,7 @@ struct Manifest {
     private: Option<Private>,
 }
 
-/// Whether the download can be exported now: one of MDM's own engine (not a torrent, video,
+/// Whether the download can be exported now: one of CDO's own engine (not a torrent, video,
 /// gallery, ZIP pick or debrid download), stopped part-way with bytes on disk, not moving, and
 /// not known to be one its server can't resume. Its resume state is read only by the export.
 pub fn exportable(i: &Item) -> bool {
@@ -117,7 +117,7 @@ pub fn exportable(i: &Item) -> bool {
         && matches!(i.status, Status::Stopped | Status::Error | Status::Queued)
         && i.downloaded > 0
         && i.resumable != Some(false)
-        && mdm_engine::supported(&i.url)
+        && cdo_engine::supported(&i.url)
 }
 
 /// What an export takes from the list's row (on the window's thread; the disk is read beside it).
@@ -153,7 +153,7 @@ impl Source {
 
     /// The package's name the Save dialog proposes: `<file name>.mdmpart`.
     pub fn package_name(&self) -> String {
-        let name = mdm_engine::naming::sanitize(&self.file_name);
+        let name = cdo_engine::naming::sanitize(&self.file_name);
         let name = if name.trim().is_empty() {
             "download".to_owned()
         } else {
@@ -168,7 +168,7 @@ impl Source {
 pub enum Refused {
     /// Not a ZIP, no description, a description that isn't one, or a file cut short.
     NotPackage,
-    /// Exported by a newer MDM, in a format this one can't read.
+    /// Exported by a newer CDO, in a format this one can't read.
     Newer(Option<String>),
     /// Its file name isn't a plain name (a folder, `..`, a drive or a device in it).
     Name,
@@ -194,12 +194,12 @@ impl Refused {
         match self {
             Refused::NotPackage => t(
                 // i18n: Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
-                "This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.",
+                "This file isn't an unfinished download exported by Chief Download Officer, or it is cut short.",
             )
             .into(),
             Refused::Newer(version) => fmt(
-                // i18n: Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
-                t("This file was exported by a newer Mister Download Manager ({version}): update this one to import it."),
+                // i18n: Import unfinished download: the file was made by a newer CDO; {version} is its version number (like 0.7.0)
+                t("This file was exported by a newer Chief Download Officer ({version}): update this one to import it."),
                 &[("version", &crate::i18n::ltr(version.as_deref().unwrap_or("?")))],
             ),
             Refused::Name => t(
@@ -266,9 +266,9 @@ fn held(segments: &[SavedSegment]) -> u64 {
     segments.iter().map(|s| s.cursor - s.start).sum()
 }
 
-/// A web or FTP address, as Add URL takes one for MDM's engine.
+/// A web or FTP address, as Add URL takes one for CDO's engine.
 fn address_ok(u: &url::Url) -> bool {
-    mdm_engine::supported(u)
+    cdo_engine::supported(u)
 }
 
 /// The package's description for `src` with its resume state `state`: without `private`, no
@@ -278,8 +278,8 @@ fn manifest(src: &Source, state: &ResumeState, private: bool) -> Result<Vec<u8>,
     // Only the file's name: no folder of this computer goes along.
     resume["dest"] = Value::String(src.file_name.clone());
     let m = Manifest {
-        mdm_unfinished: FORMAT,
-        mdm_version: Some(env!("CARGO_PKG_VERSION").to_owned()),
+        cdo_unfinished: FORMAT,
+        cdo_version: Some(env!("CARGO_PKG_VERSION").to_owned()),
         file_name: src.file_name.clone(),
         referer: src.referer.clone(),
         page: src.page.clone(),
@@ -321,12 +321,12 @@ impl Copying {
 /// package behind. The bytes of data written.
 pub fn export(src: &Source, private: bool, to: &Path, copying: &Copying) -> Result<u64, Refused> {
     // Stopped a moment ago: its last bytes and state are written first (#1328).
-    mdm_engine::naming::wait_settled(&src.dest);
+    cdo_engine::naming::wait_settled(&src.dest);
     let state = ResumeState::load(&state_path(&src.dest)).map_err(|_| Refused::NotResumable)?;
     if !segments_fit(state.size, &state.segments) {
         return Err(Refused::Sizes);
     }
-    let part_path = mdm_engine::naming::part_path(&src.dest);
+    let part_path = cdo_engine::naming::part_path(&src.dest);
     let mut part = std::fs::File::open(&part_path).map_err(|_| Refused::NotResumable)?;
     if part.metadata()?.len() != state.size {
         return Err(Refused::Sizes);
@@ -432,7 +432,7 @@ pub fn read(path: &Path) -> Result<Incoming, Refused> {
         .ok_or(Refused::NotPackage)?;
     if format > FORMAT {
         let version = v
-            .get("mdm_version")
+            .get("cdo_version")
             .and_then(Value::as_str)
             .map(str::to_owned);
         return Err(Refused::Newer(version));
@@ -440,8 +440,8 @@ pub fn read(path: &Path) -> Result<Incoming, Refused> {
     let m: Manifest = serde_json::from_value(v).map_err(|_| Refused::NotPackage)?;
     let mut state: ResumeState =
         serde_json::from_value(m.resume).map_err(|_| Refused::NotPackage)?;
-    if state.version != mdm_engine::state::VERSION {
-        return Err(Refused::Newer(m.mdm_version));
+    if state.version != cdo_engine::state::VERSION {
+        return Err(Refused::Newer(m.cdo_version));
     }
     if !crate::listbackup::plain_file_name(&m.file_name) {
         return Err(Refused::Name);
@@ -467,7 +467,7 @@ pub fn read(path: &Path) -> Result<Incoming, Refused> {
     state.dest = PathBuf::from(&m.file_name);
     Ok(Incoming {
         file: path.to_owned(),
-        version: m.mdm_version,
+        version: m.cdo_version,
         file_name: m.file_name,
         referer: m
             .referer
@@ -499,7 +499,7 @@ fn numbered(place: &Path, n: u32) -> PathBuf {
 fn free_place(folder: &Path, name: &str) -> Option<PathBuf> {
     let first = folder.join(name);
     let taken = |p: &Path| {
-        p.exists() || mdm_engine::naming::part_path(p).exists() || state_path(p).exists()
+        p.exists() || cdo_engine::naming::part_path(p).exists() || state_path(p).exists()
     };
     std::iter::once(first.clone())
         .chain((2..1000).map(|n| numbered(&first, n)))
@@ -517,11 +517,11 @@ pub fn take(inc: &Incoming, folder: &Path, copying: &Copying) -> Result<PathBuf,
         ));
     }
     let dest = free_place(folder, &inc.file_name).ok_or(Refused::Name)?;
-    let _reserved = mdm_engine::naming::reserve(&dest)
-        // i18n: Import unfinished download: another download of MDM is saving to the same place right now
+    let _reserved = cdo_engine::naming::reserve(&dest)
+        // i18n: Import unfinished download: another download of CDO is saving to the same place right now
         .ok_or_else(|| Refused::Io(crate::i18n::t("The file is in use").into()))?;
-    let part_path = mdm_engine::naming::part_path(&dest);
-    let mut part = mdm_engine::state::create_part(&dest, inc.state.size)?;
+    let part_path = cdo_engine::naming::part_path(&dest);
+    let mut part = cdo_engine::state::create_part(&dest, inc.state.size)?;
     let written = (|| -> Result<(), Refused> {
         // From the web, as the engine marks every file it downloads (Mark of the Web).
         crate::webmark::mark(&part_path, inc.state.url.as_str(), inc.referer.as_deref());
@@ -857,9 +857,9 @@ impl ImportWindow {
         let inc = &self.incoming;
         let host = inc.state.url.host_str().unwrap_or_default();
         let mut out = vec![fmt(
-            // i18n: Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+            // i18n: Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the CDO that exported it (like 0.6.0)
             t(
-                "{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.",
+                "{file}: {so_far} downloaded from {site}, exported by Chief Download Officer {version}.",
             ),
             &[
                 ("file", &isolate(&inc.file_name)),
@@ -1100,7 +1100,7 @@ pub fn imported_text(inc: &Incoming) -> String {
 /// server since it was exported.
 pub fn changed_text(name: &str) -> String {
     crate::i18n::fmt(
-        // i18n: an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+        // i18n: an imported unfinished download's file changed on the server since it was exported, so its data can't be used: CDO downloads it again from the start; {file} = its name
         crate::i18n::t(
             "{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.",
         ),

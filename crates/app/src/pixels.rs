@@ -1190,7 +1190,7 @@ mod tests {
     fn a_title_is_read_again_after_the_fonts_change() {
         let ctx = egui::Context::default();
         let font = egui::FontId::proportional(14.0);
-        let title = "Mister Download Manager";
+        let title = "Chief Download Officer";
         let read = |ctx: &egui::Context| {
             let mut out = None;
             pass(ctx, |ctx| {
@@ -1220,7 +1220,7 @@ mod tests {
     }
 
     /// What a title bar costs, measured (not a check: run it with `cargo test --release -p
-    /// mdm-app --lib pixels::tests::title_bar_cost -- --ignored --nocapture`): a maximized
+    /// cdo-app --lib pixels::tests::title_bar_cost -- --ignored --nocapture`): a maximized
     /// window's bar at 100 % and 200 % worked out from nothing, given again unchanged, and a new
     /// title read from the atlas.
     #[test]
@@ -1239,7 +1239,7 @@ mod tests {
             ctx.set_pixels_per_point(ppp);
             pass(&ctx, |ctx| {
                 for i in 0..200 {
-                    let title = format!("{i}% file-{i}.zip - Mister Download Manager");
+                    let title = format!("{i}% file-{i}.zip - Chief Download Officer");
                     let galley = ctx.fonts_mut(|f| {
                         f.layout_no_wrap(title, egui::FontId::proportional(12.0), Color32::WHITE)
                     });
@@ -1310,7 +1310,7 @@ mod tests {
             }
             atlas = ctx.fonts(|f| f.font_image_size());
             for i in 0..200 {
-                let title = format!("{i}% another-{i}.iso - Mister Download Manager");
+                let title = format!("{i}% another-{i}.iso - Chief Download Officer");
                 let galley = ctx.fonts_mut(|f| {
                     f.layout_no_wrap(title, egui::FontId::proportional(12.0), Color32::WHITE)
                 });

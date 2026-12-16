@@ -1,4 +1,4 @@
--- MDM's crash relay (README.md). D1, not KV, for everything written per report: D1's free tier
+-- CDO's crash relay (README.md). D1, not KV, for everything written per report: D1's free tier
 -- takes far more writes a day, and a counter here is atomic.
 
 -- One row per signature: its issue and the table's numbers (JSON, issues.js).

@@ -1,12 +1,12 @@
-# The Windows test machines (mdm-win10, mdm-win7, mdm-win7-x86, mdm-winsrv2022) from the host,
+# The Windows test machines (cdo-win10, cdo-win7, cdo-win7-x86, cdo-winsrv2022) from the host,
 # through VirtualBox's guest control: the Windows twin of ../linux-vm/account.ps1. Dot-source it:
 #
 #   . tools/lab/windows-vm/guest.ps1
-#   Start-WinGuest mdm-win10 -CpuCap 40
-#   Invoke-WinGuest mdm-win10 'C:\Windows\System32\cmd.exe' '/c', 'ver'
-#   Stop-WinGuest mdm-win10
+#   Start-WinGuest cdo-win10 -CpuCap 40
+#   Invoke-WinGuest cdo-win10 'C:\Windows\System32\cmd.exe' '/c', 'ver'
+#   Stop-WinGuest cdo-win10
 #
-# The account: the folder named by MDM_VM_ACCOUNT_DIR holds one file per machine, "<vm>.txt", with
+# The account: the folder named by CDO_VM_ACCOUNT_DIR holds one file per machine, "<vm>.txt", with
 # "user: <name>" and "password: <word>" lines (the user defaults to mdmtest). Only this script
 # reads it. The password is never printed, never put on a command line (the host's or the
 # guest's process list would show it) and never put in the environment: VBoxManage reads it
@@ -19,12 +19,12 @@ $script:WinGuestVBox = Join-Path $env:ProgramFiles 'Oracle\VirtualBox\VBoxManage
 # The account of machine $Vm, written to a private password file. Always paired with
 # Close-WinGuestAccount in a `finally`.
 function Open-WinGuestAccount([Parameter(Mandatory)] [string] $Vm) {
-    $root = $env:MDM_VM_ACCOUNT_DIR
-    if (-not $root) { throw 'MDM_VM_ACCOUNT_DIR is not set: it names the folder that holds the test machines'' account files' }
+    $root = $env:CDO_VM_ACCOUNT_DIR
+    if (-not $root) { throw 'CDO_VM_ACCOUNT_DIR is not set: it names the folder that holds the test machines'' account files' }
     if ($Vm -notmatch '^[A-Za-z0-9._-]+$') { throw "not a machine name: $Vm" }
     $path = Join-Path $root "$Vm.txt"
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-        throw "no account file $Vm.txt in the folder MDM_VM_ACCOUNT_DIR names"
+        throw "no account file $Vm.txt in the folder CDO_VM_ACCOUNT_DIR names"
     }
     $user = 'mdmtest'
     $pass = $null
@@ -34,7 +34,7 @@ function Open-WinGuestAccount([Parameter(Mandatory)] [string] $Vm) {
     }
     $Matches = $null
     if (-not $pass) { throw "the account file $Vm.txt has no password line" }
-    $dir = Join-Path ([IO.Path]::GetTempPath()) ('mdm-vm-' + [guid]::NewGuid().ToString('N'))
+    $dir = Join-Path ([IO.Path]::GetTempPath()) ('cdo-vm-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $dir | Out-Null
     $file = Join-Path $dir 'pass'
     try {

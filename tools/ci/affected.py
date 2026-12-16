@@ -75,7 +75,7 @@ class Rule:
 RULES = [
     # The app itself: Windows is its main system, so any change to it runs there.
     Rule("crates/app/**", flags=("windows",), why="the app runs on Windows first"),
-    # The phone's screens are drawn by mdm-app and mdm-android (Windows-only code aside).
+    # The phone's screens are drawn by cdo-app and cdo-android (Windows-only code aside).
     Rule("crates/app/**", flags=("phone-shots",), why="the phone's screens are the app's",
          unless=("**/win32.rs", "**/*.md")),
     Rule("crates/android/**", flags=("phone-shots",), why="the phone's screens are the app's",
@@ -89,13 +89,13 @@ RULES = [
     # The browser's native host: Windows' registry side, and the macOS leg runs Safari's relay.
     Rule("crates/nmhost/**", flags=("windows", "macos"), why="the native host (Windows, Safari)"),
     # crates/crash/tests/in_frame.rs reads the app's unix.rs; remote serves the app's icon.
-    Rule("crates/app/src/unix.rs", crates=("mdm-crash",), why="read by mdm-crash's tests"),
-    Rule("crates/app/assets/icons/app/mdm-256.png", crates=("mdm-remote",), why="mdm-remote serves it"),
-    Rule("crates/app/assets/icons/app/mdm.ico", crates=("mdm-cli", "mdm-mcp", "mdm-nmhost"),
+    Rule("crates/app/src/unix.rs", crates=("cdo-crash",), why="read by cdo-crash's tests"),
+    Rule("crates/app/assets/icons/app/cdo-256.png", crates=("cdo-remote",), why="cdo-remote serves it"),
+    Rule("crates/app/assets/icons/app/mdm.ico", crates=("cdo-cli", "cdo-mcp", "cdo-nmhost"),
          why="the helper programs' build scripts embed it"),
     # The app's catalogs (build.rs packs them; theme.rs' tests read them; the extension's
     # locale files are made from them; the translations guard reads them).
-    Rule("i18n/*.tsv", crates=("mdm-app",), flags=("extension", "translations", "phone-shots"),
+    Rule("i18n/*.tsv", crates=("cdo-app",), flags=("extension", "translations", "phone-shots"),
          why="the app's catalogs"),
     # Weblate's copy of the catalogs (tools/i18n/po.py): checked against them, never built.
     Rule("i18n/po/**", flags=("translations",), why="Weblate's PO files"),
@@ -103,55 +103,50 @@ RULES = [
     Rule("i18n/terms/**", flags=("translations",), why="the translators' terms"),
     Rule("tools/i18n/**", flags=("translations",), why="the catalog tools"),
     # include_str! of the issue templates (crash report, bug report).
-    Rule(".github/ISSUE_TEMPLATE/bug.yml", crates=("mdm-app",), why="include_str! in help.rs"),
-    Rule(".github/ISSUE_TEMPLATE/crash.yml", crates=("mdm-app",), why="include_str! in crashui.rs"),
+    Rule(".github/ISSUE_TEMPLATE/bug.yml", crates=("cdo-app",), why="include_str! in help.rs"),
+    Rule(".github/ISSUE_TEMPLATE/crash.yml", crates=("cdo-app",), why="include_str! in crashui.rs"),
     # The user's guide: help.rs' tests check every page and section the app links to.
-    Rule("docs/**", crates=("mdm-app",), why="the app's help links are checked against docs/"),
-    Rule("tools/website/sitei18n.py", crates=("mdm-app",), why="help.rs checks the site's languages"),
-    Rule("docs/automation-api.schema.json", crates=("mdm-ipc",), why="mdm-ipc's tests read the schema"),
+    Rule("docs/**", crates=("cdo-app",), why="the app's help links are checked against docs/"),
+    Rule("tools/website/sitei18n.py", crates=("cdo-app",), why="help.rs checks the site's languages"),
+    Rule("docs/automation-api.schema.json", crates=("cdo-ipc",), why="cdo-ipc's tests read the schema"),
     # The engine's tests read the fuzz seeds of the zip reader.
-    Rule("fuzz/seeds/zip_directory/**", crates=("mdm-engine",), why="mdm-engine's tests read them"),
+    Rule("fuzz/seeds/zip_directory/**", crates=("cdo-engine",), why="cdo-engine's tests read them"),
     Rule("fuzz/**", flags=("fuzz",), why="the fuzz targets"),
     Rule(".clusterfuzzlite/**", flags=("fuzz",), why="the fuzzing build"),
     # The built-in User-Agent list a video look-up tries (#2559).
-    Rule("data/user-agents.json", crates=("mdm-tools",), why="include_str! in agents.rs"),
-    # mdm-tools reads the FFmpeg build list: the build its Windows installer brings (#2350), and its tests.
-    Rule("tools/release/ffmpeg-builds.txt", crates=("mdm-tools",), why="include_str! in ffmpeg.rs and mesa.rs"),
-    # The version's truth table: mdm-version's tests and the extension's (displayVersion) read it.
-    Rule("tools/release/version-cases.json", crates=("mdm-version",), flags=("extension",),
-         why="include_str! in mdm-version's tests; tools/extension/test.mjs"),
+    Rule("data/user-agents.json", crates=("cdo-tools",), why="include_str! in agents.rs"),
+    # cdo-tools reads the FFmpeg build list: the build its Windows installer brings (#2350), and its tests.
+    Rule("tools/release/ffmpeg-builds.txt", crates=("cdo-tools",), why="include_str! in ffmpeg.rs and mesa.rs"),
+    # The version's truth table: cdo-version's tests and the extension's (displayVersion) read it.
+    Rule("tools/release/version-cases.json", crates=("cdo-version",), flags=("extension",),
+         why="include_str! in cdo-version's tests; tools/extension/test.mjs"),
     # The changelog's fragments (changes/): the Play release notes read them as changelog.py
     # does, both tested against the same cases (tools/android/release-meta.test.mjs).
     Rule("tools/release/changelog.py", flags=("android",), why="release-meta.mjs reads changes/ the same way"),
     Rule("tools/release/changelog-cases.json", flags=("android",), why="release-meta.test.mjs reads it"),
-    # Installers: their scripts name the files the updater looks for (mdm-tools' update.rs
-    # reads them; the app's lib.rs reads Linux's); the rest is Windows' and macOS'.
-    Rule("tools/installer/build-linux.sh", crates=("mdm-app", "mdm-tools"),
-         why="include_str! in the app's lib.rs and mdm-tools' update.rs"),
-    Rule("tools/installer/build.ps1", crates=("mdm-tools",), why="include_str! in update.rs and ffmpeg.rs"),
-    Rule("tools/installer/mdm.iss", crates=("mdm-tools",), why="include_str! in update.rs and ffmpeg.rs"),
-    Rule("tools/installer/build-macos.sh", crates=("mdm-app",), flags=("macos",), why="the macOS build"),
-    Rule("tools/installer/**", crates=("mdm-app",), flags=("windows",), why="the Windows installer",
-         unless=("tools/installer/build-linux.sh", "tools/installer/build-macos.sh")),
-    Rule("tools/safari/**", crates=("mdm-nmhost",), flags=("macos",), why="Safari's relay, tested on macOS"),
+    # The installer: its script names the files the updater looks for (cdo-tools' update.rs and
+    # ffmpeg.rs read them with include_str!).
+    Rule("tools/installer/build.ps1", crates=("cdo-tools",), why="include_str! in update.rs and ffmpeg.rs"),
+    Rule("tools/installer/cdo.iss", crates=("cdo-tools",), why="include_str! in update.rs and ffmpeg.rs"),
+    Rule("tools/installer/**", crates=("cdo-app",), flags=("windows",), why="the Windows installer"),
     # Android: the Gradle project and its tools.
     # phonebrowser.rs' tests check every text the browser's Kotlin side shows is translated.
-    Rule("android/app/src/main/java/com/misterdownloadmanager/android/*.kt", crates=("mdm-app",),
+    Rule("android/app/src/main/java/com/chiefdownloadofficer/android/*.kt", crates=("cdo-app",),
          flags=("android", "phone-shots"), why="phonebrowser.rs' tests read the browser's texts"),
     Rule("android/**", flags=("android", "phone-shots"), why="the Android project",
          unless=("**/*.md",)),
     Rule("tools/android/**", flags=("android",), why="the Android build tools"),
     Rule("tools/android/device.sh", flags=("phone-shots",), why="tools/shots/android.sh runs on it"),
     Rule("tools/shots/android.sh", flags=("android", "phone-shots"), why="the phone's screenshots"),
-    # MDM's own ffmpeg: its recipe builds the APK's (android/app/build.gradle.kts, slimFfmpeg);
-    # its Windows targets are checked by their own workflow (ffmpeg.yml); the ffmpeg MDM installs
-    # on Windows comes from github.com/anefzaoui/mdm-ffmpeg.
+    # CDO's own ffmpeg: its recipe builds the APK's (android/app/build.gradle.kts, slimFfmpeg);
+    # its Windows targets are checked by their own workflow (ffmpeg.yml); the ffmpeg CDO installs
+    # on Windows comes from github.com/anefzaoui/cdo-ffmpeg.
     Rule("tools/ffmpeg/**", flags=("android",), why="the APK's ffmpeg is built from it"),
     # The browser extension and its tools.
     Rule("extension/**", flags=("extension",), why="the browser extension"),
-    Rule("extension/manifest.json", crates=("mdm-app",),
+    Rule("extension/manifest.json", crates=("cdo-app",),
          why="include_str! in extension.rs' tests (the Windows 7 offer needs its minimum)"),
-    Rule("extension/manifest.firefox.json", crates=("mdm-app",),
+    Rule("extension/manifest.firefox.json", crates=("cdo-app",),
          why="include_str! in extension.rs' tests (the Windows 7 offer needs its minimum)"),
     Rule("tools/extension/**", flags=("extension",), why="the extension's tools"),
     Rule("crates/ipc/src/extension.rs", flags=("extension",), why="tools/extension/check-pack.mjs reads it"),
@@ -260,7 +255,7 @@ INERT = [
 
 # Lines of a diff that change a help link: help.rs' test reads every crate's and the extension's
 # sources for links to the guide, so such a line anywhere is the app's.
-HELP_LINK = re.compile(r"misterdownloadmanager\.com/help/|open_page\(|HelpPage\(")
+HELP_LINK = re.compile(r"chiefdownloadofficer\.com/help/|open_page\(|HelpPage\(")
 # A platform gate: #[cfg(...)], cfg!(...), #[cfg_attr(...)], [target.'cfg(...)'.dependencies].
 CFG = re.compile(r"cfg(?:_attr)?!?\s*\(([^\n]*)")
 GATED_MOD = re.compile(
@@ -669,7 +664,7 @@ def analyze(files: list[str], graph: Graph, event: str = "pull_request",
         changed = [ln[1:] for ln in lines if ln[:1] in "+-"]
         if f.endswith((".rs", ".js", ".mjs")) and (f.startswith("crates/") or f.startswith("extension/")):
             if any(HELP_LINK.search(ln) for ln in changed):
-                d.crate("mdm-app", f"a help link changed in {f} (help.rs checks them)")
+                d.crate("cdo-app", f"a help link changed in {f} (help.rs checks them)")
         systems: set[str] = set()
         for ln in lines:
             for m in CFG.finditer(ln[1:]):
@@ -699,8 +694,8 @@ def analyze(files: list[str], graph: Graph, event: str = "pull_request",
     reached = graph.dependents(set(d.changed_crates))
     for c, via in reached.items():
         d.affected[c] = "; ".join(d.changed_crates[c]) if via is None else f"depends on {via}"
-    if "mdm-android" in d.affected:
-        d.flag("android", "mdm-android is affected")
+    if "cdo-android" in d.affected:
+        d.flag("android", "cdo-android is affected")
     if d.affected:
         d.flag("codeql-rust", "a crate is affected")
     if d.mode != "full" and not d.reason:

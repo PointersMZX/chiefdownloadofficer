@@ -1,7 +1,7 @@
 {
-  "name": "mdm-crash-relay",
+  "name": "cdo-crash-relay",
   "private": true,
-  "description": "MDM's crash relay: files consented crash, freeze and error reports on GitHub as a GitHub App",
+  "description": "CDO's crash relay: files consented crash, freeze and error reports on GitHub as a GitHub App",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {

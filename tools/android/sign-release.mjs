@@ -17,7 +17,7 @@
 // must match every file, and the files must be the ones a release has (the same names the
 // release build writes). Each APK is signed with apksigner (v2 and v3, as the Gradle build
 // signs them) and the AAB with jarsigner (SHA-256 digests, SHA384withRSA, as the Gradle build's
-// signer does), with the key MDM_ANDROID_KEYSTORE_PROPS names; its passwords go to those
+// signer does), with the key CDO_ANDROID_KEYSTORE_PROPS names; its passwords go to those
 // programs through their environment only. Signing must leave every entry of every file as it
 // was (the AAB gains only its JAR signature's files). The signed release (--out,
 // target/android-release by default, which must be empty) then has the same files and names as
@@ -90,7 +90,7 @@ function latestRun(repo, head) {
 const head = gitHead();
 if (!head) fail("no git checkout here");
 const versionCode = gitVersionCode();
-const repo = option("--repo", "anefzaoui/misterdownloadmanager");
+const repo = option("--repo", "PointersMZX/chiefdownloadofficer");
 const out = path.resolve(option("--out", path.join(ROOT, "target", "android-release")));
 const expectCert = option("--expect-cert", RELEASE_CERT_SHA256).replaceAll(":", "").toLowerCase();
 if (fs.existsSync(out) && fs.readdirSync(out).length) fail(`${out} isn't empty: pick another --out or empty it`);
@@ -157,7 +157,7 @@ if (downloaded) {
 }
 
 // Signing. The passwords reach apksigner and jarsigner through their environment only.
-const env = { ...process.env, MDM_SIGN_STORE_PASS: key.passwords.store, MDM_SIGN_KEY_PASS: key.passwords.key };
+const env = { ...process.env, CDO_SIGN_STORE_PASS: key.passwords.store, CDO_SIGN_KEY_PASS: key.passwords.key };
 fs.mkdirSync(out, { recursive: true });
 const signedFiles = [];
 for (let i = 0; i < unsignedPackages.length; i++) {
@@ -169,13 +169,13 @@ for (let i = 0; i < unsignedPackages.length; i++) {
     if (!aligned.ok) fail(`${path.basename(src)} isn't zip-aligned:\n${aligned.out.slice(-2000)}`);
     r = run(apksigner[0], [
       ...apksigner[1], "sign", "--ks", key.store, "--ks-key-alias", key.alias,
-      "--ks-pass", "env:MDM_SIGN_STORE_PASS", "--key-pass", "env:MDM_SIGN_KEY_PASS",
+      "--ks-pass", "env:CDO_SIGN_STORE_PASS", "--key-pass", "env:CDO_SIGN_KEY_PASS",
       "--v1-signing-enabled", "false", "--v2-signing-enabled", "true", "--v3-signing-enabled", "true",
       "--v4-signing-enabled", "false", "--out", dst, src,
     ], { env, maxBuffer: 1 << 26 });
   } else {
     r = run(jarsigner, [
-      "-keystore", key.store, "-storepass:env", "MDM_SIGN_STORE_PASS", "-keypass:env", "MDM_SIGN_KEY_PASS",
+      "-keystore", key.store, "-storepass:env", "CDO_SIGN_STORE_PASS", "-keypass:env", "CDO_SIGN_KEY_PASS",
       "-digestalg", "SHA-256", "-sigalg", "SHA384withRSA", "-signedjar", dst, src, key.alias,
     ], { env, maxBuffer: 1 << 26 });
   }

@@ -1,6 +1,6 @@
 [package]
-name = "mdm-android"
-description = "Mister Download Manager for Android: libmdm.so, the app the Android project (android/) runs"
+name = "cdo-android"
+description = "Chief Download Officer for Android: libmdm.so, the app the Android project (android/) runs"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,21 +9,21 @@ authors.workspace = true
 publish.workspace = true
 
 [lib]
-name = "mdm"
+name = "cdo"
 crate-type = ["cdylib"]
 
 [features]
-# The Google Play edition (mdm-app's `play`, crates/app/src/edition.rs): android/app's `play`
+# The Google Play edition (cdo-app's `play`, crates/app/src/edition.rs): android/app's `play`
 # flavor builds it so.
-play = ["mdm-app/play"]
+play = ["cdo-app/play"]
 
 # Built for Android only; on other systems the crate is empty.
 [target.'cfg(target_os = "android")'.dependencies]
-mdm-app = { path = "../app" }
-mdm-ipc.workspace = true
+cdo-app = { path = "../app" }
+cdo-ipc.workspace = true
 # The phone browser's ad blocker (browser.rs).
-mdm-adblock.workspace = true
-mdm-tools.workspace = true
+cdo-adblock.workspace = true
+cdo-tools.workspace = true
 # The activity backend: GameActivity, for the soft keyboard's input and AccessKit.
 eframe = { workspace = true, features = ["android-game-activity"] }
 egui-winit.workspace = true

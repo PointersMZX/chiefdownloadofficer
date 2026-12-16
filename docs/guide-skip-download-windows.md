@@ -10,7 +10,7 @@ Open **Options**, go to the **Downloads** page and untick **Show start download 
 2. Untick **Show start download dialog**.
 3. Click **OK**.
 
-A download from the browser or a link you copy now starts straight away. It is saved in the folder of its category (see [How do I change where MDM saves downloads?](guide-change-download-folder.md)).
+A download from the browser or a link you copy now starts straight away. It is saved in the folder of its category (see [How do I change where CDO saves downloads?](guide-change-download-folder.md)).
 
 To put new downloads in a queue instead of starting them, tick **Do not start downloading, only add files to the queue** on the same page.
 
@@ -50,7 +50,7 @@ For example, untick **Show start download dialog** and choose **Don't show**: a 
 
 ## The progress window's Minimize hides it instead of putting it on the taskbar {#progress-on-taskbar}
 
-**Minimize to the notification area** (**Options → General**, on by default) makes Minimize hide MDM's windows, a download's progress window too, next to the clock; the download goes on. To see it again, open MDM's main window from its icon there and double-click the download. Untick the setting to have Minimize leave the progress window on the taskbar like any other window. See [Why doesn't MDM close when I click X?](guide-close-or-keep-running.md)
+**Minimize to the notification area** (**Options → General**, on by default) makes Minimize hide CDO's windows, a download's progress window too, next to the clock; the download goes on. To see it again, open CDO's main window from its icon there and double-click the download. Untick the setting to have Minimize leave the progress window on the taskbar like any other window. See [Why doesn't CDO close when I click X?](guide-close-or-keep-running.md)
 
 ## Turn off the Download complete window {#download-complete}
 
@@ -60,16 +60,16 @@ Downloads added together, such as a playlist, a batch or the links you start fro
 
 To see fewer of them:
 
-- **Snooze**, in either window, keeps them away **For 30 minutes**, **For 1 hour**, **For 8 hours** or **Until MDM restarts**. The **Downloads** page says until when, with **Resume now**.
+- **Snooze**, in either window, keeps them away **For 30 minutes**, **For 1 hour**, **For 8 hours** or **Until CDO restarts**. The **Downloads** page says until when, with **Resume now**.
 - **Don't show this dialog again**, ticked before you close either window, unticks **Show download complete dialog** for you, for every download. Tick the setting again to have them back.
 
 ## Keep the windows from interrupting a game or a film
 
-**Don't show pop-ups while a full-screen app or presentation is running**, on the same page and on by default, makes **Download complete** and the other windows MDM opens by itself wait while a full-screen game, video or presentation is on. They show when you are back, one after the other.
+**Don't show pop-ups while a full-screen app or presentation is running**, on the same page and on by default, makes **Download complete** and the other windows CDO opens by itself wait while a full-screen game, video or presentation is on. They show when you are back, one after the other.
 
 ## Next steps
 
 - [Every setting on the Downloads page →](options.md#downloads)
-- [How do I stop MDM from catching downloads from a site? →](guide-stop-catching-downloads.md)
+- [How do I stop CDO from catching downloads from a site? →](guide-stop-catching-downloads.md)
 - [How do I download one file at a time? →](guide-one-download-at-a-time.md)
 - [All how-to guides →](how-to.md)

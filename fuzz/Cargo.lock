@@ -2157,18 +2157,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-aria2"
+name = "cdo-aria2"
 version = "0.5.2"
 dependencies = [
  "base64",
- "mdm-ipc",
+ "cdo-ipc",
  "serde",
  "serde_json",
  "url",
 ]
 
 [[package]]
-name = "mdm-cnl"
+name = "cdo-cnl"
 version = "0.5.2"
 dependencies = [
  "aes",
@@ -2180,7 +2180,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-engine"
+name = "cdo-engine"
 version = "0.5.2"
 dependencies = [
  "base64",
@@ -2226,38 +2226,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-extract"
+name = "cdo-extract"
 version = "0.5.2"
 dependencies = [
  "crc32fast",
  "flate2",
  "lzma-rust2",
- "mdm-engine",
+ "cdo-engine",
  "tar",
  "tracing",
  "zip",
 ]
 
 [[package]]
-name = "mdm-fuzz"
+name = "cdo-fuzz"
 version = "0.0.0"
 dependencies = [
  "aes",
  "base64",
  "libfuzzer-sys",
- "mdm-aria2",
- "mdm-cnl",
- "mdm-engine",
- "mdm-extract",
- "mdm-ipc",
- "mdm-tools",
- "mdm-torrent",
+ "cdo-aria2",
+ "cdo-cnl",
+ "cdo-engine",
+ "cdo-extract",
+ "cdo-ipc",
+ "cdo-tools",
+ "cdo-torrent",
  "serde_json",
  "url",
 ]
 
 [[package]]
-name = "mdm-ipc"
+name = "cdo-ipc"
 version = "0.5.2"
 dependencies = [
  "craft-atomic",
@@ -2269,7 +2269,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-tools"
+name = "cdo-tools"
 version = "0.5.2"
 dependencies = [
  "aws-lc-rs",
@@ -2279,8 +2279,8 @@ dependencies = [
  "flate2",
  "futures",
  "hex",
- "mdm-engine",
- "mdm-ipc",
+ "cdo-engine",
+ "cdo-ipc",
  "percent-encoding",
  "reqwest",
  "rustix",
@@ -2301,14 +2301,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "mdm-torrent"
+name = "cdo-torrent"
 version = "0.5.2"
 dependencies = [
  "anyhow",
  "flate2",
  "librqbit",
  "librqbit-dualstack-sockets",
- "mdm-engine",
+ "cdo-engine",
  "reqwest",
  "serde_json",
  "socket2",

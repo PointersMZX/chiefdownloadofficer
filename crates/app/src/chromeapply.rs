@@ -1,5 +1,5 @@
 //! The theme API's translation layer, its platform half (docs/themes.md): what a window's system
-//! can do with a drawn look's frame ([`Capabilities`]), and what MDM asks it to do
+//! can do with a drawn look's frame ([`Capabilities`]), and what CDO asks it to do
 //! ([`FrameApply`]), worked out here the same way for every system from the theme's chrome
 //! (`crate::chromespec`). The platforms carry it out: `win32.rs` on Windows, `unix.rs` on Linux
 //! and macOS (CLAUDE.md rule 3); this module makes no system call.
@@ -30,7 +30,7 @@ use crate::palette::Palette;
 /// How the system shapes a window's corners.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Shape {
-    /// Not at all: square corners, or the theme's `corners.fallback` (painted by MDM in the
+    /// Not at all: square corners, or the theme's `corners.fallback` (painted by CDO in the
     /// frame's outer ring).
     None,
     /// A window region (GDI's `SetWindowRgn`): each pixel in or out, cut along the corners'
@@ -39,7 +39,7 @@ pub enum Shape {
     /// The system rounds the window itself, and only takes a preference (Windows 11's
     /// `DWMWA_WINDOW_CORNER_PREFERENCE`): not rounded, rounded small, or rounded.
     Preference,
-    /// A transparent window: MDM paints the corners, their outside left transparent (a Linux
+    /// A transparent window: CDO paints the corners, their outside left transparent (a Linux
     /// compositor, macOS).
     Alpha,
 }
@@ -49,7 +49,7 @@ pub enum Shape {
 pub enum Shadow {
     /// The system (DWM, AppKit).
     System,
-    /// MDM, in a margin round the window that takes no input (a Linux compositor).
+    /// CDO, in a margin round the window that takes no input (a Linux compositor).
     Painted,
     /// Nobody.
     None,
@@ -63,7 +63,7 @@ pub struct Capabilities {
     /// whatever the theme).
     pub csd: bool,
     /// The system frames the window (DWM's border, shadow and rounding); false where the frame
-    /// is MDM's: client-side decorations, Windows 7 without composition.
+    /// is CDO's: client-side decorations, Windows 7 without composition.
     pub draws_frame: bool,
     /// The edges (left, top, right, bottom) the system's one-pixel border lies over, inside the
     /// client (Windows 11's).
@@ -71,7 +71,7 @@ pub struct Capabilities {
     pub shape: Shape,
     pub shadow: Shadow,
     /// The system sizes the window at its edges itself (Windows' frame, AppKit's titled
-    /// window); false where MDM's frame asks for it (client-side decorations: winit's
+    /// window); false where CDO's frame asks for it (client-side decorations: winit's
     /// `drag_resize_window`).
     pub system_resizes: bool,
     /// What a double-click on the bar does.
@@ -87,7 +87,7 @@ pub enum DoubleClick {
 }
 
 impl Capabilities {
-    /// A system that keeps its own decorations: nothing of MDM's frame (Linux and macOS until
+    /// A system that keeps its own decorations: nothing of CDO's frame (Linux and macOS until
     /// their platform halves, Android, which has no window frame).
     pub const NATIVE: Capabilities = Capabilities {
         csd: false,
@@ -109,19 +109,19 @@ pub struct Window<'a> {
     pub ctx: &'a egui::Context,
 }
 
-/// The painted shadow's margin in points, where MDM paints the shadow (it takes no input).
+/// The painted shadow's margin in points, where CDO paints the shadow (it takes no input).
 pub const SHADOW_MARGIN: f32 = 12.0;
 
-/// What MDM asks the platform to do with a window's frame, in that window's pixels: made from
+/// What CDO asks the platform to do with a window's frame, in that window's pixels: made from
 /// the theme's chrome and the window's [`Capabilities`] by [`FrameApply::new`], the same on
 /// every system.
 #[derive(Clone, Debug, PartialEq)]
 pub struct FrameApply {
-    /// MDM draws the title bar (a drawn look): the system's decorations off. False: back on.
+    /// CDO draws the title bar (a drawn look): the system's decorations off. False: back on.
     pub drawn: bool,
     /// The user sizes the window (the main window, Link grabber); else a dialog of a fixed size.
     pub resizable: bool,
-    /// The frame MDM gives the window round its client where the system doesn't
+    /// The frame CDO gives the window round its client where the system doesn't
     /// (`draws_frame` false), in pixels: left, top, right, bottom. A resizable window has the
     /// theme's `frame.width` (at least one pixel) on its sides and bottom, and only its outer
     /// ring above the title bar, which reaches the window's top as on Windows 10 and 11; a
@@ -132,7 +132,7 @@ pub struct FrameApply {
     /// over the bar's colour), never empty while `drawn`.
     pub rings: [Vec<Color32>; 2],
     /// The corners' radii (top, bottom) in points, where the system shapes them (`shape` not
-    /// None); zero where it can't (the theme's fallback is then painted by MDM, or square).
+    /// None); zero where it can't (the theme's fallback is then painted by CDO, or square).
     pub corners: [f32; 2],
     /// The window's pixels per point (its scale).
     pub ppp: f32,
@@ -338,7 +338,7 @@ mod tests {
         }
     }
 
-    /// Where the system frames the window MDM's frame has no width; where it doesn't, the
+    /// Where the system frames the window CDO's frame has no width; where it doesn't, the
     /// theme's on the sides and bottom (at least a pixel), one pixel above the bar, a dialog a
     /// pixel all round.
     #[test]
@@ -391,7 +391,7 @@ mod tests {
     }
 
     /// Corners go to the system only where it shapes them (a transparent window's outline is
-    /// cut by MDM round the frame and bar alike); the bar paints them only where they can't be
+    /// cut by CDO round the frame and bar alike); the bar paints them only where they can't be
     /// shaped and the theme says `paint`.
     #[test]
     fn corners_go_where_the_system_can_shape_them() {
@@ -467,7 +467,7 @@ mod tests {
         assert_eq!((none.corners, none.shadow_margin), ([0.0; 2], 0));
     }
 
-    /// The painted shadow's margin only where MDM paints the shadow.
+    /// The painted shadow's margin only where CDO paints the shadow.
     #[test]
     fn the_shadow_margin_is_only_for_a_painted_shadow() {
         let pal = &crate::palette::CLASSIC.light;

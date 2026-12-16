@@ -104,8 +104,8 @@ class Changed(unittest.TestCase):
 
 
 class Programs(unittest.TestCase):
-    FILES = {"crates/engine/Cargo.toml": '[package]\nname = "mdm-engine"\nversion = "1"\n[dependencies]\nname = "x"\n',
-             "crates/engine/src/lib.rs": "", "crates/cli/Cargo.toml": '[package]\nname = "mdm-cli"\n',
+    FILES = {"crates/engine/Cargo.toml": '[package]\nname = "cdo-engine"\nversion = "1"\n[dependencies]\nname = "x"\n',
+             "crates/engine/src/lib.rs": "", "crates/cli/Cargo.toml": '[package]\nname = "cdo-cli"\n',
              "crates/engine/tests/suite/main.rs": ""}
 
     def program(self, path: str) -> C.Program | None:
@@ -121,7 +121,7 @@ class Programs(unittest.TestCase):
                            ("crates/cli/src/args.rs", ("--bins",))):
             with self.subTest(path=path):
                 p = self.program(path)
-                self.assertEqual((p.package, p.args), ("mdm-cli" if "cli" in path else "mdm-engine", args))
+                self.assertEqual((p.package, p.args), ("cdo-cli" if "cli" in path else "cdo-engine", args))
 
 
 class Resolve(unittest.TestCase):
@@ -142,7 +142,7 @@ class Resolve(unittest.TestCase):
 
 
 class Repeat(unittest.TestCase):
-    PROGRAM = C.Program("mdm-a", ("--lib",))
+    PROGRAM = C.Program("cdo-a", ("--lib",))
 
     def run_with(self, results: list[tuple[int, str]], runs: int = 4, cap: float = 1e9,
                  step: float = 1.0) -> tuple[C.Outcome, list[list[str]]]:
@@ -166,9 +166,9 @@ class Repeat(unittest.TestCase):
         bad = (101, "test x::tests::adds ... FAILED\n\nfailures:\n")
         out, calls = self.run_with([ok, bad, ok, bad])
         self.assertEqual(len(calls), 4)  # no stop at the first failure, no retry after it
-        self.assertEqual(out.failures, [(2, "mdm-a --lib", "x::tests::adds"),
-                                        (4, "mdm-a --lib", "x::tests::adds")])
-        self.assertEqual(calls[0], ["cargo", "test", "-p", "mdm-a", "--lib", "--",
+        self.assertEqual(out.failures, [(2, "cdo-a --lib", "x::tests::adds"),
+                                        (4, "cdo-a --lib", "x::tests::adds")])
+        self.assertEqual(calls[0], ["cargo", "test", "-p", "cdo-a", "--lib", "--",
                                     "--exact", "x::tests::adds"])
 
     def test_failure_names_from_either_part_of_the_output(self):
@@ -178,7 +178,7 @@ class Repeat(unittest.TestCase):
 
     def test_a_hang_is_a_failure(self):
         out, _ = self.run_with([(0, ""), (C.TIMED_OUT, ""), (0, ""), (0, "")])
-        self.assertEqual(out.failures, [(2, "mdm-a --lib", "timed out after 60 s")])
+        self.assertEqual(out.failures, [(2, "cdo-a --lib", "timed out after 60 s")])
 
     def test_a_build_failure_is_named(self):
         out, _ = self.run_with([(101, "error[E0425]: cannot find value")] * 4)

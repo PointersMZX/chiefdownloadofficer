@@ -3,7 +3,7 @@
 drawn: the preview pane toggle (tb-preview) and "Delete entries whose file is gone"
 (tb-delete-missing, #2574).
 
-Each is MDM's own, drawn here or composed from the set's own pictures, so it sits with them:
+Each is CDO's own, drawn here or composed from the set's own pictures, so it sits with them:
 - tb-preview: a window in the set's era (Windows XP's blue title bar, Windows 7's glass,
   Mac OS X's grey bar), a list on its leading side and a pane with a picture on the other, the
   picture the set's own landscape (its ft-image) drawn again in vectors.

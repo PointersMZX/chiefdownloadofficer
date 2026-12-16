@@ -3,12 +3,12 @@
 # its rules in tools/useragents/gate.py):
 #
 # 1. candidates: Chrome's and Firefox's current releases (their own feeds), plus the list's own;
-# 2. probe: in every environment MDM ships (the yt-dlp builds it runs: Windows', macOS', Linux's,
+# 2. probe: in every environment CDO ships (the yt-dlp builds it runs: Windows', macOS', Linux's,
 #    and Android's zipapp under a plain Python with no curl_cffi), each test video of
 #    tools/useragents/videos.json is looked up as yt-dlp's own User-Agent (the baseline) and as
 #    each candidate, metadata only (`-J`), never a download; one environment at a time, a few
-#    seconds between look-ups; with the MDM_TEST_PROXY secret (a residential proxy, a home
-#    connection's address as MDM's users have), each look-up is made directly and through it, and
+#    seconds between look-ups; with the CDO_TEST_PROXY secret (a residential proxy, a home
+#    connection's address as CDO's users have), each look-up is made directly and through it, and
 #    either passing is a pass (GitHub's data-centre addresses get YouTube's "sign in to confirm
 #    you're not a bot" and Instagram's 429s); a 429 that passed elsewhere isn't counted;
 # 3. gate: a candidate is published when it passed every video each environment's baseline
@@ -158,14 +158,14 @@ jobs:
         env:
           ENV_NAME: ${{ matrix.env }}
           # Empty when the secret isn't set: then every look-up is direct, as before.
-          MDM_UA_PROXY: ${{ secrets.MDM_TEST_PROXY }}
+          CDO_UA_PROXY: ${{ secrets.CDO_TEST_PROXY }}
           PROGRAM: ${{ matrix.program }}
           PY: ${{ matrix.py }}
           ZIPAPP: ${{ matrix.zipapp }}
         run: |
           tmp="$RUNNER_TEMP"
           if command -v cygpath >/dev/null; then tmp=$(cygpath -m "$RUNNER_TEMP"); fi
-          # MDM tells yt-dlp which JavaScript runtime to use (Node.js on a computer, QuickJS on a
+          # CDO tells yt-dlp which JavaScript runtime to use (Node.js on a computer, QuickJS on a
           # phone); here the runner's Node.js. It solves YouTube's page challenges; the requests'
           # identity is the User-Agent under test.
           python_arg=()

@@ -1,4 +1,4 @@
-// MDM's crash relay: POST /v1/report takes one report from MDM (crates/crash/src/auto.rs), checks
+// CDO's crash relay: POST /v1/report takes one report from CDO (crates/crash/src/auto.rs), checks
 // it, and files it on GitHub as the crash reporter app. See README.md.
 
 import { GitHub } from './github.js';
@@ -20,7 +20,7 @@ async function limited(binding, key) {
 export async function handle(request, env, deps = {}) {
   const url = new URL(request.url);
   if (request.method === 'GET' && url.pathname === '/') {
-    return new Response('MDM crash relay. See https://github.com/' + env.REPO + '\n');
+    return new Response('CDO crash relay. See https://github.com/' + env.REPO + '\n');
   }
   if (url.pathname !== '/v1/report') return json(404, { error: 'not found' });
   if (request.method !== 'POST') return json(405, { error: 'POST only' });

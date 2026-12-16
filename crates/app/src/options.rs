@@ -100,7 +100,7 @@ enum Sub {
     Account(AccountEdit),
     /// Remote → Pair a device...: the code shown, until a device pairs or it is closed.
     Pair,
-    /// Remote → Send to devices... (#2141): the MDMs this one sends to, those on the network,
+    /// Remote → Send to devices... (#2141): the CDOs this one sends to, those on the network,
     /// and a pairing with one.
     SendTo(Box<SendToEdit>),
     /// Remote → aria2 RPC... (#2171): the server aria2's programs hand downloads to.
@@ -130,7 +130,7 @@ enum Sub {
 /// pattern, Options → Connection → Exceptions).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct RuleRow {
-    pub(crate) rule: mdm_ipc::siterules::SiteRule,
+    pub(crate) rule: cdo_ipc::siterules::SiteRule,
     pub(crate) connections: Option<u32>,
 }
 
@@ -145,7 +145,7 @@ struct RulesEdit {
 /// The settings' site rules and exceptions as Site rules' rows: each rule with the exception
 /// under its pattern, then the exceptions no rule has, each list in its order.
 pub(crate) fn rule_rows(s: &Settings) -> Vec<RuleRow> {
-    use mdm_ipc::siterules::same_pattern;
+    use cdo_ipc::siterules::same_pattern;
     let mut rows: Vec<RuleRow> = s
         .site_rules
         .iter()
@@ -161,7 +161,7 @@ pub(crate) fn rule_rows(s: &Settings) -> Vec<RuleRow> {
     for (site, n) in &s.conn_exceptions {
         if !rows.iter().any(|r| same_pattern(&r.rule.site, site)) {
             rows.push(RuleRow {
-                rule: mdm_ipc::siterules::SiteRule {
+                rule: cdo_ipc::siterules::SiteRule {
                     site: site.clone(),
                     ..Default::default()
                 },
@@ -271,7 +271,7 @@ impl DnsEdit {
         }
     }
 
-    fn choice(&self) -> Result<mdm_engine::DnsChoice, String> {
+    fn choice(&self) -> Result<cdo_engine::DnsChoice, String> {
         settings::dns_choice(
             self.mode,
             &self.provider,
@@ -317,18 +317,18 @@ fn look_for_tools(s: &Settings) -> std::sync::mpsc::Receiver<Found> {
 
 /// [`cookie_browser_at`] without the disk: the browser chosen, else the first.
 fn cookie_browser_chosen(s: &Settings) -> usize {
-    mdm_tools::proc::cookie_browsers()
+    cdo_tools::proc::cookie_browsers()
         .iter()
         .position(|b| *b == s.video_cookies)
         .unwrap_or(0)
 }
 
 /// Sites Logins → Cookies for video sites' browser at first (#229): the one chosen, else the
-/// first browser whose extension reached MDM when yt-dlp reads it (MDM doesn't know the
+/// first browser whose extension reached CDO when yt-dlp reads it (CDO doesn't know the
 /// system's default browser), else Firefox, which yt-dlp reads on every system.
 fn cookie_browser_at(s: &Settings) -> usize {
-    let browsers = mdm_tools::proc::cookie_browsers();
-    let seen = mdm_ipc::extension::seen_browsers();
+    let browsers = cdo_tools::proc::cookie_browsers();
+    let seen = cdo_ipc::extension::seen_browsers();
     let by_extension = seen.iter().find_map(|(name, _)| {
         let ytdlp = match name.as_str() {
             "Mozilla Firefox" => "firefox",
@@ -359,7 +359,7 @@ pub(crate) fn dns_names() -> Vec<String> {
         // i18n: Options → Connection → DNS: the operating system's own DNS (the default)
         crate::i18n::t("The system's DNS").to_owned(),
     ];
-    out.extend(mdm_engine::dns::PRESETS.iter().map(|p| p.name.to_owned()));
+    out.extend(cdo_engine::dns::PRESETS.iter().map(|p| p.name.to_owned()));
     // i18n: Options → Connection → DNS: a DNS server the user types in
     out.push(crate::i18n::t("Another DNS...").to_owned());
     out
@@ -369,7 +369,7 @@ pub(crate) fn dns_index(s: &Settings) -> usize {
     if s.dns_mode == 0 {
         return 0;
     }
-    let presets = mdm_engine::dns::PRESETS;
+    let presets = cdo_engine::dns::PRESETS;
     presets
         .iter()
         .position(|p| p.id == s.dns_provider)
@@ -377,7 +377,7 @@ pub(crate) fn dns_index(s: &Settings) -> usize {
 }
 
 pub(crate) fn set_dns_index(s: &mut Settings, i: usize) {
-    let presets = mdm_engine::dns::PRESETS;
+    let presets = cdo_engine::dns::PRESETS;
     if i == 0 {
         s.dns_mode = 0;
         return;
@@ -448,25 +448,25 @@ pub struct OptionsDialog {
     /// HatchZip's command line program (Archives: extract in place), looked for with 7-Zip.
     hatch_zip: Option<std::path::PathBuf>,
     /// What the window looks for on the disk as it opens (7-Zip and HatchZip along the PATH,
-    /// the browsers whose extension reached MDM), beside the window's thread (#1292): until it
+    /// the browsers whose extension reached CDO), beside the window's thread (#1292): until it
     /// is in, 7-Zip and HatchZip aren't named and the cookies' browser is the one chosen.
     found: Option<std::sync::mpsc::Receiver<Found>>,
-    /// Archives → Use MDM's own 7-Zip again: the one looked for beside the window's thread.
+    /// Archives → Use CDO's own 7-Zip again: the one looked for beside the window's thread.
     own_7zip: Option<std::sync::mpsc::Receiver<Option<std::path::PathBuf>>>,
     /// 7-Zip was chosen in the window since it opened: what was found then doesn't replace it.
     seven_zip_chosen: bool,
     /// The cookies' browser was chosen in the window since it opened.
     cookie_browser_chosen: bool,
     /// Proxy / Socks → Network adapter (#35): the computer's adapters, read again every 2 s.
-    adapters: Option<(std::time::Instant, Vec<mdm_engine::net::Adapter>)>,
+    adapters: Option<(std::time::Instant, Vec<cdo_engine::net::Adapter>)>,
     /// Proxy / Socks → Test (#1558): the answer, shared with its thread (None while it runs).
     proxy_test: Option<TestSlot>,
     /// Remote (#141): the running remote control (its state, paired devices, pairing), the
     /// port as typed, and the paired devices list's scroll and selection.
-    remote: Option<mdm_remote::Remote>,
+    remote: Option<cdo_remote::Remote>,
     port: String,
     /// Remote → aria2 RPC... (#2171): the running server (its state) and its port as typed.
-    aria2: Option<mdm_aria2::Server>,
+    aria2: Option<cdo_aria2::Server>,
     aria2_port: String,
     /// Archives → Test archives ... up to {gb} GB (#1661): the number as typed.
     test_gb: String,
@@ -474,7 +474,7 @@ pub struct OptionsDialog {
     folder_depth: String,
     device_rows: winui::RowList,
     /// Sites Logins → Cookies for video sites (#229): the browser in the list (an index into
-    /// `mdm_tools::proc::cookie_browsers`), kept while Off is chosen.
+    /// `cdo_tools::proc::cookie_browsers`), kept while Off is chosen.
     cookie_browser: usize,
     /// General → Shortcut to show or hide window (#558): waiting for a key combination.
     recording_hotkey: bool,
@@ -536,13 +536,13 @@ impl OptionsDialog {
     }
 
     /// With the app's remote control (Remote: its state, devices and pairing).
-    pub fn with_remote(mut self, remote: Option<mdm_remote::Remote>) -> Self {
+    pub fn with_remote(mut self, remote: Option<cdo_remote::Remote>) -> Self {
         self.remote = remote;
         self
     }
 
     /// With the app's aria2 RPC server (Remote → aria2 RPC...: its state).
-    pub fn with_aria2(mut self, server: Option<mdm_aria2::Server>) -> Self {
+    pub fn with_aria2(mut self, server: Option<cdo_aria2::Server>) -> Self {
         self.aria2 = server;
         self
     }
@@ -576,7 +576,7 @@ impl OptionsDialog {
         self.sub = Some(Sub::Panels(
             self.s.video_panel,
             PanelSize::of(&self.s),
-            mdm_ipc::capture::clean_video_panel_scale(self.s.video_panel_scale),
+            cdo_ipc::capture::clean_video_panel_scale(self.s.video_panel_scale),
             self.s.video_panel_sites.clone(),
             String::new(),
         ));
@@ -790,7 +790,7 @@ impl OptionsDialog {
                 .map_or("General", |(_, l)| *l)
         } else {
             // i18n: window title: the Options window
-            "Mister Download Manager Configuration"
+            "Chief Download Officer Configuration"
         };
         let outcome = window(ctx, "options", title, client, false, LIGHT_BG(), |ui, o| {
             if listing {
@@ -979,7 +979,7 @@ impl OptionsDialog {
             .trim()
             .parse()
             .unwrap_or(s.grabber_depth)
-            .min(mdm_engine::folder::MAX_DEPTH);
+            .min(cdo_engine::folder::MAX_DEPTH);
         s.grabber_types = s.grabber_types.trim().to_owned();
         s
     }
@@ -1137,7 +1137,7 @@ impl OptionsDialog {
                         o.y + 100.0 + grown,
                         // i18n: Options → Export / Import settings: above Import from a file... and Paste text
                         crate::i18n::t(
-                            "Bring settings from another Mister Download Manager: choose its file, or copy its text there and paste it here. You see every change before it is made.",
+                            "Bring settings from another Chief Download Officer: choose its file, or copy its text there and paste it here. You see every change before it is made.",
                         ),
                         LIGHT_TEXT(),
                         o.x + 416.0,
@@ -1282,9 +1282,9 @@ impl OptionsDialog {
                         &p,
                         o.x + 14.0,
                         o.y + 22.0 + 14.0 * lines as f32,
-                        // i18n: Import settings: the settings were exported by a newer version of MDM
+                        // i18n: Import settings: the settings were exported by a newer version of CDO
                         crate::i18n::t(
-                            "They come from a newer Mister Download Manager: what this version doesn't know is kept for when it is updated.",
+                            "They come from a newer Chief Download Officer: what this version doesn't know is kept for when it is updated.",
                         ),
                         LIGHT_TEXT(),
                         o.x + 606.0,
@@ -1328,7 +1328,7 @@ impl OptionsDialog {
                     }
                 };
                 // The lists under the lines above them, to the buttons: the changes that decide
-                // what runs, where files go and whom MDM connects to first, under their heading,
+                // what runs, where files go and whom CDO connects to first, under their heading,
                 // then the others under theirs.
                 let bottom = 350.0;
                 let mut y = 22.0 + 14.0 * lines.max(1) as f32;
@@ -1521,7 +1521,7 @@ impl OptionsDialog {
             }
             return;
         }
-        let portable = mdm_ipc::portable_dir().is_some();
+        let portable = cdo_ipc::portable_dir().is_some();
         let was_on = self.s.stats_record;
         let s = &mut self.s;
         if portable {
@@ -1532,7 +1532,7 @@ impl OptionsDialog {
         let checks = [
             (
                 &mut s.launch_on_startup,
-                crate::i18n::mark("Launch Mister Download Manager on startup"),
+                crate::i18n::mark("Launch Chief Download Officer on startup"),
             ),
             (
                 &mut s.clipboard_autostart,
@@ -1546,13 +1546,13 @@ impl OptionsDialog {
                 &mut s.advanced_integration,
                 crate::i18n::mark("Use advanced browser integration"),
             ),
-            // MDM's: turns back on the delete confirmation that "Don't show this dialog again"
+            // CDO's: turns back on the delete confirmation that "Don't show this dialog again"
             // turned off. The browsers' group below starts a row lower for it.
             (
                 &mut s.confirm_delete,
                 crate::i18n::mark("Confirm before deleting downloads"),
             ),
-            // MDM's (#2661): a finished file deleted with its download goes for good instead of
+            // CDO's (#2661): a finished file deleted with its download goes for good instead of
             // to the system's bin. Under the confirmation, which says where the files go; every
             // row after it, and the rest of the page, a row lower.
             (
@@ -1565,42 +1565,42 @@ impl OptionsDialog {
                     crate::i18n::mark("Delete files for good, without the Trash")
                 },
             ),
-            // MDM's: a private window's downloads saved in the list like any other (off: memory
-            // only, gone when MDM closes). The rows below, and the browsers' group, a row lower,
+            // CDO's: a private window's downloads saved in the list like any other (off: memory
+            // only, gone when CDO closes). The rows below, and the browsers' group, a row lower,
             // its list a row shorter again (it scrolls).
             (
                 &mut s.keep_private_downloads,
-                // i18n: checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
+                // i18n: checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
                 crate::i18n::mark("Keep private-window downloads in the list"),
             ),
-            // MDM's (#2434): the statistics record (stats.rs) kept, or not: beside the private
-            // window's, the other setting about what MDM keeps of past downloads. Turning it
+            // CDO's (#2434): the statistics record (stats.rs) kept, or not: beside the private
+            // window's, the other setting about what CDO keeps of past downloads. Turning it
             // off asks whether to delete what is kept (`stats_ask`). The rows 15 apart since
             // (were 16; 14 on macOS, were 15) and on macOS from y 90, to end where they did.
             (
                 &mut s.stats_record,
-                // i18n: checkbox, Options → General: MDM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+                // i18n: checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
                 crate::i18n::mark("Keep download statistics"),
             ),
-            // MDM's (#63): Minimize hides the main window and progress windows in the tray too.
+            // CDO's (#63): Minimize hides the main window and progress windows in the tray too.
             // The browsers' group starts a row lower again, its list a row shorter (it scrolls).
             (
                 &mut s.minimize_to_tray,
-                // i18n: checkbox: the Minimize button hides MDM's windows to the notification area (system tray) instead of the taskbar
+                // i18n: checkbox: the Minimize button hides CDO's windows to the notification area (system tray) instead of the taskbar
                 crate::i18n::mark("Minimize to the notification area"),
             ),
-            // MDM's: the × hides the window in the notification area, or quits.
+            // CDO's: the × hides the window in the notification area, or quits.
             (
                 &mut s.close_to_tray,
-                // i18n: checkbox: closing keeps MDM running, in the notification area when available or else the taskbar, instead of quitting
+                // i18n: checkbox: closing keeps CDO running, in the notification area when available or else the taskbar, instead of quitting
                 crate::i18n::mark("Keep running when closing the window"),
             ),
-            // MDM's (#1365): a click on the tray icon shows the downloads panel (traypanel.rs);
-            // unticked, it shows or hides the window as before. With MDM's other tray settings:
+            // CDO's (#1365): a click on the tray icon shows the downloads panel (traypanel.rs);
+            // unticked, it shows or hides the window as before. With CDO's other tray settings:
             // the rows are 18 apart (were 19 or 20) to make room, the rest of the page 9 lower.
             (
                 &mut s.tray_panel,
-                // i18n: checkbox: a click on MDM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
+                // i18n: checkbox: a click on CDO's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
                 crate::i18n::mark("Show downloads when the notification area icon is clicked"),
             ),
             #[cfg(target_os = "macos")]
@@ -1610,7 +1610,7 @@ impl OptionsDialog {
                 crate::i18n::mark("Hide the Dock icon when closing the main window"),
             ),
         ];
-        // Greyed where no tray shows MDM's icon (some Linux desktops): nothing could bring the
+        // Greyed where no tray shows CDO's icon (some Linux desktops): nothing could bring the
         // window back from there.
         let tray = crate::tray::available();
         // One row each, GENERAL_STEP apart from GENERAL_TOP: the last is Send crash reports
@@ -1620,7 +1620,7 @@ impl OptionsDialog {
         for (i, (v, label)) in checks.into_iter().enumerate() {
             let y = GENERAL_TOP + row_step * i as f32;
             // Portable: nothing is written to the registry, so no start with Windows. Manifest 2
-            // extensions: an IDM-era Chrome policy with no meaning for MDM's extension (MV3):
+            // extensions: an IDM-era Chrome policy with no meaning for CDO's extension (MV3):
             // shown as IDM has it, greyed (D-021).
             let enabled = !(portable && i == 0) && i != 2 && (i < 8 || tray);
             #[cfg(target_os = "macos")]
@@ -1629,10 +1629,10 @@ impl OptionsDialog {
             // Where a start with the session leaves the window (#226).
             if i == 0 && enabled && check.hovered() {
                 check.on_hover_text(if crate::can_start_in_tray() {
-                    // i18n: tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
+                    // i18n: tooltip of "Launch Chief Download Officer on startup": started with the computer, CDO's window stays hidden, its icon in the notification area (system tray)
                     crate::i18n::t("Started with the computer, it waits in the notification area")
                 } else {
-                    // i18n: the same tooltip where no notification area (system tray) shows MDM's icon (some Linux desktops): its window starts minimized instead
+                    // i18n: the same tooltip where no notification area (system tray) shows CDO's icon (some Linux desktops): its window starts minimized instead
                     crate::i18n::t(
                         "Started with the computer, it starts minimized: no notification area shows its icon here",
                     )
@@ -1650,9 +1650,9 @@ impl OptionsDialog {
                     )
                 });
             } else if i == 6 && check.hovered() {
-                // i18n: tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
+                // i18n: tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive CDO closing or restarting; unchecked, they are kept in memory only and are gone when CDO closes. Their cookies are never saved.
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, downloads from a browser's private window are saved in the list and are still there when MDM restarts; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved",
+                    "Checked, downloads from a browser's private window are saved in the list and are still there when CDO restarts; unchecked, they are kept in memory only and are gone when CDO closes. Their cookies are never saved",
                 ));
             } else if i == 7 && check.hovered() {
                 // i18n: tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
@@ -1660,14 +1660,14 @@ impl OptionsDialog {
                     "Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted",
                 ));
             } else if i == 10 && check.hovered() {
-                // i18n: tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
+                // i18n: tooltip of "Show downloads when the notification area icon is clicked": what the click on CDO's tray icon does when it is ticked and when not
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window",
+                    "Checked, a click on CDO's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window",
                 ));
             } else if i == 9 && check.hovered() {
-                // i18n: tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
+                // i18n: tooltip of the close-setting: checked keeps CDO running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
                 check.on_hover_text(crate::i18n::t(
-                    "Checked, closing the window keeps MDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits MDM",
+                    "Checked, closing the window keeps CDO running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits CDO",
                 ));
             }
         }
@@ -1685,7 +1685,7 @@ impl OptionsDialog {
         } else if s.stats_record {
             self.delete_stats = false;
         }
-        // MDM's (#2707): the answer to the crash report window's "Send crash reports
+        // CDO's (#2707): the answer to the crash report window's "Send crash reports
         // automatically?", changed here; the last report filed, to follow on GitHub.
         let y = GENERAL_TOP + row_step * rows as f32;
         let last = crate::crashsend::last_issue()
@@ -1702,7 +1702,7 @@ impl OptionsDialog {
             ui,
             o + vec2(30.0, y),
             &mut self.crash_send,
-            // i18n: checkbox: MDM sends its crash, freeze and internal error reports to its developers by itself (the user agreed); unticked, the crash report window offers to send each one from the browser
+            // i18n: checkbox: CDO sends its crash, freeze and internal error reports to its developers by itself (the user agreed); unticked, the crash report window offers to send each one from the browser
             crate::i18n::mark("Send crash reports automatically"),
             self.crash_read,
             link_x.map(|x| x - 8.0),
@@ -1710,17 +1710,17 @@ impl OptionsDialog {
         if crash.hovered() {
             // i18n: tooltip of "Send crash reports automatically": what is sent and what isn't, and what happens when unticked
             crash.on_hover_text(crate::i18n::t(
-                "Checked, a crash, freeze or internal error is reported to MDM's developers by itself: where in MDM's code it happened, and which MDM and system it ran on. Nothing personal. Unchecked, the crash report window offers to send each report from your browser",
+                "Checked, a crash, freeze or internal error is reported to CDO's developers by itself: where in CDO's code it happened, and which CDO and system it ran on. Nothing personal. Unchecked, the crash report window offers to send each report from your browser",
             ));
         }
         if let (Some(label), Some(x), Some(n)) = (&last, link_x, crate::crashsend::last_issue())
             && winui::link(ui, &p, o.x + x, o.y + y + 10.0, label, "crash-last-issue")
         {
-            crate::launch::open(mdm_crash::auto::issue_url(n));
+            crate::launch::open(cdo_crash::auto::issue_url(n));
         }
         // The rest of the page a row lower, for "Delete files for good" (#2661).
         let o = o + vec2(0.0, GENERAL_STEP);
-        // MDM's (#558): global keyboard shortcut (2-key or 3-key combination) to show or hide
+        // CDO's (#558): global keyboard shortcut (2-key or 3-key combination) to show or hide
         // the main window (Windows and macOS).
         let hk_supported = cfg!(any(windows, target_os = "macos"));
         let hk_taken = hk_supported
@@ -1731,7 +1731,7 @@ impl OptionsDialog {
             winui::buttons_to_right(&p, 392.0, 0.0, &[("Clear", 56.0)], 110.0)[0];
         let box_w = 126.0;
         let box_x = clear_x - 6.0 - box_w;
-        // i18n: Options → General: label for the global keyboard shortcut that shows or hides MDM's main window (#558)
+        // i18n: Options → General: label for the global keyboard shortcut that shows or hides CDO's main window (#558)
         let base_hk_label = crate::i18n::t("Shortcut to show or hide window:");
         // i18n: Options → General: shown when the chosen global shortcut is already registered by another program (#558)
         let taken_msg = crate::i18n::t("This shortcut is already in use");
@@ -1911,7 +1911,7 @@ impl OptionsDialog {
                     ("browser", i),
                 );
                 // Its logo between the box and the name (a globe in the row's ink for a name
-                // MDM has no logo for), then its name in the row's ink (white on the selection).
+                // CDO has no logo for), then its name in the row's ink (white on the selection).
                 winui::browser_icon(
                     ui,
                     clip,
@@ -1956,7 +1956,7 @@ impl OptionsDialog {
             r(o, add_at.0, 337.0, add_at.1, 21.0),
             crate::i18n::mark("Add browser..."),
         );
-        // MDM's: what stands between a browser and MDM, checked in order.
+        // CDO's: what stands between a browser and CDO, checked in order.
         if winui::button_light(
             ui,
             r(o, test_at.0, 337.0, test_at.1, 21.0),
@@ -1976,7 +1976,7 @@ impl OptionsDialog {
         let fit_right =
             |label: &str| winui::buttons_to_right(&p, 392.0, 0.0, &[(label, 73.0)], 160.0)[0];
         let keys_at = fit_right("Keys...");
-        let label = crate::i18n::t("Customize keys to prevent or force downloading with MDM");
+        let label = crate::i18n::t("Customize keys to prevent or force downloading with CDO");
         // Inside the browsers' group box: it starts no further out than the group's frame.
         let (rect, cut) = winui::text_right_within(
             &p,
@@ -2006,7 +2006,7 @@ impl OptionsDialog {
         // Its button as the panels' below it: as wide as its label, the caption ending 6 px before
         // it (a fixed 103 px button at 289 ran 24 px over the end of the caption).
         let menu_at = fit_right("Edit...");
-        let label = crate::i18n::t("Customize MDM menu items in context menu of browsers");
+        let label = crate::i18n::t("Customize CDO menu items in context menu of browsers");
         let (rect, cut) = winui::text_right(
             &p,
             o.x + menu_at.0 - 6.0,
@@ -2021,7 +2021,7 @@ impl OptionsDialog {
         let menu_edit = off(ui, r(o, menu_at.0, 415.0, menu_at.1, 21.0), "Edit...");
         winui::name(&menu_edit, label);
         // The download button over videos in the browsers (our own panel, Sub::Panels).
-        let label = crate::i18n::t("Customize MDM Download panels in browsers");
+        let label = crate::i18n::t("Customize CDO Download panels in browsers");
         let panels_at = fit_right("Edit...");
         let (rect, cut) = winui::text_right(
             &p,
@@ -2046,7 +2046,7 @@ impl OptionsDialog {
             self.sub = Some(Sub::Panels(
                 self.s.video_panel,
                 PanelSize::of(&self.s),
-                mdm_ipc::capture::clean_video_panel_scale(self.s.video_panel_scale),
+                cdo_ipc::capture::clean_video_panel_scale(self.s.video_panel_scale),
                 self.s.video_panel_sites.clone(),
                 String::new(),
             ));
@@ -2155,7 +2155,7 @@ impl OptionsDialog {
         {
             self.sub = Some(Sub::Addresses(self.s.excluded_addresses.join("\n")));
         }
-        // MDM's: a receipt or an icon isn't worth a download window.
+        // CDO's: a receipt or an icon isn't worth a download window.
         let label = crate::i18n::t("Don't take files smaller than (KB, 0 = any size):");
         // Before its box: a longer translation is cut with "..." and shown whole on hover.
         let (rect, cut) = winui::label_into(
@@ -2415,7 +2415,7 @@ impl OptionsDialog {
             o.x + 30.0,
             o.y + 432.0,
             crate::i18n::t(
-                "Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
+                "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
             ),
             LIGHT_TEXT(),
             o.x + 392.0,
@@ -2527,21 +2527,21 @@ impl OptionsDialog {
             "Show download complete dialog",
             true,
         );
-        // MDM's (#1773): pop-ups wait while a full-screen app, a presentation or the locked
+        // CDO's (#1773): pop-ups wait while a full-screen app, a presentation or the locked
         // screen is on (hold.rs). A row under Download complete; the note and the separator 19
         // lower, the four rows after them 20 apart (were 29, 25, 24) to end where they did.
         let hold = winui::checkbox_light(
             ui,
             o + vec2(24.0, 179.0),
             &mut s.hold_popups,
-            // i18n: checkbox, Options → Downloads: Download complete and MDM's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
+            // i18n: checkbox, Options → Downloads: Download complete and CDO's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
             "Don't show pop-ups while a full-screen app or presentation is running",
             true,
         );
         if hold.hovered() {
             // i18n: tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
             hold.on_hover_text(crate::i18n::t(
-                "\"Download complete\" and the other windows MDM opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show",
+                "\"Download complete\" and the other windows CDO opens by itself wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when you're back. The windows you open yourself, and links from your browser, always show",
             ));
         }
         // Download complete snoozed (#741): until when, and Resume now, in the note's place
@@ -2600,14 +2600,14 @@ impl OptionsDialog {
             ui,
             o + vec2(24.0, 295.0),
             &mut s.exit_when_all_done,
-            // i18n: checkbox, Options → Downloads (#2487): MDM exits once every download is finished
-            "Exit MDM when all downloads finish",
+            // i18n: checkbox, Options → Downloads (#2487): CDO exits once every download is finished
+            "Exit CDO when all downloads finish",
             true,
         );
         if exit.hovered() {
-            // i18n: tooltip of "Exit MDM when all downloads finish"
+            // i18n: tooltip of "Exit CDO when all downloads finish"
             exit.on_hover_text(crate::i18n::t(
-                "When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, MDM exits. Torrents that are only sharing don't keep it open, and exiting stops their sharing",
+                "When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, CDO exits. Torrents that are only sharing don't keep it open, and exiting stops their sharing",
             ));
         }
         winui::etched_h(&p, o.x + 21.0, o.y + 314.0, 381.0);
@@ -2668,15 +2668,15 @@ impl OptionsDialog {
         if cut {
             winui::full_on_hover(ui, rect, "opt-user-agent", label);
         }
-        let agent = mdm_engine::agent::automatic();
-        let tip = match mdm_engine::agent::automatic_browser() {
+        let agent = cdo_engine::agent::automatic();
+        let tip = match cdo_engine::agent::automatic_browser() {
             Some(browser) => crate::i18n::fmt(
                 // i18n: tooltip; {browser} is a browser and its version, e.g. "Brave 157"
                 crate::i18n::t("Your default browser's User-Agent: {browser}"),
                 &[("browser", &browser)],
             ),
-            None if mdm_engine::agent::looked_for() => crate::i18n::t(
-                "Your default browser isn't one MDM knows: a current Chrome's User-Agent",
+            None if cdo_engine::agent::looked_for() => crate::i18n::t(
+                "Your default browser isn't one CDO knows: a current Chrome's User-Agent",
             )
             .to_owned(),
             None => crate::i18n::t("Looking for your default browser...").to_owned(),
@@ -2687,7 +2687,7 @@ impl OptionsDialog {
             ui,
             o + vec2(auto_x, 378.0),
             &mut self.ua_auto,
-            // i18n: checkbox: the User-Agent is the default browser's, which MDM finds itself
+            // i18n: checkbox: the User-Agent is the default browser's, which CDO finds itself
             "Automatic",
             true,
         )
@@ -2746,7 +2746,7 @@ impl OptionsDialog {
             true,
             "opt-conns",
         );
-        let locked = mdm_engine::download::MAX_CONNECTIONS;
+        let locked = cdo_engine::download::MAX_CONNECTIONS;
         let line = crate::i18n::fmt(
             // i18n: checkbox under the number of connections per download; {n} is 32
             crate::i18n::t("Allow more than {n} connections"),
@@ -3156,8 +3156,8 @@ impl OptionsDialog {
         winui::etched_h(&p, o.x + 22.0, o.y + 159.0, 380.0);
         winui::etched_h(&p, o.x + 21.0, o.y + 187.0, 380.0);
         winui::etched_h(&p, o.x + 21.0, o.y + 242.0, 380.0);
-        // The script's address (http, https or file): MDM fetches and runs it (pacfetch.rs,
-        // mdm_engine::pac).
+        // The script's address (http, https or file): CDO fetches and runs it (pacfetch.rs,
+        // cdo_engine::pac).
         let script = s.proxy_mode == 2;
         // i18n: noun: the web address (URL)
         disabled_label(&p, o.x + 30.0, o.y + 228.0, "Address", script, false);
@@ -3320,10 +3320,10 @@ impl OptionsDialog {
                 .as_ref()
                 .map(|(_, a)| a.clone())
                 .unwrap_or_else(crate::netwatch::adapters);
-            let opts = mdm_engine::Options {
+            let opts = cdo_engine::Options {
                 dns: self.s.dns(),
-                route: mdm_engine::net::route_for(&self.s.net_adapter, &adapters),
-                ..mdm_tools::net(self.s.proxy())
+                route: cdo_engine::net::route_for(&self.s.net_adapter, &adapters),
+                ..cdo_tools::net(self.s.proxy())
             };
             let ctx = ui.ctx().clone();
             std::thread::spawn(move || {
@@ -3369,7 +3369,7 @@ impl OptionsDialog {
     /// and what it is doing now. The list is the computer's adapters, read every 2 s; the one
     /// chosen stays in it while it's gone, "(not connected)".
     fn adapter_row(&mut self, ui: &mut Ui, o: Pos2) {
-        use mdm_engine::Route;
+        use cdo_engine::Route;
         let stale = self
             .adapters
             .as_ref()
@@ -3437,7 +3437,7 @@ impl OptionsDialog {
             self.s.net_adapter = values[i].clone();
         }
         // What it does now.
-        let (line, ok) = match mdm_engine::net::route_for(&self.s.net_adapter, &adapters) {
+        let (line, ok) = match cdo_engine::net::route_for(&self.s.net_adapter, &adapters) {
             Route::Any => (
                 // i18n: Options → Network adapter: what "Any" means
                 crate::i18n::t("Each connection takes the system's route.").to_owned(),
@@ -3513,7 +3513,7 @@ impl OptionsDialog {
                         if vault.unread(&format!("debrid/{}", a.id))
                             && vault.kept() == crate::secrets::Kept::Locked
                         {
-                            // i18n: Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; MDM never unlocks it
+                            // i18n: Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; CDO never unlocks it
                             crate::i18n::t("in the locked keyring").to_owned()
                         } else {
                             // i18n: Options → Accounts: the account's sign-in can't be read (signed out, or the settings came from another computer)
@@ -3653,7 +3653,7 @@ impl OptionsDialog {
             ui,
             o + vec2(21.0, 324.0),
             &mut self.s.debrid_torrents,
-            // i18n: Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
+            // i18n: Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; CDO then downloads the files from it (no connections to peers)
             "Send torrents and magnet links to the first account instead of to peers",
             self.s.debrid_on,
         );
@@ -3664,7 +3664,7 @@ impl OptionsDialog {
             o.y + 358.0,
             // i18n: Options → Accounts: what these accounts are, and the services' rule against sharing
             crate::i18n::t(
-                "A debrid service downloads a file host's link with your own paid account and gives MDM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.",
+                "A debrid service downloads a file host's link with your own paid account and gives CDO a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.",
             ),
             LIGHT_TEXT(),
             o.x + 404.0,
@@ -3794,12 +3794,12 @@ impl OptionsDialog {
     /// Sites Logins → Cookies for video sites (#229): Off, the browser whose cookies yt-dlp
     /// reads on this computer (`--cookies-from-browser`) when the extension passed none, and its
     /// profile (a name, or a folder: a Chromium fork's), or a cookie file of the person's own
-    /// (#2691, [`mdm_tools::cookiefile`]).
+    /// (#2691, [`cdo_tools::cookiefile`]).
     fn video_cookies(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
         // i18n: Options → Sites Logins: group box title: yt-dlp signs in to video sites with a browser's cookies
         group(ui, o, 16.0, 250.0, 392.0, 150.0, "Cookies for video sites");
-        let browsers = mdm_tools::proc::cookie_browsers();
+        let browsers = cdo_tools::proc::cookie_browsers();
         let at = self.cookie_browser.min(browsers.len() - 1);
         let from_file = self.s.video_cookies == crate::settings::VIDEO_COOKIES_FILE;
         let on = !self.s.video_cookies.is_empty() && !from_file;
@@ -3809,7 +3809,7 @@ impl OptionsDialog {
         );
         // i18n: Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
         let file_tip = crate::i18n::t(
-            "A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.",
+            "A cookie file you exported from your browser (cookies.txt, or a JSON export). CDO only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.",
         );
         // i18n: Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
         let off = winui::radio_light(ui, o + vec2(30.0, 268.0), !on && !from_file, "Off", true)
@@ -4002,7 +4002,7 @@ impl OptionsDialog {
         )
         .on_hover_text(crate::i18n::t(
             // i18n: Options → Sites Logins → Use my yt-dlp config file: its tooltip
-            "yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what MDM chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.",
+            "yt-dlp also reads its own config files (on Windows %APPDATA%\\yt-dlp\\config.txt, on Linux and macOS ~/.config/yt-dlp/config). Most of what CDO chooses, the folder, the name and the quality, still wins, but options there that skip or filter videos apply too.",
         ));
         // Allowed HTTPS certificates (#1964): sites whose certificate the user chose to trust.
         // i18n: Options → Sites Logins: button: opens the list of allowed HTTPS site certificates
@@ -4209,10 +4209,10 @@ impl OptionsDialog {
         // found (#1525), at the row's end.
         let own = !s.seven_zip_path.is_empty();
         let tool_label = if own {
-            // i18n: Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip MDM finds on the computer by itself
+            // i18n: Options → Archives: button, shown once a 7-Zip program was chosen with "Use another program...": go back to the 7-Zip CDO finds on the computer by itself
             crate::i18n::mark("Find 7-Zip automatically")
         } else {
-            // i18n: Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one MDM finds
+            // i18n: Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one CDO finds
             crate::i18n::mark("Use another program...")
         };
         let (tool_x, tool_w) =
@@ -4347,7 +4347,7 @@ impl OptionsDialog {
             boxes[0],
             &mut self.folder_depth,
             0,
-            u64::from(mdm_engine::folder::MAX_DEPTH),
+            u64::from(cdo_engine::folder::MAX_DEPTH),
             true,
             "opt-folder-depth",
         );
@@ -4642,7 +4642,7 @@ impl OptionsDialog {
             102.0,
             383.0,
             299.0,
-            "Select sounds for Mister Download Manager events",
+            "Select sounds for Chief Download Officer events",
         );
         let list_on_screen = r(o, 33.0, 112.0, 366.0, 250.0);
         list_frame(&p, list_on_screen);
@@ -4813,7 +4813,7 @@ impl OptionsDialog {
     // ---- entry dialogs --------------------------------------------------------------------
 
     /// The computer's adapters, read again every 2 s (Proxy / Socks' adapter, Remote's address).
-    fn adapters_now(&mut self) -> Vec<mdm_engine::net::Adapter> {
+    fn adapters_now(&mut self) -> Vec<cdo_engine::net::Adapter> {
         let stale = self
             .adapters
             .as_ref()
@@ -4827,7 +4827,7 @@ impl OptionsDialog {
             .unwrap_or_default()
     }
 
-    /// Remote's port as typed, or the one saved when it isn't a port MDM takes.
+    /// Remote's port as typed, or the one saved when it isn't a port CDO takes.
     fn remote_port(&self) -> u16 {
         self.port
             .trim()
@@ -4837,7 +4837,7 @@ impl OptionsDialog {
             .unwrap_or(self.from.remote_port)
     }
 
-    /// aria2 RPC's port as typed, or the one saved when it isn't a port MDM takes.
+    /// aria2 RPC's port as typed, or the one saved when it isn't a port CDO takes.
     fn aria2_port(&self) -> u16 {
         self.aria2_port
             .trim()
@@ -4871,7 +4871,7 @@ impl OptionsDialog {
     }
 
     /// The remote control as this draft says (on, address, port).
-    fn remote_config(&self) -> mdm_remote::Config {
+    fn remote_config(&self) -> cdo_remote::Config {
         let mut s = self.s.clone();
         s.remote_port = self.remote_port();
         crate::remote::config(&s)
@@ -4889,10 +4889,10 @@ impl OptionsDialog {
     }
 
     /// Remote (#141, ours): phones and computers on the local network add and control
-    /// downloads from a page MDM serves, once paired with a code shown here.
+    /// downloads from a page CDO serves, once paired with a code shown here.
     fn remote_page(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
-        // i18n: Options page title: control MDM from a phone or another computer on the local network
+        // i18n: Options page title: control CDO from a phone or another computer on the local network
         let title = crate::i18n::mark("Remote control");
         let w = winui::text_width_font(&p, winui::tahoma_bold(), title);
         header(ui, o, Icon::PageRemote, title, true, 406.0 - w, 61.0, 406.0);
@@ -4902,7 +4902,7 @@ impl OptionsDialog {
             o + vec2(21.0, 92.0),
             &mut self.s.remote_on,
             // i18n: Options → Remote check box (off by default)
-            "Let phones and computers on the local network control MDM",
+            "Let phones and computers on the local network control CDO",
             true,
         );
         let on = self.s.remote_on;
@@ -4911,12 +4911,12 @@ impl OptionsDialog {
             &p,
             o.x + 21.0,
             o.y + 131.0,
-            // i18n: Options → Remote: label before the choice of the address MDM listens on
+            // i18n: Options → Remote: label before the choice of the address CDO listens on
             crate::i18n::t("Listen on:"),
             color,
         );
         let chosen = self.s.remote_listen.trim().to_owned();
-        let mut values = vec![String::new(), mdm_remote::addrs::THIS_COMPUTER.to_owned()];
+        let mut values = vec![String::new(), cdo_remote::addrs::THIS_COMPUTER.to_owned()];
         let mut labels = vec![
             // i18n: Options → Remote → Listen on: the default: each of the computer's private local network addresses (never one the internet reaches)
             crate::i18n::t("Every local network address").to_owned(),
@@ -4968,7 +4968,7 @@ impl OptionsDialog {
         let running = self.remote.as_ref().map(|r| r.status());
         let urls = self.remote.as_ref().map(|r| r.urls()).unwrap_or_default();
         let changed = self.remote_config() != crate::remote::config(&self.from);
-        use mdm_remote::Status;
+        use cdo_remote::Status;
         let (line, ok) = match &running {
             _ if changed => (
                 // i18n: Options → Remote → Status: the settings were changed; they apply on OK
@@ -4977,7 +4977,7 @@ impl OptionsDialog {
             ),
             None | Some(Status::Off) => (
                 // i18n: Options → Remote → Status: the remote control is off
-                crate::i18n::t("Off: nothing on the network can reach MDM.").to_owned(),
+                crate::i18n::t("Off: nothing on the network can reach CDO.").to_owned(),
                 true,
             ),
             Some(Status::Listening(_)) => (
@@ -5081,7 +5081,7 @@ impl OptionsDialog {
                 (crate::i18n::mark("Device"), 120.0),
                 // i18n: column title: when the device was paired
                 (crate::i18n::mark("Paired"), 256.0),
-                // i18n: column title: when the device last reached MDM
+                // i18n: column title: when the device last reached CDO
                 (crate::i18n::mark("Last seen"), 392.0),
             ],
             &rows,
@@ -5123,12 +5123,12 @@ impl OptionsDialog {
         )
         .clicked()
             || del_key;
-        // Send to devices (#2141): the MDMs this one sends downloads to, which needs no
+        // Send to devices (#2141): the CDOs this one sends downloads to, which needs no
         // remote control of its own.
         let send_to = winui::button_light(
             ui,
             r(o, 252.0, 374.0, 156.0, 21.0),
-            // i18n: Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+            // i18n: Options → Remote button: opens the window that pairs CDO with a phone or another computer it sends downloads to
             "Send to devices...",
             ButtonKind::Normal,
             false,
@@ -5137,7 +5137,7 @@ impl OptionsDialog {
         if send_to {
             self.sub = Some(Sub::SendTo(Box::default()));
         }
-        // aria2 RPC (#2171): programs made for aria2 hand their downloads to MDM.
+        // aria2 RPC (#2171): programs made for aria2 hand their downloads to CDO.
         let aria2 = winui::button_light(
             ui,
             r(o, 16.0, 402.0, 130.0, 21.0),
@@ -5185,7 +5185,7 @@ impl OptionsDialog {
             o.y + 438.0,
             // i18n: Options → Remote, at the bottom of the page
             crate::i18n::t(
-                "Only paired devices see or change anything. The first time, the phone's browser warns about MDM's own certificate: its fingerprint is the one above.",
+                "Only paired devices see or change anything. The first time, the phone's browser warns about CDO's own certificate: its fingerprint is the one above.",
             ),
             LIGHT_TEXT(),
             o.x + 406.0,
@@ -5197,7 +5197,7 @@ impl OptionsDialog {
     /// What the aria2 RPC does now, and whether that is well (else it is drawn as an error): as
     /// saved, or that OK changes it.
     fn aria2_state_line(&self) -> (String, bool) {
-        use mdm_aria2::Status;
+        use cdo_aria2::Status;
         let changed = self.aria2_changed();
         match self.aria2.as_ref().map(|a| a.status()) {
             _ if changed => (
@@ -5266,7 +5266,7 @@ impl OptionsDialog {
                     o.y + 20.0,
                     // i18n: Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
                     crate::i18n::t(
-                        "Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.",
+                        "Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to CDO. Give them the address and the secret below.",
                     ),
                     LIGHT_TEXT(),
                     o.x + 406.0,
@@ -5430,8 +5430,8 @@ impl OptionsDialog {
         matches!(out, Outcome::Open)
     }
 
-    /// Remote → Send to devices... (#2141): the paired MDMs this one sends to (Remove unpairs
-    /// on both sides), the MDMs found on the network (discovery only lists: a click fills the
+    /// Remote → Send to devices... (#2141): the paired CDOs this one sends to (Remove unpairs
+    /// on both sides), the CDOs found on the network (discovery only lists: a click fills the
     /// address), and the address and code that pair one. False when it closes.
     fn send_to_window(&mut self, ctx: &egui::Context, edit: &mut SendToEdit) -> bool {
         let Some(remote) = self.remote.clone() else {
@@ -5476,9 +5476,9 @@ impl OptionsDialog {
                     &p,
                     o.x + 14.0,
                     o.y + 24.0,
-                    // i18n: Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+                    // i18n: Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are CDO's page and button on the other device
                     crate::i18n::t(
-                        "Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.",
+                        "Send downloads to a phone or another computer with CDO on this network. On it, turn on Remote and click Pair a device, then type its code here.",
                     ),
                     LIGHT_TEXT(),
                     o.x + 406.0,
@@ -5500,11 +5500,11 @@ impl OptionsDialog {
                     &p,
                     o.x + 14.0,
                     o.y + 82.0,
-                    // i18n: Options → Remote → Send to devices: label above the list of devices this MDM sends to
-                    crate::i18n::t("Devices this MDM sends to:"),
+                    // i18n: Options → Remote → Send to devices: label above the list of devices this CDO sends to
+                    crate::i18n::t("Devices this CDO sends to:"),
                     LIGHT_TEXT(),
                 );
-                edit.peers.name = crate::i18n::t("Devices this MDM sends to:");
+                edit.peers.name = crate::i18n::t("Devices this CDO sends to:");
                 let (_, del_key) = report(
                     ui,
                     o,
@@ -5541,13 +5541,13 @@ impl OptionsDialog {
                     remote.forget_peer(&d.id);
                     edit.peers.selected = None;
                 }
-                // The network's MDMs: found, never trusted for it (a click fills the address).
+                // The network's CDOs: found, never trusted for it (a click fills the address).
                 let found = remote.found();
                 text(
                     &p,
                     o.x + 14.0,
                     o.y + 232.0,
-                    // i18n: Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+                    // i18n: Options → Remote → Send to devices: label above the list of CDOs found on the local network (not paired yet)
                     crate::i18n::t("Found on this network:"),
                     LIGHT_TEXT(),
                 );
@@ -5709,7 +5709,7 @@ impl OptionsDialog {
                         o.y + 30.0,
                         // i18n: Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
                         crate::i18n::t(
-                            "MDM can't be reached on the network now: Options → Remote says why.",
+                            "CDO can't be reached on the network now: Options → Remote says why.",
                         ),
                         crate::theme::colors().error_strong,
                         o.x + 346.0,
@@ -5724,7 +5724,7 @@ impl OptionsDialog {
                 if let Some(name) = &paired {
                     let line = crate::i18n::fmt(
                         // i18n: Options → Remote → Pair a device: done; {device} = the name it was given
-                        crate::i18n::t("{device} is paired. It can control MDM now."),
+                        crate::i18n::t("{device} is paired. It can control CDO now."),
                         &[("device", &crate::i18n::isolate(name))],
                     );
                     winui::paragraph(
@@ -5997,7 +5997,7 @@ impl OptionsDialog {
                 .clicked();
                 if free {
                     if new {
-                        let blank = mdm_ipc::siterules::SiteRule::default();
+                        let blank = cdo_ipc::siterules::SiteRule::default();
                         let fields = crate::requestedit::RequestEdit::rule(&blank, None, default);
                         edit.editing = Some((None, String::new(), fields));
                     }
@@ -6088,7 +6088,7 @@ impl OptionsDialog {
                 Outcome::Done(()) => {
                     let site = site.trim().to_owned();
                     let taken = edit.rows.iter().enumerate().any(|(i, r)| {
-                        Some(i) != row && mdm_ipc::siterules::same_pattern(&r.rule.site, &site)
+                        Some(i) != row && cdo_ipc::siterules::same_pattern(&r.rule.site, &site)
                     });
                     let read = if site.is_empty() || site.contains(char::is_whitespace) {
                         Err(crate::i18n::t(
@@ -6108,7 +6108,7 @@ impl OptionsDialog {
                     match read {
                         Ok(e) => {
                             let rule = RuleRow {
-                                rule: mdm_ipc::siterules::SiteRule {
+                                rule: cdo_ipc::siterules::SiteRule {
                                     site,
                                     user_agent: e.user_agent.unwrap_or_default(),
                                     browser_like: e.browser_like,
@@ -6359,7 +6359,7 @@ impl OptionsDialog {
                         let shade = if on { LIGHT_TEXT() } else { LIGHT_DISABLED() };
                         // i18n: Options → Download panels: the size of the download button over videos, chosen under it (Automatic / Full / Compact)
                         let size_label = crate::i18n::t("Button size:");
-                        let scale_items = mdm_ipc::capture::VIDEO_PANEL_SCALES
+                        let scale_items = cdo_ipc::capture::VIDEO_PANEL_SCALES
                             .map(|s| crate::i18n::percent(f64::from(s) / 100.0, 0));
                         let scale_refs: [&str; 3] = [
                             scale_items[0].as_str(),
@@ -6381,7 +6381,7 @@ impl OptionsDialog {
                         if size_cut {
                             winui::full_on_hover(ui, size_rc, "opt-panels-size", size_label);
                         }
-                        let scale_at = mdm_ipc::capture::VIDEO_PANEL_SCALES
+                        let scale_at = cdo_ipc::capture::VIDEO_PANEL_SCALES
                             .iter()
                             .position(|&s| s == scale)
                             .unwrap_or(1);
@@ -6393,7 +6393,7 @@ impl OptionsDialog {
                             on,
                             "opt-panel-scale",
                         ) {
-                            scale = mdm_ipc::capture::VIDEO_PANEL_SCALES[i];
+                            scale = cdo_ipc::capture::VIDEO_PANEL_SCALES[i];
                         }
                         let captions = [
                             // i18n: Options → Download panels → Button size: the round button in a feed and over a small video, the button with its words over a big one (the default)
@@ -6502,7 +6502,7 @@ impl OptionsDialog {
                         if let Some(path) = winui::picked(ui.ctx(), "opt-panels-export") {
                             said = match std::fs::write(
                                 &path,
-                                mdm_ipc::capture::sites_to_text(&sites),
+                                cdo_ipc::capture::sites_to_text(&sites),
                             ) {
                                 Ok(()) => crate::i18n::tn(
                                     sites.split_whitespace().count() as u64,
@@ -6519,7 +6519,7 @@ impl OptionsDialog {
                             said = match read_sites_file(&path) {
                                 Ok(text) => {
                                     let (merged, added) =
-                                        mdm_ipc::capture::merge_sites(&sites, &text);
+                                        cdo_ipc::capture::merge_sites(&sites, &text);
                                     sites = merged;
                                     crate::i18n::tn(
                                         added as u64,
@@ -6628,13 +6628,13 @@ impl OptionsDialog {
                     .map(|c| {
                         let reason = match c.problem {
                             // i18n: Allowed certificates table: short reason label
-                            mdm_engine::CertProblem::Expired => crate::i18n::t("Expired"),
+                            cdo_engine::CertProblem::Expired => crate::i18n::t("Expired"),
                             // i18n: Allowed certificates table: short reason label
-                            mdm_engine::CertProblem::NotYetValid => crate::i18n::t("Not yet valid"),
+                            cdo_engine::CertProblem::NotYetValid => crate::i18n::t("Not yet valid"),
                             // i18n: Allowed certificates table: short reason label
-                            mdm_engine::CertProblem::Untrusted => crate::i18n::t("Not trusted"),
+                            cdo_engine::CertProblem::Untrusted => crate::i18n::t("Not trusted"),
                             // i18n: Allowed certificates table: short reason label
-                            mdm_engine::CertProblem::WrongName => crate::i18n::t("Wrong name"),
+                            cdo_engine::CertProblem::WrongName => crate::i18n::t("Wrong name"),
                             _ => crate::i18n::t("Other"),
                         };
                         vec![
@@ -6743,7 +6743,7 @@ impl OptionsDialog {
                             o.y + 20.0,
                             // i18n: Archive passwords window: how the list is used
                             crate::i18n::t(
-                                "One password per line, tried in this order on an encrypted archive before MDM asks. The one that fits moves to the top.",
+                                "One password per line, tried in this order on an encrypted archive before CDO asks. The one that fits moves to the top.",
                             ),
                             LIGHT_TEXT(),
                             o.x + 406.0,
@@ -6819,7 +6819,7 @@ impl OptionsDialog {
                 let out = window(
                     ctx,
                     "opt-keys",
-                    // i18n: window title: the keys that force or prevent downloading with MDM
+                    // i18n: window title: the keys that force or prevent downloading with CDO
                     "Keys",
                     [
                         400.0,
@@ -6834,7 +6834,7 @@ impl OptionsDialog {
                             o.x + 14.0,
                             o.y + 22.0,
                             crate::i18n::t(
-                                "Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.",
+                                "Hold Alt while clicking a link to let the browser download it instead of Chief Download Officer.",
                             ),
                             LIGHT_TEXT(),
                             o.x + 386.0,
@@ -7007,17 +7007,17 @@ impl OptionsDialog {
                                 )
                                 .clicked()
                             {
-                                crate::help::open_page(&mdm_ipc::extension::help_doc(why));
+                                crate::help::open_page(&cdo_ipc::extension::help_doc(why));
                             }
                             // Not from a portable copy, nor one in a temporary folder: neither
                             // registers (#818).
                             if c.why == Some("not-installed")
-                                && mdm_ipc::portable_dir().is_none()
+                                && cdo_ipc::portable_dir().is_none()
                                 && !crate::extension::temporary_copy()
                                 && winui::button_light(
                                     ui,
                                     r(o, set_up_at.0, y, set_up_at.1, 25.0),
-                                    // i18n: button in Test browser integration: register MDM's helper with the browsers
+                                    // i18n: button in Test browser integration: register CDO's helper with the browsers
                                     "Set it up",
                                     ButtonKind::Normal,
                                     false,
@@ -7093,14 +7093,14 @@ const PROXY_PROBE: &str = "https://one.one.one.one/cdn-cgi/trace";
 
 /// One request through `opts`' proxy, DNS and adapter (#1558): how long it took and the address
 /// the server saw, or why it failed (with the proxy's own words: refused, a login it wants).
-fn proxy_probe(opts: &mdm_engine::Options) -> Result<(std::time::Duration, String), String> {
+fn proxy_probe(opts: &cdo_engine::Options) -> Result<(std::time::Duration, String), String> {
     let url = url::Url::parse(PROXY_PROBE).map_err(|e| e.to_string())?;
     let rt = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()
         .map_err(|e| e.to_string())?;
     rt.block_on(async {
-        let client = mdm_engine::http_client(opts, &url).map_err(|e| e.to_string())?;
+        let client = cdo_engine::http_client(opts, &url).map_err(|e| e.to_string())?;
         let start = std::time::Instant::now();
         let answer = tokio::time::timeout(std::time::Duration::from_secs(20), async {
             client
@@ -7196,7 +7196,7 @@ fn display_dir(dir: &std::path::Path) -> String {
 /// OK / Cancel at (x, y), OK only when `valid`.
 /// Connection → DNS → Settings...: how it's asked, its servers, the fallback, a test.
 fn dns_dialog(ui: &mut Ui, o: Pos2, e: &mut DnsEdit) -> Outcome<()> {
-    use mdm_engine::dns::{Mode, Preset};
+    use cdo_engine::dns::{Mode, Preset};
     let p = ui.painter().clone();
     let preset = Preset::by_id(&e.provider);
     // i18n: Options → DNS settings: heading over the ways of asking the DNS
@@ -7343,7 +7343,7 @@ fn dns_dialog(ui: &mut Ui, o: Pos2, e: &mut DnsEdit) -> Outcome<()> {
                 .build()
                 .map_err(|e| e.to_string())
                 .and_then(|rt| {
-                    rt.block_on(mdm_engine::dns::test(&c, "github.com", &[], &route))
+                    rt.block_on(cdo_engine::dns::test(&c, "github.com", &[], &route))
                         .map_err(|e| e.to_string())
                 });
             let line = match result {
@@ -7400,7 +7400,7 @@ fn dns_dialog(ui: &mut Ui, o: Pos2, e: &mut DnsEdit) -> Outcome<()> {
 /// Accounts → Add...: the service, a token (or user name and password) typed in, and the sign-in
 /// on its thread (#44).
 struct AccountEdit {
-    service: mdm_debrid::ServiceKind,
+    service: cdo_debrid::ServiceKind,
     token: String,
     user: String,
     password: String,
@@ -7412,7 +7412,7 @@ struct AccountEdit {
 impl Default for AccountEdit {
     fn default() -> Self {
         AccountEdit {
-            service: mdm_debrid::ServiceKind::ALL[0],
+            service: cdo_debrid::ServiceKind::ALL[0],
             token: String::new(),
             user: String::new(),
             password: String::new(),
@@ -7440,7 +7440,7 @@ fn account_dialog(ui: &mut Ui, o: Pos2, e: &mut AccountEdit) -> Outcome<settings
         crate::i18n::t("Service:"),
         LIGHT_TEXT(),
     );
-    let all = mdm_debrid::ServiceKind::ALL;
+    let all = cdo_debrid::ServiceKind::ALL;
     let names: Vec<&str> = all.iter().map(|k| k.name()).collect();
     let at = all.iter().position(|k| *k == e.service).unwrap_or(0);
     if let Some(i) = winui::combo_light(
@@ -7542,7 +7542,7 @@ fn account_dialog(ui: &mut Ui, o: Pos2, e: &mut AccountEdit) -> Outcome<settings
             &crate::i18n::fmt(
                 // i18n: Options → Add an account: waiting while the user types the code at the service's page; {page} its address, {time} minutes:seconds left
                 crate::i18n::t(
-                    "Type this code at {page} and allow MDM; waiting for you (the code expires in {time}).",
+                    "Type this code at {page} and allow CDO; waiting for you (the code expires in {time}).",
                 ),
                 &[
                     ("page", &crate::i18n::ltr(page)),
@@ -7913,7 +7913,7 @@ fn tab_row(
 }
 
 /// The sections a phone lists (page, tab title), in the tabs' order. Not on Android: Sounds (no
-/// sound player there yet) and Remote (no desktop browser add-on to pair with a phone's MDM).
+/// sound player there yet) and Remote (no desktop browser add-on to pair with a phone's CDO).
 const PHONE_SECTIONS: [(usize, &str); 10] = [
     (0, "General"),
     (1, "File types"),
@@ -8046,7 +8046,7 @@ fn tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
         (4, crate::i18n::mark("Connection"), 330.0, 419.0, 349.0),
         (
             REMOTE_PAGE,
-            // i18n: tab title: control MDM from a phone or another computer on the local network
+            // i18n: tab title: control CDO from a phone or another computer on the local network
             crate::i18n::mark("Remote"),
             380.0,
             419.0,
@@ -8394,7 +8394,7 @@ pub(crate) fn list_frame(p: &egui::Painter, rc: Rect) {
 pub struct SendToEdit {
     address: String,
     code: String,
-    pairing: Option<mdm_remote::Pending<Result<mdm_remote::Peer, mdm_remote::client::Error>>>,
+    pairing: Option<cdo_remote::Pending<Result<cdo_remote::Peer, cdo_remote::client::Error>>>,
     /// The last pairing's outcome: (what it said, whether it failed).
     said: Option<(String, bool)>,
     peers: winui::RowList,
@@ -8402,8 +8402,8 @@ pub struct SendToEdit {
 }
 
 /// Why a pairing didn't work, in the interface's language.
-fn pair_error(e: &mdm_remote::client::Error) -> String {
-    use mdm_remote::client::Error;
+fn pair_error(e: &cdo_remote::client::Error) -> String {
+    use cdo_remote::client::Error;
     match e {
         Error::WrongCode { left } => crate::i18n::fmt(
             // i18n: Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
@@ -8850,19 +8850,19 @@ fn kept_text(kept: crate::secrets::Kept) -> Option<&'static str> {
         Kept::Portable => crate::i18n::mark(
             "This portable copy keeps sign-ins and passwords in its own settings, which only you can read.",
         ),
-        // i18n: Options → Accounts (Linux): the system keyring is locked (MDM never unlocks it: that would ask for its password), so the sign-ins stay in MDM's settings folder, which only the user's account may read
+        // i18n: Options → Accounts (Linux): the system keyring is locked (CDO never unlocks it: that would ask for its password), so the sign-ins stay in CDO's settings folder, which only the user's account may read
         Kept::Locked => crate::i18n::mark(
-            "The system keyring is locked and MDM doesn't unlock it, so sign-ins and passwords are kept in MDM's settings, which only you can read.",
+            "The system keyring is locked and CDO doesn't unlock it, so sign-ins and passwords are kept in CDO's settings, which only you can read.",
         ),
         #[cfg(windows)]
-        // i18n: Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
+        // i18n: Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in CDO's settings, encrypted so that only this Windows account can read them
         Kept::Missing => crate::i18n::mark(
-            "Windows Credential Manager didn't answer, so sign-ins and passwords are kept in MDM's settings, encrypted for your Windows account.",
+            "Windows Credential Manager didn't answer, so sign-ins and passwords are kept in CDO's settings, encrypted for your Windows account.",
         ),
         #[cfg(not(windows))]
-        // i18n: Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
+        // i18n: Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in CDO's settings folder, which only the user's account may read
         Kept::Missing => crate::i18n::mark(
-            "No system keyring answered, so sign-ins and passwords are kept in MDM's settings, which only you can read.",
+            "No system keyring answered, so sign-ins and passwords are kept in CDO's settings, which only you can read.",
         ),
     })
 }
@@ -8883,8 +8883,8 @@ fn snooze_line(ui: &mut Ui, p: &egui::Painter, o: Pos2, until: crate::finish::Un
             )
         }
         crate::finish::Until::Restart => {
-            // i18n: Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
-            crate::i18n::t("Download complete is snoozed until MDM restarts").to_owned()
+            // i18n: Options, Downloads, under "Show download complete dialog": snoozed with "Until CDO restarts"
+            crate::i18n::t("Download complete is snoozed until CDO restarts").to_owned()
         }
     };
     // i18n: link after "Download complete is snoozed until 14:30": ends the snooze now
@@ -8916,7 +8916,7 @@ mod tests {
     /// order is the list's.
     #[test]
     fn site_rules_rows_keep_rules_and_exceptions_in_step() {
-        use mdm_ipc::siterules::SiteRule;
+        use cdo_ipc::siterules::SiteRule;
         let mut s = Settings {
             conn_exceptions: vec![("slow.example.org".into(), 1), ("*.example.test".into(), 4)],
             site_rules: vec![SiteRule {
@@ -9007,7 +9007,7 @@ mod tests {
             s.proxy_none_chosen,
             "the browser box unticked while it's on"
         );
-        assert_eq!(s.proxy(), mdm_engine::Proxy::Direct);
+        assert_eq!(s.proxy(), cdo_engine::Proxy::Direct);
         s.proxy_mode = 3;
         note_proxy_choice(&mut s, 0, false, false);
         assert!(!s.proxy_none_chosen, "Get System's Manual");
@@ -9030,7 +9030,7 @@ mod tests {
                 proxy_host: typed.into(),
                 ..Settings::default()
             };
-            s.site_rules.push(mdm_ipc::siterules::SiteRule {
+            s.site_rules.push(cdo_ipc::siterules::SiteRule {
                 site: "a.test".into(),
                 proxy: Some("bob:S3CRET-rule@rule.example.test:3128".into()),
                 ..Default::default()
@@ -9096,12 +9096,12 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("sites.txt");
         let sites = "a.test *.b.test";
-        std::fs::write(&file, mdm_ipc::capture::sites_to_text(sites)).unwrap();
+        std::fs::write(&file, cdo_ipc::capture::sites_to_text(sites)).unwrap();
         let text = read_sites_file(&file).unwrap();
         assert_eq!(text, "a.test\n*.b.test\n");
-        let (back, added) = mdm_ipc::capture::merge_sites("", &text);
+        let (back, added) = cdo_ipc::capture::merge_sites("", &text);
         assert_eq!((back.as_str(), added), (sites, 2));
-        assert_eq!(mdm_ipc::capture::merge_sites(sites, &text).1, 0);
+        assert_eq!(cdo_ipc::capture::merge_sites(sites, &text).1, 0);
     }
 
     /// One frame of `draw` at the origin, with `events` as its input.

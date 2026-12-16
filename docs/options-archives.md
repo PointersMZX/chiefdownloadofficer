@@ -20,7 +20,7 @@ The **Archives** page of **Options** sets what happens to ZIP, 7Z, RAR, TAR, GZ 
 
 ## Check archives for damage when they finish {#test-archives}
 
-**Test archives when their download completes, up to 4 GB** is on by default. A ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). Change the size in its box. A larger archive isn't tested by itself, as a test reads the whole file: right-click → **Test archive** tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for **Redownload**. See [Testing archives](link-grabber.md#testing-archives).
+**Test archives when their download completes, up to 4 GB** is on by default. A ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by CDO itself). Change the size in its box. A larger archive isn't tested by itself, as a test reads the whole file: right-click → **Test archive** tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for **Redownload**. See [Testing archives](link-grabber.md#testing-archives).
 
 ## Extract into a folder or not {#extract-into}
 
@@ -35,10 +35,10 @@ The **Archives** page of **Options** sets what happens to ZIP, 7Z, RAR, TAR, GZ 
 
 ## 7-Zip for 7z and RAR archives {#seven-zip}
 
-The page says whether **7-Zip** was found. ZIP, TAR, GZ and XZ need nothing more; 7z and RAR archives need 7-Zip, unless they are extracted in place with HatchZip. MDM also finds the 7-Zip inside PeaZip and NanaZip's command line.
+The page says whether **7-Zip** was found. ZIP, TAR, GZ and XZ need nothing more; 7z and RAR archives need 7-Zip, unless they are extracted in place with HatchZip. CDO also finds the 7-Zip inside PeaZip and NanaZip's command line.
 
 - **Use another program...** chooses the 7-Zip command line program yourself (`7z.exe` of a portable copy, or of another archiver). A program that isn't 7-Zip's command line is refused, and the page says so.
-- **Find 7-Zip automatically** goes back to the one MDM finds.
+- **Find 7-Zip automatically** goes back to the one CDO finds.
 
 See [Extracting archives](link-grabber.md).
 
@@ -48,10 +48,10 @@ See [Extracting archives](link-grabber.md).
 
 ## Passwords for encrypted archives {#archive-passwords}
 
-**Archive passwords...** keeps the passwords tried on an encrypted archive before MDM asks you, one per line; the one that fits moves to the top. A package's own password is never added by itself. They are kept in the system's keychain and never go into an exported settings file. See [Archive passwords](link-grabber.md#archive-passwords).
+**Archive passwords...** keeps the passwords tried on an encrypted archive before CDO asks you, one per line; the one that fits moves to the top. A package's own password is never added by itself. They are kept in the system's keychain and never go into an exported settings file. See [Archive passwords](link-grabber.md#archive-passwords).
 
 ![Options, Archives: the Archive passwords button](images/help/archives-passwords.webp)
-*Archive passwords...: the passwords tried before MDM asks.*
+*Archive passwords...: the passwords tried before CDO asks.*
 
 ## Link grabber: look links up when they arrive {#grabber-check}
 
@@ -63,7 +63,7 @@ See [Extracting archives](link-grabber.md).
 
 ## Click'n'Load from link sites {#clicknload}
 
-**Accept Click'n'Load from web pages (port 9666)** lets a link site's Click'n'Load button send its links to MDM's Link grabber. Off by default. Turn it on for sites that offer Click'n'Load; MDM then listens on this computer only, on port 9666. See [Click'n'Load](link-grabber.md#clicknload).
+**Accept Click'n'Load from web pages (port 9666)** lets a link site's Click'n'Load button send its links to CDO's Link grabber. Off by default. Turn it on for sites that offer Click'n'Load; CDO then listens on this computer only, on port 9666. See [Click'n'Load](link-grabber.md#clicknload).
 
 ![Options, Archives: Link grabber's settings, Look links up when they arrive, Hide web pages and Accept Click'n'Load from web pages](images/help/archives-grabber.webp)
 *Link grabber's look-ups, and Click'n'Load from link sites.*

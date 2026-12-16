@@ -3,7 +3,7 @@
      name; the app's resource wins): plain http:// is allowed, for the phone's browser, which
      opens http:// pages as every browser does and says in its address bar that the connection
      isn't secure. The verifier's own config allowed it only for certificate revocation lists,
-     which this covers. MDM's own downloads are its engine's (Rust), which this doesn't touch.
+     which this covers. CDO's own downloads are its engine's (Rust), which this doesn't touch.
      The trusted certificates are Android's defaults, as before. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true" />

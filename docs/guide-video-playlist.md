@@ -2,12 +2,12 @@
 
 [← Back to docs index](README.md)
 
-Paste the playlist's address (`youtube.com/playlist?list=…`) or the channel's videos (`youtube.com/@name/videos`) into **Tasks → Download video from a page** and click **Look up**. MDM lists every video, ticked. Untick the ones you don't want, choose one **Quality** for all, and click **Download Now**. Each video becomes its own download, and the main queue runs them a few at a time.
+Paste the playlist's address (`youtube.com/playlist?list=…`) or the channel's videos (`youtube.com/@name/videos`) into **Tasks → Download video from a page** and click **Look up**. CDO lists every video, ticked. Untick the ones you don't want, choose one **Quality** for all, and click **Download Now**. Each video becomes its own download, and the main queue runs them a few at a time.
 
 ## Steps
 
 1. Copy the address of the playlist, or of the channel's **Videos** page.
-2. In MDM, open **Tasks → Download video from a page**, paste the address into **Page address** and click **Look up**. Pasting it into **Add URL** (**Ctrl+N**) works too.
+2. In CDO, open **Tasks → Download video from a page**, paste the address into **Page address** and click **Look up**. Pasting it into **Add URL** (**Ctrl+N**) works too.
 3. The window lists the videos, each with its length, as they come in. A channel comes 50 videos at a time, newest first: **Load more** lists the next 50.
 4. Untick the videos you don't want, or use **Select all** and **Select none**.
 5. Choose the **Quality**: **Best quality**, **Most compatible (H.264 + AAC)**, **Up to** a height (such as 1080p), or one of the **Audio only** choices for the sound alone.

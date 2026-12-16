@@ -21,20 +21,20 @@ fn main() {
     if windows && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
         println!("cargo:rustc-link-arg-bins=/SUBSYSTEM:WINDOWS,5.02");
         // OpenGL's DLL is loaded at its first use, not as the program starts (#476): where there
-        // is no graphics card, MDM can load Mesa's software OpenGL (llvmpipe) from its data
+        // is no graphics card, CDO can load Mesa's software OpenGL (llvmpipe) from its data
         // folder first, and every OpenGL call goes to it (win32.rs `load_mesa`). Loaded at
-        // start, Windows' own would be the one in use, whatever MDM loaded after.
+        // start, Windows' own would be the one in use, whatever CDO loaded after.
         println!("cargo:rustc-link-arg-bins=/DELAYLOAD:opengl32.dll");
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     // The icon and version info (a Windows program's only; the resource compiler runs on Windows
     // only), shared with the helper programs' build scripts.
     #[cfg(windows)]
-    mdm_version::winres::embed("assets/icons/app/mdm.ico", "Mister Download Manager");
+    cdo_version::winres::embed("assets/icons/app/mdm.ico", "Chief Download Officer");
 }
 
 /// Embed every translation catalog, `i18n/<locale>.tsv` at the repository root (craft-i18n's
-/// format; D-019), each language packed on its own, so MDM unpacks only the one it shows
+/// format; D-019), each language packed on its own, so CDO unpacks only the one it shows
 /// (`i18n::load`, #2445; all of them unpacked took 22 MB):
 ///
 /// - `OUT_DIR/catalogs.br`: brotli streams (quality 11) one after the other. First the context
@@ -209,7 +209,7 @@ fn languages(root: &std::path::Path) {
     std::fs::write(out, format!("&[\n{}\n]\n", rows.join("\n"))).unwrap();
 }
 
-/// The commit this is built from (`MDM_COMMIT`, "unknown" outside a git checkout), for Help →
+/// The commit this is built from (`CDO_COMMIT`, "unknown" outside a git checkout), for Help →
 /// About and problem reports.
 fn commit() {
     println!("cargo:rerun-if-changed=../../.git/HEAD");
@@ -222,5 +222,5 @@ fn commit() {
         .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned())
         .filter(|h| !h.is_empty())
         .unwrap_or_else(|| "unknown".into());
-    println!("cargo:rustc-env=MDM_COMMIT={hash}");
+    println!("cargo:rustc-env=CDO_COMMIT={hash}");
 }

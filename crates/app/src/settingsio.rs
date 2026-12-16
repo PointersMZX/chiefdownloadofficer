@@ -3,7 +3,7 @@
 //! format for both, readable JSON that survives a chat or a mail:
 //!
 //! ```json
-//! { "mdm_settings": 1, "mdm_version": "0.6.0", "settings": { "max_connections": 16, ... } }
+//! { "cdo_settings": 1, "cdo_version": "0.6.0", "settings": { "max_connections": 16, ... } }
 //! ```
 //!
 //! Never in it ([`LEFT_OUT`]): the passwords and sign-ins (they stay in the system's keychain),
@@ -14,9 +14,9 @@
 //! Reading is never applying: [`read`] takes the text apart, [`review`] works out what would
 //! change (each setting, its value now and the new one), off the window's thread because it
 //! looks at the disk (a folder on a network drive that is gone can take seconds), and the
-//! person applies the list or not. Settings from a newer MDM are read as far as this one
+//! person applies the list or not. Settings from a newer CDO are read as far as this one
 //! understands them; keys it doesn't know are kept in the settings (`Settings::extra`), so they
-//! are there once MDM is updated, and a value it can't read is left as it is.
+//! are there once CDO is updated, and a value it can't read is left as it is.
 
 use std::path::Path;
 
@@ -24,13 +24,13 @@ use serde_json::{Map, Value};
 
 use crate::settings::Settings;
 
-/// The format written now: `"mdm_settings": 1`. A text with a higher number is read as far as
+/// The format written now: `"cdo_settings": 1`. A text with a higher number is read as far as
 /// it goes.
 pub const FORMAT: u64 = 1;
-/// The key that says a text is MDM's settings, its format's number.
-const TAG: &str = "mdm_settings";
+/// The key that says a text is CDO's settings, its format's number.
+const TAG: &str = "cdo_settings";
 /// The settings file's name when it is saved (Export).
-pub const FILE_NAME: &str = "mdm-settings.json";
+pub const FILE_NAME: &str = "cdo-settings.json";
 /// The largest settings file read: a real one is some kilobytes.
 pub const MAX_BYTES: u64 = 1 << 20;
 
@@ -73,7 +73,7 @@ pub const LEFT_OUT: &[(&str, Left)] = &[
     ("file_info_width", Left::Machine),
     ("file_info_sizes", Left::Machine),
     ("video_size", Left::Machine),
-    // How this computer draws MDM (its graphics, its desktop session).
+    // How this computer draws CDO (its graphics, its desktop session).
     ("renderer", Left::Machine),
     ("window_system", Left::Machine),
     // What this copy asked once, its snooze and its last update check.
@@ -92,7 +92,7 @@ pub const LEFT_OUT: &[(&str, Left)] = &[
     ("torrent_handler", Left::Machine),
     ("torrent_associations", Left::Machine),
     // Whether this copy asked "Keep sharing?" (#2577): its person answered here; another
-    // computer's MDM asks its own person once. An import that changes Keep sharing counts as
+    // computer's CDO asks its own person once. An import that changes Keep sharing counts as
     // the answer (`App::follow_running`).
     ("torrent_share_asked", Left::Machine),
     // Whether this copy asked about Windows Firewall (#1663): the rule is this computer's.
@@ -156,7 +156,7 @@ fn left_out(key: &str) -> bool {
 }
 
 /// A key that goes into a text and comes out of one: none left out, and an unknown key (a newer
-/// MDM's) only when its name doesn't look like a secret's.
+/// CDO's) only when its name doesn't look like a secret's.
 fn carried(key: &str, known: bool) -> bool {
     !left_out(key) && (known || !secret_like(key) || NOT_SECRET.iter().any(|(k, _)| *k == key))
 }
@@ -347,26 +347,26 @@ fn exported_object(s: &Settings) -> Map<String, Value> {
 pub fn export(s: &Settings) -> String {
     let mut top = Map::new();
     top.insert(TAG.into(), Value::from(FORMAT));
-    top.insert("mdm_version".into(), Value::from(env!("CARGO_PKG_VERSION")));
+    top.insert("cdo_version".into(), Value::from(env!("CARGO_PKG_VERSION")));
     top.insert("settings".into(), Value::Object(exported_object(s)));
     let mut text = serde_json::to_string_pretty(&Value::Object(top)).unwrap_or_default();
     text.push('\n');
     text
 }
 
-/// A text that was read as MDM's settings ([`read`]).
+/// A text that was read as CDO's settings ([`read`]).
 #[derive(Clone, Debug, PartialEq)]
 pub struct Incoming {
     /// Its format's number.
     pub format: u64,
-    /// The MDM that wrote it, as it says.
+    /// The CDO that wrote it, as it says.
     pub version: Option<String>,
     /// Its settings, by key (those left out already gone).
     pub values: Map<String, Value>,
 }
 
 impl Incoming {
-    /// Whether a newer MDM wrote it: a newer format, or a newer version.
+    /// Whether a newer CDO wrote it: a newer format, or a newer version.
     pub fn newer(&self) -> bool {
         self.format > FORMAT
             || self
@@ -396,7 +396,7 @@ pub(crate) fn newer_version(a: &str, b: &str) -> bool {
 pub enum Refused {
     /// Nothing in it.
     Empty,
-    /// Something else than MDM's settings.
+    /// Something else than CDO's settings.
     NotSettings,
     /// More than a settings file could be ([`MAX_BYTES`]).
     TooLarge,
@@ -408,19 +408,19 @@ impl Refused {
         match self {
             // i18n: Options → Export / Import settings: Paste text or Import from a file found nothing to read
             Refused::Empty => crate::i18n::t("There is nothing to import: the text is empty."),
-            // i18n: Options → Export / Import settings: what was pasted or picked is something else than settings copied or exported from Mister Download Manager
+            // i18n: Options → Export / Import settings: what was pasted or picked is something else than settings copied or exported from Chief Download Officer
             Refused::NotSettings => crate::i18n::t(
-                "This isn't Mister Download Manager settings. Copy them with Copy as text, or save them with Export to a file, in the other MDM.",
+                "This isn't Chief Download Officer settings. Copy them with Copy as text, or save them with Export to a file, in the other CDO.",
             ),
             // i18n: Options → Export / Import settings: the file picked or the text pasted is far larger than settings are (over 1 MB)
             Refused::TooLarge => {
-                crate::i18n::t("This is too large to be Mister Download Manager settings.")
+                crate::i18n::t("This is too large to be Chief Download Officer settings.")
             }
         }
     }
 }
 
-/// `text` read as MDM's settings: the whole text, or the one object in it (pasted from a chat or
+/// `text` read as CDO's settings: the whole text, or the one object in it (pasted from a chat or
 /// a mail with words around it, or in a code block).
 pub fn read(text: &str) -> Result<Incoming, Refused> {
     if text.len() as u64 > MAX_BYTES {
@@ -453,7 +453,7 @@ pub fn read(text: &str) -> Result<Incoming, Refused> {
     Ok(Incoming {
         format,
         version: top
-            .get("mdm_version")
+            .get("cdo_version")
             .and_then(Value::as_str)
             .map(str::to_owned),
         values: carried_object(settings.clone(), &known),
@@ -471,7 +471,7 @@ pub enum Note {
         missing: Vec<String>,
         network: Vec<String>,
     },
-    /// A key this version doesn't know (a newer MDM's): kept for when MDM is updated.
+    /// A key this version doesn't know (a newer CDO's): kept for when CDO is updated.
     Kept,
     /// A value this version can't read: left as it is, not applied.
     NotRead,
@@ -763,15 +763,15 @@ pub enum Risk {
     Runs,
     /// Where downloads are saved.
     Folders,
-    /// Where MDM's connections go: a proxy, a DNS server, a site's rule, a list fetched.
+    /// Where CDO's connections go: a proxy, a DNS server, a site's rule, a list fetched.
     Connections,
     /// Which browser's cookies yt-dlp signs in with.
     Cookies,
-    /// Other programs or devices that may reach MDM.
+    /// Other programs or devices that may reach CDO.
     Listens,
-    /// Sites that may send links to MDM.
+    /// Sites that may send links to CDO.
     Sites,
-    /// Whether MDM asks before a download starts.
+    /// Whether CDO asks before a download starts.
     Asks,
 }
 
@@ -784,20 +784,20 @@ impl Risk {
             // i18n: Import settings: what a changed setting does (the categories' folders)
             Risk::Folders => crate::i18n::t("Where downloads are saved"),
             // i18n: Import settings: what a changed setting does (the proxy, DNS, site rules)
-            Risk::Connections => crate::i18n::t("Where MDM's connections go"),
+            Risk::Connections => crate::i18n::t("Where CDO's connections go"),
             // i18n: Import settings: what a changed setting does (the browser whose cookies yt-dlp reads)
             Risk::Cookies => crate::i18n::t("Which browser's sign-ins yt-dlp uses"),
             // i18n: Import settings: what a changed setting does (remote control, aria2 RPC, incoming torrent connections)
-            Risk::Listens => crate::i18n::t("Lets other programs or devices reach MDM"),
+            Risk::Listens => crate::i18n::t("Lets other programs or devices reach CDO"),
             // i18n: Import settings: what a changed setting does (Click'n'Load and the sites allowed to use it)
-            Risk::Sites => crate::i18n::t("Which sites may send links to MDM"),
+            Risk::Sites => crate::i18n::t("Which sites may send links to CDO"),
             // i18n: Import settings: what a changed setting does (the start download dialog)
-            Risk::Asks => crate::i18n::t("Whether MDM asks before a download starts"),
+            Risk::Asks => crate::i18n::t("Whether CDO asks before a download starts"),
         }
     }
 }
 
-/// The settings that decide what runs, where files go and whom MDM connects to or trusts, in
+/// The settings that decide what runs, where files go and whom CDO connects to or trusts, in
 /// the order the review shows them (their names: settingsnames.rs).
 const RISKY: &[(&str, Risk)] = &[
     ("seven_zip_path", Risk::Runs),
@@ -849,7 +849,7 @@ fn risk(key: &str) -> Option<Risk> {
 }
 
 impl Change {
-    /// Its name in the review: Options' own, or a plain one (settingsnames.rs); a newer MDM's
+    /// Its name in the review: Options' own, or a plain one (settingsnames.rs); a newer CDO's
     /// setting by its key.
     pub fn label(&self) -> String {
         crate::settingsnames::name(&self.key).unwrap_or_else(|| crate::i18n::ltr(&self.key))
@@ -911,7 +911,7 @@ impl Change {
             now: shown(key, now),
             new: shown(key, new),
             // A setting that runs a program comes in only when its person ticks it: a file
-            // from someone else shouldn't point MDM at a program unseen.
+            // from someone else shouldn't point CDO at a program unseen.
             on: note != Note::NotRead && risk != Some(Risk::Runs),
             note,
             items: Vec::new(),
@@ -924,7 +924,7 @@ impl Change {
 #[derive(Clone, Debug)]
 pub struct Review {
     pub changes: Vec<Change>,
-    /// Written by a newer MDM.
+    /// Written by a newer CDO.
     pub newer: bool,
     /// The settings with every change applied (the changes that couldn't be read left out).
     pub settings: Settings,
@@ -1105,7 +1105,7 @@ fn missing(key: &str, v: &Value, here: &Here) -> (Vec<String>, Vec<String>) {
 }
 
 /// What importing `incoming` into `current` would change, and the settings it would make.
-/// Keys `incoming` doesn't have stay as they are (an older MDM's text has fewer).
+/// Keys `incoming` doesn't have stay as they are (an older CDO's text has fewer).
 pub fn review(current: &Settings, incoming: &Incoming, here: &Here) -> Review {
     let known = known_keys();
     // In memory only, with the secrets as they are (prepared: neither sealed nor looked up),
@@ -1134,7 +1134,7 @@ pub fn review(current: &Settings, incoming: &Incoming, here: &Here) -> Review {
                 ));
                 continue;
             }
-            // One key at a time: a value of the wrong kind (a newer MDM changed what it holds)
+            // One key at a time: a value of the wrong kind (a newer CDO changed what it holds)
             // is left out alone, not the whole import.
             let mut trial = made.clone();
             trial.insert(key.clone(), new.clone());
@@ -1186,7 +1186,7 @@ pub fn review(current: &Settings, incoming: &Incoming, here: &Here) -> Review {
                 }
             }
         }
-        // What decides what runs, where files go and whom MDM trusts first, in RISKY's order;
+        // What decides what runs, where files go and whom CDO trusts first, in RISKY's order;
         // the rest as the file has them.
         changes.sort_by_key(|c| {
             RISKY
@@ -1298,7 +1298,7 @@ pub fn note_text(note: &Note) -> String {
             }
             parts.join(" · ")
         }
-        // i18n: Import settings: a setting from a newer version of MDM that this version doesn't know; it is kept, and used once MDM is updated
+        // i18n: Import settings: a setting from a newer version of CDO that this version doesn't know; it is kept, and used once CDO is updated
         Note::Kept => crate::i18n::t("From a newer version: kept for later").to_owned(),
         // i18n: Import settings: a setting whose new value this version can't read; the setting stays as it is
         Note::NotRead => crate::i18n::t("Can't be read here: left as it is").to_owned(),
@@ -1420,7 +1420,7 @@ impl Transfer {
         crate::copy_text(ctx, export(s));
         // i18n: Options → Export / Import settings: Copy as text put them on the clipboard
         self.say(
-            crate::i18n::t("Copied. Paste them in the other MDM with Paste text."),
+            crate::i18n::t("Copied. Paste them in the other CDO with Paste text."),
             false,
         );
     }
@@ -1546,7 +1546,7 @@ pub const PASTE_TEXT: &str = crate::i18n::mark("Paste text");
 // unticks its group's changes (#2600).
 pub const FIRST_GROUP: &str =
     // i18n: Import settings: heading over the changes listed first
-    crate::i18n::mark("Check these first: programs, folders, connections and access to MDM.");
+    crate::i18n::mark("Check these first: programs, folders, connections and access to CDO.");
 // i18n: Import settings: heading over the rest of the changes
 pub const OTHER_GROUP: &str = crate::i18n::mark("Other settings");
 
@@ -1591,7 +1591,7 @@ mod tests {
             },
             ..Default::default()
         };
-        home.site_rules.push(mdm_ipc::siterules::SiteRule {
+        home.site_rules.push(cdo_ipc::siterules::SiteRule {
             site: "*.example.test".into(),
             user_agent: "Agent/1".into(),
             ..Default::default()
@@ -1599,7 +1599,7 @@ mod tests {
         let text = export(&home);
         let v: Value = serde_json::from_str(&text).unwrap();
         assert_eq!(v[TAG], json!(FORMAT));
-        assert_eq!(v["mdm_version"], json!(env!("CARGO_PKG_VERSION")));
+        assert_eq!(v["cdo_version"], json!(env!("CARGO_PKG_VERSION")));
         let work = Settings::default();
         let r = import(&work, &text);
         let keys: Vec<&str> = r.changes.iter().map(|c| c.key.as_str()).collect();
@@ -1662,7 +1662,7 @@ mod tests {
             update_checked: 77,
             ..Default::default()
         };
-        home.site_rules.push(mdm_ipc::siterules::SiteRule {
+        home.site_rules.push(cdo_ipc::siterules::SiteRule {
             site: "*.example.test".into(),
             proxy: Some("127.0.0.1:3128".into()),
             proxy_user: "bob".into(),
@@ -1778,14 +1778,14 @@ mod tests {
                 bounded: false,
             }],
             start_checks_off: vec!["helpers".into()],
-            moved_places: vec![mdm_ipc::writable::Moved {
+            moved_places: vec![cdo_ipc::writable::Moved {
                 what: "helpers".into(),
                 original: "/data/tools".into(),
                 used: "/tmp/tools".into(),
             }],
             ..Default::default()
         };
-        s.site_rules.push(mdm_ipc::siterules::SiteRule {
+        s.site_rules.push(cdo_ipc::siterules::SiteRule {
             site: "a.test".into(),
             proxy: Some("u:S3CRET-rule-inline@p.test:1".into()),
             proxy_user: "u".into(),
@@ -1978,7 +1978,7 @@ mod tests {
         }
     }
 
-    /// A text from an older MDM has fewer settings: the others stay as they are (not reset to
+    /// A text from an older CDO has fewer settings: the others stay as they are (not reset to
     /// defaults), and its old forms are read as the list file's are.
     #[test]
     fn an_older_versions_settings_change_only_what_they_have() {
@@ -1988,11 +1988,11 @@ mod tests {
             ..Default::default()
         };
         let old = json!({
-            "mdm_settings": 1,
-            "mdm_version": "0.2.3",
+            "cdo_settings": 1,
+            "cdo_version": "0.2.3",
             "settings": {
                 "max_connections": 4,
-                "user_agent": mdm_engine::agent::IE11_USER_AGENT,
+                "user_agent": cdo_engine::agent::IE11_USER_AGENT,
                 "keep_private_downloads": false,
                 "ftp_pasv": false,
             }
@@ -2007,14 +2007,14 @@ mod tests {
         assert_eq!(keys, ["max_connections"]);
     }
 
-    /// A newer MDM's text: what this version knows is read, an unknown key is kept (in the
+    /// A newer CDO's text: what this version knows is read, an unknown key is kept (in the
     /// settings, written again by the next export), and a value of a kind it can't read is left
     /// out alone.
     #[test]
     fn a_newer_versions_unknown_keys_are_kept() {
         let newer = json!({
-            "mdm_settings": 2,
-            "mdm_version": "99.0.0",
+            "cdo_settings": 2,
+            "cdo_version": "99.0.0",
             "settings": {
                 "max_connections": 6,
                 "future_switch": true,
@@ -2062,9 +2062,9 @@ mod tests {
             "{",
             "[1, 2]",
             r#"{"settings": {"max_connections": 4}}"#,
-            r#"{"mdm_settings": "one", "settings": {}}"#,
-            r#"{"mdm_settings": 0, "settings": {}}"#,
-            r#"{"mdm_settings": 1, "settings": [1]}"#,
+            r#"{"cdo_settings": "one", "settings": {}}"#,
+            r#"{"cdo_settings": 0, "settings": {}}"#,
+            r#"{"cdo_settings": 1, "settings": [1]}"#,
             r#"{"next_id": 1, "items": [], "settings": {}}"#,
         ] {
             assert_eq!(read(text), Err(Refused::NotSettings), "{text}");
@@ -2222,7 +2222,7 @@ mod tests {
             ],
             ..Default::default()
         };
-        home.site_rules.push(mdm_ipc::siterules::SiteRule {
+        home.site_rules.push(cdo_ipc::siterules::SiteRule {
             site: "a.test".into(),
             proxy: Some("bob:S3CRET-rule@rule-proxy.example.test:3128".into()),
             ..Default::default()
@@ -2266,7 +2266,7 @@ mod tests {
             dns_doh_url: "https://dns.example.test/dns-query".into(),
             ..Default::default()
         };
-        let hand = json!({"mdm_settings": 1, "settings": {
+        let hand = json!({"cdo_settings": 1, "settings": {
             "dns_doh_url": "https://doh.example.test/q?account=S3CRET",
             "proxy_host": "x:S3CRET@p.example.test",
         }});
@@ -2279,7 +2279,7 @@ mod tests {
     /// imported.
     #[test]
     fn trusted_certificates_stay_on_this_computer() {
-        let cert: mdm_engine::AllowedCert = serde_json::from_value(json!({
+        let cert: cdo_engine::AllowedCert = serde_json::from_value(json!({
             "host": "self-signed.example.test",
             "port": 443,
             "sha256": "ab".repeat(32),
@@ -2299,7 +2299,7 @@ mod tests {
         assert!(r.changes.iter().all(|c| c.key != "allowed_certs"));
     }
 
-    /// What decides what runs, where files go and whom MDM connects to comes first, under
+    /// What decides what runs, where files go and whom CDO connects to comes first, under
     /// Options' names, each with what it does; the rest follow under their keys.
     #[test]
     fn deciding_changes_come_first() {
@@ -2346,20 +2346,20 @@ mod tests {
     #[test]
     fn too_large_and_free_names() {
         let big = format!(
-            "{{\"mdm_settings\": 1, \"settings\": {{\"x\": \"{}\"}}}}",
+            "{{\"cdo_settings\": 1, \"settings\": {{\"x\": \"{}\"}}}}",
             "a".repeat(MAX_BYTES as usize)
         );
         assert_eq!(read(&big), Err(Refused::TooLarge));
-        let dir = std::env::temp_dir().join(format!("mdm-settingsio-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("cdo-settingsio-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("big.json");
         std::fs::write(&file, &big).unwrap();
         assert_eq!(read(&read_file(&file).unwrap()), Err(Refused::TooLarge));
         std::fs::remove_dir_all(&dir).unwrap();
-        let at = Path::new("/d/mdm-settings.json");
+        let at = Path::new("/d/cdo-settings.json");
         assert_eq!(free_name(at, |_| false), at);
-        let taken = |p: &Path| !p.ends_with("mdm-settings (3).json");
-        assert_eq!(free_name(at, taken), Path::new("/d/mdm-settings (3).json"));
+        let taken = |p: &Path| !p.ends_with("cdo-settings (3).json");
+        assert_eq!(free_name(at, taken), Path::new("/d/cdo-settings (3).json"));
     }
 
     /// The settings as a JSON object, as the list file holds them (in memory, secrets as they
@@ -2499,7 +2499,7 @@ mod tests {
     /// others left exactly as they are here (this computer's proxy password with them).
     #[test]
     fn list_entries_are_picked_one_by_one() {
-        let rule = |site: &str, agent: &str| mdm_ipc::siterules::SiteRule {
+        let rule = |site: &str, agent: &str| cdo_ipc::siterules::SiteRule {
             site: site.into(),
             user_agent: agent.into(),
             ..Default::default()

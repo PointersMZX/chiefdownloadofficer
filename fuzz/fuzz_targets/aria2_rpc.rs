@@ -1,4 +1,4 @@
-//! What a program sends MDM's aria2 RPC (`mdm_aria2::rpc`: anyone who can reach its port can
+//! What a program sends CDO's aria2 RPC (`cdo_aria2::rpc`: anyone who can reach its port can
 //! send it anything): a request, a batch or a multicall, read and answered with a stand-in app
 //! that holds a few downloads; and the GET form's three parameters. The answer is always JSON,
 //! and with no secret set nothing gets past the check to the app.
@@ -7,8 +7,8 @@
 use std::cell::Cell;
 
 use libfuzzer_sys::fuzz_target;
-use mdm_aria2::rpc::{Auth, Backend, Calls, Info};
-use mdm_ipc::aria2::{Acted, Answer, Ask, Row, Snapshot, TorrentRow};
+use cdo_aria2::rpc::{Auth, Backend, Calls, Info};
+use cdo_ipc::aria2::{Acted, Answer, Ask, Row, Snapshot, TorrentRow};
 
 /// The app, played: three downloads; counts what it was asked.
 struct App(Cell<u32>);

@@ -186,7 +186,7 @@ pub fn poll_pick() -> bool {
     true
 }
 
-/// Off-screen test runs only (MDM_OFFSCREEN): MDM_LAB_THEME names a file that gets the id of the
+/// Off-screen test runs only (CDO_OFFSCREEN): CDO_LAB_THEME names a file that gets the id of the
 /// active theme (`Theme::id`: the classic look's when a theme file can't be read), once a whole
 /// frame has been drawn with it, so `tools/lab/docs-shots.ps1` takes its picture when the theme
 /// is on the window, not after a fixed pause (#2916). Called at every frame; it writes (on a
@@ -197,7 +197,7 @@ pub fn lab_report(ctx: &egui::Context) {
     if !crate::offscreen() {
         return;
     }
-    let Some(file) = std::env::var_os("MDM_LAB_THEME") else {
+    let Some(file) = std::env::var_os("CDO_LAB_THEME") else {
         return;
     };
     let id = current().id.to_string();
@@ -257,10 +257,10 @@ pub fn follow_pywal(files: Option<&crate::lookwatch::ThemeFiles>) -> bool {
     }
 }
 
-/// The theme to start with: `MDM_THEME` (tests and screenshots: an id or a theme file's path),
+/// The theme to start with: `CDO_THEME` (tests and screenshots: an id or a theme file's path),
 /// else the setting.
 pub fn startup_id(setting: &str) -> String {
-    std::env::var("MDM_THEME")
+    std::env::var("CDO_THEME")
         .ok()
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| setting.to_owned())
@@ -363,7 +363,7 @@ pub fn update(dark_mode_support: bool, always_dark: bool, ctx: &egui::Context) -
     let system_dark = crate::android::system_dark()
         .unwrap_or_else(|| ctx.system_theme() == Some(egui::Theme::Dark));
     // macOS: the application's appearance, which follows the system's live; the window's (what
-    // egui hears from winit) is the one MDM set (#2529).
+    // egui hears from winit) is the one CDO set (#2529).
     #[cfg(target_os = "macos")]
     let system_dark = crate::unix::macos_system_dark()
         .unwrap_or_else(|| ctx.system_theme() == Some(egui::Theme::Dark));
@@ -376,9 +376,9 @@ pub fn update(dark_mode_support: bool, always_dark: bool, ctx: &egui::Context) -
     let system_dark = ctx.system_theme() == Some(egui::Theme::Dark);
     let want = wanted(dark_mode_support, always_dark, system_dark);
     let changed = DARK.swap(want, Ordering::Relaxed) != want;
-    // macOS: the system's own change re-applies the mode even when MDM's stays (dark mode support
+    // macOS: the system's own change re-applies the mode even when CDO's stays (dark mode support
     // off, Always dark): the main window, following the system's when it was the same
-    // (`main_window_theme`), is given MDM's again.
+    // (`main_window_theme`), is given CDO's again.
     #[cfg(target_os = "macos")]
     let changed = {
         static SYSTEM: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(u8::MAX);
@@ -520,7 +520,7 @@ fn covers(bytes: &[u8], index: u32, text: &str) -> bool {
 /// the Japanese; so a Chinese interface never draws a character Chinese shares with Japanese in
 /// a Japanese face while a Chinese font is there. A Simplified Chinese interface, and any whose
 /// language isn't Chinese, Japanese or Korean, starts with the Simplified fonts; a Korean one
-/// with its own font (Malgun Gothic has Hanja). One list for every way MDM finds a font for a
+/// with its own font (Malgun Gothic has Hanja). One list for every way CDO finds a font for a
 /// Han character: the ones loaded up front start it ([`SCRIPT_FONTS`]), the fonts found on
 /// demand follow it ([`ScriptFallback`]), and so does DirectWrite's classic text
 /// ([`cjk_font_files_for`]).
@@ -903,7 +903,7 @@ pub(crate) fn read_font(path: &std::path::Path) -> Option<Vec<u8>> {
 ///
 /// Linux and macOS read it: there nothing stops another program from cutting a mapped file
 /// short (a font package rewritten in place), and the next glyph egui read past its new end
-/// would end MDM (SIGBUS). Windows keeps the file from being written while it is mapped.
+/// would end CDO (SIGBUS). Windows keeps the file from being written while it is mapped.
 pub(crate) fn fonts_folder_font(path: &std::path::Path) -> Option<egui::FontData> {
     #[cfg(windows)]
     if path.starts_with(font_dir())
@@ -1016,8 +1016,8 @@ pub(crate) fn read_chosen_font(path: &std::path::Path) -> Option<Vec<u8>> {
 
 /// The last look at the fonts before egui gets them: each one egui can read ([`loadable_font`], at
 /// the face it names) stays, any other is left out of the fonts and of every family that names it,
-/// and the log says so. Every system font MDM adds came through [`read_font`] already; this keeps
-/// a font from any other path (or a face of a collection egui can't find) from stopping MDM as it
+/// and the log says so. Every system font CDO adds came through [`read_font`] already; this keeps
+/// a font from any other path (or a face of a collection egui can't find) from stopping CDO as it
 /// starts, which egui does with a font it was given and can't parse (#1412).
 fn only_loadable_fonts(defs: &mut egui::FontDefinitions) {
     defs.font_data.retain(|name, data| {
@@ -1123,7 +1123,7 @@ struct FallbackFont {
 /// have one font for several scripts (Nirmala UI for India's and Sri Lanka's, Leelawadee UI for
 /// Thai, Lao and Khmer); Windows 7, a font for each, which come after them (#2660): each
 /// character takes the first file whose face has it ([`fallback_font`]). Windows 7 has no system
-/// font fallback for MDM to ask (DirectWrite's came with Windows 8.1: [`SystemFallback`] finds
+/// font fallback for CDO to ask (DirectWrite's came with Windows 8.1: [`SystemFallback`] finds
 /// nothing there), so a script these lists don't name is boxes there.
 #[cfg(windows)]
 const FALLBACK_FONTS: &[FallbackFont] = &[
@@ -1559,7 +1559,7 @@ fn fc_lookup(pattern: &str) -> Vec<FallbackFile> {
 /// best answer alone can be a font egui can't draw with, a bitmap font fontconfig prefers for a
 /// language (#931: a gzipped PCF font for Japanese). So the fonts that scale come first
 /// (`scalable=true` outranks the family and the language in fontconfig's order: Noto Sans CJK
-/// before a preferred bitmap font), and MDM takes the first it can read ([`pick_font`]: a
+/// before a preferred bitmap font), and CDO takes the first it can read ([`pick_font`]: a
 /// scalable Type 1 font is no more readable than a bitmap one).
 #[cfg(target_os = "linux")]
 fn fc_match(pattern: &str) -> std::process::Command {
@@ -1850,7 +1850,7 @@ impl egui::FontProvider for SystemFallback {
         if let Some(answer) = answered {
             return answer;
         }
-        // Asked only once MDM's lists are known to have no font for it: while a list's file is
+        // Asked only once CDO's lists are known to have no font for it: while a list's file is
         // still being read, egui asks again after it, and the lists come first.
         if fallback_font(c, &font_dir(), crate::i18n::code(), false).is_err() {
             return None;
@@ -1884,7 +1884,7 @@ impl egui::FontProvider for SystemFallback {
 /// Emoji's bitmaps (`sbix`) on macOS, Noto Color Emoji's (`CBDT`) on Linux and Android. An emoji
 /// the symbol fonts loaded up front have keeps their shape (Segoe UI Symbol has most on
 /// Windows): egui picks a font by the character, not by how it is presented, and those fonts
-/// draw MDM's own marks (✔, ↩), which are colour pictures in the emoji fonts.
+/// draw CDO's own marks (✔, ↩), which are colour pictures in the emoji fonts.
 #[derive(Default)]
 struct EmojiFallback {
     reading: Reading,
@@ -1992,7 +1992,7 @@ fn colour_emoji_files() -> Vec<std::path::PathBuf> {
 }
 
 /// The fonts for text outside the interface language, in the order they are asked: the colour
-/// emoji font for an emoji ([`EmojiFallback`]), MDM's lists ([`ScriptFallback`]), then the
+/// emoji font for an emoji ([`EmojiFallback`]), CDO's lists ([`ScriptFallback`]), then the
 /// system's choice ([`SystemFallback`]).
 fn on_demand_fonts(reading: Reading) -> Vec<std::sync::Arc<dyn egui::FontProvider>> {
     vec![
@@ -2403,10 +2403,10 @@ fn fc_font(pattern: &str) -> Option<(std::path::PathBuf, Vec<u8>)> {
 
 /// Every font file the windows may need, as fontconfig picks it: the interface font
 /// (`sans-serif`) and each script's (`:lang=…`). Each answer is an `fc-match` program; asked one
-/// after the other on the window's thread, the thirty of them held up MDM's first frame for 2 s
+/// after the other on the window's thread, the thirty of them held up CDO's first frame for 2 s
 /// on an idle computer and past the freeze report's 8 s on a busy one (#164). So they are asked
 /// once, all together (a third of the time), and [`prepare_fonts`] starts that while the window
-/// opens; the fonts only wait for what is still running. A font installed while MDM runs is
+/// opens; the fonts only wait for what is still running. A font installed while CDO runs is
 /// used from its next start.
 #[cfg(target_os = "linux")]
 fn fc_files() -> &'static std::collections::HashMap<String, Vec<std::path::PathBuf>> {
@@ -2720,7 +2720,7 @@ fn sharp_text(defs: &mut egui::FontDefinitions) {
     }
 }
 
-/// Windows' "Animation effects" followed (#2188): with them off, MDM's own motion stands still
+/// Windows' "Animation effects" followed (#2188): with them off, CDO's own motion stands still
 /// too ([`set_motion`]), as Android's "Remove animations" already makes it. Asked of Windows at
 /// the first frame and every 2 s after, so a change applies without a restart.
 #[cfg(windows)]
@@ -2824,7 +2824,7 @@ pub fn apply(ctx: &egui::Context) {
         // Ctrl + / Ctrl − / Ctrl 0 step through View → Interface size and are saved (scale.rs),
         // not egui's own 10 % steps.
         o.zoom_with_keyboard = false;
-        // Every window's theme (its caption) is MDM's to give: the main window's in
+        // Every window's theme (its caption) is CDO's to give: the main window's in
         // `apply_mode`, each dialog's in `dialogs::keep_theme`, the caption the theme's surface.
         // egui's own would set the mode's instead, behind them, and the caption would have to
         // be checked with DWM again and again (#633).
@@ -3139,7 +3139,7 @@ mod font_file_tests {
     /// metadata alone, never read into memory.
     #[test]
     fn a_chosen_file_too_large_to_be_a_font_is_refused_unread() {
-        let path = std::env::temp_dir().join(format!("mdm-font-cap-{}.ttf", std::process::id()));
+        let path = std::env::temp_dir().join(format!("cdo-font-cap-{}.ttf", std::process::id()));
         let file = std::fs::File::create(&path).unwrap();
         file.set_len(super::MAX_CHOSEN_FONT_BYTES + 1).unwrap();
         drop(file);
@@ -3154,7 +3154,7 @@ mod font_file_tests {
     /// empty and then read forever, so it is refused from its metadata.
     #[test]
     fn a_chosen_path_that_is_not_a_regular_file_is_refused() {
-        let path = std::env::temp_dir().join(format!("mdm-font-dir-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("cdo-font-dir-{}", std::process::id()));
         std::fs::create_dir_all(&path).unwrap();
         assert!(
             super::read_chosen_font(&path).is_none(),
@@ -3257,7 +3257,7 @@ mod font_file_tests {
     /// #1412: the fonts egui gets are each one it can read, whatever path added them: a BDF font,
     /// an empty file, random bytes and a TrueType font named at a face it doesn't have are left
     /// out (of the fonts and of the families), the TrueType font stays, and egui lays text out.
-    /// Without that last look egui stops on the first of them, as MDM 0.5.2 did as it started.
+    /// Without that last look egui stops on the first of them, as CDO 0.5.2 did as it started.
     #[test]
     fn a_font_egui_cant_read_never_reaches_it() {
         use egui::epaint::text::{Fonts, TextOptions};
@@ -3284,7 +3284,7 @@ mod font_file_tests {
             }
         }
 
-        // What egui does with them as given: it stops (the panic MDM 0.5.2 started with).
+        // What egui does with them as given: it stops (the panic CDO 0.5.2 started with).
         let unchecked = defs.clone();
         let stopped = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
             let mut fonts = Fonts::new(TextOptions::default(), unchecked);
@@ -3318,7 +3318,7 @@ mod font_file_tests {
         }
 
         let mut fonts = Fonts::new(TextOptions::default(), defs);
-        assert!(fonts.has_glyphs(&FontId::proportional(13.0), "Mister Download Manager"));
+        assert!(fonts.has_glyphs(&FontId::proportional(13.0), "Chief Download Officer"));
         assert!(fonts.has_glyphs(&FontId::monospace(13.0), "0123456789"));
     }
 
@@ -3518,7 +3518,7 @@ mod font_file_tests {
         assert!(fonts.has_glyphs(&egui::FontId::proportional(13.0), "Regular"));
     }
 
-    /// The system's collections MDM names on Windows keep the face they had: each one's first
+    /// The system's collections CDO names on Windows keep the face they had: each one's first
     /// face is its regular one already (Yu Gothic Medium is YuGothM.ttc's), or the file has no
     /// regular face (the Bold and Light ones). The faces are printed: the PR's proof (#1483).
     #[cfg(windows)]
@@ -3764,7 +3764,7 @@ mod glyph_tests {
     }
 
     /// #1125: file names in the scripts the report and the lists name, under an English
-    /// interface, and in scripts MDM's lists don't name, which only the system's own fallback
+    /// interface, and in scripts CDO's lists don't name, which only the system's own fallback
     /// finds: before, those stayed boxes. egui's fonts alone have none of them (no Segoe UI here,
     /// so even Arabic and Hebrew must come from a fallback).
     /// (Linux asks fontconfig, whose answer depends on the fonts a distribution installs.)
@@ -3815,7 +3815,7 @@ mod glyph_tests {
         }
     }
 
-    /// The fallback's choice (#1125): MDM's lists first (Nirmala UI for Hindi, the face the
+    /// The fallback's choice (#1125): CDO's lists first (Nirmala UI for Hindi, the face the
     /// classic text and the interface languages that use the script have), the system only for
     /// what the lists don't name (Thaana), and the system's font never replaces a list's.
     #[cfg(windows)]
@@ -3884,7 +3884,7 @@ mod glyph_tests {
         assert!(font.name.contains("Apple Color Emoji"), "{names:?}");
     }
 
-    /// The emoji font answers emoji only: a mark in its text form (MDM's own check mark, an
+    /// The emoji font answers emoji only: a mark in its text form (CDO's own check mark, an
     /// arrow) is left to the other fonts, which draw it in the text's colour; the same mark
     /// asked for as an emoji (U+FE0F) is one.
     #[test]

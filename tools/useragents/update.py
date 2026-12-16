@@ -11,13 +11,13 @@ with (#2559). Only User-Agents proven to work on real videos are published.
      out (https://product-details.mozilla.org/1.0/).
    Each is written the way the browser sends it today: Chrome's reduced one
    (`Chrome/<major>.0.0.0`), Firefox's (`rv:<major>.0 ... Firefox/<major>.0`).
-2. `probe`: in one environment (a yt-dlp build MDM ships, on its system), each test video of
+2. `probe`: in one environment (a yt-dlp build CDO ships, on its system), each test video of
    tools/useragents/videos.json is looked up with yt-dlp's own User-Agent (the baseline), then
-   as each candidate, the way MDM looks a video up (`-J`, metadata only, never a download). A
+   as each candidate, the way CDO looks a video up (`-J`, metadata only, never a download). A
    failure is tried once more after a pause, a longer one when the site said it was asked too
    often (HTTP 429: the runner's shared address is rate-limited; that says nothing about a
    User-Agent, see gate.py). Look-ups are spaced a few seconds apart.
-   With a proxy in MDM_UA_PROXY (a home connection's address, as MDM's users have, not a data
+   With a proxy in CDO_UA_PROXY (a home connection's address, as CDO's users have, not a data
    centre's), every look-up is made twice: directly and through the proxy. Either passing is a
    pass; the table says when only one did. The proxy's address never appears in the results,
    the log or the report.
@@ -31,7 +31,7 @@ with (#2559). Only User-Agents proven to work on real videos are published.
     python tools/useragents/update.py gate --candidates c.json --results <folder> \\
         --expect windows,macos,linux,android --state state.json --report report.md --alert alert.md
 
-The file is data only, read by MDM (crates/tools/src/agents.rs, which checks every entry again
+The file is data only, read by CDO (crates/tools/src/agents.rs, which checks every entry again
 and ignores the fields it doesn't know), newest first. The daily workflow
 .github/workflows/user-agents.yml runs all three and opens a pull request when it changed.
 """
@@ -86,7 +86,7 @@ RATE_LIMIT_PAUSE = 180
 
 # yt-dlp's words for a site that refused because of how often this address asked.
 RATE_LIMITED = re.compile(r"HTTP Error 429|Too Many Requests", re.IGNORECASE)
-PROXY_ENV = "MDM_UA_PROXY"
+PROXY_ENV = "CDO_UA_PROXY"
 # The proxy's own refusals (out of traffic: 402, wrong credentials: 407, unreachable): they say
 # nothing about the site, so they aren't tried again; after PROXY_GIVE_UP in a row the run goes
 # on without the proxy.
@@ -120,7 +120,7 @@ def scrub(text, proxy):
 
 
 def get_json(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "MisterDownloadManager-tools"})
+    request = urllib.request.Request(url, headers={"User-Agent": "ChiefDownloadOfficer-tools"})
     with urllib.request.urlopen(request, timeout=30) as answer:
         return json.load(answer)
 
@@ -217,7 +217,7 @@ def has_formats(info):
 
 
 def look_up_once(program, url, ua, js_runtime, proxy=None):
-    """One look-up the way MDM makes it (crates/tools/src/resolve.rs, look_up_as): (ok, error).
+    """One look-up the way CDO makes it (crates/tools/src/resolve.rs, look_up_as): (ok, error).
     With `proxy`, through it (yt-dlp's --proxy)."""
     args = list(program) + [
         "--ignore-config",
@@ -229,7 +229,7 @@ def look_up_once(program, url, ua, js_runtime, proxy=None):
         "1:1",
         "--socket-timeout",
         "20",
-        # Its messages in UTF-8 on every system, as MDM asks (Windows' console page otherwise).
+        # Its messages in UTF-8 on every system, as CDO asks (Windows' console page otherwise).
         "--encoding",
         "utf-8",
     ]
@@ -266,7 +266,7 @@ def look_up_once(program, url, ua, js_runtime, proxy=None):
 
 def look_up(program, url, ua, js_runtime, log, sleep=time.sleep, once=look_up_once, proxy=None):
     """A look-up, tried once more after RETRY_PAUSE when it fails (sites and networks fail now
-    and then; this is a measurement, not a test of MDM), or after RATE_LIMIT_PAUSE when the site
+    and then; this is a measurement, not a test of CDO), or after RATE_LIMIT_PAUSE when the site
     said it was asked too often. Both tries are said in the log. A failure that was a rate limit
     both times is marked `rate_limited` (gate.py doesn't count it against a User-Agent that
     passed the same video elsewhere)."""

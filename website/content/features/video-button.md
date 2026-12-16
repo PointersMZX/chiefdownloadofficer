@@ -3,8 +3,8 @@ name: The video button
 title: Download videos from the button over the video in your browser
 headline: Click the button over a video. Pick a quality. Done.
 line: A button beside any video names its best quality; click it, or open its menu and pick another, and the download starts.
-lede: With the MDM add-on, point at a video and a small button appears. Click it and the best quality downloads. Open its menu to pick another. MDM's main window stays out of your way: only a small progress window shows.
-description: The Download video button of the Mister Download Manager browser add-on: pick a video's quality on the page, in one click, in Chrome, Edge, Brave, Opera, Vivaldi and Firefox.
+lede: With the CDO add-on, point at a video and a small button appears. Click it and the best quality downloads. Open its menu to pick another. CDO's main window stays out of your way: only a small progress window shows.
+description: The Download video button of the Chief Download Officer browser add-on: pick a video's quality on the page, in one click, in Chrome, Edge, Brave, Opera, Vivaldi and Firefox.
 group: downloading
 order: 25
 since: 0.6
@@ -37,11 +37,11 @@ When it can't tell which video you mean, it says so instead of guessing.
 - Turn it off on one video, or for a site, from its menu. **Options → General** has the rest.
 - It takes your colours: dark on a dark site, light on a light one.
 
-<!-- slot video-button/F24: shot button-settings.webp, light and dark (Options → General → Download panels: button size and scale). Alt: "Options on its General page: the browsers MDM takes downloads from, and Customize MDM Download panels in browsers" -->
+<!-- slot video-button/F24: shot button-settings.webp, light and dark (Options → General → Download panels: button size and scale). Alt: "Options on its General page: the browsers CDO takes downloads from, and Customize CDO Download panels in browsers" -->
 
 ## The limits, plainly
 
-- It needs the MDM [browser add-on](/features/browser-extension.html), and MDM installed.
+- It needs the CDO [browser add-on](/features/browser-extension.html), and CDO installed.
 - Copy-protected videos (DRM) can't be saved, and the button says so.
 - If a site hides its video in a feed, the button asks you to open the post first.
 - Sites change often. A video that doesn't work today may work after a tool update.

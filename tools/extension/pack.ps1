@@ -1,13 +1,11 @@
 # Builds the browser extension for each browser family from extension/ (one background.js):
 #   target/extension/chromium/  - manifest.json (Chrome, Edge, Brave, Opera, Vivaldi; load unpacked)
 #   target/extension/firefox/   - manifest.firefox.json as manifest.json
-#   target/extension/safari/    - manifest.safari.json as manifest.json (a folder only: tools/safari
-#                                 builds it into the app as Safari's extension, macOS)
-#   target/extension/mdm-chromium.zip - the chromium folder, zipped (a release download: unzip it
+#   target/extension/cdo-chromium.zip - the chromium folder, zipped (a release download: unzip it
 #                                       and load the folder unpacked)
-#   target/extension/mdm-firefox.xpi  - the firefox folder, zipped (Firefox needs it signed by AMO
+#   target/extension/cdo-firefox.xpi  - the firefox folder, zipped (Firefox needs it signed by AMO
 #                                       to install for good; about:debugging loads it unsigned)
-#   target/extension/mdm-chrome-store.zip - what is uploaded to the Chrome Web Store (see below)
+#   target/extension/cdo-chrome-store.zip - what is uploaded to the Chrome Web Store (see below)
 # Every manifest gets the app's version (tools/release/version.py, from Cargo.toml), so an
 # extension and its app always match: `version` is numbers only (`addon`: 0.6.0 for a release,
 # 0.5.65535.1 for 0.6.0-pre.1, below its release), and Chromium's and Safari's add `version_name`
@@ -70,7 +68,7 @@ $json = $manifest | ConvertTo-Json -Depth 10
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 # The zips have manifest.json at their root. Entries are named with "/" as zip requires
 # (Windows PowerShell's CreateFromDirectory writes "\", which Firefox rejects).
-foreach ($pair in @(@("chromium", "mdm-chromium.zip"), @("firefox", "mdm-firefox.xpi"), @("chrome-store", "mdm-chrome-store.zip"))) {
+foreach ($pair in @(@("chromium", "cdo-chromium.zip"), @("firefox", "cdo-firefox.xpi"), @("chrome-store", "cdo-chrome-store.zip"))) {
   $dir = (Resolve-Path (Join-Path $out $pair[0])).Path
   $zip = Join-Path $out $pair[1]
   if (Test-Path $zip) { Remove-Item -LiteralPath $zip -Force }
@@ -82,4 +80,4 @@ foreach ($pair in @(@("chromium", "mdm-chromium.zip"), @("firefox", "mdm-firefox
     }
   } finally { $archive.Dispose() }
 }
-"built $out (chromium, firefox, safari, chrome-store, mdm-chromium.zip, mdm-firefox.xpi, mdm-chrome-store.zip; version $version, add-on $($forms.addon))"
+"built $out (chromium, firefox, safari, chrome-store, cdo-chromium.zip, cdo-firefox.xpi, cdo-chrome-store.zip; version $version, add-on $($forms.addon))"

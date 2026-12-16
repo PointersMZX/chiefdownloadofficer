@@ -53,7 +53,7 @@ General's folder holds the folder of every category that has no folder of its ow
 2. Type the folder under **Default download directory for "General" category**, or click **Browse**.
 3. Click **OK**.
 
-A category with a folder of its own keeps it: one you typed for it here, or one you picked for its downloads in **Download File Info** with **Remember this path for "…" category** ticked ([below](#change-folder-on-last)). Choose each category to see its folder, and type the one you want where it isn't inside General's. The steps, and when MDM makes the folders: [Keep every category's folder inside one folder](guide-change-download-folder.md#one-parent-folder).
+A category with a folder of its own keeps it: one you typed for it here, or one you picked for its downloads in **Download File Info** with **Remember this path for "…" category** ticked ([below](#change-folder-on-last)). Choose each category to see its folder, and type the one you want where it isn't inside General's. The steps, and when CDO makes the folders: [Keep every category's folder inside one folder](guide-change-download-folder.md#one-parent-folder).
 
 This is not **Save every download in "General" category's folder** ([below](#one-folder)), which puts every download straight into General's folder, with no folder per category.
 
@@ -80,17 +80,17 @@ Meanwhile another category's **Default download directory** box shows General's 
 
 ## Mark downloads as coming from the internet {#mark-of-the-web}
 
-**Mark downloaded files as coming from the internet** is on by default. Every file MDM downloads (from the browser, a link you add, a video, a gallery, a torrent, and the files extracted from an archive) carries the mark a browser's downloads carry:
+**Mark downloaded files as coming from the internet** is on by default. Every file CDO downloads (from the browser, a link you add, a video, a gallery, a torrent, and the files extracted from an archive) carries the mark a browser's downloads carry:
 
 - On Windows, the Mark of the Web: SmartScreen checks a program before it first runs, and Office opens a document in Protected View.
 - On a Mac, the quarantine attribute Gatekeeper checks.
 - On Linux, where the file came from, which file managers show.
 
-Unticked, no download is marked. On Windows, MDM also follows the Group Policy **Do not preserve zone information in file attachments**, as browsers do: when it is on (for the computer or for you), no download is marked, whatever this box says. Keep it on unless another tool of yours needs unmarked files.
+Unticked, no download is marked. On Windows, CDO also follows the Group Policy **Do not preserve zone information in file attachments**, as browsers do: when it is on (for the computer or for you), no download is marked, whatever this box says. Keep it on unless another tool of yours needs unmarked files.
 
 ## Temporary directory (not used) {#temporary-directory}
 
-**Temporary directory** says **Not used: file parts are written next to the file**. MDM writes every connection straight into the final file (a part file next to it), so there is no temporary folder to set and nothing to put together when a download finishes. A download needs room only on the drive it is saved to.
+**Temporary directory** says **Not used: file parts are written next to the file**. CDO writes every connection straight into the final file (a part file next to it), so there is no temporary folder to set and nothing to put together when a download finishes. A download needs room only on the drive it is saved to.
 
 ## Next
 

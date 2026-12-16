@@ -1,13 +1,13 @@
 //! The offer of Mesa's software renderer, llvmpipe (#476), on Windows: where no graphics card has
-//! a driver MDM can draw with, Windows' own software renderer (WARP) draws, and keeps the
-//! processor far busier than llvmpipe does for the same windows. MDM doesn't ship llvmpipe; this
+//! a driver CDO can draw with, Windows' own software renderer (WARP) draws, and keeps the
+//! processor far busier than llvmpipe does for the same windows. CDO doesn't ship llvmpipe; this
 //! window offers it, with its size, and downloads it only on Download (the owner's rule: nothing
 //! downloads without a click). It comes once at a start that draws with WARP, and from View →
-//! Draw with at any time; it is installed by `mdm_tools::mesa` (checked against MDM's signed
-//! list), and draws from MDM's next start (renderer.rs).
+//! Draw with at any time; it is installed by `cdo_tools::mesa` (checked against CDO's signed
+//! list), and draws from CDO's next start (renderer.rs).
 //!
 //! The start's offer first reads that signed list (two small files, for the download's size), and
-//! only while the automatic update check is on, as the update check reads MDM's releases; with it
+//! only while the automatic update check is on, as the update check reads CDO's releases; with it
 //! off, only View → Draw with offers it. Linux and macOS have their own software OpenGL: this
 //! module is Windows' only.
 
@@ -25,7 +25,7 @@ type Slot<T> = Arc<Mutex<Option<T>>>;
 /// The window's client width; its height follows its text.
 const W: f32 = 460.0;
 
-/// Windows' software renderer draws MDM now: Direct3D 12 on WARP. Never in a build without wgpu
+/// Windows' software renderer draws CDO now: Direct3D 12 on WARP. Never in a build without wgpu
 /// (Windows 7's, docs/windows-7.md: OpenGL only).
 pub fn warp_draws() -> bool {
     #[cfg(gpu)]
@@ -40,7 +40,7 @@ pub fn warp_draws() -> bool {
 }
 
 /// Is the start's offer worth making: WARP draws, llvmpipe isn't downloaded, the offer wasn't
-/// made before, and the automatic update check may read MDM's releases.
+/// made before, and the automatic update check may read CDO's releases.
 pub fn worth_offering(settings: &crate::settings::Settings) -> bool {
     warp_draws()
         && crate::renderer::mesa_dll().is_none()
@@ -48,7 +48,7 @@ pub fn worth_offering(settings: &crate::settings::Settings) -> bool {
         && settings.update_check
 }
 
-/// What MDM's signed list offers for this computer: Mesa's version and the download's size.
+/// What CDO's signed list offers for this computer: Mesa's version and the download's size.
 #[derive(Clone, Debug)]
 pub struct Offered {
     version: String,
@@ -65,8 +65,8 @@ pub fn look_up(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Lookup {
     let (out, ctx) = (slot.clone(), ctx.clone());
     let net = crate::settings::own_net();
     rt.spawn(async move {
-        let got = match mdm_tools::tools_dir() {
-            Some(dir) => mdm_tools::mesa::offer(&dir, &net)
+        let got = match cdo_tools::tools_dir() {
+            Some(dir) => cdo_tools::mesa::offer(&dir, &net)
                 .await
                 .map(|b| Offered {
                     version: b.version.clone(),
@@ -76,7 +76,7 @@ pub fn look_up(rt: &tokio::runtime::Handle, ctx: &egui::Context) -> Lookup {
                     tracing::info!("Mesa's software renderer isn't offered: {e}");
                     crate::errors::tools(&e)
                 }),
-            None => Err(t("MDM has no data folder").to_owned()),
+            None => Err(t("CDO has no data folder").to_owned()),
         };
         if let Ok(mut s) = out.lock() {
             *s = Some(got);
@@ -92,7 +92,7 @@ enum State {
     Offered(Offered),
     Downloading {
         offered: Offered,
-        progress: Arc<mdm_tools::update::Progress>,
+        progress: Arc<cdo_tools::update::Progress>,
         slot: Slot<Result<(), String>>,
         task: tokio::task::JoinHandle<()>,
     },
@@ -107,7 +107,7 @@ pub struct Offer {
 }
 
 impl Drop for Offer {
-    /// Closed while downloading (Cancel, or MDM closing): the download stops; its part stays
+    /// Closed while downloading (Cancel, or CDO closing): the download stops; its part stays
     /// beside the install, and a later Download goes on from it.
     fn drop(&mut self) {
         if let State::Downloading { task, .. } = &self.state {
@@ -134,7 +134,7 @@ impl Offer {
     }
 
     fn download(&mut self, offered: Offered, ctx: &egui::Context) {
-        let progress = Arc::new(mdm_tools::update::Progress::default());
+        let progress = Arc::new(cdo_tools::update::Progress::default());
         let slot: Slot<Result<(), String>> = Arc::new(Mutex::new(None));
         let (out, counted, ctx2) = (slot.clone(), progress.clone(), ctx.clone());
         let net = crate::settings::own_net();
@@ -144,8 +144,8 @@ impl Offer {
             offered.size
         );
         let task = self.rt.spawn(async move {
-            let got = match mdm_tools::tools_dir() {
-                Some(dir) => mdm_tools::mesa::install(&dir, &net, Some(&*counted))
+            let got = match cdo_tools::tools_dir() {
+                Some(dir) => cdo_tools::mesa::install(&dir, &net, Some(&*counted))
                     .await
                     .map(|i| {
                         tracing::info!("Mesa {} installed: {}", i.version, i.exe.display());
@@ -154,7 +154,7 @@ impl Offer {
                         tracing::warn!("Mesa's software renderer wasn't installed: {e}");
                         crate::errors::tools(&e)
                     }),
-                None => Err(t("MDM has no data folder").to_owned()),
+                None => Err(t("CDO has no data folder").to_owned()),
             };
             if let Ok(mut s) = out.lock() {
                 *s = Some(got);
@@ -169,7 +169,7 @@ impl Offer {
         };
     }
 
-    /// `Done(true)`: installed (MDM draws with it from its next start); `Closed`: not now.
+    /// `Done(true)`: installed (CDO draws with it from its next start); `Closed`: not now.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<bool> {
         // What came back from the background since the last frame.
         let next = match &self.state {
@@ -202,13 +202,13 @@ impl Offer {
         }
         let size = |b: u64| crate::i18n::ltr(&crate::model::size(b));
         let (text, busy) = match &self.state {
-            // i18n: the software renderer's window: while MDM reads its signed list of the software renderers it may download (Mesa's llvmpipe: it draws MDM's windows where there is no graphics card)
+            // i18n: the software renderer's window: while CDO reads its signed list of the software renderers it may download (Mesa's llvmpipe: it draws CDO's windows where there is no graphics card)
             State::Looking(_) => (t("Looking up Mesa's software renderer...").to_owned(), None),
             State::Offered(o) => (
                 fmt(
-                    // i18n: the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
+                    // i18n: the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws CDO because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
                     t(
-                        "No graphics card here has a driver MDM can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? MDM draws with it from its next start.",
+                        "No graphics card here has a driver CDO can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? CDO draws with it from its next start.",
                     ),
                     &[("size", &size(o.size))],
                 ),
@@ -233,7 +233,7 @@ impl Offer {
             }
             State::Done => (
                 // i18n: the software renderer's window, once Mesa's llvmpipe is downloaded and checked
-                t("Mesa's software renderer is installed. MDM draws with it from its next start.")
+                t("Mesa's software renderer is installed. CDO draws with it from its next start.")
                     .to_owned(),
                 None,
             ),
@@ -254,7 +254,7 @@ impl Offer {
         let out: Outcome<()> = question(
             ctx,
             id,
-            // i18n: the window's title: Mesa's software renderer, offered where no graphics card draws MDM's windows
+            // i18n: the window's title: Mesa's software renderer, offered where no graphics card draws CDO's windows
             "Software renderer",
             [W, 96.0 + bar + extra],
             false,
@@ -375,7 +375,7 @@ impl Offer {
 #[cfg(any(not(gpu), all(windows, target_arch = "x86")))]
 #[derive(Debug, PartialEq, Eq)]
 pub enum NoWindows {
-    /// Installed: MDM starts again, and draws with it.
+    /// Installed: CDO starts again, and draws with it.
     Installed,
     /// Not offered (no list, no build for this computer, no data folder): why, for the log. The
     /// "can't open its windows" message is shown as before.
@@ -384,18 +384,18 @@ pub enum NoWindows {
     Done,
 }
 
-/// Windows 7's build (#2651: OpenGL is its only API, and this computer's can't draw MDM, a PC
+/// Windows 7's build (#2651: OpenGL is its only API, and this computer's can't draw CDO, a PC
 /// without its graphics card's driver, a virtual machine, Remote Desktop) and 32-bit Windows
-/// 10 and 11 (where neither the graphics driver nor WARP can draw MDM): Mesa's llvmpipe
+/// 10 and 11 (where neither the graphics driver nor WARP can draw CDO): Mesa's llvmpipe
 /// offered as Windows 10 and 11 offer it (#476), with the same signed list, checks and install,
-/// but in the system's own windows, MDM having none it can draw: a question with Yes and No
+/// but in the system's own windows, CDO having none it can draw: a question with Yes and No
 /// (with `details`, why OpenGL didn't start), then the shell's progress window while it
-/// downloads (Cancel stops it; its part stays for the next try), then MDM starts again with it.
+/// downloads (Cancel stops it; its part stays for the next try), then CDO starts again with it.
 /// Asked only on a click's answer: nothing downloads by itself.
 #[cfg(any(not(gpu), all(windows, target_arch = "x86")))]
 pub fn offer_without_windows(rt: &tokio::runtime::Runtime, details: &str) -> NoWindows {
-    const TITLE: &str = "Mister Download Manager";
-    let Some(dir) = mdm_tools::tools_dir() else {
+    const TITLE: &str = "Chief Download Officer";
+    let Some(dir) = cdo_tools::tools_dir() else {
         return NoWindows::NotOffered("no data folder".into());
     };
     let net = crate::settings::own_net();
@@ -404,7 +404,7 @@ pub fn offer_without_windows(rt: &tokio::runtime::Runtime, details: &str) -> NoW
     let looked = rt.block_on(async {
         tokio::time::timeout(
             std::time::Duration::from_secs(30),
-            mdm_tools::mesa::offer(&dir, &net),
+            cdo_tools::mesa::offer(&dir, &net),
         )
         .await
     });
@@ -421,13 +421,13 @@ pub fn offer_without_windows(rt: &tokio::runtime::Runtime, details: &str) -> NoW
     let size = crate::model::size(offered.size);
     #[cfg(target_vendor = "win7")]
     let template = t(
-        // i18n: Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-        "Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}",
+        // i18n: Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+        "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}",
     );
     #[cfg(not(target_vendor = "win7"))]
     let template = t(
-        // i18n: 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-        "Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}",
+        // i18n: 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+        "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}",
     );
     let question = fmt(template, &[("size", &size), ("details", details)]);
     if !crate::win32::ask_yes_no(TITLE, &question) {
@@ -439,9 +439,9 @@ pub fn offer_without_windows(rt: &tokio::runtime::Runtime, details: &str) -> NoW
         offered.version,
         offered.size
     );
-    let progress = Arc::new(mdm_tools::update::Progress::default());
+    let progress = Arc::new(cdo_tools::update::Progress::default());
     let counted = progress.clone();
-    let task = rt.spawn(async move { mdm_tools::mesa::install(&dir, &net, Some(&*counted)).await });
+    let task = rt.spawn(async move { cdo_tools::mesa::install(&dir, &net, Some(&*counted)).await });
     // Its first line is a heading the shell draws large: the window's own title, short.
     let first = t("Software renderer");
     let window = crate::win32::ShellProgress::start(TITLE, first);

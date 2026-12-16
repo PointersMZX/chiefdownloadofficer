@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Chief Download Officer
+Comment=Download manager
+Exec=chiefdownloadofficer %U
+Icon=cc.cd.chiefdownloadofficer.pointers-box
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=chiefdownloadofficer
+MimeType=x-scheme-handler/magnet;application/x-bittorrent;
+Keywords=mdm;download manager;downloader;torrent;

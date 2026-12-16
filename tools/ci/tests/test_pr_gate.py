@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools" / "ci"))
 import pr_body  # noqa: E402
 import pr_gate  # noqa: E402
 
-REPO = "anefzaoui/misterdownloadmanager"
+REPO = "PointersMZX/chiefdownloadofficer"
 GOOD = "What it does.\n\nVerified: real window\nNot verified: macOS\n"
 SHOT = "![after](https://github.com/user-attachments/assets/1234-abcd)"
 LOOPHOLE = GOOD + "No screenshots: the window's only change is the status text.\n"
@@ -33,7 +33,7 @@ def pull(body=LOOPHOLE, *, login="someone", association="CONTRIBUTOR", draft=Fal
     return {"number": 7, "node_id": "PR_node", "state": state, "draft": draft, "body": body,
             "author_association": association, "user": {"login": login, "type": kind},
             "labels": [{"name": n} for n in labels], "head": {
-                "sha": "abc123", "repo": {"full_name": "someone/misterdownloadmanager" if fork else REPO}}}
+                "sha": "abc123", "repo": {"full_name": "someone/chiefdownloadofficer" if fork else REPO}}}
 
 
 class FakeGh:
@@ -188,9 +188,9 @@ class OutsideAuthor(unittest.TestCase):
 class Internal(unittest.TestCase):
     def test_maintainer_agents_bots_and_collaborators_are_never_touched(self):
         for login, kind, association in (
-                ("anefzaoui", "User", "OWNER"), ("mdm-fixer[bot]", "Bot", "NONE"),
-                ("mdm-reviewer[bot]", "Bot", "NONE"), ("mdm-triager[bot]", "Bot", "NONE"),
-                ("app/mdm-fixer", "Bot", "NONE"), ("dependabot[bot]", "Bot", "NONE"),
+                ("anefzaoui", "User", "OWNER"), ("cdo-fixer[bot]", "Bot", "NONE"),
+                ("cdo-reviewer[bot]", "Bot", "NONE"), ("cdo-triager[bot]", "Bot", "NONE"),
+                ("app/cdo-fixer", "Bot", "NONE"), ("dependabot[bot]", "Bot", "NONE"),
                 ("someone", "User", "COLLABORATOR"), ("someone", "User", "MEMBER")):
             with self.subTest(login=login, association=association):
                 fake = FakeGh(pull(login=login, kind=kind, association=association, fork=False))
@@ -198,7 +198,7 @@ class Internal(unittest.TestCase):
                 self.assertEqual(fake.writes(), [])
 
     def test_own_agents_still_fail_the_check(self):
-        fake = FakeGh(pull(login="mdm-fixer[bot]", kind="Bot", association="NONE", fork=False))
+        fake = FakeGh(pull(login="cdo-fixer[bot]", kind="Bot", association="NONE", fork=False))
         code, out = run(fake)
         self.assertEqual(code, 1)
         self.assertIn("error: [pr-screenshots]", out)
@@ -215,7 +215,7 @@ class DryRun(unittest.TestCase):
         code, out = run(fake, apply=False)
         self.assertEqual(code, 1)
         self.assertEqual(fake.writes(), [])
-        self.assertIn("dry run: would POST repos/anefzaoui/misterdownloadmanager/issues/7/comments", out)
+        self.assertIn("dry run: would POST repos/PointersMZX/chiefdownloadofficer/issues/7/comments", out)
         self.assertIn(pr_gate.MARKER, out)
 
     def test_treat_as_outside_is_for_dry_runs_only(self):

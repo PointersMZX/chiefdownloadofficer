@@ -13,14 +13,14 @@
 //       (arm64-v8a), libmdm.so with the android-dev profile (no whole-program optimisation,
 //       incremental), the debug build type (signed with this computer's debug key, the app id
 //       ending in .debug, so it installs beside a release). Copied to --out
-//       (target/android-dev) as MisterDownloadManager-<version>-android-<edition>-<abi>-dev.apk;
+//       (target/android-dev) as ChiefDownloadOfficer-<version>-android-<edition>-<abi>-dev.apk;
 //       --install puts it on the phone or emulator adb sees (--device picks one of several).
 //
 //   node tools/android/build-android.mjs release [--out <dir>] [--version-name 0.6.0]
 //       [--abis arm64-v8a,armeabi-v7a,x86_64] [--unsigned] [--cargo-profile release]
 //       [--native <dir>] [--fix] [-- <more Gradle options>]
 //       The release: the Google Play edition's AAB and the full edition's APKs (one per ABI and
-//       a universal one), signed with the key MDM_ANDROID_KEYSTORE_PROPS names (--unsigned: CI's,
+//       a universal one), signed with the key CDO_ANDROID_KEYSTORE_PROPS names (--unsigned: CI's,
 //       no key), with release-name.txt, release-notes.txt and SHA256SUMS.txt, in --out
 //       (target/android-release by default). Signed, each file's signature is checked, and all
 //       must carry the same certificate. Unsigned, build-info.json says what it was built from
@@ -222,7 +222,7 @@ async function dev(argv) {
   const built = path.join(ANDROID, "app", "build", "outputs", "apk", edition, "debug", `app-${edition}-debug.apk`);
   if (!fs.existsSync(built)) throw new Error(`the build left no ${built}`);
   fs.mkdirSync(out, { recursive: true });
-  const apk = path.join(out, `MisterDownloadManager-${versionName}-android-${edition}-${abi}-dev.apk`);
+  const apk = path.join(out, `ChiefDownloadOfficer-${versionName}-android-${edition}-${abi}-dev.apk`);
   fs.copyFileSync(built, apk);
   const secs = Math.round((Date.now() - started) / 1000);
   console.log(`\n${apk}`);

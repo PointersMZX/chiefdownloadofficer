@@ -127,18 +127,18 @@ class Loopback(unittest.TestCase):
 
 class DataDir(unittest.TestCase):
     def test_fires_without_a_data_folder(self):
-        for path, text in (("crates/app/tests/x.rs", 'Command::new(env!("CARGO_BIN_EXE_misterdownloadmanager"))'),
-                           ("tools/lab/x.ps1", "& $root\\target\\release\\misterdownloadmanager.exe /show options"),
-                           ("tools/lab/x.sh", '"$APP/Contents/MacOS/misterdownloadmanager" &'),
-                           ("tools/x.sh", "cargo run -p mdm-app -- --cli get $url")):
+        for path, text in (("crates/app/tests/x.rs", 'Command::new(env!("CARGO_BIN_EXE_chiefdownloadofficer"))'),
+                           ("tools/lab/x.ps1", "& $root\\target\\release\\chiefdownloadofficer.exe /show options"),
+                           ("tools/lab/x.sh", '"$APP/Contents/MacOS/chiefdownloadofficer" &'),
+                           ("tools/x.sh", "cargo run -p cdo-app -- --cli get $url")):
             with self.subTest(path=path):
                 self.assertEqual(len(find("data-dir", {path: text})), 1)
 
     def test_passes_with_one_or_another_program(self):
-        files = {"crates/app/tests/x.rs": 'Command::new(APP).env("MDM_DATA_DIR", d)\nconst APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");',
-                 "tools/x.sh": "cargo run -p mdm-app -- --cli --data \"$d\" get $url",
-                 "tools/y.sh": '"$APP/Contents/MacOS/misterdownloadmanager-nmhost" --version',
-                 "crates/nmhost/tests/x.rs": 'env!("CARGO_BIN_EXE_misterdownloadmanager-nmhost")'}
+        files = {"crates/app/tests/x.rs": 'Command::new(APP).env("CDO_DATA_DIR", d)\nconst APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");',
+                 "tools/x.sh": "cargo run -p cdo-app -- --cli --data \"$d\" get $url",
+                 "tools/y.sh": '"$APP/Contents/MacOS/chiefdownloadofficer-nmhost" --version',
+                 "crates/nmhost/tests/x.rs": 'env!("CARGO_BIN_EXE_chiefdownloadofficer-nmhost")'}
         self.assertEqual(find("data-dir", files), [])
 
 
@@ -160,7 +160,7 @@ class DeletePath(unittest.TestCase):
             "tools/x.ps1": '\n'.join([
                 "Remove-Item -LiteralPath $dir -Recurse -Force",
                 'Remove-Item -LiteralPath (Join-Path $dir "_locales/si") -Recurse -Force',
-                "Remove-Item Env:MDM_DATA_DIR, Env:MDM_ZOOM -ErrorAction SilentlyContinue",
+                "Remove-Item Env:CDO_DATA_DIR, Env:CDO_ZOOM -ErrorAction SilentlyContinue",
                 "Remove-Item $msg, $out -ErrorAction SilentlyContinue",
                 "ForEach-Object { Remove-Item -Recurse -Force $_.FullName }",
                 'Remove-Item "C:\\work\\x" -Recurse'])}
@@ -309,19 +309,19 @@ class DebugCode(unittest.TestCase):
 class PrivatePath(unittest.TestCase):
     def test_fires(self):
         for line in ("see C:\\Users\\" + "Kimberly\\Documents\\x.txt", "c:/users/" + "jdoe/AppData/x",
-                     "C:\\Users\\" + "KIMBER~1\\AppData\\Local\\Temp", "cd C:\\" + "mdm-wt\\task",
-                     "D:/" + "mdm-wt/rd", "read notes/" + "CLAUDE.private.md",
-                     "E:\\dev\\" + ".mdm-dev\\a.key", "/home/" + "ann/.mdm-dev/openrouter.key",
+                     "C:\\Users\\" + "KIMBER~1\\AppData\\Local\\Temp", "cd C:\\" + "cdo-wt\\task",
+                     "D:/" + "cdo-wt/rd", "read notes/" + "CLAUDE.private.md",
+                     "E:\\dev\\" + ".cdo-dev\\a.key", "/home/" + "ann/.cdo-dev/openrouter.key",
                      "the key in `k/" + "amo.txt`", "copy ./k\\" + "sign.p12",
-                     "D:\\Projects\\misterdownloadmanager\\" + "k\\x"):
+                     "D:\\Projects\\chiefdownloadofficer\\" + "k\\x"):
             with self.subTest(line=line):
                 self.assertTrue(find("private-path", {"docs/a.md": line}), line)
 
     def test_examples_and_variables_pass(self):
-        lines = ["C:\\Users\\you\\AppData\\Local\\MDM", "C:\\Users\\a\\Downloads",
+        lines = ["C:\\Users\\you\\AppData\\Local\\CDO", "C:\\Users\\a\\Downloads",
                  "C:\\Users\\Someone\\file.zip", "C:\\Users\\%USERNAME%\\x", "C:\\Users\\<name>\\x",
-                 "%USERPROFILE%\\.mdm-dev\\openrouter.key", "$env:USERPROFILE\\.mdm-dev\\zig",
-                 "Path.home() / \".mdm-dev\"", "https://web.telegram.org/k/d/1", "a = b/k/c",
+                 "%USERPROFILE%\\.cdo-dev\\openrouter.key", "$env:USERPROFILE\\.cdo-dev\\zig",
+                 "Path.home() / \".cdo-dev\"", "https://web.telegram.org/k/d/1", "a = b/k/c",
                  "(`k/` at the root) is ignored", "/k/", "1k/s"]
         self.assertEqual(find("private-path", {"docs/a.md": "\n".join(lines)}), [])
 
@@ -482,7 +482,7 @@ class Diff(unittest.TestCase):
         self.assertEqual(L.added_lines(diff), {"x.rs": {2, 3, 4, 12}})
 
     def test_report_says_why_and_how(self):
-        f = L.Finding("data-dir", "tools/x.sh", 3, "starts MDM", "run it")
+        f = L.Finding("data-dir", "tools/x.sh", 3, "starts CDO", "run it")
         text = L.report([f], [], annotate=True)
         self.assertIn("tools/x.sh:3: [data-dir]", text)
         self.assertIn("why: ", text)
@@ -500,11 +500,11 @@ class EnglishRow(unittest.TestCase):
         new = {("menu", "Open the folder"): ("Open the folder", True),
                ("menu", "&Open"): ("Ö&ffnen", False),
                ("menu", "{name}: {error}"): ("{name}: {error}", False),
-               ("menu", "Mister Download Manager"): ("Mister Download Manager", False),
+               ("menu", "Chief Download Officer"): ("Chief Download Officer", False),
                ("menu", "Status"): ("Status", False)}
         old = {("menu", "Status"): ("Status", True)}
         allowed = reviewed_guard.english_allowed(
-            "english-row | i18n/*.tsv | Mister Download Manager | the program's name\n")
+            "english-row | i18n/*.tsv | Chief Download Officer | the program's name\n")
         self.assertEqual(reviewed_guard.english_rows("de.tsv", old, new, allowed), [])
 
     def test_accelerator_does_not_hide_a_copy(self):

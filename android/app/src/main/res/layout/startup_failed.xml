@@ -8,7 +8,7 @@
     android:id="@+id/startup_failed"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mdm_surface"
+    android:background="@color/cdo_surface"
     android:fillViewport="true"
     android:scrollbars="vertical">
 
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="@string/startup_failed_title"
-            android:textColor="@color/mdm_on_surface"
+            android:textColor="@color/cdo_on_surface"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:text="@string/startup_failed_body"
-            android:textColor="@color/mdm_on_surface_variant"
+            android:textColor="@color/cdo_on_surface_variant"
             android:textSize="15sp" />
 
         <TextView
@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:textColor="@color/mdm_text_tertiary"
+            android:textColor="@color/cdo_text_tertiary"
             android:textSize="13sp" />
 
         <Button
@@ -60,10 +60,10 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="@color/mdm_primary"
+            android:backgroundTint="@color/cdo_primary"
             android:text="@string/startup_retry"
             android:textAllCaps="false"
-            android:textColor="@color/mdm_on_primary"
+            android:textColor="@color/cdo_on_primary"
             android:textSize="16sp" />
 
         <LinearLayout
@@ -78,10 +78,10 @@
                 android:layout_height="48dp"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/mdm_container_high"
+                android:backgroundTint="@color/cdo_container_high"
                 android:text="@string/startup_copy"
                 android:textAllCaps="false"
-                android:textColor="@color/mdm_on_surface"
+                android:textColor="@color/cdo_on_surface"
                 android:textSize="14sp" />
 
             <Button
@@ -90,10 +90,10 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/mdm_container_high"
+                android:backgroundTint="@color/cdo_container_high"
                 android:text="@string/startup_share"
                 android:textAllCaps="false"
-                android:textColor="@color/mdm_on_surface"
+                android:textColor="@color/cdo_on_surface"
                 android:textSize="14sp" />
         </LinearLayout>
 
@@ -102,7 +102,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="@string/startup_details_title"
-            android:textColor="@color/mdm_on_surface_variant"
+            android:textColor="@color/cdo_on_surface_variant"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -111,11 +111,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@color/mdm_container_low"
+            android:background="@color/cdo_container_low"
             android:fontFamily="monospace"
             android:lineSpacingExtra="2dp"
             android:padding="12dp"
-            android:textColor="@color/mdm_on_surface_variant"
+            android:textColor="@color/cdo_on_surface_variant"
             android:textIsSelectable="true"
             android:textSize="11sp" />
     </LinearLayout>

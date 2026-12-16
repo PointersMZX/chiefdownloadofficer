@@ -1,9 +1,9 @@
-name: MDM's ffmpeg for Android
+name: CDO's ffmpeg for Android
 description: >-
-  MDM's own ffmpeg for the Android app (tools/ffmpeg/build.sh android-<abi>, #2349): each ABI's
+  CDO's own ffmpeg for the Android app (tools/ffmpeg/build.sh android-<abi>, #2349): each ABI's
   zip from the cache, keyed by the recipe (tools/ffmpeg/build.sh and components.txt), or built
   here with the NDK the recipe names when the recipe changed. The zips end in <dir>/<abi>/, and
-  MDM_ANDROID_FFMPEG names <dir> for the Gradle build (android/app/build.gradle.kts, slimFfmpeg)
+  CDO_ANDROID_FFMPEG names <dir> for the Gradle build (android/app/build.gradle.kts, slimFfmpeg)
   for the rest of the job. A run on main fills the cache that pull requests and tags read.
 inputs:
   abis:
@@ -11,7 +11,7 @@ inputs:
     required: true
 outputs:
   dir:
-    description: "the folder with <abi>/mdm-ffmpeg-*-android-<abi>.zip"
+    description: "the folder with <abi>/cdo-ffmpeg-*-android-<abi>.zip"
     value: ${{ steps.done.outputs.dir }}
 runs:
   using: composite
@@ -20,18 +20,18 @@ runs:
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: contains(format(',{0},', inputs.abis), ',arm64-v8a,')
       with:
-        path: ~/mdm-ffmpeg-android/arm64-v8a
-        key: mdm-ffmpeg-android-arm64-v8a-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/components.txt') }}
+        path: ~/cdo-ffmpeg-android/arm64-v8a
+        key: cdo-ffmpeg-android-arm64-v8a-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/components.txt') }}
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: contains(format(',{0},', inputs.abis), ',armeabi-v7a,')
       with:
-        path: ~/mdm-ffmpeg-android/armeabi-v7a
-        key: mdm-ffmpeg-android-armeabi-v7a-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/components.txt') }}
+        path: ~/cdo-ffmpeg-android/armeabi-v7a
+        key: cdo-ffmpeg-android-armeabi-v7a-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/components.txt') }}
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: contains(format(',{0},', inputs.abis), ',x86_64,')
       with:
-        path: ~/mdm-ffmpeg-android/x86_64
-        key: mdm-ffmpeg-android-x86_64-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/components.txt') }}
+        path: ~/cdo-ffmpeg-android/x86_64
+        key: cdo-ffmpeg-android-x86_64-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/components.txt') }}
 
     - name: ffmpeg for Android
       id: done
@@ -39,11 +39,11 @@ runs:
       env:
         ABIS: ${{ inputs.abis }}
       run: |
-        dir=~/mdm-ffmpeg-android
+        dir=~/cdo-ffmpeg-android
         missing=()
         for abi in ${ABIS//,/ }; do
           case "$abi" in arm64-v8a|armeabi-v7a|x86_64) ;; *) echo "unknown ABI $abi" >&2; exit 1 ;; esac
-          ls "$dir/$abi"/mdm-ffmpeg-*-android-"$abi".zip >/dev/null 2>&1 || missing+=("$abi")
+          ls "$dir/$abi"/cdo-ffmpeg-*-android-"$abi".zip >/dev/null 2>&1 || missing+=("$abi")
         done
         if [ "${#missing[@]}" -gt 0 ]; then
           echo "building for ${missing[*]} (the recipe changed)"
@@ -59,5 +59,5 @@ runs:
           done
         fi
         ls -lR "$dir"
-        echo "MDM_ANDROID_FFMPEG=$dir" >> "$GITHUB_ENV"
+        echo "CDO_ANDROID_FFMPEG=$dir" >> "$GITHUB_ENV"
         echo "dir=$dir" >> "$GITHUB_OUTPUT"

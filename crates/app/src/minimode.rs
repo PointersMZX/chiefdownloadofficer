@@ -8,7 +8,7 @@
 //! flyout that shows on a click and goes with the focus, mini mode is a window that stays: moved
 //! by its head, resized by its corner, where it was left at the next start (its place and size,
 //! and whether it was open), on top of other windows unless its menu's "Stay on top" is
-//! unticked. Its × (or its menu's Close mini mode) closes it; MDM stays where it was, in the
+//! unticked. Its × (or its menu's Close mini mode) closes it; CDO stays where it was, in the
 //! notification area when the main window is hidden there.
 //!
 //! A borderless window of ours, as the drop target and the tray icon's panel are
@@ -331,7 +331,7 @@ impl Mini {
     fn menu(&self, ctx: &egui::Context, at: Pos2) -> PopupResult<MenuCmd> {
         let entries = [
             MenuEntry::Item(
-                crate::i18n::mark("Open Mister Download Manager"),
+                crate::i18n::mark("Open Chief Download Officer"),
                 MenuCmd::Open,
                 true,
                 false,
@@ -339,7 +339,7 @@ impl Mini {
             // i18n: mini mode's menu (#2689): a check item; its window stays over other windows
             MenuEntry::Item("Stay on &top", MenuCmd::OnTop, true, self.on_top),
             MenuEntry::Sep,
-            // i18n: mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+            // i18n: mini mode's menu (#2689): closes the small window of downloads (CDO keeps running)
             MenuEntry::Item("&Close mini mode", MenuCmd::Close, true, false),
         ];
         crate::chrome::popup(

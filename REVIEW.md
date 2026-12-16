@@ -28,8 +28,8 @@ fix. Exceptions are a `<rule>-ok: <reason>` comment on the line or the line abov
 - `tools/ci/lint_rules.py` (the `checks` job): a fixed sleep added to test code (`sleep`); a
   Windows API call outside `win32.rs` or a libc call outside `unix.rs` in the app
   (`platform-calls`); `allow(unsafe_code)` outside the files that own it (`unsafe-code`); a test
-  or tool server listening beyond 127.0.0.1 (`loopback`); a script or test starting MDM without
-  `MDM_DATA_DIR` (`data-dir`); a delete by a relative path or a wildcard (`delete-path`); a
+  or tool server listening beyond 127.0.0.1 (`loopback`); a script or test starting CDO without
+  `CDO_DATA_DIR` (`data-dir`); a delete by a relative path or a wildcard (`delete-path`); a
   PowerShell function named after a built-in alias (`ps-alias`); a secret-shaped string
   (`secret`); an exported Android component not on the list (`android-exported`); a
   merge-conflict marker (`conflict-marker`); a changelog fragment in `changes/` that isn't one
@@ -43,7 +43,7 @@ fix. Exceptions are a `<rule>-ok: <reason>` comment on the line or the line abov
   (`security-wording`, a warning only); a new `format!` in the app that joins translated text
   to another value, unisolated, which turns in a right-to-left language (`bidi-join`).
 - The Docs workflow (`.github/workflows/docs.yml`, for changes to the docs and the website):
-  spelling with typos (MDM's words in `.typos.toml`) and the `doc-links` rule; links to other
+  spelling with typos (CDO's words in `.typos.toml`) and the `doc-links` rule; links to other
   sites weekly, as a report that never fails.
 - `tools/ci/changed_tests.py` (the `flaky` job, pull requests): every Rust test the pull
   request adds or edits (`#[test]`, `#[tokio::test]`; not a helper's change alone) runs 10 times
@@ -83,7 +83,7 @@ What is left to judge:
         on Windows as well as Linux and macOS. Prefer matching a folder's own entries by exact
         name over building a name to open.
 - **Triggered by:** removing, replacing or renaming a file.
-  - [ ] It can only touch a file MDM made for this download. What if the file is the user's
+  - [ ] It can only touch a file CDO made for this download. What if the file is the user's
         finished one, is open, or changed since?
 
 ## Translations

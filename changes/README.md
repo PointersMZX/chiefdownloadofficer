@@ -6,7 +6,7 @@ Each file here is one change users will see in the next release, written exactly
 ```markdown
 ### Fixed
 
-- **A short title** ([#123](https://github.com/anefzaoui/misterdownloadmanager/issues/123)): what
+- **A short title** ([#123](https://github.com/PointersMZX/chiefdownloadofficer/issues/123)): what
   changed, for users.
 ```
 

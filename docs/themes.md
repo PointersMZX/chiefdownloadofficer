@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-A theme changes how MDM looks and keeps everything where it was: the same windows, menus and
+A theme changes how CDO looks and keeps everything where it was: the same windows, menus and
 buttons in the same places, drawn in other colours, shapes and icons. Each theme has a light and
 a dark side.
 
@@ -12,23 +12,23 @@ Open **View → Theme** and click a theme: the whole window changes at once, not
 **View → Dark Mode support** and **View → Always dark** then choose its light or dark side, as
 for the classic look ([Dark mode](getting-started.md#dark-mode)).
 
-The built-in themes are **Classic** (MDM's own look, the default), **Native** (your system's
+The built-in themes are **Classic** (CDO's own look, the default), **Native** (your system's
 accent colour and contrast), **High contrast**, and the style themes **Metro**, **Adwaita**,
 **Breeze**, **Luna**, **Aero**, **Aqua** and **Emerald**, each with its own control shapes and
 icons, and on Windows its own title bar. [Getting started](getting-started.md#themes) describes
-each one; the website's [Themes page](https://misterdownloadmanager.com/themes.html) shows them
+each one; the website's [Themes page](https://chiefdownloadofficer.com/themes.html) shows them
 all, light and dark.
 
 ## Where theme files go
 
-Theme files you make or download go in MDM's themes folder. **View → Theme → Open themes folder**
-opens it (and makes it the first time). It is in MDM's data folder:
+Theme files you make or download go in CDO's themes folder. **View → Theme → Open themes folder**
+opens it (and makes it the first time). It is in CDO's data folder:
 
 | System | Folder |
 |---|---|
-| Windows | `%APPDATA%\misterdownloadmanager\themes` |
-| Linux | `~/.local/share/misterdownloadmanager/themes` |
-| macOS | `~/Library/Application Support/misterdownloadmanager/themes` |
+| Windows | `%APPDATA%\chiefdownloadofficer\themes` |
+| Linux | `~/.local/share/chiefdownloadofficer/themes` |
+| macOS | `~/Library/Application Support/chiefdownloadofficer/themes` |
 | [Portable copy](portable.md) | `data\themes` beside the program |
 
 Within two seconds a new file shows in **View → Theme**, under the built-in themes, by the `name`
@@ -37,8 +37,8 @@ it gives itself. After you edit a file, pick it again in **View → Theme** to s
 A theme can be one file (`harbour.toml`) or a folder of its own (`harbour/theme.toml`) when it
 brings icons.
 
-**View → Theme → Add a theme file…** does it for you: pick a file anywhere, and MDM copies it into
-the themes folder and uses it at once. A file that isn't a theme stays out, and MDM says why.
+**View → Theme → Add a theme file…** does it for you: pick a file anywhere, and CDO copies it into
+the themes folder and uses it at once. A file that isn't a theme stays out, and CDO says why.
 
 ## Base16 and pywal colour schemes
 
@@ -57,16 +57,16 @@ the wallpaper).
 **pywal itself:** once `wal` has run, **View → Theme** lists **pywal**, read straight from where
 pywal writes its colours: `~/.cache/wal/colors.json` (on Windows
 `%USERPROFILE%\.cache\wal\colors.json`, where winwal and pywal write it; `$PYWAL_CACHE_DIR` or
-`$XDG_CACHE_HOME/wal` when you set them). Pick it and MDM follows your wallpaper: each time `wal`
-writes new colours, MDM takes them within two seconds. It looks only at the file's date and size,
+`$XDG_CACHE_HOME/wal` when you set them). Pick it and CDO follows your wallpaper: each time `wal`
+writes new colours, CDO takes them within two seconds. It looks only at the file's date and size,
 every two seconds, and only while pywal is the theme. A copy added with **Add a theme file…**
 keeps the colours it had.
 
 A scheme changes colours only, on the classic look: every window, button and menu stays where it
-was. A dark scheme makes MDM dark and a light one light, whatever **View → Always dark** says. The
+was. A dark scheme makes CDO dark and a light one light, whatever **View → Always dark** says. The
 scheme's colours go where they mean the same:
 
-| MDM | Base16 | pywal |
+| CDO | Base16 | pywal |
 |---|---|---|
 | The download list, text boxes and menus | `base00` (the background) | `special.background` |
 | Windows, dialogs, the toolbar, the menu bar and column headers | `base01` (the lighter background) | the background a step toward the foreground |
@@ -80,7 +80,7 @@ scheme's colours go where they mean the same:
 Borders and the hover and pressed shades are mixed from these, as for a theme file's `[seeds]`.
 Text stays readable: text and secondary text at 4.5:1 or more against every background they sit
 on (WCAG AA), the accent at 3:1. A scheme short of that has those colours moved a little darker
-(lighter on a dark scheme) until they pass; MDM's log says which.
+(lighter on a dark scheme) until they pass; CDO's log says which.
 
 To change more than colours, make a theme file that inherits the scheme by its file name and adds
 what you like:
@@ -132,7 +132,7 @@ focus = "ring"
   another theme file in the same folder, by its file name without `.toml`. A file that inherits
   another can be inherited in turn; a theme can't inherit itself.
 - **`[seeds]`** — a handful of colours (`background`, `surface`, `header`, `text`, `accent`,
-  `selection`, `error`, `warning`, `success`) that MDM spreads over every control.
+  `selection`, `error`, `warning`, `success`) that CDO spreads over every control.
   `[seeds.light]` and `[seeds.dark]` give each side its own.
 - **`[colors]`** — single colour roles (such as `window`, `accent` or `"segments.done"`) on both
   sides; **`[light]`** and **`[dark]`** on one side only. A colour is `#rrggbb`, or `#rrggbbaa`
@@ -140,18 +140,18 @@ focus = "ring"
 - **`[sizes]`** — corner radii, border widths, font sizes and row heights, in pixels.
 - **`[controls]`** — the shape of text boxes, check boxes, buttons, progress bars, scroll bars,
   column headers, the focus mark and the title bar, and the menus' font.
-- **`[chrome]`** — the title bar MDM draws: its buttons' sizes, places and colours, the title's
+- **`[chrome]`** — the title bar CDO draws: its buttons' sizes, places and colours, the title's
   place ([below](#the-title-bar)).
 - **`icons`** — `color`, `mono` (one colour) or `accent`.
 - **`contrast = "high"`** — strengthens every edge and text colour on top of the rest.
 
 Every colour role, size and control style, with what it sets, is listed on the website's
-[Themes page](https://misterdownloadmanager.com/themes.html#make-your-own) (read from MDM's own
+[Themes page](https://chiefdownloadofficer.com/themes.html#make-your-own) (read from CDO's own
 code, so it never drifts). The built-in themes are written the same way:
-[read them on GitHub](https://github.com/anefzaoui/misterdownloadmanager/tree/main/crates/app/assets/themes).
+[read them on GitHub](https://github.com/PointersMZX/chiefdownloadofficer/tree/main/crates/app/assets/themes).
 
-A key MDM doesn't know, or a value it can't read, is skipped and written to MDM's log (the `logs`
-folder beside the themes folder), so a file made for a newer MDM still loads. A file that isn't
+A key CDO doesn't know, or a value it can't read, is skipped and written to CDO's log (the `logs`
+folder beside the themes folder), so a file made for a newer CDO still loads. A file that isn't
 valid TOML or JSON doesn't load, and the log says why. A file named like a built-in theme
 (`metro.toml`) is passed over: give yours a name of its own.
 
@@ -160,7 +160,7 @@ valid TOML or JSON doesn't load, and the log says why. A file named like a built
 A theme whose `[controls]` names a drawn title bar (`caption = "metro"`, `"luna"`, …) can change
 it in `[chrome]`. It starts from a preset: the one its `caption` names, or `base`
 (`windows11`, `metro`, `adwaita`, `breeze`, `luna`, `aero`, `aqua`). The presets are written the
-same way: [read them on GitHub](https://github.com/anefzaoui/misterdownloadmanager/tree/main/crates/app/assets/chrome).
+same way: [read them on GitHub](https://github.com/PointersMZX/chiefdownloadofficer/tree/main/crates/app/assets/chrome).
 
 ```toml
 [chrome]
@@ -191,7 +191,7 @@ face = "none"
   `rest`, `hover`, `pressed` or `disabled`; `inactive.<state>` while the window isn't the active
   one; `close.<state>` and `close.inactive.<state>` for Close alone. A colour left out comes from
   the next of these (Close's own first), then from the button at rest.
-- **One button's own colours** — `minimize.<state>`, `maximize.<state>` and `tray.<state>` (MDM's
+- **One button's own colours** — `minimize.<state>`, `maximize.<state>` and `tray.<state>` (CDO's
   Hide button), each with its `inactive.<state>`, as Close's: a colour they set comes first, one
   they leave out from every button's (above). `aqua` gives Minimize amber and Maximize green.
 - **A colour** is `#rrggbb` or `#rrggbbaa`, a colour role (`caption`, `caption.close`, …), `none`
@@ -206,7 +206,7 @@ face = "none"
   grey falling to the bar's colour).
 - **`[chrome.frame]`** — `clear-system-border`: keeps the buttons inside the one-pixel border
   Windows 11 draws over the window's edge (for flat buttons that show at rest). `width`, in
-  points, and `[chrome.frame.rings]`, `active` and `inactive`: the frame MDM draws round the window
+  points, and `[chrome.frame.rings]`, `active` and `inactive`: the frame CDO draws round the window
   where the system leaves it a frame of its own to draw (Windows 7 with its Basic or Classic
   theme), its rings from the outside in (one pixel each, the last one filling the rest). The main
   window gets the whole width on its sides and bottom, and the outer ring alone above its title
@@ -216,10 +216,10 @@ face = "none"
   "paint"`.
 - **`[chrome.corners]`** — `top` and `bottom`, in points: the window's corners. Windows 11 rounds
   the window as `top` says: 0 square, up to 4 slightly, 5 and more fully (its own two sizes). On
-  Windows 7 with its Basic or Classic theme, MDM cuts the corners out of the window along the
+  Windows 7 with its Basic or Classic theme, CDO cuts the corners out of the window along the
   curve its title bar is painted with. Where the system can't round them (Windows 10, Windows 7
   with Aero), `fallback` says what they become: `square` (nothing painted outside the window) or
-  `paint` (rounded by MDM, the outside of each top corner in the frame's outer ring).
+  `paint` (rounded by CDO, the outside of each top corner in the frame's outer ring).
 
 What each system can do with a theme's frame (the same description everywhere, each system doing
 what it can with it):
@@ -228,62 +228,62 @@ what it can with it):
 |---|---|---|---|
 | Windows 11 | the system's one-pixel border | rounded by Windows, as `top` says | Windows' |
 | Windows 10, Windows 7 with Aero | the system's | `fallback` | Windows' |
-| Windows 7 Basic and Classic | the theme's rings, drawn by MDM | cut by MDM | none |
-| Linux (the main window) | the theme's rings, drawn by MDM | the top ones rounded by MDM where a compositor runs, else `fallback` | MDM's, on X11 with a compositor |
-| macOS (the main window) | the theme's, drawn by MDM | rounded by macOS (about 10 points): a theme's can be rounder, not squarer | macOS's |
+| Windows 7 Basic and Classic | the theme's rings, drawn by CDO | cut by CDO | none |
+| Linux (the main window) | the theme's rings, drawn by CDO | the top ones rounded by CDO where a compositor runs, else `fallback` | CDO's, on X11 with a compositor |
+| macOS (the main window) | the theme's, drawn by CDO | rounded by macOS (about 10 points): a theme's can be rounder, not squarer | macOS's |
 
-**On Linux** the main window gets the theme's title bar and frame too, drawn by MDM inside an
-undecorated window (client-side decorations, on X11 and on Wayland), with any desktop: what MDM
+**On Linux** the main window gets the theme's title bar and frame too, drawn by CDO inside an
+undecorated window (client-side decorations, on X11 and on Wayland), with any desktop: what CDO
 does depends on what the session offers, never on the desktop's or the distribution's name.
 
 - The desktop still moves and sizes the window: drag the bar to move it (its snapping and tiling
   work as for its own windows), drag an edge or a corner to size it, double-click the bar to
   maximize or restore it. A right-click on the bar opens the desktop's own window menu where it
-  has one for such windows (on X11: GNOME, KDE and XFCE, for example), else MDM's (Restore,
+  has one for such windows (on X11: GNOME, KDE and XFCE, for example), else CDO's (Restore,
   Minimize, Maximize, Close).
-- The frame is MDM's: `width` and `[chrome.frame.rings]` round the window's sides and bottom, the
+- The frame is CDO's: `width` and `[chrome.frame.rings]` round the window's sides and bottom, the
   outer ring above the bar (a theme without rings gets its bar's colour a shade darker).
 - Where a compositor runs (always on Wayland; on X11 the one most desktops start), the window is
   transparent around its corners: the top `corners` are rounded as the theme says, and on X11 the
   window casts a soft shadow that takes no clicks but along the window's edges, where a drag just
-  outside the frame sizes the window, as GTK's windows do (MDM's own Wayland windows have none:
-  winit doesn't let MDM leave a margin out of the window's input there). Without one (some X11 window
+  outside the frame sizes the window, as GTK's windows do (CDO's own Wayland windows have none:
+  winit doesn't let CDO leave a margin out of the window's input there). Without one (some X11 window
   managers, or with compositing turned off) the corners follow `corners.fallback`, and nothing is
-  painted outside the window. Compositing can start or stop while MDM runs. The bottom corners
+  painted outside the window. Compositing can start or stop while CDO runs. The bottom corners
   stay square: the list and the status bar reach them.
 - Maximized or full screen, the window has the bar alone.
 - The System look keeps the desktop's own title bar and frame. So does a session without a window
-  manager, and a run with `MDM_TEST_NATIVE_FRAME=1`.
+  manager, and a run with `CDO_TEST_NATIVE_FRAME=1`.
 - Dialogs keep the desktop's title bar for now.
 - Switching between the System look and a drawn one, or compositing starting or stopping, leaves
-  the window where it was and as big as it looked: on X11 MDM measures its outline before the
+  the window where it was and as big as it looked: on X11 CDO measures its outline before the
   change and puts it back once the window manager has settled it, since window managers differ in
   what they keep when a frame or a shadow's margin comes or goes.
 
 **On macOS**, the main window gets the theme's title bar and
 frame the same way, in place of macOS's own: macOS's title and its three coloured buttons are
-hidden, and MDM draws the theme's bar, buttons and frame across the whole window. The window still
+hidden, and CDO draws the theme's bar, buttons and frame across the whole window. The window still
 moves by its bar and resizes from its edges as any Mac window does, and keeps macOS's shadow; a
 double-click on the bar does what System Settings → Desktop & Dock says for title bars (zoom,
-minimize or nothing), and a right-click opens MDM's window menu. macOS rounds every window's
+minimize or nothing), and a right-click opens CDO's window menu. macOS rounds every window's
 corners itself (about 10 points), so a theme's corners can be rounder there but not squarer: a
 square corner, such as Metro's red Close tile, shows macOS's rounding. The dialogs keep macOS's
 title bar for now, and Classic, Native and High contrast keep it everywhere.
 
 For now the colours are read for the `windows11`, `metro`, `adwaita`, `breeze`, `aero`, `luna` and
-`aqua` buttons; the other looks' colours are still MDM's own, and the log says so if a theme sets them.
+`aqua` buttons; the other looks' colours are still CDO's own, and the log says so if a theme sets them.
 On a round button (`shape = "circle"`, `adwaita` and `breeze`) the face is the circle: `face =
 "none"` at rest shows only the glyph until the pointer is over it, as KDE's. In `aero`, a face
 is shaded toward the theme's `gloss` in two halves, as Windows 7's buttons are; in `luna`, from
 its top, as Windows XP's are; in `aqua`, as Mac OS X's gel buttons are: a bright top, a darker
 middle, light coming back at the bottom.
 
-**The same pixels on every computer.** MDM composes the `windows11`, `metro`, `adwaita`,
+**The same pixels on every computer.** CDO composes the `windows11`, `metro`, `adwaita`,
 `breeze`, `aero`, `luna` and `aqua` title bars itself before the graphics card sees them: every edge on a
 whole pixel, every gradient one colour per row of pixels, every rounded corner and the title's glow
 a fixed share of each pixel, every glyph and the window's icon put in pixel for pixel, the round
-buttons' edges shaded by MDM, and every colour, a translucent one such as `#ffffff10` too, laid
-over the bar by MDM. Direct3D, OpenGL and Mesa's software renderer each blend and anti-alias in their own
+buttons' edges shaded by CDO, and every colour, a translucent one such as `#ffffff10` too, laid
+over the bar by CDO. Direct3D, OpenGL and Mesa's software renderer each blend and anti-alias in their own
 way, so they could draw such a bar a shade apart; now they draw the same picture (the theme
 matrix checks it: `tools/shots/README.md`). The other looks follow.
 
@@ -294,7 +294,7 @@ A theme in a folder of its own (`harbour/theme.toml`) can bring its icons in `ic
 more), each named for what it shows (`tb-add-url.svg`, `cat-music.png`…). SVG and PNG files keep
 their colours; `-symbolic.svg` and `-symbolic.png` ones, as GNOME and KDE name them, take the
 theme's text colour. An icon the set lacks is drawn as the classic look draws it. The full list of
-names is in [themeicons.rs](https://github.com/anefzaoui/misterdownloadmanager/blob/main/crates/app/src/themeicons.rs) (`NEEDS`).
+names is in [themeicons.rs](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/crates/app/src/themeicons.rs) (`NEEDS`).
 
 ## Make one
 
@@ -303,24 +303,24 @@ names is in [themeicons.rs](https://github.com/anefzaoui/misterdownloadmanager/b
 3. Pick it in **View → Theme**, and look at both sides: **View → Always dark** on and off. Check
    that text is readable and the focus mark visible in both.
 
-The website's [Themes page](https://misterdownloadmanager.com/themes.html#ai-prompt) has a prompt
+The website's [Themes page](https://chiefdownloadofficer.com/themes.html#ai-prompt) has a prompt
 you can give an AI assistant, with the format, every key and the rules, to write a theme for you
 from a description.
 
 ## Share it
 
 Made something others would like? Open a
-[pull request](https://github.com/anefzaoui/misterdownloadmanager/pulls) that adds it to
+[pull request](https://github.com/PointersMZX/chiefdownloadofficer/pulls) that adds it to
 `crates/app/assets/themes`, with:
 
 - the `.toml` file, and its folder of icons if it has one;
 - screenshots of the main window in its light and its dark side;
 - a `SOURCES.txt` beside any icons, saying who drew them and under which licence. Icons must be
-  your own or under a licence that lets MDM share them (GPL-3.0), never copied from another
+  your own or under a licence that lets CDO share them (GPL-3.0), never copied from another
   program.
 
 Not sure yet? Show it in the
-[discussions](https://github.com/anefzaoui/misterdownloadmanager/discussions) first.
+[discussions](https://github.com/PointersMZX/chiefdownloadofficer/discussions) first.
 [CONTRIBUTING.md](../CONTRIBUTING.md) explains how pull requests work here.
 
 ## Next steps

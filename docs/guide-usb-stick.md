@@ -1,15 +1,15 @@
-# Tutorial: carry MDM on a USB stick
+# Tutorial: carry CDO on a USB stick
 
 [← Back to docs index](README.md)
 
 The portable copy runs straight from a USB stick and keeps its list and settings there. With a few settings, it saves your downloads to the stick too.
 
-## 1. Put MDM on the stick
+## 1. Put CDO on the stick
 
-1. Download `MisterDownloadManager-<version>-portable.zip` from [Releases](https://github.com/anefzaoui/misterdownloadmanager/releases).
-2. Unzip it onto the stick, for example to `E:\MDM`.
-3. Check that there is a `data` folder next to `misterdownloadmanager.exe`. That folder is what makes MDM portable. Don't delete it.
-4. Run `misterdownloadmanager.exe` and pick your language.
+1. Download `ChiefDownloadOfficer-<version>-portable.zip` from [Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases).
+2. Unzip it onto the stick, for example to `E:\CDO`.
+3. Check that there is a `data` folder next to `chiefdownloadofficer.exe`. That folder is what makes CDO portable. Don't delete it.
+4. Run `chiefdownloadofficer.exe` and pick your language.
 
 ## 2. Save downloads to the stick
 
@@ -29,11 +29,11 @@ The other categories follow General's folder: Video saves to `E:\Downloads\Video
 
 - Add downloads with **Add URL**, the clipboard (**Options → General → Offer to download links copied to the clipboard**) or the drop target (**Tasks → Show drop target**).
 - The browser extension can't send downloads to a portable copy, because that needs the installer.
-- Before you unplug the stick, quit MDM with **Tasks → Exit** so it saves everything. Closing the window only hides it in the tray.
+- Before you unplug the stick, quit CDO with **Tasks → Exit** so it saves everything. Closing the window only hides it in the tray.
 
 ## On another computer
 
-Windows may give the stick another drive letter, such as `F:` instead of `E:`. The folders you set, and the downloads already in the list, still point at the old letter. Check **Options → Save to** and change the folders if needed. When you start a download from **Download File Info** into a folder that doesn't exist, MDM asks whether to create it; a download that starts without that window makes the folder without asking, if its drive is there.
+Windows may give the stick another drive letter, such as `F:` instead of `E:`. The folders you set, and the downloads already in the list, still point at the old letter. Check **Options → Save to** and change the folders if needed. When you start a download from **Download File Info** into a folder that doesn't exist, CDO asks whether to create it; a download that starts without that window makes the folder without asking, if its drive is there.
 
 ## Next steps
 

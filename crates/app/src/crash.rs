@@ -1,16 +1,16 @@
-//! Crash and freeze reports, the app's side (mdm-crash has the rest). At start MDM launches its
-//! monitor (itself with `--crash-monitor`), which writes a minidump when MDM:
+//! Crash and freeze reports, the app's side (cdo-crash has the rest). At start CDO launches its
+//! monitor (itself with `--crash-monitor`), which writes a minidump when CDO:
 //! - crashes natively (win32.rs / unix.rs catch it through crash-handler),
 //! - panics (the hook here sends the message, then asks for the dump),
 //! - or freezes: a watchdog thread sees a frame of the window run past [`FREEZE_AFTER`] and asks
-//!   for a dump of every thread while MDM is still stuck (a deadlock, an endless loop). A frame
+//!   for a dump of every thread while CDO is still stuck (a deadlock, an endless loop). A frame
 //!   is two timed stretches: the app's logic (commands and the clock, which egui runs alone while
 //!   the main window is minimized) and its UI. The waits between frames aren't timed, nor, on
 //!   macOS, the time a system Open or Save dialog is open ([`system_dialog`]) or the window
 //!   thread is back in the system's event loop with a stretch open ([`loop_seen`]).
 //!
 //! The monitor then shows the report window (crashui.rs). Without a monitor (it couldn't start)
-//! MDM runs on, and a panic still leaves a text report.
+//! CDO runs on, and a panic still leaves a text report.
 
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -19,8 +19,8 @@ use std::sync::atomic::{AtomicBool, AtomicU8, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, OnceLock};
 use std::time::{Duration, Instant};
 
-use mdm_crash::client::Reporter;
-use mdm_crash::protocol::{AppState, Busy, Freeze, Panic, Session};
+use cdo_crash::client::Reporter;
+use cdo_crash::protocol::{AppState, Busy, Freeze, Panic, Session};
 
 /// A frame running this long is a freeze (Windows calls a window "Not responding" after 5 s).
 pub const FREEZE_AFTER: Duration = Duration::from_secs(8);
@@ -30,10 +30,10 @@ pub const FREEZE_AFTER: Duration = Duration::from_secs(8);
 const SLOW_FRAME: Duration = Duration::from_millis(500);
 
 /// The first minute after the computer wakes is the computer's: its disk, its network and its
-/// screen come back, and MDM's memory, given back while it waited in the notification area
+/// screen come back, and CDO's memory, given back while it waited in the notification area
 /// (#72), is read back in. Two windows hidden there didn't answer for 16 and 23 s right after a
 /// wake, and the separate monitor process couldn't even take their dump until the same moment
-/// (#574, #613): most likely the computer wasn't running MDM yet. A frame stalled then is
+/// (#574, #613): most likely the computer wasn't running CDO yet. A frame stalled then is
 /// logged, and reported only if it is still stuck [`FREEZE_AFTER`] past this.
 const WAKE_GRACE: Duration = Duration::from_secs(60);
 
@@ -41,19 +41,19 @@ const WAKE_GRACE: Duration = Duration::from_secs(60);
 /// the login starts (the system's own services, the other programs in the notification area,
 /// their updates) wants the disk and the processor at the same time. A window started with
 /// Windows didn't answer for 8 s a minute after its start, its thread ran 0.0 s of those 8, and
-/// the snapshot found it back waiting for messages (#1126): the computer wasn't running MDM. A
+/// the snapshot found it back waiting for messages (#1126): the computer wasn't running CDO. A
 /// frame stalled then is logged, and reported only if it is still stuck [`FREEZE_AFTER`] past
-/// this (counted from MDM's start).
+/// this (counted from CDO's start).
 /// A first frame late then is taken for the busy login's, once (renderer.rs, #1205).
 pub(crate) const LOGIN_GRACE: Duration = Duration::from_secs(180);
 
-/// A stall while every window of MDM's is hidden (in the notification area or minimized to the
-/// taskbar, nothing of MDM's on screen: [`out_of_sight`]) and its thread barely runs
+/// A stall while every window of CDO's is hidden (in the notification area or minimized to the
+/// taskbar, nothing of CDO's on screen: [`out_of_sight`]) and its thread barely runs
 /// ([`IDLE_SHARE`]) is the computer's for this long, counted from the stall's start. Windows that
 /// started with the session or were closed to the notification area hours before stopped
 /// answering for 8 s in one of the hidden window's small ticks, their thread running 0 ms of the
 /// 8 with a few dozen page faults in the whole process, back 0.2 to 57 s later with no sleep in
-/// between (#1126): the computer kept MDM waiting (most likely its memory, given back while
+/// between (#1126): the computer kept CDO waiting (most likely its memory, given back while
 /// hidden (#72), read back from a busy or sleeping disk), and nobody could see the window stuck.
 /// Windows minimized to the taskbar did the same (#1481, #1309). Logged, and reported only if it
 /// is still stuck [`FREEZE_AFTER`] past this, or [`FREEZE_AFTER`] after a window was asked for
@@ -61,10 +61,10 @@ pub(crate) const LOGIN_GRACE: Duration = Duration::from_secs(180);
 const HIDDEN_GRACE: Duration = Duration::from_secs(60);
 
 /// A stall in which the window thread barely ran ([`IDLE_SHARE`]) while the computer read at
-/// least [`PAGED_IN`] of MDM's pages back from its disk is the computer's for this long, counted
+/// least [`PAGED_IN`] of CDO's pages back from its disk is the computer's for this long, counted
 /// from the stall's start, whether a window is on screen or not. Windows does that with the
 /// memory it took from a program while it sat unused, or when another program needed it (and
-/// MDM gives it back itself while out of sight, #72, #2446): the next frame that touches it
+/// CDO gives it back itself while out of sight, #72, #2446): the next frame that touches it
 /// waits for the disk, page by page. #2196: a window that had sat 9 h without drawing ran 31 of
 /// 8018 ms in 3774 page faults, stuck in a memory copy, and answered again 11 s later. A frame
 /// the computer only had to page in is logged, and reported only if it is still stuck
@@ -74,7 +74,7 @@ const PAGING_GRACE: Duration = Duration::from_secs(60);
 /// Pages read back from disk during a stall that make it the computer's ([`PAGING_GRACE`]),
 /// with the window thread barely running: hard page faults on Windows (`win32::hard_faults`,
 /// counted from the stall's first second on), page-ins on macOS, the window thread's major
-/// faults on Linux. Measured on Windows 10: an idle MDM on screen had none in 8 s; shown again
+/// faults on Linux. Measured on Windows 10: an idle CDO on screen had none in 8 s; shown again
 /// after it gave its memory back and the computer wrote it out and dropped it from its cache
 /// (as hours unused or another program's need do), its window read it back in 37 hard faults
 /// (each reads several pages) and 1544 page faults in all, the order of #2196's 3774. On a busy
@@ -83,7 +83,7 @@ const PAGED_IN: u64 = 20;
 
 /// The window thread barely ran during a stall when it ran less than 1/IDLE_SHARE of it (5 %):
 /// it waited on the computer (a disk, the memory it reads back). A thread that runs more is busy
-/// with MDM's own work, and its stall is a freeze, hidden or not.
+/// with CDO's own work, and its stall is a freeze, hidden or not.
 const IDLE_SHARE: u64 = 20;
 
 /// A window asked for this long (ms) before a stall began is still waited for in it ([`asked`]).
@@ -108,7 +108,7 @@ static FROZEN: AtomicBool = AtomicBool::new(false);
 static GRACED: AtomicU8 = AtomicU8::new(0);
 /// A panic was reported: later ones (a burst on worker threads) are logged, not dumped again.
 static PANICKED: AtomicBool = AtomicBool::new(false);
-/// Every window of MDM's is hidden: the main window in the notification area, no other open
+/// Every window of CDO's is hidden: the main window in the notification area, no other open
 /// ([`hidden`]).
 static HIDDEN: AtomicBool = AtomicBool::new(false);
 /// When a window was last asked for from outside the window thread (ms since EPOCH, + 1); 0
@@ -155,7 +155,7 @@ fn now_ms() -> u64 {
 }
 
 /// Start the monitor and catch crashes, panics and freezes. Called on the window thread, after
-/// this process became MDM's instance; `at_login` when the session started it (the startup
+/// this process became CDO's instance; `at_login` when the session started it (the startup
 /// entry, #226): its first minutes are the computer's ([`LOGIN_GRACE`]).
 pub fn start(data: &Path, session: Session, at_login: bool) {
     let _ = EPOCH.set(Instant::now());
@@ -194,7 +194,7 @@ pub fn start(data: &Path, session: Session, at_login: bool) {
     #[cfg(unix)]
     let told = crate::unix::watch_power(power);
     if told {
-        tracing::info!("the system tells MDM when the computer sleeps and wakes");
+        tracing::info!("the system tells CDO when the computer sleeps and wakes");
     }
     tracing::info!("crash reports on, connecting to the monitor");
 }
@@ -232,7 +232,7 @@ fn dump_now() -> bool {
 }
 
 /// A panic: its message and Rust's backtrace to the monitor, then a dump; then the default hook
-/// (the message on stderr) and the panic goes on (on the window thread it ends MDM).
+/// (the message on stderr) and the panic goes on (on the window thread it ends CDO).
 fn hook_panics() {
     let default = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
@@ -250,13 +250,13 @@ fn hook_panics() {
         };
         tracing::error!("panic: {} at {} ({})", p.message, p.location, p.thread);
         // In the file before the report reads the log's end (the log writes on its own thread).
-        mdm_crash::logs::flush(LOG_FOR_A_REPORT);
-        // wgpu's own panic on a lost graphics card (#2128): a lost card, not a crash. MDM starts
+        cdo_crash::logs::flush(LOG_FOR_A_REPORT);
+        // wgpu's own panic on a lost graphics card (#2128): a lost card, not a crash. CDO starts
         // again as after any lost card (the second loss soon after moves it to OpenGL), and
         // this copy ends there; any other panic goes on below.
         crate::renderer::lost_panic(&p.message, &p.location);
         // Linux: winit's calls on an X server that went away (logout) panic on the window's
-        // thread: the session's end, saved as one (MDM ends there), or, the app busy in its
+        // thread: the session's end, saved as one (CDO ends there), or, the app busy in its
         // frame, by the app's drop as the panic unwinds; not a crash.
         #[cfg(target_os = "linux")]
         if crate::unix::display_lost_panic(&p.thread) {
@@ -448,14 +448,14 @@ pub fn step(s: Step) {
     STEP.store(s as u8, Ordering::Relaxed);
 }
 
-/// Whether every window of MDM's is out of sight now ([`out_of_sight`]): set by the window thread
+/// Whether every window of CDO's is out of sight now ([`out_of_sight`]): set by the window thread
 /// at each frame's logic and as the window comes back. A stall then is felt by nobody, and while
 /// the window thread barely runs it is the computer's ([`HIDDEN_GRACE`]).
 pub fn hidden(all: bool) {
     HIDDEN.store(all, Ordering::Release);
 }
 
-/// Whether nothing of MDM's is on screen: the main window `hidden` in the notification area or
+/// Whether nothing of CDO's is on screen: the main window `hidden` in the notification area or
 /// `minimized` to the taskbar (the Dock, the window list), and no other window open (`windows`,
 /// the main one's included). A minimized window is no more on screen than a hidden one: the
 /// system stops painting it and may take its memory back, and an idle wait then is the
@@ -543,10 +543,10 @@ pub fn loop_waits() {
 }
 
 /// The window thread is in the system's event loop's own work (macOS: an observer of every other
-/// stage of the main run loop, `kCFRunLoopEntry` to `kCFRunLoopExit`): not in a stretch of MDM's
+/// stage of the main run loop, `kCFRunLoopEntry` to `kCFRunLoopExit`): not in a stretch of CDO's
 /// code. Seen with a stretch open, the stretch was left (#1314, #1349, #1369: three windows
 /// reported as frozen while their thread ran `[NSApplication run]`, idle or drawing a hidden
-/// window, with none of MDM's code on it), or the loop runs inside it (a drag, a menu). Only the
+/// window, with none of CDO's code on it), or the loop runs inside it (a drag, a menu). Only the
 /// window thread calls it.
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 pub fn loop_seen() {
@@ -556,7 +556,7 @@ pub fn loop_seen() {
 }
 
 /// The window thread's wait in the system's event loop ended (`kCFRunLoopAfterWaiting`), or it
-/// runs MDM's code, which it can't while it waits (a stretch begins or ends): the mark is cleared
+/// runs CDO's code, which it can't while it waits (a stretch begins or ends): the mark is cleared
 /// whether or not the loop said so, a window drag that never "ends" as an event too. Only the
 /// window thread calls it; a plain load when it wasn't waiting.
 pub fn loop_woke() {
@@ -589,8 +589,8 @@ fn loop_now() -> Option<(u64, Option<u64>)> {
 
 /// Where the stretch that started at `start` (ms) is counted from at `now`, given where the
 /// window thread was in the system's event loop: from the last time it was seen there (`seen`,
-/// ms) when that is later, since the system's loop runs none of MDM's code; not at all while it
-/// waits there (`waiting`: since when, ms). A stretch stuck in MDM's code is never seen there,
+/// ms) when that is later, since the system's loop runs none of CDO's code; not at all while it
+/// waits there (`waiting`: since when, ms). A stretch stuck in CDO's code is never seen there,
 /// and counts from its start, or from where the loop it ran last left it.
 fn loop_from(start: u64, now: u64, seen: u64, waiting: Option<u64>) -> u64 {
     if waiting.is_some() {
@@ -665,7 +665,7 @@ pub fn window(id: &str) {
     });
 }
 
-/// What MDM has open and running, for the report (sent when it changes).
+/// What CDO has open and running, for the report (sent when it changes).
 pub fn state(downloads: usize, running: usize, queues: usize, scale: f32) {
     let Some(r) = REPORTER.get() else { return };
     let windows = WINDOWS.with(|w| w.borrow().1.iter().cloned().collect());
@@ -678,16 +678,16 @@ pub fn state(downloads: usize, running: usize, queues: usize, scale: f32) {
     });
 }
 
-/// MDM has started closing normally: what panics on the runtime's own threads now (a task's
+/// CDO has started closing normally: what panics on the runtime's own threads now (a task's
 /// timer once the runtime is shutting down, #422) is the runtime going away, not a problem.
 static CLOSING: AtomicBool = AtomicBool::new(false);
 
-/// Is this panic worth a report? Not one on a runtime worker while MDM is closing (#422).
+/// Is this panic worth a report? Not one on a runtime worker while CDO is closing (#422).
 fn panic_reported(closing: bool, thread: &str) -> bool {
     !(closing && thread.starts_with("tokio"))
 }
 
-/// MDM is closing normally: the monitor leaves without a report. Once: macOS's own quit says so
+/// CDO is closing normally: the monitor leaves without a report. Once: macOS's own quit says so
 /// as the app goes (`App`'s drop), before `main` would.
 pub fn clean_exit() {
     if CLOSING.swap(true, Ordering::AcqRel) {
@@ -698,7 +698,7 @@ pub fn clean_exit() {
         r.clean();
     }
     // Some ends exit at once after this: the log's last lines first.
-    mdm_crash::logs::flush(LOG_FOR_A_REPORT);
+    cdo_crash::logs::flush(LOG_FOR_A_REPORT);
 }
 
 /// How long a report (or an exit) waits for the log's last lines to be in the file: the log
@@ -732,7 +732,7 @@ enum After {
     Hidden = 3,
     /// The computer said it was going to sleep ([`WAKE_GRACE`]).
     Sleep = 4,
-    /// The window thread waiting while the computer read MDM's memory back from its disk
+    /// The window thread waiting while the computer read CDO's memory back from its disk
     /// ([`PAGING_GRACE`]).
     Paging = 5,
 }
@@ -753,13 +753,13 @@ impl After {
     fn since(self) -> &'static str {
         match self {
             After::Wake => "since the computer woke",
-            After::Login => "since MDM started with the session",
+            After::Login => "since CDO started with the session",
             After::Hidden => {
-                "with every window of MDM's hidden or minimized and its thread waiting"
+                "with every window of CDO's hidden or minimized and its thread waiting"
             }
             After::Sleep => "as the computer goes to sleep",
             After::Paging => {
-                "with its thread waiting while the computer read MDM's memory back from its disk"
+                "with its thread waiting while the computer read CDO's memory back from its disk"
             }
         }
     }
@@ -768,7 +768,7 @@ impl After {
     fn mark(self) -> &'static str {
         match self {
             After::Wake => "the wake",
-            After::Login => "MDM's start",
+            After::Login => "CDO's start",
             After::Hidden | After::Paging => "the stall's start",
             After::Sleep => "the computer said it was going to sleep",
         }
@@ -778,18 +778,18 @@ impl After {
     fn had_just(self) -> &'static str {
         match self {
             After::Wake => "the computer had just woken",
-            After::Login => "MDM had just started with the session",
+            After::Login => "CDO had just started with the session",
             After::Hidden => {
                 "every window was hidden or minimized, and the computer kept its thread waiting"
             }
             After::Sleep => "the computer was going to sleep",
-            After::Paging => "the computer was reading MDM's memory back from its disk",
+            After::Paging => "the computer was reading CDO's memory back from its disk",
         }
     }
 }
 
-/// The computer's time: from `from` (ms since MDM's start), `grace` ms in which a stall is the
-/// computer's rather than MDM's, after a wake or a start with the session ([`After`]).
+/// The computer's time: from `from` (ms since CDO's start), `grace` ms in which a stall is the
+/// computer's rather than CDO's, after a wake or a start with the session ([`After`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Computers {
     from: u64,
@@ -808,7 +808,7 @@ impl Computers {
     }
 
     /// The computer said at `at` (ms) that it was going to sleep: a stall from then, or one it
-    /// caught (the disk and MDM's memory going away under it, #2537), isn't counted for
+    /// caught (the disk and CDO's memory going away under it, #2537), isn't counted for
     /// [`WAKE_GRACE`]; the sleep that follows is the wake's ([`Computers::wake`]).
     fn sleep(at: u64) -> Computers {
         Computers {
@@ -818,7 +818,7 @@ impl Computers {
         }
     }
 
-    /// MDM started with the session: its first [`LOGIN_GRACE`] aren't counted.
+    /// CDO started with the session: its first [`LOGIN_GRACE`] aren't counted.
     fn login() -> Computers {
         Computers {
             from: 0,
@@ -846,7 +846,7 @@ impl Computers {
     }
 
     /// A stall that started at `start` (ms) in which the window thread barely ran while the
-    /// computer read MDM's pages back from its disk ([`paging`]): its first [`PAGING_GRACE`]
+    /// computer read CDO's pages back from its disk ([`paging`]): its first [`PAGING_GRACE`]
     /// aren't counted. A window asked for meanwhile doesn't end it: the disk is as slow for it.
     fn paging(start: u64) -> Computers {
         Computers {
@@ -902,7 +902,7 @@ fn idle(cpu: u64, wall: u64) -> bool {
     cpu.saturating_mul(IDLE_SHARE) < wall
 }
 
-/// The pages of MDM read back from disk in a stall `b`: Windows' hard faults and macOS's
+/// The pages of CDO read back from disk in a stall `b`: Windows' hard faults and macOS's
 /// page-ins (`pageins`), Linux's major faults of the window thread (`faults`, from disk only).
 fn disk_reads(b: &Busy) -> Option<u64> {
     if cfg!(target_os = "linux") {
@@ -912,7 +912,7 @@ fn disk_reads(b: &Busy) -> Option<u64> {
     }
 }
 
-/// Whether a stall `b` is the computer paging MDM back in ([`PAGING_GRACE`]): the window thread
+/// Whether a stall `b` is the computer paging CDO back in ([`PAGING_GRACE`]): the window thread
 /// barely ran, and at least [`PAGED_IN`] pages came back from the disk meanwhile.
 fn paging(b: &Busy) -> bool {
     idle(b.cpu_ms, b.wall_ms) && disk_reads(b).is_some_and(|n| n >= PAGED_IN)
@@ -930,7 +930,7 @@ fn disk_reads_now() -> Option<u64> {
 /// The computer's time for a stretch that started at `start` (ms): the wake's or the start's
 /// (`computers`), when every window is hidden and the window thread barely ran in it
 /// (`hidden_idle`) the stall's own ([`Computers::hidden`], cut short by a window `asked` for),
-/// and when the computer was paging MDM back in meanwhile (`paged`, [`Computers::paging`]),
+/// and when the computer was paging CDO back in meanwhile (`paged`, [`Computers::paging`]),
 /// whichever ends latest.
 fn computers_for(
     start: u64,
@@ -963,7 +963,7 @@ fn watchdog(at_login: bool) {
     let (mut last, mut last_wall) = (now_ms(), wall_ms());
     // What the computer said last (a sleep coming, a wake: [`power`]), as read.
     let (mut said_sleep, mut said_wake) = (0u64, 0u64);
-    // The computer's time: MDM's start with the session, then the last wake.
+    // The computer's time: CDO's start with the session, then the last wake.
     let mut computers = at_login.then(Computers::login);
     let mut reported_frame = 0u64;
     // The frame whose stall in the computer's time was logged.
@@ -1016,7 +1016,7 @@ fn watchdog(at_login: bool) {
             "UI"
         };
         // The window thread seen in the system's event loop since the stretch began, or waiting
-        // there now, isn't in MDM's code (macOS, `loop_seen`): counted from then. Read as one
+        // there now, isn't in CDO's code (macOS, `loop_seen`): counted from then. Read as one
         // with the stretch: another one that began meanwhile is the next tick's.
         let Some((in_loop, waiting)) = loop_now() else {
             continue;
@@ -1044,7 +1044,7 @@ fn watchdog(at_login: bool) {
             #[cfg(not(target_os = "macos"))]
             let mode: Option<String> = None;
             tracing::info!(
-                "the window's {part} began {} s ago and is unfinished (at {}), but the window thread is in the system's event loop ({}): it waits there, or ran its work {} s ago, none of MDM's: not a freeze",
+                "the window's {part} began {} s ago and is unfinished (at {}), but the window thread is in the system's event loop ({}): it waits there, or ran its work {} s ago, none of CDO's: not a freeze",
                 held / 1000,
                 Step::now().label(),
                 loop_mode(mode.as_deref()),
@@ -1092,7 +1092,7 @@ fn watchdog(at_login: bool) {
         let hidden_idle =
             HIDDEN.load(Ordering::Acquire) && busy.is_some_and(|b| idle(b.cpu_ms, b.wall_ms));
         let asked = ASKED.load(Ordering::Acquire).saturating_sub(1);
-        // The window thread waiting while the computer read MDM's memory back from its disk
+        // The window thread waiting while the computer read CDO's memory back from its disk
         // (#2196): on screen or not, the computer has the thread.
         let paged = busy.is_some_and(|b| paging(&b));
         let theirs = computers_for(from, computers, hidden_idle, paged, asked);
@@ -1129,7 +1129,7 @@ fn watchdog(at_login: bool) {
         if let Some(b) = busy {
             told(b);
         }
-        mdm_crash::logs::flush(LOG_FOR_A_REPORT);
+        cdo_crash::logs::flush(LOG_FOR_A_REPORT);
         // The computer may have gone to sleep since the reading, stopping this thread too: then
         // the stall was the computer's, and the wake's minute decides (#2537).
         let (after, after_wall) = (now_ms(), wall_ms());
@@ -1211,7 +1211,7 @@ pub fn session(language: &str, dark: bool) -> Session {
     Session {
         version: crate::help::VERSION.to_owned(),
         commit: crate::help::COMMIT.to_owned(),
-        install: mdm_tools::update::Install::detect().label().to_owned(),
+        install: cdo_tools::update::Install::detect().label().to_owned(),
         os: if cfg!(windows) {
             "Windows"
         } else if cfg!(target_os = "macos") {
@@ -1234,7 +1234,7 @@ pub fn session(language: &str, dark: bool) -> Session {
     }
 }
 
-/// MDM_CRASH_TEST=1 lets `/show crash-test:<what>` crash MDM on purpose (the crash reports'
+/// CDO_CRASH_TEST=1 lets `/show crash-test:<what>` crash CDO on purpose (the crash reports'
 /// own end-to-end check): panic, crash (an access violation / SIGSEGV), freeze (a deadlock on
 /// the window thread), spin (the window thread busy for 12 s, then it answers again), abort,
 /// wgpu-lost (wgpu's panic on a lost graphics card, #2128). With the window hidden in the
@@ -1252,7 +1252,7 @@ pub fn test(what: &str) {
     match what {
         "panic" => panic!("crash test: a panic on purpose"),
         // wgpu's panic on a lost graphics card (#2128), in an off-screen copy drawn with the
-        // system's API: MDM starts again (renderer.rs `lost_panic`) instead of a report.
+        // system's API: CDO starts again (renderer.rs `lost_panic`) instead of a report.
         "wgpu-lost" => panic!("called `Result::unwrap()` on an `Err` value: Lost"),
         "crash" => {
             #[cfg(windows)]
@@ -1285,9 +1285,9 @@ pub fn test(what: &str) {
     }
 }
 
-/// Whether the crash tests are on (MDM_CRASH_TEST=1).
+/// Whether the crash tests are on (CDO_CRASH_TEST=1).
 pub fn testing() -> bool {
-    std::env::var_os("MDM_CRASH_TEST").is_some_and(|v| v == "1")
+    std::env::var_os("CDO_CRASH_TEST").is_some_and(|v| v == "1")
 }
 
 /// A test stall armed for a later tick ([`test`]): when (ms since EPOCH, + 1; 0: none), how
@@ -1349,7 +1349,7 @@ mod watchdog_tests {
     }
 
     /// #574, #613: a window hidden in the notification area didn't answer for 16 and 23 s right
-    /// after the computer woke. Not a freeze of MDM's during the minute after a wake; still one
+    /// after the computer woke. Not a freeze of CDO's during the minute after a wake; still one
     /// past it, and at any other time.
     #[test]
     fn the_minute_after_a_wake_is_the_computers() {
@@ -1375,7 +1375,7 @@ mod watchdog_tests {
     }
 
     /// #2537: the window thread stuck as the computer went to sleep (8 s, 179 page faults: the
-    /// disk and MDM's memory going away under it), reported 19 minutes later at the wake. A
+    /// disk and CDO's memory going away under it), reported 19 minutes later at the wake. A
     /// stall the computer said it was going to sleep in isn't counted for the wake's minute (the
     /// sleep that follows has its own); still a freeze past it, when the computer never went.
     #[test]
@@ -1435,9 +1435,9 @@ mod watchdog_tests {
         ));
     }
 
-    /// #1126: started with Windows, the window didn't answer for 8 s a minute after MDM's start,
+    /// #1126: started with Windows, the window didn't answer for 8 s a minute after CDO's start,
     /// its thread idle all along (what else the login started had the computer). Not a freeze of
-    /// MDM's during the first three minutes of a start with the session; still one past them, at
+    /// CDO's during the first three minutes of a start with the session; still one past them, at
     /// any other time, and in a start by hand.
     #[test]
     fn the_first_minutes_of_a_start_with_the_session_are_the_computers() {
@@ -1494,7 +1494,7 @@ mod watchdog_tests {
         // A window on screen, or the thread running: a freeze, as before.
         assert_eq!(computers_for(stall, None, false, false, 0), None);
         assert!(!idle(8_006, 8_006));
-        assert!(!idle(500, 8_006), "6 % is MDM's own work");
+        assert!(!idle(500, 8_006), "6 % is CDO's own work");
         assert!(idle(300, 8_006), "under 5 % is waiting");
         // A window asked for 20 s into the stall (the tray, a second launch, the browser):
         // counted from the ask.
@@ -1518,7 +1518,7 @@ mod watchdog_tests {
         assert_eq!(computers_for(71_000, login, false, false, 0), login);
     }
 
-    /// #2196: a window whose thread waited while the computer read MDM's memory back from its
+    /// #2196: a window whose thread waited while the computer read CDO's memory back from its
     /// disk (31 of 8018 ms run, 3774 page faults, back 19 s after it began) is the computer's for
     /// a minute, on screen or not.
     #[test]
@@ -1550,16 +1550,16 @@ mod watchdog_tests {
         );
         assert!(
             !paging(&busy(4_000, Some(232))),
-            "a first start read from a cold disk while drawing: MDM's own"
+            "a first start read from a cold disk while drawing: CDO's own"
         );
         assert!(
             !paging(&busy(31, Some(3))),
-            "an idle MDM reads next to nothing"
+            "an idle CDO reads next to nothing"
         );
         assert!(!paging(&busy(31, None)), "unknown isn't taken for paging");
         assert!(
             !paging(&busy(4_000, Some(1_200))),
-            "a thread that runs is busy with MDM's own work"
+            "a thread that runs is busy with CDO's own work"
         );
         let stall = 4_000_000;
         let paged = computers_for(stall, None, false, true, 0);
@@ -1613,12 +1613,12 @@ mod watchdog_tests {
     fn the_log_says_whose_time_it_was() {
         assert_eq!(
             Computers::login().after.since(),
-            "since MDM started with the session"
+            "since CDO started with the session"
         );
         assert_eq!(Computers::wake(1).after.since(), "since the computer woke");
         assert_eq!(
             Computers::hidden(1, 0).after.since(),
-            "with every window of MDM's hidden or minimized and its thread waiting"
+            "with every window of CDO's hidden or minimized and its thread waiting"
         );
         for a in [After::Wake, After::Login, After::Hidden] {
             assert_eq!(After::from_u8(a as u8), Some(a));
@@ -1683,7 +1683,7 @@ mod watchdog_tests {
 
     /// #1314, #1349, #1369: macOS reported windows as frozen while their thread ran AppKit's
     /// event loop (`[NSApplication run]` down to `CFRunLoopRunSpecific`, waiting or drawing a
-    /// hidden window, none of MDM's code on it). A stretch counts from the last time the window
+    /// hidden window, none of CDO's code on it). A stretch counts from the last time the window
     /// thread was seen in the system's loop, and not while it waits there.
     #[test]
     fn the_system_event_loop_is_not_a_freeze() {
@@ -1715,7 +1715,7 @@ mod watchdog_tests {
             counted(loop_from(0, 22_000, 21_000, Some(21_000)), 22_000, None),
             0
         );
-        // Stuck in MDM's code after the loop was last seen: a freeze once FREEZE_AFTER passed.
+        // Stuck in CDO's code after the loop was last seen: a freeze once FREEZE_AFTER passed.
         let from = loop_from(0, 30_000 + freeze, 30_000, None);
         assert_eq!(counted(from, 30_000 + freeze, None), freeze);
         assert!(counted(from, 30_000 + freeze - 1, None) < freeze);
@@ -1727,7 +1727,7 @@ mod watchdog_tests {
     }
 
     /// The window thread's place in the loop is told as it goes and read as one, and a wait ends
-    /// when the thread runs MDM's code again: a drag whose end AppKit never tells ends at the
+    /// when the thread runs CDO's code again: a drag whose end AppKit never tells ends at the
     /// next stretch's start.
     #[test]
     fn a_wait_ends_when_the_window_thread_runs_again() {
@@ -1772,7 +1772,7 @@ mod watchdog_tests {
 
     /// #1515: a macOS freeze said nothing of the window thread's use, the dump's thread ids
     /// being the monitor's there. Two readings of the thread (by its Mach port, unix.rs) make
-    /// the report's "ran X of Y s" line, with the page-ins of the whole of MDM meanwhile.
+    /// the report's "ran X of Y s" line, with the page-ins of the whole of CDO meanwhile.
     #[test]
     fn two_readings_of_the_window_thread_make_the_reports_lines() {
         let before = Usage {
@@ -1802,18 +1802,18 @@ mod watchdog_tests {
             busy: Some(busy),
             step: "the torrents".to_owned(),
         };
-        let input = mdm_crash::report::Input {
-            kind: Some(mdm_crash::protocol::Kind::Freeze),
-            notes: mdm_crash::protocol::Notes {
+        let input = cdo_crash::report::Input {
+            kind: Some(cdo_crash::protocol::Kind::Freeze),
+            notes: cdo_crash::protocol::Notes {
                 freeze: Some(freeze),
                 ..Default::default()
             },
             ..Default::default()
         };
-        let t = mdm_crash::report::text(&input, None);
+        let t = cdo_crash::report::text(&input, None);
         assert!(t.contains("Its thread ran 0.1 of 8.0 s."), "{t}");
         assert!(
-            t.contains("812 page-ins during the freeze (pages of MDM read from disk"),
+            t.contains("812 page-ins during the freeze (pages of CDO read from disk"),
             "{t}"
         );
         // A reading without them (Windows, Linux) leaves them unknown, not 0.
@@ -1836,7 +1836,7 @@ mod watchdog_tests {
 
 #[cfg(test)]
 mod closing_tests {
-    /// #422: a Tokio task panicking while MDM closes is no crash; the window thread's would be.
+    /// #422: a Tokio task panicking while CDO closes is no crash; the window thread's would be.
     #[test]
     fn a_runtime_panic_while_closing_is_not_reported() {
         use super::panic_reported;

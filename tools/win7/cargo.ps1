@@ -4,8 +4,8 @@
 # and its rust-src. The nightly is pinned (toolchain.txt) and moved on deliberately: a nightly has
 # broken these targets before (rust-lang/rust#164340, fixed two days later). The rest of the
 # arguments are cargo's, e.g.
-#   tools/win7/cargo.ps1 -Arch x64 build --release --no-default-features -p mdm-app
-#   tools/win7/cargo.ps1 -Arch x86 test --workspace --no-default-features --features mdm-crash/native-symbols
+#   tools/win7/cargo.ps1 -Arch x64 build --release --no-default-features -p cdo-app
+#   tools/win7/cargo.ps1 -Arch x86 test --workspace --no-default-features --features cdo-crash/native-symbols
 # The toolchain is installed when missing (rustup, with rust-src only).
 # (A plain script, not an advanced one: cargo's -p would bind to PowerShell's own -PipelineVariable.)
 param([ValidateSet("x64", "x86")][string]$Arch = "x64")

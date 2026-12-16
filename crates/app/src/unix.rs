@@ -66,8 +66,8 @@ pub(crate) fn region_formats() -> Option<crate::regional::Regional> {
 /// Inode and birth time: a freed inode is soon given to another file, so the inode alone can
 /// name a file the person saved later. The device is left out on purpose: its number depends on
 /// the order disks were plugged in and changes across a reboot or a replug, which would make
-/// MDM's own files look like strangers. A filesystem that keeps no birth time gives no
-/// identity, and such files are never deleted by MDM; a start asks before writing to them.
+/// CDO's own files look like strangers. A filesystem that keeps no birth time gives no
+/// identity, and such files are never deleted by CDO; a start asks before writing to them.
 pub fn torrent_file_identity(file: &std::fs::File) -> std::io::Result<[u64; 5]> {
     use std::os::unix::fs::MetadataExt;
     let metadata = file.metadata()?;
@@ -76,9 +76,9 @@ pub fn torrent_file_identity(file: &std::fs::File) -> std::io::Result<[u64; 5]> 
         // Android: Rust reads no birth time there at all, and the phone's shared storage (a
         // FUSE file system) keeps none, so no torrent file had an identity and none was ever
         // deleted (#2475). From Android 11 the system shows an app only the files it made
-        // itself in shared storage, so the inode tells MDM's own files apart: one MDM didn't
-        // make can't be seen here, and so can't be named by an inode a file of MDM's had.
-        // Android 10 and older let MDM see every file: no identity, the files are kept.
+        // itself in shared storage, so the inode tells CDO's own files apart: one CDO didn't
+        // make can't be seen here, and so can't be named by an inode a file of CDO's had.
+        // Android 10 and older let CDO see every file: no identity, the files are kept.
         #[cfg(target_os = "android")]
         Err(_) if android_api_level() >= 30 => {
             return Ok([ANDROID_OWN_FILES, metadata.ino(), 0, 0, 0]);
@@ -101,9 +101,9 @@ pub fn torrent_file_identity(file: &std::fs::File) -> std::io::Result<[u64; 5]> 
 }
 
 /// The first number of an Android identity made without a birth time (an inode the system
-/// shows MDM only for its own files): never a device number, which identities leave at 0.
+/// shows CDO only for its own files): never a device number, which identities leave at 0.
 #[cfg(target_os = "android")]
-const ANDROID_OWN_FILES: u64 = u64::from_be_bytes(*b"mdm-andr");
+const ANDROID_OWN_FILES: u64 = u64::from_be_bytes(*b"cdo-andr");
 
 /// The phone's Android API level (`ro.build.version.sdk`), read once; 0 when it can't be read.
 #[cfg(target_os = "android")]
@@ -148,10 +148,10 @@ pub fn thread_cpu_time() -> std::time::Duration {
     )
 }
 
-/// The identity of the plain file or folder at `path` (the folders MDM made for a torrent are
+/// The identity of the plain file or folder at `path` (the folders CDO made for a torrent are
 /// recorded too). Anything else there (a pipe, a device, a link) has none and is not opened:
 /// opening a FIFO with nobody writing to it waits for ever, and the torrent would stay busy
-/// until MDM was restarted.
+/// until CDO was restarted.
 pub fn torrent_file_identity_at(path: &Path) -> std::io::Result<[u64; 5]> {
     use std::os::unix::fs::OpenOptionsExt;
     let kind = std::fs::symlink_metadata(path)?.file_type();
@@ -264,13 +264,13 @@ fn spawn(cmd: &mut Command) {
 fn startup_file() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
     if cfg!(target_os = "macos") {
-        Some(home.join("Library/LaunchAgents/io.github.anefzaoui.misterdownloadmanager.plist"))
+        Some(home.join("Library/LaunchAgents/cc.cd.chiefdownloadofficer.pointers-box.plist"))
     } else {
         let config = std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .filter(|p| p.is_absolute())
             .unwrap_or_else(|| home.join(".config"));
-        Some(config.join("autostart/misterdownloadmanager.desktop"))
+        Some(config.join("autostart/chiefdownloadofficer.desktop"))
     }
 }
 
@@ -295,7 +295,7 @@ pub async fn terminated() {
 
 // ---- The session's end (Linux: logging out, shutting down; a `kill`; the display going away) ---
 
-/// Linux: why MDM's session ends, as the system says it (Windows: `win32::SessionEnd`; macOS's
+/// Linux: why CDO's session ends, as the system says it (Windows: `win32::SessionEnd`; macOS's
 /// logout quits the app through AppKit, which `App`'s drop saves, lib.rs).
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -303,9 +303,9 @@ pub enum SessionEnd {
     /// SIGTERM: logind ending the session's programs at logout or shutdown (systemd stops their
     /// scopes; SIGKILL follows 90 s later by default, sooner on some desktops), or a `kill`.
     Terminated,
-    /// SIGHUP: the terminal MDM was started from closed.
+    /// SIGHUP: the terminal CDO was started from closed.
     HungUp,
-    /// SIGINT: Ctrl+C in the terminal MDM was started from.
+    /// SIGINT: Ctrl+C in the terminal CDO was started from.
     Interrupted,
     /// The display went away: the X server's connection is lost (GNOME's X server ends at logout
     /// before logind's SIGTERM comes).
@@ -365,17 +365,17 @@ pub fn session_ending() -> Option<SessionEnd> {
     SessionEnd::of_code(END_ASKED.load(std::sync::atomic::Ordering::Acquire))
 }
 
-/// How long the window's thread has, once the end is asked for, before MDM ends without it: a
+/// How long the window's thread has, once the end is asked for, before CDO ends without it: a
 /// frame that never comes (the window's thread held up) must not hold the session's end until
 /// logind's SIGKILL. The end itself takes at most `App::end_session`'s 4 s and the log's 2 s.
 #[cfg(target_os = "linux")]
 const END_GRACE: std::time::Duration = std::time::Duration::from_secs(10);
 
-/// Linux: the session's end reaches MDM as a signal: logind's SIGTERM at logout and shutdown (and
+/// Linux: the session's end reaches CDO as a signal: logind's SIGTERM at logout and shutdown (and
 /// a `kill`), SIGHUP and SIGINT from the terminal it was started from. Each is run as Windows'
 /// session end is: `wake` brings the window's next frame, which saves as an Exit saves and ends
-/// MDM (lib.rs). A signal ignored when MDM started (`nohup`'s SIGHUP, a background job's SIGINT)
-/// stays ignored. Ctrl+C once more ends MDM at once, and so does a window that hasn't ended
+/// CDO (lib.rs). A signal ignored when CDO started (`nohup`'s SIGHUP, a background job's SIGINT)
+/// stays ignored. Ctrl+C once more ends CDO at once, and so does a window that hasn't ended
 /// within [`END_GRACE`]: then each download resumes from its last save, as before. Heard on
 /// `rt`, a signal handler itself only wakes it (tokio's).
 #[cfg(target_os = "linux")]
@@ -395,7 +395,7 @@ fn hear_signals(
     for why in SessionEnd::ALL {
         let Some(sig) = why.signal() else { continue };
         if ignored(sig) {
-            tracing::info!("{why:?}: its signal is ignored, as when MDM was started");
+            tracing::info!("{why:?}: its signal is ignored, as when CDO was started");
             continue;
         }
         let wake = wake.clone();
@@ -419,7 +419,7 @@ fn hear_signals(
 fn end_asked(why: SessionEnd, wake: &dyn Fn(), grace: Option<std::time::Duration>) {
     if !ask_end(why) {
         if again_ends_now(why) {
-            tracing::warn!("asked again to end ({why:?}): MDM ends now");
+            tracing::warn!("asked again to end ({why:?}): CDO ends now");
             end_now();
         }
         tracing::info!("asked again to end ({why:?}): the end is under way");
@@ -438,7 +438,7 @@ fn again_ends_now(why: SessionEnd) -> bool {
 }
 
 /// The end is asked of the window's thread: `wake` brings its next frame, which runs it; one
-/// that hasn't come within `grace` ends MDM without it.
+/// that hasn't come within `grace` ends CDO without it.
 #[cfg(target_os = "linux")]
 fn wait_for_the_window(wake: &dyn Fn(), grace: Option<std::time::Duration>) {
     wake();
@@ -447,7 +447,7 @@ fn wait_for_the_window(wake: &dyn Fn(), grace: Option<std::time::Duration>) {
         .name("session end".into())
         .spawn(move || {
             std::thread::sleep(grace);
-            tracing::warn!("the window didn't end within {grace:?}: MDM ends without it");
+            tracing::warn!("the window didn't end within {grace:?}: CDO ends without it");
             end_now();
         });
 }
@@ -467,16 +467,16 @@ pub fn exit_now(code: i32) -> ! {
     unsafe { libc::_exit(code) }
 }
 
-/// MDM ends at once, the list and the downloads as last saved: the session's end, not a crash.
+/// CDO ends at once, the list and the downloads as last saved: the session's end, not a crash.
 #[cfg(target_os = "linux")]
 fn end_now() -> ! {
     // yt-dlp and gallery-dl end with it (#1301).
-    mdm_tools::proc::end_all();
+    cdo_tools::proc::end_all();
     crate::crash::clean_exit();
     std::process::exit(1);
 }
 
-/// Whether the signal `sig` is ignored (SIG_IGN), as MDM was started.
+/// Whether the signal `sig` is ignored (SIG_IGN), as CDO was started.
 #[cfg(target_os = "linux")]
 #[allow(unsafe_code)]
 fn ignored(sig: libc::c_int) -> bool {
@@ -505,13 +505,13 @@ thread_local! {
 static XLIB_RETURNS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Linux, X11 (XWayland too): when the X server of `display` (eframe's creation context) goes
-/// away (GNOME's at logout, before logind's SIGTERM comes), MDM saves as an Exit does and ends:
+/// away (GNOME's at logout, before logind's SIGTERM comes), CDO saves as an Exit does and ends:
 /// `end` runs on the window's thread between two frames, or, when the display's end is found in
 /// the middle of one, the end waits for the next frame (`session_ending`), as a SIGTERM's does.
 /// Call it on the window's thread once the window is open. It is found two ways, whichever comes
 /// first: winit's own calls on the lost connection fail and panic on the window's thread
 /// (`inner_size`'s unwrap: crash.rs asks [`display_lost_panic`]); or Xlib sees it and calls its
-/// I/O error handler, whose default ends the program (`exit(1)`). Either way MDM ended unsaved,
+/// I/O error handler, whose default ends the program (`exit(1)`). Either way CDO ended unsaved,
 /// or with a crash report. Wayland's windows: winit's event loop ends on its own when the
 /// connection is lost, and eframe drops the app, which saves as an Exit does.
 #[cfg(target_os = "linux")]
@@ -584,7 +584,7 @@ unsafe extern "C" fn xlib_lost_display(_display: *mut std::ffi::c_void) -> libc:
         // An older Xlib ends the program once this returns: before it, as it is.
         tracing::warn!("in the middle of a frame: nothing more is saved");
         crate::crash::clean_exit();
-        mdm_crash::logs::flush(std::time::Duration::from_secs(1));
+        cdo_crash::logs::flush(std::time::Duration::from_secs(1));
         // SAFETY: ends the process, as Xlib's own handler would (with exit).
         unsafe { libc::_exit(1) }
     }
@@ -596,7 +596,7 @@ unsafe extern "C" fn xlib_lost_display(_display: *mut std::ffi::c_void) -> libc:
 extern "C" fn xlib_returns(_display: *mut std::ffi::c_void, _data: *mut std::ffi::c_void) {}
 
 /// Linux: whether a panic on `thread` is winit's on a lost display ([`on_display_lost`]): on the
-/// window's thread, with MDM's windows on X11 and its X server gone (a new connection to it is
+/// window's thread, with CDO's windows on X11 and its X server gone (a new connection to it is
 /// refused). Then it's the session's end, not a crash: [`display_lost`] instead of a report.
 #[cfg(target_os = "linux")]
 pub fn display_lost_panic(thread: &str) -> bool {
@@ -605,7 +605,7 @@ pub fn display_lost_panic(thread: &str) -> bool {
         && x11rb::rust_connection::RustConnection::connect(None).is_err()
 }
 
-/// The display went away. Between two frames: the end now ([`on_display_lost`]'s), and MDM ends
+/// The display went away. Between two frames: the end now ([`on_display_lost`]'s), and CDO ends
 /// at once, without the libraries' exit handlers, which would only touch the lost display again.
 /// In the middle of a frame (the app busy in it): the end is asked of the next frame, as a
 /// SIGTERM's is, and this returns; a panic of winit's then unwinds, which drops the app, and its
@@ -630,10 +630,10 @@ pub fn display_lost() {
     }
 }
 
-/// Whether MDM starts with the session: its startup entry is there, on, and starts this very
+/// Whether CDO starts with the session: its startup entry is there, on, and starts this very
 /// program (#1484). An entry turned off in the desktop's own startup settings (Cinnamon's,
 /// GNOME's, KDE's), one naming a program that is gone (a copy replaced by an upgrade while it
-/// ran, an AppImage moved) or another copy of MDM's isn't this one starting: Options says off,
+/// ran, an AppImage moved) or another copy of CDO's isn't this one starting: Options says off,
 /// and ticking it writes the entry for this program.
 pub fn run_at_startup() -> bool {
     let (Some(file), Some(exe)) = (startup_file(), program()) else {
@@ -662,7 +662,7 @@ enum StartupState {
     /// before an upgrade replaced it while it ran (`… (deleted)`), an AppImage since moved or
     /// deleted. Nothing starts.
     Stale,
-    /// Another copy of MDM that is still there (an AppImage elsewhere): not this one's to rewrite.
+    /// Another copy of CDO that is still there (an AppImage elsewhere): not this one's to rewrite.
     Other,
 }
 
@@ -689,7 +689,7 @@ fn startup_state(
     let this = resolve(&exe.to_string_lossy()).unwrap_or_else(|| exe.to_path_buf());
     if found != this {
         StartupState::Other
-    } else if text.contains(mdm_ipc::STARTUP) {
+    } else if text.contains(cdo_ipc::STARTUP) {
         StartupState::Ours
     } else {
         StartupState::Outdated
@@ -724,7 +724,7 @@ fn autostart_off(text: &str) -> bool {
 }
 
 /// What Linux adds to a running program's path once the file was replaced or removed (an
-/// upgrade by the package manager while MDM ran): `/proc/self/exe` then reads `<path> (deleted)`.
+/// upgrade by the package manager while CDO ran): `/proc/self/exe` then reads `<path> (deleted)`.
 const DELETED: &str = " (deleted)";
 
 /// A startup entry's program as the system finds it: an absolute path with its links followed,
@@ -742,12 +742,12 @@ fn resolve_program(program: &str) -> Option<PathBuf> {
         .find(|p| p.is_file())
         .and_then(|p| std::fs::canonicalize(p).ok())
 }
-/// The startup entry for the program `exe`: started with the session, MDM waits in the
+/// The startup entry for the program `exe`: started with the session, CDO waits in the
 /// notification area (`/startup`, #226). A LaunchAgent on macOS, an XDG autostart entry on
 /// Linux.
 fn startup_entry(exe: &Path, macos: bool) -> String {
     let exe = exe.display().to_string();
-    let arg = mdm_ipc::STARTUP;
+    let arg = cdo_ipc::STARTUP;
     if macos {
         let exe = exe
             .replace('&', "&amp;")
@@ -758,7 +758,7 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
              <!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \
              \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n\
              <plist version=\"1.0\">\n<dict>\n\
-             \x20 <key>Label</key><string>io.github.anefzaoui.misterdownloadmanager</string>\n\
+             \x20 <key>Label</key><string>cc.cd.chiefdownloadofficer.pointers-box</string>\n\
              \x20 <key>ProgramArguments</key><array><string>{exe}</string>\
              <string>{arg}</string></array>\n\
              \x20 <key>RunAtLoad</key><true/>\n\
@@ -774,8 +774,8 @@ fn startup_entry(exe: &Path, macos: bool) -> String {
             })
             .collect();
         format!(
-            "[Desktop Entry]\nType=Application\nName=Mister Download Manager\n\
-             Exec=\"{quoted}\" {arg}\nIcon=misterdownloadmanager\nTerminal=false\n\
+            "[Desktop Entry]\nType=Application\nName=Chief Download Officer\n\
+             Exec=\"{quoted}\" {arg}\nIcon=chiefdownloadofficer\nTerminal=false\n\
              X-GNOME-Autostart-enabled=true\n"
         )
     }
@@ -858,23 +858,23 @@ pub fn update_run_at_startup() {
     }
 }
 /// The browsers' helper program (crates/nmhost), beside this one.
-const HOST: &str = "misterdownloadmanager-nmhost";
+const HOST: &str = "chiefdownloadofficer-nmhost";
 /// The manifest it writes in each browser's folder.
-const MANIFEST: &str = "com.misterdownloadmanager.host.json";
+const MANIFEST: &str = "com.chiefdownloadofficer.host.json";
 /// How long the helper's `--repair` has at a start (it writes a few small files).
 const REGISTER_LIMIT: std::time::Duration = std::time::Duration::from_secs(20);
 
 /// Browser integration: the host's manifests in every installed browser's folder. There is no
 /// installer step on Linux and macOS, so this runs at each start, on a thread of its own: a
 /// moved app, a browser installed since, or a helper copy that went missing is repaired. A
-/// manifest that works naming another copy of MDM is left alone (the helper's `--repair`, #818):
+/// manifest that works naming another copy of CDO is left alone (the helper's `--repair`, #818):
 /// Set it up takes it.
 ///
 /// From an AppImage, whose programs sit in a mount that is gone once it quits, the host is first
 /// copied to the data folder with the AppImage's path beside it (`app-path`: the host starts
-/// that when MDM isn't running), and registered from there (#253).
+/// that when CDO isn't running), and registered from there (#253).
 pub fn register_browsers() {
-    // Android: a phone's browsers take no add-on's native messaging host; links come to MDM
+    // Android: a phone's browsers take no add-on's native messaging host; links come to CDO
     // through Share and Open with instead (the Android app's manifest).
     if cfg!(target_os = "android") {
         return;
@@ -907,7 +907,7 @@ fn host_program() -> Result<PathBuf, String> {
             Err(format!("{}: not found", host.display()))
         };
     };
-    let data = mdm_ipc::data_dir().ok_or("no data folder to copy the helper to")?;
+    let data = cdo_ipc::data_dir().ok_or("no data folder to copy the helper to")?;
     install_host_copy(&host, &data.join("browser-host"), Path::new(&image))
 }
 
@@ -965,7 +965,7 @@ fn runs(path: &Path) -> bool {
 }
 
 /// Where browser integration stands (Options → General → Test browser integration): the
-/// manifests in the folders the browsers here read (mdm_ipc::browsers), for this user, or for
+/// manifests in the folders the browsers here read (cdo_ipc::browsers), for this user, or for
 /// everyone when no browser is there for this user, and the helper each names. A browser that
 /// reads the package's manifest for everyone naming this helper (#266) needs none of its own.
 pub fn host_registration() -> crate::extension::Registration {
@@ -976,10 +976,10 @@ pub fn host_registration() -> crate::extension::Registration {
         .unwrap_or_else(|| home.join(".config"));
     let mac = cfg!(target_os = "macos");
     let host = registered_host();
-    let user = mdm_ipc::browsers::host_dirs(&home, &config, mac, false, host.as_deref());
+    let user = cdo_ipc::browsers::host_dirs(&home, &config, mac, false, host.as_deref());
     if user.is_empty() {
         registration_in(
-            mdm_ipc::browsers::host_dirs(&home, &config, mac, true, None),
+            cdo_ipc::browsers::host_dirs(&home, &config, mac, true, None),
             true,
         )
     } else {
@@ -991,14 +991,14 @@ pub fn host_registration() -> crate::extension::Registration {
 /// from an AppImage its copy in the data folder.
 fn registered_host() -> Option<PathBuf> {
     if std::env::var_os("APPIMAGE").is_some_and(|i| !i.is_empty()) {
-        return mdm_ipc::data_dir().map(|d| d.join("browser-host").join(HOST));
+        return cdo_ipc::data_dir().map(|d| d.join("browser-host").join(HOST));
     }
     std::env::current_exe().ok().map(|e| e.with_file_name(HOST))
 }
 
 /// `host_registration` for the host folders `dirs`, everyone's (`all_users`) or one user's.
 fn registration_in(
-    dirs: Vec<(PathBuf, mdm_ipc::browsers::Family)>,
+    dirs: Vec<(PathBuf, cdo_ipc::browsers::Family)>,
     all_users: bool,
 ) -> crate::extension::Registration {
     registration_with(dirs, all_users, &|dir| {
@@ -1006,9 +1006,9 @@ fn registration_in(
     })
 }
 
-/// macOS refused to let MDM into the browser folder `dir` (#1218): its manifest, or the folder
+/// macOS refused to let CDO into the browser folder `dir` (#1218): its manifest, or the folder
 /// itself, can't be read, "Operation not permitted" (EPERM). macOS's protection of other apps'
-/// data says so; a folder that is simply not there, or not MDM's to read, says other errors.
+/// data says so; a folder that is simply not there, or not CDO's to read, says other errors.
 fn refused(dir: &Path) -> bool {
     let eperm = |e: std::io::Error| e.raw_os_error() == Some(libc::EPERM);
     std::fs::File::open(dir.join(MANIFEST))
@@ -1020,7 +1020,7 @@ fn refused(dir: &Path) -> bool {
 /// `registration_in`, with `refuses` telling a folder whose manifest is missing because the
 /// system refused it.
 fn registration_with(
-    dirs: Vec<(PathBuf, mdm_ipc::browsers::Family)>,
+    dirs: Vec<(PathBuf, cdo_ipc::browsers::Family)>,
     all_users: bool,
     refuses: &dyn Fn(&Path) -> bool,
 ) -> crate::extension::Registration {
@@ -1032,10 +1032,10 @@ fn registration_with(
     // that runs. Everyone's folders: one that works is enough.
     let (mut ready, mut missing, mut broken, mut refused) = (0, 0, None, None);
     for (dir, _) in dirs {
-        match mdm_ipc::browsers::Holder::of(&dir.join(MANIFEST)) {
-            mdm_ipc::browsers::Holder::Alive(_) => ready += 1,
-            mdm_ipc::browsers::Holder::ProgramGone(p) => broken = broken.or(Some(p)),
-            mdm_ipc::browsers::Holder::ManifestGone(_) => {
+        match cdo_ipc::browsers::Holder::of(&dir.join(MANIFEST)) {
+            cdo_ipc::browsers::Holder::Alive(_) => ready += 1,
+            cdo_ipc::browsers::Holder::ProgramGone(p) => broken = broken.or(Some(p)),
+            cdo_ipc::browsers::Holder::ManifestGone(_) => {
                 missing += 1;
                 if refused.is_none() && refuses(&dir) {
                     refused = Some(dir);
@@ -1114,12 +1114,12 @@ fn printed_within(cmd: &mut Command, secs: u64) -> Option<String> {
 /// The default browser (#668): the desktop's choice for web links (`xdg-settings`, else
 /// `mimeapps.list`), the program its `.desktop` file runs, and that program's version (Firefox's
 /// `application.ini` beside it, else its `--version`, on this thread, bounded in time). None when
-/// it isn't a browser MDM knows (MDM then speaks as Chrome).
+/// it isn't a browser CDO knows (CDO then speaks as Chrome).
 #[cfg(target_os = "linux")]
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
     use crate::defaultbrowser::{exec_program, mimeapps_https, version_in};
     use crate::xdgicons::{Dirs, ini_value};
-    use mdm_engine::agent::{Browser, Found};
+    use cdo_engine::agent::{Browser, Found};
     let var = |n: &str| std::env::var(n).ok().filter(|v| !v.is_empty());
     let home = var("HOME");
     let desktop = printed_within(
@@ -1167,7 +1167,7 @@ pub fn default_browser() -> Option<mdm_engine::agent::Found> {
     let browser = Browser::named(&desktop).or_else(|| base.as_deref().and_then(Browser::named))?;
     let firefox = matches!(browser, Browser::Firefox | Browser::FirefoxFork);
     // A Flatpak's launcher would start its sandbox, and its files are inside it: its version
-    // stays unknown (MDM's estimate of today's).
+    // stays unknown (CDO's estimate of today's).
     let program = program.filter(|_| base.as_deref() != Some("flatpak"));
     let install = program
         .as_deref()
@@ -1225,11 +1225,11 @@ fn firefox_install(program: &str, plain: bool) -> Option<PathBuf> {
 }
 
 /// The default browser (#668): the app macOS opens https links with (LaunchServices' handlers;
-/// none set is Safari), and its version (its Info.plist's). None when it isn't a browser MDM
-/// knows (MDM then speaks as Chrome).
+/// none set is Safari), and its version (its Info.plist's). None when it isn't a browser CDO
+/// knows (CDO then speaks as Chrome).
 #[cfg(target_os = "macos")]
-pub fn default_browser() -> Option<mdm_engine::agent::Found> {
-    use mdm_engine::agent::{Browser, Found};
+pub fn default_browser() -> Option<cdo_engine::agent::Found> {
+    use cdo_engine::agent::{Browser, Found};
     let handlers = printed_within(
         Command::new("defaults").args([
             "read",
@@ -1305,7 +1305,7 @@ const SHOW_ITEMS_LIMIT: std::time::Duration = std::time::Duration::from_secs(5);
 /// at the limit by crate::launch (zbus's blocking calls have no time limit of their own, and a
 /// connection to the session bus would be made for this one call).
 pub fn show_in_folder(path: &Path) {
-    // Android has no folder view to give a file to: its Downloads, where MDM's folder is.
+    // Android has no folder view to give a file to: its Downloads, where CDO's folder is.
     #[cfg(target_os = "android")]
     {
         if let Err(e) = crate::android::open_with_system("folder", &path.to_string_lossy()) {
@@ -1330,7 +1330,7 @@ pub fn show_in_folder(path: &Path) {
     };
     // Linux: the file manager the person chose for folders, when another one answers
     // FileManager1 (#2673). Asked on a thread of its own, as it starts `xdg-mime` and `gdbus`.
-    // The BSDs (MDM isn't built for them) ask FileManager1 as before.
+    // The BSDs (CDO isn't built for them) ask FileManager1 as before.
     #[cfg(target_os = "linux")]
     crate::launch::spawn("show in folder", move || {
         match folder_openers() {
@@ -1407,9 +1407,9 @@ struct FolderOpeners {
 /// The program answering FileManager1 is the one running under that name (its process), else
 /// the one its D-Bus service file would start.
 ///
-/// In a Flatpak, MDM sees neither the computer's `mimeapps.list` files nor its processes, and
+/// In a Flatpak, CDO sees neither the computer's `mimeapps.list` files nor its processes, and
 /// its folders open through the desktop's portal: FileManager1 as before. An AppImage runs
-/// outside any sandbox and reads them as an installed MDM does.
+/// outside any sandbox and reads them as an installed CDO does.
 #[cfg(target_os = "linux")]
 fn folder_openers() -> Option<FolderOpeners> {
     use crate::xdgapps::{
@@ -1503,16 +1503,16 @@ fn file_manager_running() -> Option<String> {
         .map(|b| b.to_string_lossy().to_lowercase())
 }
 
-/// Torrent settings → open magnet links and .torrent files with Mister Download Manager: Linux
+/// Torrent settings → open magnet links and .torrent files with Chief Download Officer: Linux
 /// records it with xdg-mime for the desktop entry the packages install, macOS with Launch
 /// Services for the app (`open_events::make_default`, #698). Turning it off leaves the choice to
 /// the desktop's settings (macOS: Finder's Get Info → Open with).
 ///
 /// `magnets` false (Torrent settings' "Leave magnet links to another program", #2669): .torrent
-/// files only. Linux: MDM's entry is taken out of magnet links' handlers in the user's
+/// files only. Linux: CDO's entry is taken out of magnet links' handlers in the user's
 /// `mimeapps.list` and listed under Removed Associations, so the desktop never picks it for
 /// them even though its desktop entry says it can open them; true again undoes that. macOS:
-/// Launch Services can't unset a default, only hand it to another app: MDM no longer makes
+/// Launch Services can't unset a default, only hand it to another app: CDO no longer makes
 /// itself the default for magnet links, and the other program, chosen once (it asks at its
 /// start, or Finder's Get Info), keeps them.
 pub fn set_torrent_handlers(on: bool, magnets: bool) {
@@ -1549,7 +1549,7 @@ pub fn set_torrent_handlers(on: bool, magnets: bool) {
 #[cfg(not(target_os = "macos"))]
 const MAGNET_TYPE: &str = "x-scheme-handler/magnet";
 #[cfg(not(target_os = "macos"))]
-const DESKTOP_ENTRY: &str = "misterdownloadmanager.desktop";
+const DESKTOP_ENTRY: &str = "chiefdownloadofficer.desktop";
 
 /// The user's `mimeapps.list` (`$XDG_CONFIG_HOME`, else `~/.config`), where xdg-mime writes.
 #[cfg(not(target_os = "macos"))]
@@ -1561,7 +1561,7 @@ fn mimeapps_file() -> Option<PathBuf> {
     Some(config.join("mimeapps.list"))
 }
 
-/// #2669: `text` (a `mimeapps.list`) with MDM left out of magnet links' handlers (`leave`):
+/// #2669: `text` (a `mimeapps.list`) with CDO left out of magnet links' handlers (`leave`):
 /// its entry gone from Default Applications and Added Associations, and listed under Removed
 /// Associations (the specification's way to say an app's desktop entry must not be used for a
 /// type it lists); `leave` false takes that Removed entry out again. Other apps' entries stay.
@@ -1630,16 +1630,16 @@ fn mimeapps_magnets(text: &str, leave: bool) -> String {
 mod magnet_tests {
     use super::mimeapps_magnets;
 
-    /// #2669: left to another program, MDM leaves magnet links' Default and Added lines (other
+    /// #2669: left to another program, CDO leaves magnet links' Default and Added lines (other
     /// apps' entries stay) and is listed under Removed Associations; taken again, only that
     /// Removed entry goes. A file without any gets the section.
     #[test]
     fn magnet_links_leave_mdm_in_mimeapps_and_come_back() {
-        let before = "[Default Applications]\nx-scheme-handler/magnet=misterdownloadmanager.desktop\ntext/html=firefox.desktop\n\n[Added Associations]\nx-scheme-handler/magnet=misterdownloadmanager.desktop;org.qbittorrent.qBittorrent.desktop;\n";
+        let before = "[Default Applications]\nx-scheme-handler/magnet=chiefdownloadofficer.desktop\ntext/html=firefox.desktop\n\n[Added Associations]\nx-scheme-handler/magnet=chiefdownloadofficer.desktop;org.qbittorrent.qBittorrent.desktop;\n";
         let left = mimeapps_magnets(before, true);
         assert_eq!(
             left,
-            "[Default Applications]\ntext/html=firefox.desktop\n\n[Added Associations]\nx-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop;\n\n[Removed Associations]\nx-scheme-handler/magnet=misterdownloadmanager.desktop;\n"
+            "[Default Applications]\ntext/html=firefox.desktop\n\n[Added Associations]\nx-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop;\n\n[Removed Associations]\nx-scheme-handler/magnet=chiefdownloadofficer.desktop;\n"
         );
         assert_eq!(mimeapps_magnets(&left, true), left, "twice: the same");
         let back = mimeapps_magnets(&left, false);
@@ -1649,13 +1649,13 @@ mod magnet_tests {
         );
         assert_eq!(
             mimeapps_magnets("", true),
-            "[Removed Associations]\nx-scheme-handler/magnet=misterdownloadmanager.desktop;\n"
+            "[Removed Associations]\nx-scheme-handler/magnet=chiefdownloadofficer.desktop;\n"
         );
         assert_eq!(mimeapps_magnets("", false), "");
     }
 }
 
-/// `win32::torrent_handler_is_ours`: is MDM what the desktop opens .torrent files with? Linux:
+/// `win32::torrent_handler_is_ours`: is CDO what the desktop opens .torrent files with? Linux:
 /// xdg-mime's default app for them is the packages' desktop entry; macOS: Launch Services'
 /// default for the type is this app (`open_events::is_default`). Asked once, to settle Torrent
 /// settings' switch (#1058).
@@ -1668,7 +1668,7 @@ pub fn torrent_handler_is_ours() -> bool {
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
-        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "misterdownloadmanager.desktop")
+        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "chiefdownloadofficer.desktop")
 }
 
 /// `win32::assistive_technology_listening`: Linux's AT-SPI adapter answers a screen reader with
@@ -2407,7 +2407,7 @@ const WAYLAND_LIBS: &[WindowLib] = &[
     },
 ];
 
-/// Linux: the display system MDM's windows use, decided once (`window_system`), and what the
+/// Linux: the display system CDO's windows use, decided once (`window_system`), and what the
 /// system lacks for it.
 #[cfg(target_os = "linux")]
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -2415,9 +2415,9 @@ pub struct WindowSystem {
     /// Wayland's windows, not X11's (or XWayland's).
     pub wayland: bool,
     /// X11's windows in a Wayland session (XWayland): chosen there (winit is told so), or the only
-    /// display MDM was given, whose server is XWayland (`on_xwayland_server`).
+    /// display CDO was given, whose server is XWayland (`on_xwayland_server`).
     x11_over_wayland: bool,
-    /// X11 was MDM's choice, but these are missing: Wayland's windows instead.
+    /// X11 was CDO's choice, but these are missing: Wayland's windows instead.
     pub x11_missing: Vec<&'static WindowLib>,
     /// The chosen system lacks these: no window can open (#265).
     pub missing: Vec<&'static WindowLib>,
@@ -2427,9 +2427,9 @@ pub struct WindowSystem {
     pub why: &'static str,
 }
 
-/// Who chose the window system for this start, strongest first (#624): `MDM_WAYLAND=1` or `0`,
-/// else View → Window system (saved, so every way MDM starts agrees: its menu entry, the
-/// browser's helper, the session's autostart), else MDM itself (`Pick::Auto`).
+/// Who chose the window system for this start, strongest first (#624): `CDO_WAYLAND=1` or `0`,
+/// else View → Window system (saved, so every way CDO starts agrees: its menu entry, the
+/// browser's helper, the session's autostart), else CDO itself (`Pick::Auto`).
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pick {
@@ -2440,15 +2440,15 @@ pub enum Pick {
 
 #[cfg(target_os = "linux")]
 impl Pick {
-    /// From `MDM_WAYLAND`'s value and the saved choice.
+    /// From `CDO_WAYLAND`'s value and the saved choice.
     pub fn of(
         env: Option<&std::ffi::OsStr>,
         saved: Option<crate::settings::WindowSystemPick>,
     ) -> Pick {
         use crate::settings::WindowSystemPick as Saved;
         match env.and_then(|v| v.to_str()).map(str::trim) {
-            Some("1") => return Pick::Wayland("MDM_WAYLAND=1"),
-            Some("0") => return Pick::X11("MDM_WAYLAND=0"),
+            Some("1") => return Pick::Wayland("CDO_WAYLAND=1"),
+            Some("0") => return Pick::X11("CDO_WAYLAND=0"),
             _ => {}
         }
         match saved {
@@ -2459,7 +2459,7 @@ impl Pick {
     }
 }
 
-/// How X11's windows would look in this Wayland session, for MDM's own choice (#624).
+/// How X11's windows would look in this Wayland session, for CDO's own choice (#624).
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum X11Fit {
@@ -2473,10 +2473,10 @@ pub enum X11Fit {
     Scaled,
 }
 
-/// The windows' system. In a Wayland session that runs XWayland too, `pick` decides; MDM's own
+/// The windows' system. In a Wayland session that runs XWayland too, `pick` decides; CDO's own
 /// choice (`Pick::Auto`) is X11 unless X11's windows would be scaled (`x11_fit`, #624):
 ///
-/// - X11 (XWayland) lets MDM place its menus and drop lists, windows of their own, under what
+/// - X11 (XWayland) lets CDO place its menus and drop lists, windows of their own, under what
 ///   was clicked (#50; override-redirect: exactly there on tiling compositors too, #267), and
 ///   hide its window in the notification area. Wayland lets no program place or hide its
 ///   windows, and winit 0.30 has no popup windows (xdg_popup) there: a menu opens where the
@@ -2573,7 +2573,7 @@ pub fn set_window_system_pick(saved: Option<crate::settings::WindowSystemPick>) 
     let _ = SAVED_PICK.set(saved);
 }
 
-/// Linux: the display system MDM's windows use (see `choose_window_system`), decided at the
+/// Linux: the display system CDO's windows use (see `choose_window_system`), decided at the
 /// first question, and said in the log.
 #[cfg(target_os = "linux")]
 pub fn window_system() -> &'static WindowSystem {
@@ -2584,7 +2584,7 @@ pub fn window_system() -> &'static WindowSystem {
             tracing::warn!("windows: chosen before the settings were read (View → Window system)");
         }
         let pick = Pick::of(
-            std::env::var_os("MDM_WAYLAND").as_deref(),
+            std::env::var_os("CDO_WAYLAND").as_deref(),
             SAVED_PICK.get().copied().flatten(),
         );
         let ws = on_xwayland_server(
@@ -2636,9 +2636,9 @@ pub fn mounted_noexec(dir: &std::path::Path) -> Option<bool> {
     }
 }
 
-/// `--self-check` (selfcheck.rs, #2544): the libraries the window system MDM would choose here
+/// `--self-check` (selfcheck.rs, #2544): the libraries the window system CDO would choose here
 /// lacks (each by its usual name), as [`window_system`] decides, but connecting to no display and
-/// without View → Window system's saved choice (the settings aren't read): `MDM_WAYLAND`, else X11
+/// without View → Window system's saved choice (the settings aren't read): `CDO_WAYLAND`, else X11
 /// where both are there, Wayland's when X11's libraries are missing. None without a display
 /// session (a server: `--headless` needs no window).
 #[cfg(target_os = "linux")]
@@ -2651,7 +2651,7 @@ pub fn window_libraries_missing() -> Option<Vec<&'static str>> {
     let ws = choose_window_system(
         wayland,
         x11,
-        Pick::of(std::env::var_os("MDM_WAYLAND").as_deref(), None),
+        Pick::of(std::env::var_os("CDO_WAYLAND").as_deref(), None),
         || X11Fit::Unscaled,
         |lib| lib.names.iter().any(|n| loads(n)),
     );
@@ -2661,7 +2661,7 @@ pub fn window_libraries_missing() -> Option<Vec<&'static str>> {
 /// How X11's windows would look here (#624): looked after by the desktop (a settings daemon owns
 /// XSETTINGS on the X server, or the desktop is one that starts one with XWayland,
 /// `desktop_looks_after_x11`), else scaled when a Wayland screen has a scale above 1
-/// (`wayland_scaled`; unknown: as at scale 1, MDM's choice until now).
+/// (`wayland_scaled`; unknown: as at scale 1, CDO's choice until now).
 #[cfg(target_os = "linux")]
 fn x11_fit() -> X11Fit {
     let desktop = std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default();
@@ -2796,13 +2796,13 @@ pub fn event_loop_hook() -> Option<eframe::EventLoopBuilderHook> {
     }
 }
 
-/// Linux: MDM's windows are Wayland's (not X11's or XWayland's), as `window_system` decided.
+/// Linux: CDO's windows are Wayland's (not X11's or XWayland's), as `window_system` decided.
 #[cfg(target_os = "linux")]
 pub fn on_wayland() -> bool {
     window_system().wayland
 }
 
-/// Linux: MDM's windows are X11's in a Wayland session (XWayland), its default there.
+/// Linux: CDO's windows are X11's in a Wayland session (XWayland), its default there.
 #[cfg(target_os = "linux")]
 pub fn on_xwayland() -> bool {
     window_system().x11_over_wayland
@@ -2923,7 +2923,7 @@ pub fn main_window_frame() -> Option<MainFrame> {
 }
 
 /// Linux: the session's side of a theme's drawn title bar and frame (client-side decorations,
-/// theme API step 8, docs/themes.md): what the window manager and the compositor let MDM do,
+/// theme API step 8, docs/themes.md): what the window manager and the compositor let CDO do,
 /// probed from the session's own facts (never the distribution's or the desktop's name), and the
 /// few X11 requests the portable viewport commands don't cover.
 #[cfg(target_os = "linux")]
@@ -2973,10 +2973,10 @@ pub mod csd {
         max_horz: u32,
     }
 
-    /// The tests and the matrix's runs: `MDM_TEST_NATIVE_FRAME=1` keeps the window manager's
+    /// The tests and the matrix's runs: `CDO_TEST_NATIVE_FRAME=1` keeps the window manager's
     /// frame for every look, as a session without a window manager does.
     fn native_asked() -> bool {
-        std::env::var_os("MDM_TEST_NATIVE_FRAME").is_some_and(|v| v == "1")
+        std::env::var_os("CDO_TEST_NATIVE_FRAME").is_some_and(|v| v == "1")
     }
 
     /// The main window was made transparent ([`transparent_main`]): its corners and a shadow
@@ -3028,7 +3028,7 @@ pub mod csd {
     }
 
     /// Whether the main window is built without the window manager's decorations: when the
-    /// look it starts in draws its own title bar (`drawn_look`) and the session lets MDM draw
+    /// look it starts in draws its own title bar (`drawn_look`) and the session lets CDO draw
     /// it (Wayland; X11 with a window manager, as [`transparent_main`] found). Built with them
     /// and stripped at the first frame, the window was placed by its decorated frame and kept
     /// where that frame had put it (xfwm4: moved right by its border at each start). Call
@@ -3037,7 +3037,7 @@ pub mod csd {
         drawn_look && !native_asked() && (super::on_wayland() || WM_BEFORE.load(Ordering::Relaxed))
     }
 
-    /// Whether the main window has MDM's drawn decorations now (what [`apply`] last gave it).
+    /// Whether the main window has CDO's drawn decorations now (what [`apply`] last gave it).
     pub fn drawn() -> bool {
         APPLIED
             .lock()
@@ -3051,7 +3051,7 @@ pub mod csd {
     }
 
     /// What the window `handle` (an X11 id; 0 on Wayland) can do with a drawn look's frame
-    /// (docs/themes.md, "Capabilities"): MDM's frame always (`draws_frame` false); with a
+    /// (docs/themes.md, "Capabilities"): CDO's frame always (`draws_frame` false); with a
     /// compositor and a transparent window (the main one), its corners' outside transparent
     /// (`Alpha`) and a painted shadow where its margin can take no input; without, the theme's
     /// corner fallback and no shadow.
@@ -3072,7 +3072,7 @@ pub mod csd {
             } else {
                 Shadow::None
             },
-            // MDM's frame asks the window manager to size the window (BeginResize).
+            // CDO's frame asks the window manager to size the window (BeginResize).
             system_resizes: false,
             // GNOME's and KDE's own setting for it can't be read on Wayland: maximize, as GTK.
             double_click: crate::chromeapply::DoubleClick::Maximize,
@@ -3082,7 +3082,7 @@ pub mod csd {
     /// What [`apply`] last gave the main window.
     #[derive(Clone, Copy, PartialEq, Debug)]
     struct Applied {
-        /// MDM draws its decorations (the window manager's are off).
+        /// CDO draws its decorations (the window manager's are off).
         drawn: bool,
         /// The shadow's margin on each side, in pixels.
         margin: u32,
@@ -3180,13 +3180,13 @@ pub mod csd {
     /// The last frame [`apply`] gave the main window.
     static APPLIED: Mutex<Option<Applied>> = Mutex::new(None);
 
-    /// Gives the window `f`'s frame: the window manager's decorations off while MDM draws the
+    /// Gives the window `f`'s frame: the window manager's decorations off while CDO draws the
     /// title bar (winit's `set_decorations`, which sets `_MOTIF_WM_HINTS` on X11 and asks
     /// Wayland's compositor for client-side decorations), and the painted shadow's margin out
     /// of its input and its edges (X11). Each only when it changed ([`plan`]).
     ///
     /// The outline the user sees stays where it was when the look or the compositor changes
-    /// while MDM runs (X11): it is measured before the change ([`outline`]: the window with the
+    /// while CDO runs (X11): it is measured before the change ([`outline`]: the window with the
     /// window manager's frame round it, or less its painted margin), and once the window
     /// manager settled the change, the window is put back round it ([`keep_outline`]). Window
     /// managers differ in what they keep when a frame or a margin comes or goes (the window's
@@ -3210,7 +3210,7 @@ pub mod csd {
             size.y.round().max(0.0) as u32,
         ];
         let m = u32::from(f.shadow_margin);
-        // The band of the margin that still takes the pointer: as wide as MDM's resize areas
+        // The band of the margin that still takes the pointer: as wide as CDO's resize areas
         // reach out of the window (dialogs::csd_input: at least 6 pixels).
         let grab = if f.resizable {
             f.widths
@@ -3466,7 +3466,7 @@ pub mod csd {
     static FRAME_READ: Mutex<Option<(f64, Option<[u32; 4]>)>> = Mutex::new(None);
 
     /// The main window's outline on the screen, in points (X11): the window less its drawn
-    /// frame's shadow where MDM draws the frame, else the window with the window manager's
+    /// frame's shadow where CDO draws the frame, else the window with the window manager's
     /// frame round it, read from the X server (again each half second: winit's copy of it
     /// can keep the frame of before a change of decorations). None on Wayland, before the
     /// window is known, or when the frame can't be read: the caller keeps egui's.
@@ -3617,7 +3617,7 @@ pub mod csd {
     }
 
     /// Follows the owner of `_NET_WM_CM_S<screen>` (EWMH's compositing manager selection): set
-    /// while a compositor runs, which can start and stop while MDM runs (xfwm4's and Marco's
+    /// while a compositor runs, which can start and stop while CDO runs (xfwm4's and Marco's
     /// switch, KWin's Alt+Shift+F12, picom). XFIXES says each change of owner.
     fn watch_compositor(ctx: &egui::Context) -> Result<(), Box<dyn std::error::Error>> {
         use x11rb::protocol::Event;
@@ -3695,7 +3695,7 @@ pub mod csd {
 
     /// Opens the window manager's own window menu for the main window at the pointer (X11:
     /// `_GTK_SHOW_WINDOW_MENU`, as GTK's client-side title bars ask for it); false where it has
-    /// none (the caller shows MDM's own).
+    /// none (the caller shows CDO's own).
     pub fn show_window_menu() -> bool {
         let window = super::MAIN_X11_WINDOW.load(Ordering::Relaxed);
         if window == 0
@@ -3929,7 +3929,7 @@ pub mod csd {
 /// already unmapped it, and keeps it, minimized, in its list (XFCE's window buttons showed it
 /// beside the tray icon). ICCCM (4.1.4) asks for both to withdraw a window: the unmap, and a
 /// synthetic UnmapNotify sent to the root window, which Xlib's XWithdrawWindow does and winit
-/// doesn't. Both here, on a connection of MDM's own, in that order; winit's own unmap after them
+/// doesn't. Both here, on a connection of CDO's own, in that order; winit's own unmap after them
 /// finds the window unmapped already, and showing it maps it again, as a new window.
 #[cfg(target_os = "linux")]
 pub fn withdraw_main_window() {
@@ -4241,7 +4241,7 @@ fn remaximize_watch(window: u32, round: u64, why: &str) -> Result<(), Box<dyn st
     Ok(())
 }
 
-/// Linux, X11 and XWayland: MDM's window titled `title` made a dialog of the main window
+/// Linux, X11 and XWayland: CDO's window titled `title` made a dialog of the main window
 /// (`dialogs::window_of_main`, #1839): its WM_TRANSIENT_FOR the main window and its type a
 /// dialog's (EWMH), so the window manager keeps it over the main window, centred on it, and out
 /// of the taskbar and the window switcher, as Windows does with the windows the main window owns.
@@ -4287,7 +4287,7 @@ impl<E: std::error::Error> From<E> for Transient {
     }
 }
 
-/// [`belong_to_main`]'s work, on a connection of MDM's own: this process's top-level window
+/// [`belong_to_main`]'s work, on a connection of CDO's own: this process's top-level window
 /// named `title` (the root window's child while the window manager hasn't framed it yet, in its
 /// list of windows, `_NET_CLIENT_LIST`, once it has), made the transient of `main`. The window's
 /// id once done; None when there is no such window yet.
@@ -4360,13 +4360,13 @@ fn make_transient(main: u32, title: &str) -> Result<Option<u32>, Transient> {
     Ok(None)
 }
 
-/// Linux, XWayland only: a window of MDM's was clicked while it hasn't the keyboard (winit
+/// Linux, XWayland only: a window of CDO's was clicked while it hasn't the keyboard (winit
 /// saw it lose the X input focus, or never get it), so the X server's input focus goes to it:
-/// to the window under the pointer, when it is MDM's and the focus is elsewhere. A window manager
+/// to the window under the pointer, when it is CDO's and the focus is elsewhere. A window manager
 /// gives a clicked window the focus; Hyprland's (0.56) can leave the focus with another X11
 /// window than the one it shows active, and never sets it again since it takes that one for
 /// focused already: after another X11 program's window took the focus itself (Hyprland's revert
-/// then does nothing), or after MDM's main window was hidden in the notification area and shown
+/// then does nothing), or after CDO's main window was hidden in the notification area and shown
 /// again (the focus went with the window, and came back to none). Clicks kept working, keys went
 /// elsewhere: File Properties' boxes took the caret, but no typing and no Ctrl+V. Keys reach
 /// an X11 window only while the compositor gives XWayland the keyboard, so this never takes it
@@ -4394,7 +4394,7 @@ fn takes_keyboard_on_click(ws: &WindowSystem) -> bool {
     ws.x11_over_wayland && !ws.wayland
 }
 
-/// [`take_keyboard_on_click`]'s work, on a connection of MDM's own: the X input focus to this
+/// [`take_keyboard_on_click`]'s work, on a connection of CDO's own: the X input focus to this
 /// process's window under the pointer, unless it has it. Some(window) when it was given.
 #[cfg(target_os = "linux")]
 fn keyboard_to_window_under_pointer() -> Result<Option<u32>, Box<dyn std::error::Error>> {
@@ -4446,14 +4446,14 @@ pub fn gl_vendor(gl: &eframe::glow::Context) -> String {
     unsafe { gl.get_parameter_string(glow::VENDOR) }
 }
 
-/// Linux, X11 and XWayland (MDM's default): a menu's window as X11 menus are (GTK's, Qt's).
+/// Linux, X11 and XWayland (CDO's default): a menu's window as X11 menus are (GTK's, Qt's).
 /// Override-redirect: no window manager manages it, so it opens exactly where it's placed (a
 /// tiling compositor, sway, centred a managed one, #267), and compositors treat it as a menu:
 /// Hyprland gives it no border and doesn't slide or pop it in as it does a new window (it only
 /// fades it, as any X11 menu), where a managed one came down from the top of the screen (#277).
 /// Its type says which menu it is (`menu_window_type`), for the compositors that style each.
 /// Never activated either way: the main window keeps the keyboard. Native Wayland
-/// (`MDM_WAYLAND=1`) ignores both, and draws its menus in the window (chrome::wayland_menus):
+/// (`CDO_WAYLAND=1`) ignores both, and draws its menus in the window (chrome::wayland_menus):
 /// winit 0.30 has no popup windows (xdg_popup) there, so a window of its own would come up
 /// wherever the compositor put it.
 #[cfg(target_os = "linux")]
@@ -4507,7 +4507,7 @@ fn installer(os_release: &str) -> Option<(usize, &'static str)> {
 }
 
 /// The command that installs `libs` on the distribution /etc/os-release (`os_release`) names;
-/// None for one MDM doesn't know.
+/// None for one CDO doesn't know.
 #[cfg(target_os = "linux")]
 fn install_command(libs: &[&WindowLib], os_release: &str) -> Option<String> {
     let (family, command) = installer(os_release)?;
@@ -4529,11 +4529,11 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
     let names = ltr(&names.join(", "));
     let what = if opening {
         // i18n: Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-        t("Mister Download Manager can't open its window: this system lacks {libraries}.")
+        t("Chief Download Officer can't open its window: this system lacks {libraries}.")
     } else {
         // i18n: Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
         t(
-            "Mister Download Manager's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
+            "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.",
         )
     };
     let what = fmt(what, &[("libraries", &names)]);
@@ -4544,19 +4544,19 @@ pub fn missing_text(libs: &[&WindowLib], opening: bool) -> String {
             t("To install what's missing: {command}"),
             &[("command", &ltr(&command))],
         ),
-        // i18n: Linux, after a missing library's name, on a distribution MDM doesn't know
+        // i18n: Linux, after a missing library's name, on a distribution CDO doesn't know
         None => t("Install what's missing from your distribution's packages.").to_owned(),
     };
     format!("{what}\n{how}")
 }
 
 /// Says `text` on the terminal, in the log and, when a display is there, in a message box
-/// (zenity or kdialog, the first there): MDM's own window can't open.
+/// (zenity or kdialog, the first there): CDO's own window can't open.
 #[cfg(target_os = "linux")]
 pub fn tell_window_failed(text: &str) {
     eprintln!("{text}");
     tracing::error!("{text}");
-    let title = "Mister Download Manager";
+    let title = "Chief Download Officer";
     // A program of the desktop's draws it: without isolates (#919).
     let text = &crate::i18n::os_text(text);
     let boxes: [(&str, Vec<&str>); 2] = [
@@ -4580,7 +4580,7 @@ pub fn tell_window_failed(text: &str) {
     }
 }
 
-/// Linux: a tray host is there to show MDM's icon (a StatusNotifierWatcher on the session bus:
+/// Linux: a tray host is there to show CDO's icon (a StatusNotifierWatcher on the session bus:
 /// KDE, waybar's tray, GNOME's AppIndicator extension), #59. Without one (MangoWC, plain
 /// window managers), closing the window would hide it where nothing can bring it back.
 ///
@@ -4710,10 +4710,10 @@ pub fn on_a_screen(_x: i32, _y: i32) -> bool {
 
 // ---- Dock progress (sysprogress.rs, #1777) ----------------------------------------------------
 
-/// `win32::taskbar_progress` on Linux and macOS: the running downloads' progress on MDM's icon
+/// `win32::taskbar_progress` on Linux and macOS: the running downloads' progress on CDO's icon
 /// in the dock, cleared with `None`. Linux docks that read the launcher interface show it (Ubuntu
 /// Dock and Dash to Dock, KDE Plasma's task manager, Latte, Plank); others show nothing, as
-/// before. macOS draws it on MDM's Dock icon. Called every tick; only changes reach the system.
+/// before. macOS draws it on CDO's Dock icon. Called every tick; only changes reach the system.
 pub fn dock_progress(progress: Option<f64>) {
     thread_local! {
         static SHOWN: std::cell::RefCell<crate::sysprogress::Shown> =
@@ -4729,10 +4729,10 @@ fn show_dock_progress(_value: Option<u32>) -> bool {
 }
 
 /// Linux: Unity's launcher interface (`com.canonical.Unity.LauncherEntry`), which the docks
-/// read: an `Update` signal naming MDM's desktop entry, with `progress` (0 to 1) and
+/// read: an `Update` signal naming CDO's desktop entry, with `progress` (0 to 1) and
 /// `progress-visible`. Sent from a thread of its own, since a stalled bus must not hold up the
 /// window; it sends only the latest value, and sends a shown one again every few seconds for a
-/// dock that started (or restarted) after it. When MDM ends, its bus name goes away and the docks
+/// dock that started (or restarted) after it. When CDO ends, its bus name goes away and the docks
 /// drop its progress themselves.
 #[cfg(target_os = "linux")]
 fn show_dock_progress(value: Option<u32>) -> bool {
@@ -4782,7 +4782,7 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
         .collect();
         conn.emit_signal(
             None::<&str>,
-            "/com/canonical/unity/launcherentry/misterdownloadmanager",
+            "/com/canonical/unity/launcherentry/chiefdownloadofficer",
             "com.canonical.Unity.LauncherEntry",
             "Update",
             &(uri.as_str(), properties),
@@ -4791,8 +4791,8 @@ fn launcher_entry_loop(rx: &std::sync::mpsc::Receiver<Option<u32>>) -> zbus::Res
     }
 }
 
-/// The desktop entry the docks know MDM by: `misterdownloadmanager.desktop`, the one the packages
-/// install (tools/installer/build-linux.sh), unless the launcher that started this very process
+/// The desktop entry the docks know CDO by: `chiefdownloadofficer.desktop`, the one the packages
+/// install, unless the launcher that started this very process
 /// named another (GLib's launchers, GNOME's among them, say which entry they started: an AppImage
 /// manager's renamed copy, for one). Only for this process: a terminal opened from the dock passes
 /// its own entry on to whatever runs in it.
@@ -4817,7 +4817,7 @@ fn launched_entry(file: Option<&std::ffi::OsStr>, pid: Option<&str>, ours: u32) 
     (name.len() > ".desktop".len() && name.ends_with(".desktop")).then(|| name.to_owned())
 }
 
-/// macOS: MDM's Dock icon with a bar along its bottom (the tile's content view, drawn by
+/// macOS: CDO's Dock icon with a bar along its bottom (the tile's content view, drawn by
 /// `display`); `None` gives the tile back its plain icon. AppKit on the main thread only, as
 /// [`ns_app`] says: elsewhere there is nothing to draw.
 #[cfg(target_os = "macos")]
@@ -4920,16 +4920,16 @@ fn icon_lookup() -> &'static (crate::xdgicons::MimeDb, crate::xdgicons::Icons) {
     })
 }
 
-/// MDM's one-colour tray icon, by its name in the icon themes (#2665): MDM's artwork in one
-/// colour (`crates/app/assets/icons/app/mdm-symbolic.svg`), which the packages install as
-/// hicolor's `scalable/apps/misterdownloadmanager-symbolic.svg` (tools/installer/build-linux.sh).
+/// CDO's one-colour tray icon, by its name in the icon themes (#2665): CDO's artwork in one
+/// colour (`crates/app/assets/icons/app/cdo-symbolic.svg`), which the packages install as
+/// hicolor's `scalable/apps/chiefdownloadofficer-symbolic.svg`.
 /// Linux only: macOS's menu bar draws its own template image, not a themed icon by name.
 #[cfg(target_os = "linux")]
-pub const TRAY_SYMBOLIC: &str = "misterdownloadmanager-symbolic";
+pub const TRAY_SYMBOLIC: &str = "chiefdownloadofficer-symbolic";
 
-/// The icon name the tray icon is given instead of MDM's colour picture (#2665): [`TRAY_SYMBOLIC`],
+/// The icon name the tray icon is given instead of CDO's colour picture (#2665): [`TRAY_SYMBOLIC`],
 /// which the desktop's tray draws in the panel's own colour, light or dark, as it draws the
-/// other programs' icons there; or None, and the tray shows MDM's colour icon as before:
+/// other programs' icons there; or None, and the tray shows CDO's colour icon as before:
 /// - on a desktop whose tray isn't known to draw such an icon in the panel's colour
 ///   ([`tray_recolours`]): it would stay grey there;
 /// - in a Flatpak, whose icons the desktop finds only under the application's own id;
@@ -4959,7 +4959,7 @@ pub fn tray_icon_name() -> Option<&'static str> {
             Some(TRAY_SYMBOLIC)
         }
         Some(why) => {
-            tracing::info!("tray icon: MDM's colour icon, not {TRAY_SYMBOLIC}: {why} ({desktop})");
+            tracing::info!("tray icon: CDO's colour icon, not {TRAY_SYMBOLIC}: {why} ({desktop})");
             None
         }
     }
@@ -4969,7 +4969,7 @@ pub fn tray_icon_name() -> Option<&'static str> {
 /// a one-colour (symbolic) icon in the panel's text colour: KDE Plasma (its colour scheme's
 /// text colour, `ColorScheme-Text`) and GNOME's AppIndicator extension (a `-symbolic` name,
 /// seen on the lab's Ubuntu). Other trays may draw it grey on any panel, so they keep
-/// MDM's colour icon until one is seen to.
+/// CDO's colour icon until one is seen to.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn tray_recolours(desktops: &str) -> bool {
     desktops
@@ -5146,7 +5146,7 @@ pub fn cra_icon(px: u32) -> Option<Vec<u8>> {
 /// `win32::thumbnail` on macOS: Finder's icon for the file itself (NSWorkspace `iconForFile`: a
 /// program's own, a folder's custom one), drawn at `px` pixels, marked as an icon. Not Quick
 /// Look's picture of the file's content: that is QuickLookThumbnailing's QLThumbnailGenerator,
-/// which answers later through a completion block, a framework MDM's macOS code doesn't bind
+/// which answers later through a completion block, a framework CDO's macOS code doesn't bind
 /// (it would bring objc2's QuickLookThumbnailing and block2 bindings), with no Mac at hand to
 /// try it on. The pane shows the file's icon there instead.
 #[cfg(target_os = "macos")]
@@ -5170,7 +5170,7 @@ pub fn thumbnail(path: &Path, px: u32) -> Option<crate::preview::Picture> {
 
 /// `win32::thumbnail` on Linux: the picture the desktop's file manager made of the file (the
 /// freedesktop thumbnail cache, GNOME's and KDE's), else one made here: a photo decoded and
-/// scaled down, a video's frame through the ffmpeg MDM uses for videos. None: the type's icon.
+/// scaled down, a video's frame through the ffmpeg CDO uses for videos. None: the type's icon.
 #[cfg(target_os = "linux")]
 pub fn thumbnail(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     cached_thumbnail(path, px)
@@ -5261,7 +5261,7 @@ fn decoded_picture(path: &Path, px: u32) -> Option<crate::preview::Picture> {
 }
 
 /// A video's frame a few seconds in (its first when it is shorter), made by ffmpeg (the person's
-/// own, MDM's or the system's, as videos use) as a PNG on its output, `px` on its longer side.
+/// own, CDO's or the system's, as videos use) as a PNG on its output, `px` on its longer side.
 #[cfg(target_os = "linux")]
 fn video_frame(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     let ext = path.extension()?.to_str()?.to_ascii_lowercase();
@@ -5283,9 +5283,9 @@ fn video_frame(path: &Path, px: u32) -> Option<crate::preview::Picture> {
     ) {
         return None;
     }
-    let ffmpeg = mdm_tools::tools_dir()
+    let ffmpeg = cdo_tools::tools_dir()
         .as_deref()
-        .and_then(mdm_tools::ffmpeg::installed)?;
+        .and_then(cdo_tools::ffmpeg::installed)?;
     let scale = format!("scale={px}:{px}:force_original_aspect_ratio=decrease");
     ["3", "0"].iter().find_map(|at| {
         let mut cmd = Command::new(&ffmpeg.exe);
@@ -5324,14 +5324,14 @@ fn rgba_picture(img: image::RgbaImage) -> Option<crate::preview::Picture> {
 }
 
 /// macOS hands an app what it should open (a .torrent double-clicked in Finder or dropped on
-/// MDM's icon in the Dock, a magnet link clicked in a browser) as Apple events, not on its
-/// command line, also to an MDM already running (#698). These receive them and send each one
+/// CDO's icon in the Dock, a magnet link clicked in a browser) as Apple events, not on its
+/// command line, also to an CDO already running (#698). These receive them and send each one
 /// down the command channel, as a .torrent or magnet link on Windows' or Linux's command line
-/// goes (`mdm_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
-/// (tools/installer/build-macos.sh) tells macOS that MDM opens them.
+/// goes (`cdo_ipc::parse_args`): Add torrent opens for it. The app's Info.plist
+/// tells macOS that CDO opens them.
 ///
-/// The same goes for MDM opened again while it runs (#1125): a click on its icon in the Dock,
-/// or MDM.app opened from Finder, Launchpad or Spotlight. macOS starts no second copy for that:
+/// The same goes for CDO opened again while it runs (#1125): a click on its icon in the Dock,
+/// or CDO.app opened from Finder, Launchpad or Spotlight. macOS starts no second copy for that:
 /// it sends the running one a reopen event, which brings the main window back as a second start
 /// does on Windows and Linux. So a window closed into the Dock always has its way back.
 #[cfg(target_os = "macos")]
@@ -5359,11 +5359,11 @@ pub mod open_events {
     /// kAEReopenApplication: the app opened again while it runs (its icon in the Dock clicked).
     const REOPEN: u32 = u32::from_be_bytes(*b"rapp");
 
-    /// Whether MDM receives the reopen event (its handler is installed as the app starts).
+    /// Whether CDO receives the reopen event (its handler is installed as the app starts).
     static REOPENS: AtomicBool = AtomicBool::new(false);
 
     pub struct Ivars {
-        tx: Sender<mdm_ipc::Incoming>,
+        tx: Sender<cdo_ipc::Incoming>,
         wake: Arc<dyn Fn() + Send + Sync>,
     }
 
@@ -5383,7 +5383,7 @@ pub mod open_events {
             fn will_finish_launching(&self, _note: &NSNotification) {
                 let manager = NSAppleEventManager::sharedAppleEventManager();
                 // SAFETY: both selectors are this class's, taking (event, reply) as the manager
-                // calls them; the handler lives as long as MDM (`start`). The event codes are
+                // calls them; the handler lives as long as CDO (`start`). The event codes are
                 // AEEventClass and AEEventID, 32-bit codes.
                 unsafe {
                     let _: () = msg_send![&*manager, setEventHandler: self,
@@ -5424,8 +5424,8 @@ pub mod open_events {
             #[unsafe(method(reopen:withReplyEvent:))]
             fn reopen(&self, _event: &NSAppleEventDescriptor, _reply: &NSAppleEventDescriptor) {
                 tracing::info!("opened again from the system (the Dock): the window comes back");
-                let _ = self.ivars().tx.send(mdm_ipc::Incoming {
-                    cmd: mdm_ipc::Command::default(),
+                let _ = self.ivars().tx.send(cdo_ipc::Incoming {
+                    cmd: cdo_ipc::Command::default(),
                     reply: None,
                 });
                 (self.ivars().wake)();
@@ -5433,9 +5433,9 @@ pub mod open_events {
         }
     );
 
-    /// Whether a click on MDM's icon in the Dock brings a hidden main window back: the reopen
+    /// Whether a click on CDO's icon in the Dock brings a hidden main window back: the reopen
     /// event's handler is in place. Closing can then leave the window in the Dock, as Mac apps
-    /// do, whether the menu bar shows MDM's icon or not.
+    /// do, whether the menu bar shows CDO's icon or not.
     pub fn dock_reopens() -> bool {
         REOPENS.load(Ordering::Acquire)
     }
@@ -5443,10 +5443,10 @@ pub mod open_events {
     impl OpenEvents {
         /// A .torrent's path or a magnet link to the app, as its command line would.
         fn hand(&self, item: String) {
-            match mdm_ipc::parse_args(std::slice::from_ref(&item)) {
+            match cdo_ipc::parse_args(std::slice::from_ref(&item)) {
                 Some(cmd) => {
                     tracing::info!("opened from the system: {item}");
-                    let _ = self.ivars().tx.send(mdm_ipc::Incoming { cmd, reply: None });
+                    let _ = self.ivars().tx.send(cdo_ipc::Incoming { cmd, reply: None });
                     (self.ivars().wake)();
                 }
                 None => tracing::info!("opened from the system, not a torrent: {item}"),
@@ -5456,7 +5456,7 @@ pub mod open_events {
 
     /// Receive the open-documents and get-URL events from now on (`app` calls it on the main
     /// thread, before the window's event loop starts).
-    pub fn start(tx: Sender<mdm_ipc::Incoming>, wake: Arc<dyn Fn() + Send + Sync>) {
+    pub fn start(tx: Sender<cdo_ipc::Incoming>, wake: Arc<dyn Fn() + Send + Sync>) {
         let Some(mtm) = MainThreadMarker::new() else {
             return;
         };
@@ -5474,13 +5474,13 @@ pub mod open_events {
             );
         }
         // Neither the notification centre nor the event manager keeps its observer or handler:
-        // this one lives as long as MDM.
+        // this one lives as long as CDO.
         std::mem::forget(this);
     }
 
     /// The app's identifier and the .torrent file type, as Info.plist names them
-    /// (tools/installer/build-macos.sh).
-    pub const BUNDLE_ID: &str = "io.github.anefzaoui.misterdownloadmanager";
+    /// (the macOS build).
+    pub const BUNDLE_ID: &str = "cc.cd.chiefdownloadofficer.pointers-box";
     pub const TORRENT_TYPE: &str = "org.bittorrent.torrent";
 
     #[link(name = "CoreServices", kind = "framework")]
@@ -5512,7 +5512,7 @@ pub mod open_events {
         handler.is_some_and(|h| h.to_string().eq_ignore_ascii_case(BUNDLE_ID))
     }
 
-    /// MDM the default app for magnet links (unless `magnets` is false, #2669) and .torrent
+    /// CDO the default app for magnet links (unless `magnets` is false, #2669) and .torrent
     /// files (Torrent settings' switch). A copy started outside its app (`cargo run`) has
     /// nothing to register: the log says so.
     pub fn make_default(magnets: bool) {
@@ -5534,7 +5534,7 @@ pub mod open_events {
         };
         if magnet != 0 || file != 0 {
             tracing::info!(
-                "torrents: Launch Services didn't take MDM for magnet links ({magnet}) or                  .torrent files ({file})"
+                "torrents: Launch Services didn't take CDO for magnet links ({magnet}) or                  .torrent files ({file})"
             );
         }
     }
@@ -5572,7 +5572,7 @@ pub mod open_events {
         use objc2_foundation::NSURL;
 
         /// #698: the files of an open-documents event, as Finder sends them, and a magnet
-        /// link's get-URL event become what MDM's command line takes.
+        /// link's get-URL event become what CDO's command line takes.
         #[test]
         fn finder_events_become_commands() {
             let list = NSAppleEventDescriptor::listDescriptor();
@@ -5597,31 +5597,31 @@ pub mod open_events {
                     "/tmp/a b/u\u{308}.torrent"
                 ]
             );
-            let cmd = mdm_ipc::parse_args(&paths[..1]).unwrap();
+            let cmd = cdo_ipc::parse_args(&paths[..1]).unwrap();
             assert_eq!(cmd.url.as_deref(), Some(files[0]));
 
             let magnet = "magnet:?xt=urn:btih:7acf8fb590b2060dd9c3146ef770169d593433b0&dn=x";
             let d = NSAppleEventDescriptor::descriptorWithString(&NSString::from_str(magnet));
             let got = link(&d).unwrap();
             assert_eq!(got, magnet);
-            let cmd = mdm_ipc::parse_args(&[got]).unwrap();
+            let cmd = cdo_ipc::parse_args(&[got]).unwrap();
             assert_eq!(cmd.url.as_deref(), Some(magnet));
             assert!(file_paths(&NSAppleEventDescriptor::listDescriptor()).is_empty());
         }
     }
 }
 
-// ---- Crash reports (crash.rs, mdm-crash) -------------------------------------------------------
+// ---- Crash reports (crash.rs, cdo-crash) -------------------------------------------------------
 
-static CRASH_HANDLER: std::sync::OnceLock<mdm_crash::crash_handler::CrashHandler> =
+static CRASH_HANDLER: std::sync::OnceLock<cdo_crash::crash_handler::CrashHandler> =
     std::sync::OnceLock::new();
 
 /// Catch native crashes (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT on Linux; Mach exceptions on
 /// macOS) and have `reporter`'s monitor dump this process when one comes. On Linux only the
 /// monitor may read this process (ptrace).
 #[allow(unsafe_code)]
-pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter>) -> bool {
-    use mdm_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
+pub fn attach_crash_handler(reporter: std::sync::Arc<cdo_crash::client::Reporter>) -> bool {
+    use cdo_crash::crash_handler::{CrashEventResult, CrashHandler, make_crash_event};
     #[cfg(target_os = "linux")]
     let monitor = reporter.monitor_pid();
     // SAFETY: the closure runs in the signal / exception handler; it only sends the dump request
@@ -5652,7 +5652,7 @@ pub fn attach_crash_handler(reporter: std::sync::Arc<mdm_crash::client::Reporter
 // a copy of this module, from this line to the end mark, that crates/crash/tests/in_frame.rs
 // checks is the same.
 /// crash-handler's signal handler, kept inside the signal's frame where the kernel's is smaller
-/// than the context it copies (no XSAVE: mdm_crash::frame says how). Linux only: crash-handler
+/// than the context it copies (no XSAVE: cdo_crash::frame says how). Linux only: crash-handler
 /// takes Mach exceptions on macOS, with no signal frame.
 #[cfg(target_os = "linux")]
 #[allow(unsafe_code)]
@@ -5747,14 +5747,14 @@ pub mod in_frame {
         let on_alt_stack = unsafe { libc::sigaltstack(std::ptr::null(), &mut ss) } == 0
             && ss.ss_flags & libc::SS_ONSTACK != 0;
         let stack = on_alt_stack.then(|| ss.ss_sp as usize..ss.ss_sp as usize + ss.ss_size);
-        let len = mdm_crash::frame::context_len();
-        let readable = mdm_crash::frame::readable(uc as usize, len, stack);
+        let len = cdo_crash::frame::context_len();
+        let readable = cdo_crash::frame::readable(uc as usize, len, stack);
         if readable == len {
             // SAFETY: crash-handler's handler with the kernel's own arguments, as without this.
             unsafe { theirs(sig, info, uc) };
             return;
         }
-        mdm_crash::frame::with_copy(|copy| {
+        cdo_crash::frame::with_copy(|copy| {
             // SAFETY: the first `readable` bytes at `uc` are the kernel's frame, inside the
             // alternate stack; `copy` is a zeroed context of the type crash-handler reads, `len`
             // bytes, more than `readable`.
@@ -5770,7 +5770,7 @@ pub mod in_frame {
 /// Have the monitor dump this process now (a panic, a freeze): every thread, this one asking.
 /// The process goes on.
 pub fn dump_now() -> bool {
-    use mdm_crash::crash_handler::CrashEventResult;
+    use cdo_crash::crash_handler::CrashEventResult;
     CRASH_HANDLER.get().is_some_and(|h| {
         #[cfg(target_os = "linux")]
         return matches!(
@@ -5847,7 +5847,7 @@ pub fn remember_window_thread() {
 }
 
 /// The calling thread's Mach port. Not a new reference: the process's own name for the thread,
-/// valid as long as the thread lives (the window thread is the main thread: as long as MDM).
+/// valid as long as the thread lives (the window thread is the main thread: as long as CDO).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 fn this_thread_port() -> libc::mach_port_t {
@@ -5855,7 +5855,7 @@ fn this_thread_port() -> libc::mach_port_t {
     unsafe { libc::pthread_mach_thread_np(libc::pthread_self()) }
 }
 
-/// The window thread's processor time so far, with the whole of MDM's page faults and page-ins
+/// The window thread's processor time so far, with the whole of CDO's page faults and page-ins
 /// (pages read from disk) so far (crash.rs's freeze notes). `_tid` is 0 on macOS: the thread is
 /// the one [`remember_window_thread`] saw. None before that, or when the kernel doesn't answer.
 #[cfg(target_os = "macos")]
@@ -5909,12 +5909,12 @@ const TASK_EVENTS_INFO: libc::task_flavor_t = 2;
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 unsafe extern "C" {
-    /// MDM's own task port, which <mach/mach_init.h>'s `mach_task_self()` reads (libc's copy is
-    /// deprecated for the mach2 crate, which MDM doesn't otherwise need).
+    /// CDO's own task port, which <mach/mach_init.h>'s `mach_task_self()` reads (libc's copy is
+    /// deprecated for the mach2 crate, which CDO doesn't otherwise need).
     static mach_task_self_: libc::mach_port_t;
 }
 
-/// MDM's own page faults and page-ins so far.
+/// CDO's own page faults and page-ins so far.
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 fn task_events() -> Option<TaskEventsInfo> {
@@ -5922,7 +5922,7 @@ fn task_events() -> Option<TaskEventsInfo> {
     let mut count = (size_of::<TaskEventsInfo>() / size_of::<libc::natural_t>())
         as libc::mach_msg_type_number_t;
     // SAFETY: `events` is a task_events_info and `count` its size in integers, as task_info asks;
-    // the task is MDM's own, its port set by the system before MDM runs.
+    // the task is CDO's own, its port set by the system before CDO runs.
     let kr = unsafe {
         libc::task_info(
             mach_task_self_,
@@ -5958,7 +5958,7 @@ pub fn thread_usage(_tid: u32) -> Option<crate::crash::Usage> {
 }
 
 /// macOS: tells the freeze watchdog when the window thread (the main thread, whose run loop
-/// AppKit runs) is in the system's event loop rather than in MDM's code (crash.rs `loop_seen`,
+/// AppKit runs) is in the system's event loop rather than in CDO's code (crash.rs `loop_seen`,
 /// `loop_waits`; #1314, #1349, #1369). Two observers of the main run loop in its common modes,
 /// which in an AppKit app hold the default, the modal panel and the event tracking modes ("Run
 /// Loop Modes", Apple's Threading Programming Guide), so AppKit's own loops (menus, window drags,
@@ -6028,7 +6028,7 @@ pub fn watch_run_loop() -> bool {
     };
     // SAFETY: a constant Core Foundation exports, read once.
     let common = unsafe { kCFRunLoopCommonModes };
-    // The run loop keeps the observers (it retains them) for the rest of MDM's run.
+    // The run loop keeps the observers (it retains them) for the rest of CDO's run.
     main.add_observer(Some(&before), common);
     main.add_observer(Some(&after), common);
     true
@@ -6218,14 +6218,14 @@ pub fn graphics_drivers() -> Option<Vec<(String, String, bool)>> {
     }
 }
 
-/// End process `pid` (a frozen MDM the user chose to close from the crash report).
+/// End process `pid` (a frozen CDO the user chose to close from the crash report).
 #[allow(unsafe_code)]
 pub fn end_process(pid: u32) -> bool {
     // SAFETY: a signal to a process id we were given.
     unsafe { libc::kill(pid as libc::pid_t, libc::SIGKILL) == 0 }
 }
 
-/// The crash test's segmentation fault (MDM_CRASH_TEST=1, `/show crash-test:crash`).
+/// The crash test's segmentation fault (CDO_CRASH_TEST=1, `/show crash-test:crash`).
 #[allow(unsafe_code)]
 pub fn crash_now() {
     // SAFETY: none: a write through a null pointer, on purpose, to test the crash reports.
@@ -6252,18 +6252,18 @@ pub fn browsers() -> Vec<(String, PathBuf)> {
             .unwrap_or_default()
     };
     // A Flatpak browser (`app.zen_browser.zen` …) isn't listed: its sandbox can't start the
-    // native host, so the extension couldn't reach MDM (docs/browser-help.md). Nor is a Chromium
+    // native host, so the extension couldn't reach CDO (docs/browser-help.md). Nor is a Chromium
     // browser that runs as a Snap (Ubuntu's Chromium): it starts the host inside its sandbox,
-    // which can't read MDM's data folder (~/.local/share is hidden from Snaps) and so started a
-    // second, sandboxed MDM. The Snap Firefox is listed: it starts the host through the desktop
+    // which can't read CDO's data folder (~/.local/share is hidden from Snaps) and so started a
+    // second, sandboxed CDO. The Snap Firefox is listed: it starts the host through the desktop
     // portal, outside its sandbox.
-    mdm_ipc::browsers::BROWSERS
+    cdo_ipc::browsers::BROWSERS
         .iter()
         .filter_map(|b| {
             let names = if mac { b.mac_apps } else { b.linux_cmds };
             found(names, &dirs).map(|p| (b, p))
         })
-        .filter(|(b, p)| mac || b.family == mdm_ipc::browsers::Family::Gecko || !is_snap(p))
+        .filter(|(b, p)| mac || b.family == cdo_ipc::browsers::Family::Gecko || !is_snap(p))
         .map(|(b, p)| (b.name.to_owned(), p))
         .collect()
 }
@@ -6303,7 +6303,7 @@ pub fn mark_downloaded(path: &Path, url: &str, referrer: Option<&str>) {
         set_xattr(
             path,
             "com.apple.quarantine",
-            &format!("0081;{now:x};Mister Download Manager;"),
+            &format!("0081;{now:x};Chief Download Officer;"),
         );
         let _ = url;
     }
@@ -6417,7 +6417,7 @@ fn ns_app() -> Option<*mut objc2::runtime::AnyObject> {
 
 /// macOS: whether the system's appearance is dark now (System Settings → Appearance, Auto
 /// included), from `NSApplication.effectiveAppearance`, which follows it live; `None` off the
-/// main thread or before macOS 10.14. Not the window's: MDM sets the window's own appearance to
+/// main thread or before macOS 10.14. Not the window's: CDO sets the window's own appearance to
 /// its light or dark mode (`theme::apply_mode`), and from then on winit reports that one and
 /// hears no change of the system's, so a switch to Dark Mode went unseen until a restart (#2529).
 #[cfg(target_os = "macos")]
@@ -6636,8 +6636,8 @@ pub fn macos_hide_main_window() {
     }
 }
 
-/// Whether bringing a dialog or progress window forward on macOS should activate MDM and order
-/// that window front: true when MDM is inactive, hidden, or that window isn't key yet.
+/// Whether bringing a dialog or progress window forward on macOS should activate CDO and order
+/// that window front: true when CDO is inactive, hidden, or that window isn't key yet.
 #[cfg(any(target_os = "macos", test))]
 fn macos_window_needs_lift(app_active: bool, app_hidden: bool, window_key: bool) -> bool {
     !app_active || app_hidden || !window_key
@@ -6667,10 +6667,10 @@ unsafe fn activate_nsapp(app: *mut objc2::runtime::AnyObject, all_windows: bool)
 
 /// SAFETY: called on the main UI thread with valid `NSApplication` and `NSWindow` pointers.
 ///
-/// macOS: MDM activated for `window` alone. Activating an app brings its other windows forward
+/// macOS: CDO activated for `window` alone. Activating an app brings its other windows forward
 /// with it, so the main window came up in front of the browser too, behind the Download File Info
-/// the browser asked for. MDM's other windows that were behind another program's window before
-/// are put back behind it once MDM is active; `window` stays in front and takes the keyboard.
+/// the browser asked for. CDO's other windows that were behind another program's window before
+/// are put back behind it once CDO is active; `window` stays in front and takes the keyboard.
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 unsafe fn activate_for_window(
@@ -6702,7 +6702,7 @@ unsafe fn activate_for_window(
                 .collect()
         };
         // Only normal windows (level 0) take part: the list holds every level, menu bar items
-        // (another program's, and MDM's own) among them.
+        // (another program's, and CDO's own) among them.
         let levels = window_levels();
         let normal = |n: isize| levels.get(&n).copied() == Some(0);
         let behind = AnyClass::get(c"NSWindow").map(|cls| {
@@ -6743,7 +6743,7 @@ unsafe fn activate_for_window(
 }
 
 /// macOS: every window on screen and its level (`kCGWindowLayer`: 0 for normal windows), by
-/// window number, from the window server (AppKit tells the level of MDM's own windows only).
+/// window number, from the window server (AppKit tells the level of CDO's own windows only).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 fn window_levels() -> std::collections::HashMap<isize, isize> {
@@ -6784,7 +6784,7 @@ fn window_levels() -> std::collections::HashMap<isize, isize> {
     out
 }
 
-/// macOS: activates MDM without pulling up minimized or tray-hidden windows (for `dialogs::raise`).
+/// macOS: activates CDO without pulling up minimized or tray-hidden windows (for `dialogs::raise`).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 pub fn macos_activate_app() {
@@ -6796,7 +6796,7 @@ pub fn macos_activate_app() {
     }
 }
 
-/// macOS: activates MDM and orders a newly shown visible window matching `title` (already stripped
+/// macOS: activates CDO and orders a newly shown visible window matching `title` (already stripped
 /// via [`crate::i18n::os_text`]) to the foreground in front of browsers and other apps without
 /// deminiaturizing or showing unrelated windows. Returns `Some(lifted)` once the window is
 /// visible, or `None` while winit has not yet applied `Visible(true)` (`keep_theme` retries across
@@ -6849,18 +6849,18 @@ pub fn macos_bring_window_forward(title: &str) -> Option<bool> {
         let hidden: Bool = msg_send![app, isHidden];
         let key: Bool = msg_send![target, isKeyWindow];
         let lift = macos_window_needs_lift(active.as_bool(), hidden.as_bool(), key.as_bool());
-        // Another app was in front (or MDM hidden): the window is lifted over it, and
+        // Another app was in front (or CDO hidden): the window is lifted over it, and
         // remembered, so that when it closes while still in front that app gets the keyboard
-        // back instead of MDM's main window coming up. A window MDM lifts while it is already
+        // back instead of CDO's main window coming up. A window CDO lifts while it is already
         // the active app (opened from its own main window, not yet key) is not: closing it
-        // stays in MDM.
+        // stays in CDO.
         let over_other_app = !active.as_bool() || hidden.as_bool();
         if lift {
             activate_for_window(app, target);
             if over_other_app {
-                // MDM's other windows open now: one opened after this (the progress window
+                // CDO's other windows open now: one opened after this (the progress window
                 // Start opens) taking the keyboard as this one closes means the user went on
-                // in MDM.
+                // in CDO.
                 let windows: *mut AnyObject = msg_send![app, windows];
                 let mut before = Vec::new();
                 if !windows.is_null() {
@@ -6885,24 +6885,24 @@ pub fn macos_bring_window_forward(title: &str) -> Option<bool> {
 #[cfg(target_os = "macos")]
 static LIFTED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
-/// MDM's other windows (their addresses, only compared) open when [`LIFTED`] was lifted.
+/// CDO's other windows (their addresses, only compared) open when [`LIFTED`] was lifted.
 #[cfg(target_os = "macos")]
 static LIFTED_BEFORE: std::sync::Mutex<Vec<usize>> = std::sync::Mutex::new(Vec::new());
 
-/// What [`macos_step_back_if_lifted`] does with a window MDM lifted over another app.
+/// What [`macos_step_back_if_lifted`] does with a window CDO lifted over another app.
 #[cfg(any(target_os = "macos", test))]
 #[derive(Debug, PartialEq, Eq)]
 enum LiftedWatch {
     /// Still open and in front: watched on.
     Keep,
-    /// The user went to another app or to another of MDM's windows: nothing to hand back.
+    /// The user went to another app or to another of CDO's windows: nothing to hand back.
     Forget,
-    /// Closed while MDM was still active: MDM steps back, and the other app gets the keyboard.
+    /// Closed while CDO was still active: CDO steps back, and the other app gets the keyboard.
     StepBack,
 }
 
-/// `app_active`: MDM is the active app; `open`: the lifted window is still one of MDM's;
-/// `other_key`: another of MDM's windows is the key window; `new_key`: that window was opened
+/// `app_active`: CDO is the active app; `open`: the lifted window is still one of CDO's;
+/// `other_key`: another of CDO's windows is the key window; `new_key`: that window was opened
 /// after the lift (the progress window Start Download opens).
 #[cfg(any(target_os = "macos", test))]
 fn lifted_watch(app_active: bool, open: bool, other_key: bool, new_key: bool) -> LiftedWatch {
@@ -6911,18 +6911,18 @@ fn lifted_watch(app_active: bool, open: bool, other_key: bool, new_key: bool) ->
     } else if open {
         LiftedWatch::Keep
     } else if other_key && new_key {
-        // The window closed into one it opened: the user goes on in MDM.
+        // The window closed into one it opened: the user goes on in CDO.
         LiftedWatch::Forget
     } else {
         LiftedWatch::StepBack
     }
 }
 
-/// macOS, each frame: a window MDM lifted over another app (Download File Info, the video
-/// button's window, a progress window) that closes while MDM is still active, without the user
-/// having turned to another of MDM's windows meanwhile: MDM steps back (`deactivate`), so the app
+/// macOS, each frame: a window CDO lifted over another app (Download File Info, the video
+/// button's window, a progress window) that closes while CDO is still active, without the user
+/// having turned to another of CDO's windows meanwhile: CDO steps back (`deactivate`), so the app
 /// the user was in gets the keyboard again. Before, AppKit made the active app's next window key
-/// and brought MDM's main window up over that app.
+/// and brought CDO's main window up over that app.
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 pub fn macos_step_back_if_lifted() {
@@ -6960,15 +6960,15 @@ pub fn macos_step_back_if_lifted() {
             LiftedWatch::StepBack => {
                 LIFTED.store(0, Ordering::Relaxed);
                 let _: () = msg_send![app, deactivate];
-                tracing::info!("a window lifted over another app closed: MDM steps back");
+                tracing::info!("a window lifted over another app closed: CDO steps back");
             }
         }
     }
 }
 
-/// macOS: whether MDM's titled window named `title` is miniaturized into the Dock now (None: no
+/// macOS: whether CDO's titled window named `title` is miniaturized into the Dock now (None: no
 /// such window). egui reads it only as the window opens (egui#3494); the freeze watchdog asks at
-/// each frame's logic whether anything of MDM's is on screen (#1481).
+/// each frame's logic whether anything of CDO's is on screen (#1481).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 pub fn macos_window_miniaturized(title: &str) -> Option<bool> {
@@ -6981,7 +6981,7 @@ pub fn macos_window_miniaturized(title: &str) -> Option<bool> {
     Some(mini.as_bool())
 }
 
-/// macOS: MDM's titled window named `title` (`[NSApp windows]`, its title compared as
+/// macOS: CDO's titled window named `title` (`[NSApp windows]`, its title compared as
 /// [`crate::i18n::os_text`] gives it), or None: no such window, or off the main thread.
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
@@ -7022,7 +7022,7 @@ fn macos_titled_window(title: &str) -> Option<*mut objc2::runtime::AnyObject> {
     }
 }
 
-/// macOS: brings MDM and its windows to the topmost foreground in front of all other apps when
+/// macOS: brings CDO and its windows to the topmost foreground in front of all other apps when
 /// woken from the menu bar icon or the global hotkey (#558).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
@@ -7392,14 +7392,14 @@ mod macos_focus_tests {
         assert!(super::macos_window_needs_lift(false, true, false));
     }
 
-    /// A dialog lifted over the browser that closes while MDM is still active hands the
-    /// keyboard back; the user going to another app or another of MDM's windows ends the watch.
+    /// A dialog lifted over the browser that closes while CDO is still active hands the
+    /// keyboard back; the user going to another app or another of CDO's windows ends the watch.
     #[test]
     fn a_lifted_window_closing_in_front_steps_back() {
         use super::{LiftedWatch, lifted_watch};
         // Open and in front (key, or no key window at all): watched on.
         assert_eq!(lifted_watch(true, true, false, false), LiftedWatch::Keep);
-        // Closed while MDM is active, into no key window or one open before it was lifted
+        // Closed while CDO is active, into no key window or one open before it was lifted
         // (the main window AppKit makes key in its place).
         assert_eq!(
             lifted_watch(true, false, false, false),
@@ -7409,9 +7409,9 @@ mod macos_focus_tests {
             lifted_watch(true, false, true, false),
             LiftedWatch::StepBack
         );
-        // Closed into a window it opened (Start Download's progress window): stays in MDM.
+        // Closed into a window it opened (Start Download's progress window): stays in CDO.
         assert_eq!(lifted_watch(true, false, true, true), LiftedWatch::Forget);
-        // The user picked another of MDM's windows while it was open.
+        // The user picked another of CDO's windows while it was open.
         assert_eq!(lifted_watch(true, true, true, false), LiftedWatch::Forget);
         assert_eq!(lifted_watch(true, true, true, true), LiftedWatch::Forget);
         // The user went to another app: nothing to hand back, open or closed.
@@ -7532,7 +7532,7 @@ mod tests {
         lib.names[0] != X11_KEYBOARD
     }
 
-    /// MDM's own choice, with the desktop looking after X11 programs (GNOME, KDE Plasma).
+    /// CDO's own choice, with the desktop looking after X11 programs (GNOME, KDE Plasma).
     const CARED: fn() -> X11Fit = || X11Fit::CaredFor;
 
     /// #265: without libxkbcommon-x11, an X11 session can't open the window (said, not a
@@ -7553,7 +7553,7 @@ mod tests {
         let fine = choose_window_system(true, true, Pick::Auto, CARED, |_| true);
         assert!(!fine.wayland && fine.x11_over_wayland && fine.missing.is_empty());
         let asked =
-            choose_window_system(true, true, Pick::Wayland("MDM_WAYLAND=1"), CARED, |_| true);
+            choose_window_system(true, true, Pick::Wayland("CDO_WAYLAND=1"), CARED, |_| true);
         assert!(asked.wayland && !asked.x11_over_wayland && asked.x11_missing.is_empty());
 
         // Nothing loads: on Wayland, its own libraries are named.
@@ -7562,8 +7562,8 @@ mod tests {
         assert_eq!(none.missing[0].names[0], "libxkbcommon.so.0");
     }
 
-    /// #624: MDM_WAYLAND first (1 or 0), then View → Window system's saved choice, then MDM's
-    /// own: the same however MDM is started, as the saved choice goes with every start.
+    /// #624: CDO_WAYLAND first (1 or 0), then View → Window system's saved choice, then CDO's
+    /// own: the same however CDO is started, as the saved choice goes with every start.
     #[test]
     fn the_window_system_is_picked_the_same_way_at_every_start() {
         use crate::settings::WindowSystemPick as Saved;
@@ -7588,12 +7588,12 @@ mod tests {
         assert!(matches!(Pick::of(env("0"), None), Pick::X11(_)));
     }
 
-    /// #624: MDM chooses X11 (XWayland: its menus placed under their titles, its window hidden in
+    /// #624: CDO chooses X11 (XWayland: its menus placed under their titles, its window hidden in
     /// the tray) unless X11's windows would be scaled up, blurry: a scaled screen, and nothing
     /// to tell X11 programs (Hyprland at 1.5, labwc or sway at 2). A choice made wins either
     /// way; the desktop is only asked when it decides.
     #[test]
-    fn mdm_chooses_wayland_where_x11_windows_would_be_scaled() {
+    fn cdo_chooses_wayland_where_x11_windows_would_be_scaled() {
         let ok = |_: &WindowLib| true;
         let scaled = choose_window_system(true, true, Pick::Auto, || X11Fit::Scaled, ok);
         assert!(scaled.wayland && scaled.both, "{scaled:?}");
@@ -7613,10 +7613,10 @@ mod tests {
         assert!(wayland_only.wayland && !wayland_only.both);
     }
 
-    /// Started without WAYLAND_DISPLAY in a Wayland session, MDM sees an X11 session only: its
+    /// Started without WAYLAND_DISPLAY in a Wayland session, CDO sees an X11 session only: its
     /// windows are XWayland's when the X server is (they swap without waiting there, so a dialog
     /// answers a click at once while the main window is out of sight). The server is asked only
-    /// for an X11-only session MDM can open its windows in.
+    /// for an X11-only session CDO can open its windows in.
     #[test]
     fn an_x11_only_session_on_xwayland_is_xwaylands() {
         let ok = |_: &WindowLib| true;
@@ -7870,7 +7870,7 @@ ID_LIKE=arch
     }
 
     /// The child of [`show_in_folder_never_waits_for_the_file_manager`]: the file it shows.
-    const SHOW_CHILD: &str = "MDM_TEST_SHOW_IN_FOLDER_CHILD";
+    const SHOW_CHILD: &str = "CDO_TEST_SHOW_IN_FOLDER_CHILD";
 
     /// #222: a file manager that never answers ShowItems (here a `gdbus` that hangs for 30 s)
     /// leaves `show_in_folder` returning at once, and the folder is opened instead after
@@ -7895,7 +7895,7 @@ ID_LIKE=arch
             }
             return;
         }
-        let root = std::env::temp_dir().join(format!("mdm-show-222-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("cdo-show-222-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let (bin, folder) = (root.join("bin"), root.join("Downloads"));
         std::fs::create_dir_all(&bin).unwrap();
@@ -7948,7 +7948,7 @@ ID_LIKE=arch
     }
 
     /// The child of [`show_in_folder_follows_the_chosen_file_manager`]: the file it shows.
-    const CHOSEN_CHILD: &str = "MDM_TEST_SHOW_IN_CHOSEN_CHILD";
+    const CHOSEN_CHILD: &str = "CDO_TEST_SHOW_IN_CHOSEN_CHILD";
 
     /// #2673: with Nemo chosen for folders (`xdg-mime`) while Nautilus answers FileManager1 (its
     /// D-Bus service file; nothing runs under the name), Show in folder opens the folder through
@@ -7974,7 +7974,7 @@ ID_LIKE=arch
             std::thread::sleep(Duration::from_millis(300));
             return;
         }
-        let root = std::env::temp_dir().join(format!("mdm-show-2673-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("cdo-show-2673-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let (bin, folder, share) = (root.join("bin"), root.join("Downloads"), root.join("share"));
         for d in [
@@ -8129,7 +8129,7 @@ mod session_end_tests {
     #[allow(unsafe_code)]
     fn a_signal_asks_for_the_end_and_wakes_the_window_once() {
         if ignored(libc::SIGHUP) {
-            // Run under nohup: MDM leaves an ignored SIGHUP ignored, so nothing would come.
+            // Run under nohup: CDO leaves an ignored SIGHUP ignored, so nothing would come.
             return;
         }
         assert_eq!(session_ending(), None);
@@ -8176,7 +8176,7 @@ mod session_end_tests {
 mod host_copy_tests {
     use super::{HOST, MANIFEST, install_host_copy, registration_in, registration_with, runs};
     use crate::extension::Registration;
-    use mdm_ipc::browsers::Family;
+    use cdo_ipc::browsers::Family;
     use std::path::Path;
 
     fn program(dir: &Path, name: &str, body: &str) -> std::path::PathBuf {
@@ -8194,14 +8194,14 @@ mod host_copy_tests {
         let t = tempfile::tempdir().unwrap();
         let from = program(t.path(), "mount-host", "echo one");
         let dir = t.path().join("data/browser-host");
-        let image = Path::new("/home/u/Apps/MDM.AppImage");
+        let image = Path::new("/home/u/Apps/CDO.AppImage");
         let copy = install_host_copy(&from, &dir, image).unwrap();
         assert_eq!(copy, dir.join(HOST));
         assert!(runs(&copy));
         assert_eq!(std::fs::read(&copy).unwrap(), std::fs::read(&from).unwrap());
         assert_eq!(
             std::fs::read_to_string(dir.join("app-path")).unwrap(),
-            "/home/u/Apps/MDM.AppImage"
+            "/home/u/Apps/CDO.AppImage"
         );
         // Moved by an AppImage manager, and the copy deleted: both put right.
         std::fs::remove_file(&copy).unwrap();
@@ -8283,7 +8283,7 @@ mod host_copy_tests {
         }
         let write = |dir: &Path, path: &Path| {
             let json =
-                serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": path });
+                serde_json::json!({ "name": "com.chiefdownloadofficer.host", "path": path });
             std::fs::write(dir.join(MANIFEST), json.to_string()).unwrap();
         };
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Gecko)];
@@ -8302,7 +8302,7 @@ mod host_copy_tests {
         );
         write(&b, &helper);
         assert_eq!(registration_in(dirs(), false), Registration::Ready);
-        let gone = t.path().join("gone/misterdownloadmanager-nmhost");
+        let gone = t.path().join("gone/chiefdownloadofficer-nmhost");
         write(&b, &gone);
         assert_eq!(
             registration_in(dirs(), false),
@@ -8320,7 +8320,7 @@ mod host_copy_tests {
         let helper = program(t.path(), HOST, "true");
         let (a, b) = (t.path().join("a"), t.path().join("b"));
         std::fs::create_dir_all(&a).unwrap();
-        let json = serde_json::json!({ "name": "com.misterdownloadmanager.host", "path": helper });
+        let json = serde_json::json!({ "name": "com.chiefdownloadofficer.host", "path": helper });
         std::fs::write(a.join(MANIFEST), json.to_string()).unwrap();
         let dirs = || vec![(a.clone(), Family::Chromium), (b.clone(), Family::Chromium)];
         let refuses_b = |d: &Path| d == b;
@@ -8348,7 +8348,7 @@ mod host_copy_tests {
 #[cfg(target_os = "linux")]
 static SESSION_LOCKED: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 
-/// Linux: why MDM's pop-ups wait now: the session locked (logind's `LockedHint`, which GNOME's
+/// Linux: why CDO's pop-ups wait now: the session locked (logind's `LockedHint`, which GNOME's
 /// and KDE's lock screens set), or the active X11 window full screen (`_NET_WM_STATE_FULLSCREEN`:
 /// a game, a video, a presentation; on Wayland, the programs that run on XWayland, as most games
 /// do). A Wayland program's own full screen can't be seen: Wayland tells no program about
@@ -8435,9 +8435,9 @@ fn watch_session_lock() {
 
 /// Whether the X server's active window (EWMH `_NET_ACTIVE_WINDOW`) belongs to another program:
 /// the window in front, as the window manager says, whoever it gave the keyboard to. An open menu
-/// asks while it is open (chrome.rs): XWayland can leave the X input focus with MDM's window
+/// asks while it is open (chrome.rs): XWayland can leave the X input focus with CDO's window
 /// while the user is in another program, so the focus alone can't tell (#859's counterpart for
-/// X11). Every window of MDM's counts as ours by its `_NET_WM_PID`: the main window, a dialog, a
+/// X11). Every window of CDO's counts as ours by its `_NET_WM_PID`: the main window, a dialog, a
 /// progress window. A window of no known program (a Wayland window has no X window: GNOME's
 /// Mutter leaves a bare placeholder there) is another program's. Unknown, and so left to the
 /// focus and FOCUS_GRACE (#250): no window at all (the desktop, and what Mutter reports in
@@ -8488,13 +8488,13 @@ pub fn active_window_is_another_program() -> bool {
         let Some(window) = front.value32().and_then(|mut v| v.next()) else {
             return Ok(false);
         };
-        // No window at all: the desktop, and what Mutter reports between two of MDM's own windows
+        // No window at all: the desktop, and what Mutter reports between two of CDO's own windows
         // (0x0). Unknown, as #250 asks: the focus and FOCUS_GRACE decide, so a menu moving between
         // our windows isn't shut by a gap.
         if window == x11rb::NONE {
             return Ok(false);
         }
-        // A window the window manager names but that is gone before it answers: not MDM's.
+        // A window the window manager names but that is gone before it answers: not CDO's.
         let pid = match x
             .conn
             .get_property(false, window, x.pid, AtomEnum::CARDINAL, 0, 1)
@@ -8505,7 +8505,7 @@ pub fn active_window_is_another_program() -> bool {
             },
             Err(_) => return Ok(true),
         };
-        // A window with no process id is no window of MDM's (the windows of its own are made by
+        // A window with no process id is no window of CDO's (the windows of its own are made by
         // the window library, which sets one): Mutter's bare placeholder for a Wayland window, or
         // another program that sets none. Ours, and only then, false.
         Ok(pid.is_none_or(|pid| pid != std::process::id()))
@@ -8617,14 +8617,14 @@ mod startup_tests {
         startup_state(text, Path::new(exe), macos, |p| Some(PathBuf::from(p)))
     }
 
-    /// The autostart entry and the LaunchAgent start MDM with `/startup` (#226), and name the
+    /// The autostart entry and the LaunchAgent start CDO with `/startup` (#226), and name the
     /// program as it is, quoting and all.
     #[test]
     fn the_startup_entries_start_mdm_in_the_tray() {
         for exe in [
-            "/home/ana/Apps/Mister Download Manager.AppImage",
-            "/opt/mdm/misterdownloadmanager",
-            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager",
+            "/home/ana/Apps/Chief Download Officer.AppImage",
+            "/opt/cdo/chiefdownloadofficer",
+            "/Applications/Chief Download Officer.app/Contents/MacOS/chiefdownloadofficer",
             "/home/a\"b$c/m&d<m>",
         ] {
             for macos in [false, true] {
@@ -8634,11 +8634,11 @@ mod startup_tests {
                 assert_eq!(state(&text, exe, macos), StartupState::Ours, "{text}");
             }
         }
-        let desktop = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), false);
-        assert!(desktop.contains("Exec=\"/opt/mdm/misterdownloadmanager\" /startup\n"));
-        let plist = startup_entry(Path::new("/opt/mdm/misterdownloadmanager"), true);
+        let desktop = startup_entry(Path::new("/opt/cdo/chiefdownloadofficer"), false);
+        assert!(desktop.contains("Exec=\"/opt/cdo/chiefdownloadofficer\" /startup\n"));
+        let plist = startup_entry(Path::new("/opt/cdo/chiefdownloadofficer"), true);
         assert!(plist.contains(
-            "<array><string>/opt/mdm/misterdownloadmanager</string><string>/startup</string></array>"
+            "<array><string>/opt/cdo/chiefdownloadofficer</string><string>/startup</string></array>"
         ));
     }
 
@@ -8647,7 +8647,7 @@ mod startup_tests {
     fn switching_login_on_and_off_installs_and_removes_the_agent() {
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("LaunchAgents/mdm.plist");
-        let exe = "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager";
+        let exe = "/Applications/Chief Download Officer.app/Contents/MacOS/chiefdownloadofficer";
         super::write_startup_entry(&file, Path::new(exe), true);
         let plist = std::fs::read_to_string(&file).unwrap();
         assert_eq!(state(&plist, exe, true), StartupState::Ours);
@@ -8659,7 +8659,7 @@ mod startup_tests {
     /// An entry of a version before 0.5.0 for this program is written again; another copy's is not.
     #[test]
     fn old_startup_entries_are_rewritten() {
-        let exe = "/home/ana/Apps/Mister Download Manager.AppImage";
+        let exe = "/home/ana/Apps/Chief Download Officer.AppImage";
         for macos in [false, true] {
             assert_eq!(
                 state(&old_entry(exe, macos), exe, macos),
@@ -8677,11 +8677,11 @@ mod startup_tests {
     /// again at the next start, or when Options turns it on); so is one naming no program.
     #[test]
     fn an_entry_naming_a_program_that_is_gone_is_stale() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/chiefdownloadofficer";
         let replaced = format!("{exe}{DELETED}");
         let text = startup_entry(Path::new(&replaced), false);
         assert_eq!(state(&text, exe, false), StartupState::Stale, "{text}");
-        let moved = "/home/ana/Apps/MDM-0.5.1.AppImage";
+        let moved = "/home/ana/Apps/CDO-0.5.1.AppImage";
         let gone = |p: &str| (p != moved).then(|| PathBuf::from(p));
         for macos in [false, true] {
             let text = startup_entry(Path::new(moved), macos);
@@ -8700,10 +8700,10 @@ mod startup_tests {
     /// The program named through a link (/usr/bin to /opt) is this one all the same.
     #[test]
     fn a_link_to_this_program_is_this_program() {
-        let exe = "/opt/mdm/misterdownloadmanager";
-        let text = startup_entry(Path::new("/usr/bin/misterdownloadmanager"), false);
+        let exe = "/opt/cdo/chiefdownloadofficer";
+        let text = startup_entry(Path::new("/usr/bin/chiefdownloadofficer"), false);
         let links = |p: &str| {
-            Some(PathBuf::from(if p == "/usr/bin/misterdownloadmanager" {
+            Some(PathBuf::from(if p == "/usr/bin/chiefdownloadofficer" {
                 exe
             } else {
                 p
@@ -8720,7 +8720,7 @@ mod startup_tests {
     /// off, whatever it starts; only the [Desktop Entry] group counts.
     #[test]
     fn an_entry_turned_off_in_the_desktops_settings_is_off() {
-        let exe = "/usr/bin/misterdownloadmanager";
+        let exe = "/usr/bin/chiefdownloadofficer";
         let on = startup_entry(Path::new(exe), false);
         assert!(on.contains("X-GNOME-Autostart-enabled=true"));
         let off = on.replace(
@@ -8759,12 +8759,12 @@ mod startup_tests {
     #[test]
     fn a_replaced_programs_path_is_where_its_new_file_is() {
         assert_eq!(
-            present(PathBuf::from(format!("/nowhere/mdm-test-program{DELETED}"))),
-            PathBuf::from("/nowhere/mdm-test-program")
+            present(PathBuf::from(format!("/nowhere/cdo-test-program{DELETED}"))),
+            PathBuf::from("/nowhere/cdo-test-program")
         );
         assert_eq!(
-            present(PathBuf::from("/usr/bin/misterdownloadmanager")),
-            PathBuf::from("/usr/bin/misterdownloadmanager")
+            present(PathBuf::from("/usr/bin/chiefdownloadofficer")),
+            PathBuf::from("/usr/bin/chiefdownloadofficer")
         );
         // A file that really is named so stays as it is.
         let dir = tempfile::tempdir().unwrap();
@@ -8775,7 +8775,7 @@ mod startup_tests {
 }
 // Sign-in secrets in the system's keychain (#44, secrets.rs). Linux: the Secret Service
 // (GNOME Keyring, KeePassXC, KDE's wallet in its Secret Service mode) over D-Bus, its default
-// collection only, and only while it is unlocked: MDM never unlocks it nor answers a prompt
+// collection only, and only while it is unlocked: CDO never unlocks it nor answers a prompt
 // (desktops that log in on their own often have a locked keyring, #164), so a locked or missing
 // keyring leaves the secrets in the owner-only settings. macOS: the login keychain's generic
 // passwords (SecItemAdd / SecItemCopyMatching, through security-framework).
@@ -8816,8 +8816,8 @@ mod secret_service {
     const COLLECTION: &str = "org.freedesktop.Secret.Collection";
     const ITEM: &str = "org.freedesktop.Secret.Item";
     const SESSION: &str = "org.freedesktop.Secret.Session";
-    /// Groups MDM's entries in Seahorse and the like.
-    const SCHEMA: &str = "io.github.anefzaoui.misterdownloadmanager.Secret";
+    /// Groups CDO's entries in Seahorse and the like.
+    const SCHEMA: &str = "cc.cd.chiefdownloadofficer.pointers-box.Secret";
 
     /// The D-Bus error's kind; its text (the service's own words) is never kept.
     fn fault(e: zbus::Error) -> Fault {
@@ -8901,7 +8901,7 @@ mod secret_service {
             Ok(path)
         }
 
-        /// MDM's items of `service` (one account's, or all): (unlocked, locked).
+        /// CDO's items of `service` (one account's, or all): (unlocked, locked).
         fn find(
             &self,
             service: &str,
@@ -9092,7 +9092,7 @@ mod mac_keychain {
 #[cfg(target_os = "linux")]
 const WAKEALARM: &str = "/sys/class/rtc/rtc0/wakealarm";
 
-/// Whether MDM may wake this computer.
+/// Whether CDO may wake this computer.
 pub fn wake_support() -> crate::wake::Support {
     #[cfg(target_os = "linux")]
     {
@@ -9108,7 +9108,7 @@ pub fn wake_support() -> crate::wake::Support {
             Support::NeedsAdmin
         }
     }
-    // macOS: `pmset schedule wake` and IOPMSchedulePowerEvent need an administrator, and MDM
+    // macOS: `pmset schedule wake` and IOPMSchedulePowerEvent need an administrator, and CDO
     // never asks for one by itself.
     #[cfg(target_os = "macos")]
     {
@@ -9135,12 +9135,12 @@ fn rtc_offset() -> i64 {
     }
 }
 
-/// Wake the computer at `at` (seconds since 1970, UTC), or cancel MDM's wake (None).
+/// Wake the computer at `at` (seconds since 1970, UTC), or cancel CDO's wake (None).
 #[cfg(target_os = "linux")]
 pub fn wake_at(at: Option<i64>) -> Result<(), String> {
-    // The alarm MDM set (in the chip's time), to tell it from another program's: kept in the
-    // data folder, so an alarm left by an MDM that was killed (or signed out of) is still ours.
-    let file = mdm_ipc::data_dir().map(|d| d.join("wake-alarm"));
+    // The alarm CDO set (in the chip's time), to tell it from another program's: kept in the
+    // data folder, so an alarm left by an CDO that was killed (or signed out of) is still ours.
+    let file = cdo_ipc::data_dir().map(|d| d.join("wake-alarm"));
     let mut ours = file
         .as_ref()
         .and_then(|f| std::fs::read_to_string(f).ok())
@@ -9240,7 +9240,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
         )?;
         logind.call(
             "Inhibit",
-            &("sleep", "Mister Download Manager", reason, "block"),
+            &("sleep", "Chief Download Officer", reason, "block"),
         )
     };
     match take() {
@@ -9263,7 +9263,7 @@ pub fn keep_awake(reason: Option<&str>) -> bool {
     }
 }
 
-/// macOS: `caffeinate -i` (no idle sleep) for as long as MDM runs, ended when not needed.
+/// macOS: `caffeinate -i` (no idle sleep) for as long as CDO runs, ended when not needed.
 #[cfg(target_os = "macos")]
 pub fn keep_awake(reason: Option<&str>) -> bool {
     use std::sync::Mutex;
@@ -9312,7 +9312,7 @@ pub fn copied_files(paths: &[&Path]) -> Option<(String, String, String)> {
 }
 
 /// Put `paths` on the clipboard as a file manager's Copy does (#1496), [`copied_files`]. X11
-/// keeps no copy: the program that copied answers each paste, so a thread of MDM's owns the
+/// keeps no copy: the program that copied answers each paste, so a thread of CDO's owns the
 /// clipboard and answers until another program takes it (the thread then ends). Over XWayland
 /// in a Wayland session too: the compositor hands it to Wayland programs. Without an X11
 /// display (a Wayland session with no XWayland) it can't be done this way.
@@ -9368,7 +9368,7 @@ fn serve_copied_files(
     let utf8 = atom("UTF8_STRING")?;
     let gnome_files = atom("x-special/gnome-copied-files")?;
     let uris = atom("text/uri-list")?;
-    let stamp = atom("MDM_CLIPBOARD_TIME")?;
+    let stamp = atom("CDO_CLIPBOARD_TIME")?;
     let window = conn.generate_id()?;
     conn.create_window(
         x11rb::COPY_DEPTH_FROM_PARENT,
@@ -9480,7 +9480,7 @@ fn serve_copied_files(
 }
 
 /// macOS's share sheet for the file at `path` (#1496): AppKit's sharing service picker, shown
-/// from a window of MDM's own at the pointer (1×1, transparent: the picker needs a view to
+/// from a window of CDO's own at the pointer (1×1, transparent: the picker needs a view to
 /// stand by). On the main thread (the app answers the browser there). The window stays, hidden
 /// behind the picker, until the next share.
 #[cfg(target_os = "macos")]
@@ -9554,7 +9554,7 @@ mod fileclip_tests {
     }
 }
 
-/// Why MDM can't connect (#2545, netcheck.rs): the outgoing firewalls this computer runs, each
+/// Why CDO can't connect (#2545, netcheck.rs): the outgoing firewalls this computer runs, each
 /// one's name and whether it is known to stop programs' outgoing connections here, read without
 /// root and without changing anything. Linux: OpenSnitch (asks about every program's outgoing
 /// connections), ufw (on, and its default for outgoing connections in /etc/default/ufw),
@@ -9600,7 +9600,7 @@ fn process_running(name: &str) -> bool {
 
 /// macOS: the outgoing firewalls installed (Little Snitch, LuLu), from their apps in
 /// /Applications. macOS's own firewall (System Settings → Network → Firewall) filters incoming
-/// connections only: it never stops MDM's own.
+/// connections only: it never stops CDO's own.
 #[cfg(target_os = "macos")]
 pub(crate) fn security_products() -> Vec<(String, bool)> {
     [
@@ -9860,7 +9860,7 @@ pub fn frame_capabilities(window: crate::chromeapply::Window) -> crate::chromeap
     csd::capabilities(window.handle)
 }
 
-/// Give a Linux window the frame MDM asks for: the window manager's decorations off or on, the
+/// Give a Linux window the frame CDO asks for: the window manager's decorations off or on, the
 /// painted shadow's margin out of its input ([`csd::apply`]).
 #[cfg(target_os = "linux")]
 pub fn frame_apply(window: crate::chromeapply::Window, f: &crate::chromeapply::FrameApply) {
@@ -9870,7 +9870,7 @@ pub fn frame_apply(window: crate::chromeapply::Window, f: &crate::chromeapply::F
 // ---- The window's frame on macOS (theme API step 9 builds it here) -----------------------------
 
 /// What a macOS window can do with a drawn look's frame (`crate::chromeapply`, theme API step 9):
-/// MDM draws the title bar (AppKit's is hidden: no frame of
+/// CDO draws the title bar (AppKit's is hidden: no frame of
 /// its own to draw), AppKit keeps the window titled, so it still resizes it from its edges, rounds
 /// and shadows it ([`frame_apply`]); the window isn't opaque, so the painter leaves its corners'
 /// outside transparent, and AppKit's shadow follows the window's alpha. A double-click on the bar
@@ -9893,15 +9893,15 @@ pub fn frame_capabilities(_window: crate::chromeapply::Window) -> crate::chromea
 #[cfg(target_os = "macos")]
 static MAIN_TRANSPARENT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// macOS: whether the main window is cleared to nothing before MDM paints it (lib.rs
-/// `clear_color`): while a theme draws its title bar, so the outside of the corners MDM cuts
+/// macOS: whether the main window is cleared to nothing before CDO paints it (lib.rs
+/// `clear_color`): while a theme draws its title bar, so the outside of the corners CDO cuts
 /// (`caption::frame_clip`) shows what is under the window.
 #[cfg(target_os = "macos")]
 pub fn macos_main_transparent() -> bool {
     MAIN_TRANSPARENT.load(std::sync::atomic::Ordering::Relaxed)
 }
 
-/// Give a macOS window the frame MDM asks for: a drawn look's chrome on it, or AppKit's own back
+/// Give a macOS window the frame CDO asks for: a drawn look's chrome on it, or AppKit's own back
 /// ([`macos_drawn_chrome`]), once each time `f.drawn` changes for that window. `window.handle`
 /// is its NSWindow, or 0 for the main window (found by its title: the app hands the main window
 /// over without a handle). Nothing while the window isn't there yet (the first frames): asked
@@ -9936,7 +9936,7 @@ pub fn frame_apply(window: crate::chromeapply::Window, f: &crate::chromeapply::F
     }
 }
 
-/// macOS: the NSWindow `id` if it is still one of MDM's windows (a window
+/// macOS: the NSWindow `id` if it is still one of CDO's windows (a window
 /// closed since is never touched), else None.
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
@@ -9959,13 +9959,13 @@ fn macos_window_by_id(id: isize) -> Option<*mut objc2::runtime::AnyObject> {
     }
 }
 
-/// macOS: a drawn look's chrome on MDM's window `id` (its NSWindow), or AppKit's own back
+/// macOS: a drawn look's chrome on CDO's window `id` (its NSWindow), or AppKit's own back
 /// (`drawn` false: the System look). Drawn, the window stays titled, so AppKit still resizes it
 /// from its edges (winit can't start a resize on macOS: its `drag_resize_window` is unsupported
 /// there), zooms it, rounds and shadows it. Its content view takes the whole window (a full-size
 /// content view), the title bar is transparent with its title and its three buttons (close,
-/// minimize, zoom) hidden, so MDM's bar is the only one seen; and the window isn't opaque, so
-/// what MDM leaves unpainted (the outside of rounded corners: shape Alpha) shows what is behind
+/// minimize, zoom) hidden, so CDO's bar is the only one seen; and the window isn't opaque, so
+/// what CDO leaves unpainted (the outside of rounded corners: shape Alpha) shows what is behind
 /// it. The shadow is AppKit's, made again from the window's alpha. False when there is no such
 /// window (gone, or off the main thread).
 #[cfg(target_os = "macos")]
@@ -10033,14 +10033,14 @@ fn macos_drawn_chrome(id: isize, drawn: bool) -> bool {
     }
     tracing::info!(
         "macOS: the title bar is {}",
-        if drawn { "MDM's" } else { "AppKit's" }
+        if drawn { "CDO's" } else { "AppKit's" }
     );
     true
 }
 
 /// What a double-click on a title bar does, as the user set it on macOS (System Settings →
 /// Desktop & Dock → "Double-click a window's title bar to"): the global default
-/// `AppleActionOnDoubleClick`, read each time (it can change while MDM runs; NSUserDefaults
+/// `AppleActionOnDoubleClick`, read each time (it can change while CDO runs; NSUserDefaults
 /// keeps it in memory).
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
@@ -10094,7 +10094,7 @@ mod mac_chrome_tests {
     }
 }
 
-/// A drag of downloads' files out of MDM is under way ([`drag_files_out`]): one at a time, the
+/// A drag of downloads' files out of CDO is under way ([`drag_files_out`]): one at a time, the
 /// mouse holds only one.
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 static DRAGGING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -10148,7 +10148,7 @@ pub fn drag_out_taken() -> Option<bool> {
         .then(|| DRAG_TAKEN.load(Ordering::Acquire) == 2)
 }
 
-/// Linux: drag `files` out of MDM's window, as a file manager drags files
+/// Linux: drag `files` out of CDO's window, as a file manager drags files
 /// (`win32::drag_files_out`'s counterpart, #1210): XDND, the drag protocol of X11, offering the
 /// files' addresses (`text/uri-list`) as a copy, to a file manager's folder, the desktop, a mail
 /// or a chat. The download keeps its file: nothing to follow. The drag runs on a thread of its
@@ -10159,13 +10159,13 @@ pub fn drag_out_taken() -> Option<bool> {
 /// The window keeps the pointer while the button is held (X11 gives it to the window it was
 /// pressed in), so the drag follows the pointer by asking where it is, sees the button let go,
 /// and drops there; the window shows whether the window under the pointer takes the files
-/// ([`drag_out_taken`]) and gives Escape to [`cancel_drag_out`]. A window of MDM's own takes
+/// ([`drag_out_taken`]) and gives Escape to [`cancel_drag_out`]. A window of CDO's own takes
 /// nothing: a file dropped back isn't added as a download.
 ///
-/// MDM's own Wayland windows (`MDM_WAYLAND=1`, View → Window system, or a scaled screen without
+/// CDO's own Wayland windows (`CDO_WAYLAND=1`, View → Window system, or a scaled screen without
 /// XSETTINGS, `choose_window_system`) have no drag out: a Wayland drag starts from the button
 /// press's serial (`wl_data_device.start_drag`), which winit 0.30 keeps to itself and gives no
-/// way to use. XWayland's windows, MDM's default in a Wayland session, have it.
+/// way to use. XWayland's windows, CDO's default in a Wayland session, have it.
 #[cfg(target_os = "linux")]
 pub fn drag_files_out(ctx: &egui::Context, files: Vec<PathBuf>) {
     use std::sync::atomic::Ordering;
@@ -10232,12 +10232,12 @@ mod xdnd {
             XdndActionCopy,
             TARGETS,
             _NET_WM_PID,
-            MDM_DRAG_TIME,
+            CDO_DRAG_TIME,
             URI_LIST: b"text/uri-list",
         }
     }
 
-    /// The protocol's version MDM speaks; targets of version 3 and later are spoken to in theirs.
+    /// The protocol's version CDO speaks; targets of version 3 and later are spoken to in theirs.
     const VERSION: u32 = 5;
     /// How often the pointer is asked where it is.
     const POLL: Duration = Duration::from_millis(10);
@@ -10296,7 +10296,7 @@ mod xdnd {
                 .override_redirect(1)
                 .event_mask(EventMask::PROPERTY_CHANGE),
         )?;
-        let started = server_time(&conn, me, atoms.MDM_DRAG_TIME)?;
+        let started = server_time(&conn, me, atoms.CDO_DRAG_TIME)?;
         let mut d = Drag {
             conn,
             atoms,
@@ -10512,7 +10512,7 @@ mod xdnd {
         }
 
         /// The window under the pointer that takes drops: from the root down, the first that
-        /// says so (XdndAware, itself or through its proxy), not one of MDM's own.
+        /// says so (XdndAware, itself or through its proxy), not one of CDO's own.
         fn target_at(&self) -> Result<Option<Target>, Box<dyn Error>> {
             let mut w = self.root;
             loop {
@@ -10535,7 +10535,7 @@ mod xdnd {
             }
         }
 
-        /// The XDND version `w` speaks, if it takes drops in one MDM can speak (3 and later).
+        /// The XDND version `w` speaks, if it takes drops in one CDO can speak (3 and later).
         fn aware(&self, w: u32) -> Result<Option<u32>, Box<dyn Error>> {
             let r = self
                 .conn
@@ -10559,7 +10559,7 @@ mod xdnd {
             })
         }
 
-        /// `w` is one of MDM's windows.
+        /// `w` is one of CDO's windows.
         fn ours(&self, w: u32) -> Result<bool, Box<dyn Error>> {
             if w == super::MAIN_X11_WINDOW.load(Ordering::Relaxed) {
                 return Ok(true);
@@ -10573,7 +10573,7 @@ mod xdnd {
     }
 }
 
-/// macOS: drag `files` out of MDM's window, as Finder drags files (`win32::drag_files_out`'s
+/// macOS: drag `files` out of CDO's window, as Finder drags files (`win32::drag_files_out`'s
 /// counterpart, #1210): an AppKit dragging session whose items are the files' URLs (the
 /// pasteboard's file URLs, [`crate::dialogs::file_urls`]), offered as a copy, to a Finder window,
 /// the desktop, Mail or a chat. The download keeps its file: nothing to follow. AppKit starts it

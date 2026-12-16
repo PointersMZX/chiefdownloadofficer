@@ -1,13 +1,13 @@
-# Why doesn't MDM close when I click X?
+# Why doesn't CDO close when I click X?
 
 [← Back to docs index](README.md)
 
-Closing the main window hides MDM in the notification area (the tray, near the clock), so downloads, queues and schedules carry on. To quit, choose **Tasks → Exit**, or right-click MDM's icon in the notification area and choose **Exit**. To make the X button quit MDM, untick **Keep running when closing the window** in **Options → General**.
+Closing the main window hides CDO in the notification area (the tray, near the clock), so downloads, queues and schedules carry on. To quit, choose **Tasks → Exit**, or right-click CDO's icon in the notification area and choose **Exit**. To make the X button quit CDO, untick **Keep running when closing the window** in **Options → General**.
 
-## Quit MDM
+## Quit CDO
 
 - **Tasks → Exit** in the main window.
-- Or right-click MDM's icon in the notification area and choose **Exit**. The icon may be behind the **^** of hidden icons.
+- Or right-click CDO's icon in the notification area and choose **Exit**. The icon may be behind the **^** of hidden icons.
 - On macOS, press **Cmd+Q**.
 
 ## Make the X button quit
@@ -17,21 +17,21 @@ Closing the main window hides MDM in the notification area (the tray, near the c
 3. Click **OK**.
 
 ![Options, General, with Keep running when closing the window and Minimize to the notification area ringed](images/help/howto-close-keep-running.webp)
-*1 untick to make X quit MDM, 2 untick to minimize to the taskbar instead of the tray.*
+*1 untick to make X quit CDO, 2 untick to minimize to the taskbar instead of the tray.*
 
-Closing the window now quits MDM, and its downloads stop. Start them again later and they go on from where they stopped, when the server allows it.
+Closing the window now quits CDO, and its downloads stop. Start them again later and they go on from where they stopped, when the server allows it.
 
 ## Bring the window back
 
-- Double-click MDM's icon in the notification area (Windows).
-- Or click it once: a small panel shows what is downloading, with **Open Mister Download Manager** at its bottom.
-- Or start MDM again from the Start menu.
+- Double-click CDO's icon in the notification area (Windows).
+- Or click it once: a small panel shows what is downloading, with **Open Chief Download Officer** at its bottom.
+- Or start CDO again from the Start menu.
 
 ## Minimize to the taskbar instead of the tray
 
-**Minimize to the notification area**, on by default, makes the Minimize button hide MDM in the notification area too. Untick it in **Options → General** to keep the minimized window on the taskbar.
+**Minimize to the notification area**, on by default, makes the Minimize button hide CDO in the notification area too. Untick it in **Options → General** to keep the minimized window on the taskbar.
 
-When there is no icon for MDM in the notification area at all, the window minimizes to the taskbar instead, so it stays reachable. On Linux desktops without a tray, closing the window quits MDM.
+When there is no icon for CDO in the notification area at all, the window minimizes to the taskbar instead, so it stays reachable. On Linux desktops without a tray, closing the window quits CDO.
 
 ## Hide only one download's window
 
@@ -40,6 +40,6 @@ A download's progress window has its own **Hide to the notification area** butto
 ## Next steps
 
 - [The tray icon and mini mode →](getting-started.md#the-tray-icon)
-- [How do I stop MDM from starting with Windows? →](guide-start-with-windows.md)
-- [How do I make MDM shut down the computer when downloads finish? →](guide-shut-down-when-done.md)
+- [How do I stop CDO from starting with Windows? →](guide-start-with-windows.md)
+- [How do I make CDO shut down the computer when downloads finish? →](guide-shut-down-when-done.md)
 - [All how-to guides →](how-to.md)

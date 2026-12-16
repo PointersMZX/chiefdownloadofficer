@@ -7,7 +7,7 @@
 //! disk or an antivirus that checks every file held the window meanwhile. Now one shared copy is
 //! read on a thread of its own:
 //! - at start (the app's first frame, [`refresh`]);
-//! - when a helper is installed, updated, removed or chosen (mdm_tools' `autoupdate::generation`
+//! - when a helper is installed, updated, removed or chosen (cdo_tools' `autoupdate::generation`
 //!   moves: [`tick`], every frame, reads them again);
 //! - when a window that shows them opens and the copy is older than [`FRESH`] ([`opened`]);
 //! - right before a video or a gallery starts, when the copy is older than [`FRESH`] ([`current`]
@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Condvar, LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
-use mdm_tools::Installed;
+use cdo_tools::Installed;
 
 /// How old a copy may be when a window that shows the helpers opens before it is read again
 /// (the window shows it meanwhile, then the new one).
@@ -29,14 +29,14 @@ pub const FRESH: Duration = Duration::from_secs(5);
 /// What was found.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Found {
-    /// The yt-dlp, ffmpeg and gallery-dl to use (the person's own, MDM's or the system's), as
-    /// `mdm_tools::installed` and its kin find them.
+    /// The yt-dlp, ffmpeg and gallery-dl to use (the person's own, CDO's or the system's), as
+    /// `cdo_tools::installed` and its kin find them.
     pub ytdlp: Option<Installed>,
     pub ffmpeg: Option<Installed>,
     pub gallery: Option<Installed>,
-    /// MDM's own Node.js (`mdm_tools::node::installed`).
+    /// CDO's own Node.js (`cdo_tools::node::installed`).
     pub node: Option<Installed>,
-    /// MDM's own newest yt-dlp and gallery-dl ready to run (`autoupdate::ready`): a download tried
+    /// CDO's own newest yt-dlp and gallery-dl ready to run (`autoupdate::ready`): a download tried
     /// again after its helper was checked (#1544) runs that one.
     pub ytdlp_ready: Option<Installed>,
     pub gallery_ready: Option<Installed>,
@@ -46,12 +46,12 @@ impl Found {
     /// Read from the tools folder `dir` (and the system's PATH): file calls, never on the
     /// window's thread.
     pub fn read(dir: &Path) -> Found {
-        use mdm_tools::autoupdate::{Tool, ready};
+        use cdo_tools::autoupdate::{Tool, ready};
         Found {
-            ytdlp: mdm_tools::installed(dir),
-            ffmpeg: mdm_tools::ffmpeg::installed(dir),
-            gallery: mdm_tools::gallery::installed(dir),
-            node: mdm_tools::node::installed(dir),
+            ytdlp: cdo_tools::installed(dir),
+            ffmpeg: cdo_tools::ffmpeg::installed(dir),
+            gallery: cdo_tools::gallery::installed(dir),
+            node: cdo_tools::node::installed(dir),
             ytdlp_ready: ready(dir, Tool::YtDlp),
             gallery_ready: ready(dir, Tool::GalleryDl),
         }
@@ -61,7 +61,7 @@ impl Found {
 /// One copy of what was found.
 #[derive(Debug)]
 pub struct Status {
-    /// The tools folder it was read from (`mdm_tools::tools_dir`).
+    /// The tools folder it was read from (`cdo_tools::tools_dir`).
     pub dir: Option<PathBuf>,
     pub found: Found,
     /// The ask it answers: every ask up to this one ([`Shared::refresh`]).
@@ -267,7 +267,7 @@ impl Shared {
     }
 
     /// The first copy, waited for at most `limit` on the calling thread (a browser's look-up
-    /// that came in as MDM started, before the first read was in); None if it didn't come.
+    /// that came in as CDO started, before the first read was in); None if it didn't come.
     pub fn wait_first(&self, limit: Duration) -> Option<Arc<Status>> {
         let st = self.state();
         let (st, _) = self
@@ -283,36 +283,36 @@ impl Shared {
     }
 }
 
-/// What moves when the helpers may have changed: mdm_tools' generation (an install, an update, a
+/// What moves when the helpers may have changed: cdo_tools' generation (an install, an update, a
 /// removal, a program chosen), and on Android the helpers the app carries, once unpacked.
 fn generation() -> u64 {
-    let moved = mdm_tools::autoupdate::generation() << 1;
+    let moved = cdo_tools::autoupdate::generation() << 1;
     #[cfg(target_os = "android")]
-    return moved | u64::from(mdm_tools::android::helpers().is_some());
+    return moved | u64::from(cdo_tools::android::helpers().is_some());
     #[cfg(not(target_os = "android"))]
     moved
 }
 
-/// Off-screen test copies, `MDM_TEST_SLOW_HELPERS=<ms>`: each read of the helpers waits that long
+/// Off-screen test copies, `CDO_TEST_SLOW_HELPERS=<ms>`: each read of the helpers waits that long
 /// first, as a slow folder in PATH makes it (a browser's look-up that comes before the first read
 /// is in, tried for real).
 fn test_slow_read() {
     if !crate::offscreen() {
         return;
     }
-    let ms: u64 = std::env::var("MDM_TEST_SLOW_HELPERS")
+    let ms: u64 = std::env::var("CDO_TEST_SLOW_HELPERS")
         .ok()
         .and_then(|v| v.trim().parse().ok())
         .unwrap_or(0);
     if ms > 0 {
-        std::thread::sleep(Duration::from_millis(ms)); // sleep-ok: a test copy's slow helpers, asked for by MDM_TEST_SLOW_HELPERS
+        std::thread::sleep(Duration::from_millis(ms)); // sleep-ok: a test copy's slow helpers, asked for by CDO_TEST_SLOW_HELPERS
     }
 }
 
-/// The app's shared status: the tools folder `mdm_tools::tools_dir` names.
+/// The app's shared status: the tools folder `cdo_tools::tools_dir` names.
 static SHARED: LazyLock<Shared> = LazyLock::new(|| {
     Shared::new(
-        mdm_tools::tools_dir,
+        cdo_tools::tools_dir,
         |dir| {
             test_slow_read();
             Found::read(dir)
@@ -390,7 +390,7 @@ mod tests {
         }
     }
 
-    /// MDM's own copy of `tool` "installed" in `dir` as an install leaves it: its program in a
+    /// CDO's own copy of `tool` "installed" in `dir` as an install leaves it: its program in a
     /// folder of its version, `current.json` naming it.
     fn install(dir: &Path, tool: &str, exe_name: &str) -> Installed {
         let folder = dir.join(tool).join("1.0");
@@ -432,7 +432,7 @@ mod tests {
         } else {
             "gallery-dl"
         };
-        // Whatever the system has, MDM's own copy goes first once installed.
+        // Whatever the system has, CDO's own copy goes first once installed.
         assert_ne!(
             before
                 .found
@@ -446,7 +446,7 @@ mod tests {
         shared.tick();
         assert_eq!(READS.load(Ordering::SeqCst), reads, "no change, no read");
 
-        // Installed (mdm_tools moves the generation as it switches to it).
+        // Installed (cdo_tools moves the generation as it switches to it).
         let own_copy = install(&dir, "gallery-dl", gallery);
         GENERATION.fetch_add(1, Ordering::SeqCst);
         shared.tick();

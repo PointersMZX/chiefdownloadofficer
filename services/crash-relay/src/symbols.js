@@ -1,12 +1,12 @@
 // Stacks checked against the release they claim to come from. CI publishes, beside each release's
 // symbols, a small index of its programs' functions (tools/installer/symbols.py):
 //
-//   MisterDownloadManager-<version>-functions-<platform>.json
+//   ChiefDownloadOfficer-<version>-functions-<platform>.json
 //   { "schema": 1, "version", "platform",
 //     "modules": { "<file name>": { "ranges": base64(u32 LE start,end pairs, sorted),
 //                                   "names": base64(u32 LE FNV-1a hashes of trimmed names, sorted) } } }
 //
-// A frame in one of MDM's own programs must fall inside one of its functions, and the function
+// A frame in one of CDO's own programs must fall inside one of its functions, and the function
 // it names must be one of the release's. Frames in other modules (the system's) keep only their
 // module and offset. A version without an index isn't a release: its reports are held, not posted.
 
@@ -26,7 +26,7 @@ export function platformOf(os, arch) {
 }
 
 export function indexUrl(repo, version, platform) {
-  return `https://github.com/${repo}/releases/download/v${version}/MisterDownloadManager-${version}-functions-${platform}.json`;
+  return `https://github.com/${repo}/releases/download/v${version}/ChiefDownloadOfficer-${version}-functions-${platform}.json`;
 }
 
 function u32s(b64) {

@@ -15,7 +15,7 @@
 # android/RELEASING.md).
 #
 # A pull request runs it only when the Android app is affected (the `plan` job,
-# tools/ci/affected.py: mdm-android or a crate it builds with, android/, its tools), and takes the
+# tools/ci/affected.py: cdo-android or a crate it builds with, android/, its tools), and takes the
 # phone's screens only when what they show can change (phone_shots); main and manual runs always
 # run everything.
 name: Android
@@ -179,7 +179,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The host's libraries for the desktop build of mdm-app (its tests), CMake and libclang for
+      # The host's libraries for the desktop build of cdo-app (its tests), CMake and libclang for
       # BoringSSL.
       - name: Linux libraries
         timeout-minutes: 20
@@ -215,10 +215,10 @@ jobs:
           prefix: android-host/
 
       - name: Android core tests
-        run: "cargo test -p mdm-app --features android-core --lib -- android:: edition::"
+        run: "cargo test -p cdo-app --features android-core --lib -- android:: edition::"
 
       - name: Lab server
-        run: cargo build -p mdm-labserver
+        run: cargo build -p cdo-labserver
 
       - name: The compiled-code cache's hits
         if: always() && steps.sccache.outputs.enabled == 'true'
@@ -268,7 +268,7 @@ jobs:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
       # Android's own views (the browser's chrome, the launch screen) take the phone's colours
-      # from mdm_tokens.xml: it must be what phonekit.rs's palettes say.
+      # from cdo_tokens.xml: it must be what phonekit.rs's palettes say.
       - name: Design tokens
         if: matrix.edition == 'full'
         run: python3 -I tools/android/phone-tokens.py --check
@@ -291,7 +291,7 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
 
-      # MDM's own ffmpeg for the emulator's ABI (cached by its recipe; built when it changed).
+      # CDO's own ffmpeg for the emulator's ABI (cached by its recipe; built when it changed).
       - uses: ./.github/actions/ffmpeg-android
         with:
           abis: x86_64
@@ -349,7 +349,7 @@ jobs:
           apk=android/app/build/outputs/apk/$EDITION/debug/app-$EDITION-debug.apk
           ls -l "$apk"
           unzip -l "$apk" | grep -E 'lib/|AndroidManifest' | sort -k4
-          # Both editions carry the helpers, MDM's own ffmpeg among them (no zip of it, nor its
+          # Both editions carry the helpers, CDO's own ffmpeg among them (no zip of it, nor its
           # licences missing); only the Play edition carries its frozen yt-dlp.
           unzip -l "$apk" | grep -q "/libmdm.so" || { echo "$apk lacks libmdm.so" >&2; exit 1; }
           for lib in libpython.so libqjs.so lib7zz.so; do
@@ -623,7 +623,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake libclang-dev
 
-      # MDM's own ffmpeg for each ABI built (cached by its recipe; built when it changed).
+      # CDO's own ffmpeg for each ABI built (cached by its recipe; built when it changed).
       - uses: ./.github/actions/ffmpeg-android
         with:
           abis: ${{ env.ABIS }}

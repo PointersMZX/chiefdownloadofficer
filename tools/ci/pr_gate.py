@@ -12,7 +12,7 @@ adds (`changes/*.md`, for pr-feature-issue), then judges them with tools/ci/pr_b
 as for a branch of this repository. It exits 1 when pr_body.py finds an error, so the check is
 red on a fork's pull request right away, without waiting for a maintainer to approve its runs.
 
-When pr-screenshots fails on an outside author's pull request (not the maintainer, MDM's own
+When pr-screenshots fails on an outside author's pull request (not the maintainer, CDO's own
 agents, the dependency bots or the repository's members and collaborators), it:
 
   * posts ONE comment (marked with a hidden line, updated on later runs, never repeated) that
@@ -44,10 +44,10 @@ LABEL_DESCRIPTION = "Changes what people see; its description needs screenshots 
 MARKER = "<!-- mdm:pr-screenshots -->"
 # The workflow's own token posts as this account; only its comments are ever edited.
 COMMENTER = "github-actions[bot]"
-# Never drafted or labelled: the maintainer, MDM's own agents and the dependency bots (any other
+# Never drafted or labelled: the maintainer, CDO's own agents and the dependency bots (any other
 # bot is skipped by pr_body.py already), and whoever GitHub says belongs to the repository.
-INTERNAL = {"anefzaoui", "dependabot[bot]", "mdm-fixer[bot]", "mdm-reviewer[bot]",
-            "mdm-triager[bot]"}
+INTERNAL = {"anefzaoui", "dependabot[bot]", "cdo-fixer[bot]", "cdo-reviewer[bot]",
+            "cdo-triager[bot]"}
 TRUSTED_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
 # A changelog entry longer than this is read only this far (an entry is a few lines).
 FRAGMENT_LIMIT = 64 * 1024
@@ -149,13 +149,13 @@ class GitHub:
 
 
 def outside_author(pr: dict) -> bool:
-    """Whether the pull request's author is from outside: never the maintainer, MDM's own agents
-    (`mdm-*[bot]`, `app/mdm-*`), a bot, or a member or collaborator of the repository."""
+    """Whether the pull request's author is from outside: never the maintainer, CDO's own agents
+    (`cdo-*[bot]`, `app/cdo-*`), a bot, or a member or collaborator of the repository."""
     user = pr.get("user") or {}
     login = (user.get("login") or "").lower()
-    if login in INTERNAL or login.startswith("app/mdm-"):
+    if login in INTERNAL or login.startswith("app/cdo-"):
         return False
-    if login.startswith("mdm-") and login.endswith("[bot]"):
+    if login.startswith("cdo-") and login.endswith("[bot]"):
         return False
     if user.get("type") == "Bot" or login.endswith("[bot]"):
         return False

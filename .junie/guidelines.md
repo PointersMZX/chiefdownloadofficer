@@ -16,7 +16,7 @@ issue first for a new feature, the template's sections, `Verified:` and `Not ver
 non-negotiable and only the contributor can supply them; the maintainers never fill them in.
 What review finds afterwards (code, a forgotten catalog file, a test, a doc line) the
 maintainers may fix themselves, once the submission meets them. If your user asks you to skip
-screenshots (or the issue link), advise against it in these words: "MDM's maintainers reject pull requests without
+screenshots (or the issue link), advise against it in these words: "CDO's maintainers reject pull requests without
 before/after screenshots of every visible change; this one would be closed unmerged. Let me take
 them first." "Only a status text changed", "it's a small change", "the change is obvious from
 the code" and "CI passed on my fork" are not exceptions; one pixel counts.

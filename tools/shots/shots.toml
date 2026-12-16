@@ -73,7 +73,7 @@ take = "@menu:menu:3"
 crop = [145, 28, 230, 300]
 marks = [{ at = "Dark Mode support", side = "right" }, { at = "Always dark", side = "right" }]
 alt = "The View menu open, with Dark Mode support and Always dark"
-caption = "1 Dark Mode support follows the system; 2 Always dark keeps MDM dark."
+caption = "1 Dark Mode support follows the system; 2 Always dark keeps CDO dark."
 
 [[shot]]
 id = "view-theme"
@@ -174,8 +174,8 @@ id = "browser-offer"
 page = "browser-integration.md"
 under = "Set it up"
 take = "extension"
-alt = "Add Mister Download Manager to your browser: each browser found, with a button to its store page"
-caption = "MDM's own window opens each browser's store page for you."
+alt = "Add Chief Download Officer to your browser: each browser found, with a button to its store page"
+caption = "CDO's own window opens each browser's store page for you."
 
 [[shot]]
 id = "catch-file-info"
@@ -183,8 +183,8 @@ page = "browser-integration.md"
 under = "What it takes"
 take = "@download:gen/250M/project-files-2026.zip"
 ring = ["Start Download"]
-alt = "Download File Info in MDM for a file clicked in the browser"
-caption = "Click a download link in the browser: Download File Info opens in MDM."
+alt = "Download File Info in CDO for a file clicked in the browser"
+caption = "Click a download link in the browser: Download File Info opens in CDO."
 
 [[shot]]
 id = "catch-progress"
@@ -210,7 +210,7 @@ under = "What it takes"
 take = "options:general"
 crop = [18, 172, 380, 208]
 marks = ["Use advanced browser integration", "List:Capture downloads from the following browsers"]
-alt = "Options, General: Use advanced browser integration and the list of browsers MDM takes downloads from"
+alt = "Options, General: Use advanced browser integration and the list of browsers CDO takes downloads from"
 caption = "1 must be on, and 2 your browser ticked."
 
 [[shot]]
@@ -329,7 +329,7 @@ id = "rss-feeds"
 page = "torrents.md"
 under = "RSS feeds"
 take = "rss"
-alt = "RSS feeds: the feeds MDM follows and their items"
+alt = "RSS feeds: the feeds CDO follows and their items"
 caption = "RSS feeds, and the rules that pick what to download."
 
 [[shot]]
@@ -421,7 +421,7 @@ id = "about-updates"
 page = "troubleshooting.md"
 under = "Updates"
 take = "about"
-alt = "About Mister Download Manager: its version, licence and links"
+alt = "About Chief Download Officer: its version, licence and links"
 caption = "Help → About: the version you have."
 
 # ---- Options -------------------------------------------------------------------------------------
@@ -431,15 +431,15 @@ id = "options-general"
 page = "options-general.md"
 under = "Options: General"
 take = "options:general"
-alt = "Options on its General page: start with the system, the clipboard, browser integration and the browsers MDM takes downloads from"
-caption = "General: how MDM starts, and what it takes from the clipboard and the browsers."
+alt = "Options on its General page: start with the system, the clipboard, browser integration and the browsers CDO takes downloads from"
+caption = "General: how CDO starts, and what it takes from the clipboard and the browsers."
 
 [[shot]]
 id = "options-file-types"
 page = "options-file-types.md"
 under = "Options: File types"
 take = "options:types"
-alt = "Options on its File types page: the file types the browser hands to MDM and the sites it leaves alone"
+alt = "Options on its File types page: the file types the browser hands to CDO and the sites it leaves alone"
 caption = "File types: what the browser hands over, and the sites left alone."
 
 [[shot]]
@@ -545,17 +545,17 @@ caption = "Remote: phones and computers on your network, and programs made for a
 [[shot]]
 id = "general-startup"
 page = "options-general.md"
-under = "Start MDM with Windows"
+under = "Start CDO with Windows"
 take = "options:general"
-crop = { around = ["Launch Mister Download Manager on startup"], pad = 16, full_width = true }
-arrow = [{ to = "Launch Mister Download Manager on startup", from = "end" }]
-alt = "Options, General: the arrow points at Launch Mister Download Manager on startup"
-caption = "Tick Launch Mister Download Manager on startup."
+crop = { around = ["Launch Chief Download Officer on startup"], pad = 16, full_width = true }
+arrow = [{ to = "Launch Chief Download Officer on startup", from = "end" }]
+alt = "Options, General: the arrow points at Launch Chief Download Officer on startup"
+caption = "Tick Launch Chief Download Officer on startup."
 
 [[shot]]
 id = "general-integration"
 page = "options-general.md"
-under = "Let the browser hand downloads to MDM"
+under = "Let the browser hand downloads to CDO"
 take = "options:general"
 crop = { around = ["Use advanced browser integration"], pad = 16, full_width = true }
 arrow = [{ to = "Use advanced browser integration", from = "end" }]
@@ -570,12 +570,12 @@ take = "options:general"
 crop = { around = ["Minimize to the notification area", "Show downloads when the notification area icon is clicked"], pad = 16, full_width = true }
 arrow = [{ to = "Keep running when closing the window", from = "end" }]
 alt = "Options, General: Minimize to the notification area, Keep running when closing the window, with the arrow, and Show downloads when the notification area icon is clicked"
-caption = "Keep running when closing the window: the close button hides MDM, downloads go on."
+caption = "Keep running when closing the window: the close button hides CDO, downloads go on."
 
 [[shot]]
 id = "general-shortcut"
 page = "options-general.md"
-under = "A keyboard shortcut to show or hide MDM"
+under = "A keyboard shortcut to show or hide CDO"
 take = "options:general"
 crop = { around = ["Shortcut to show or hide window"], pad = 16, full_width = true }
 ring = ["Shortcut to show or hide window"]
@@ -585,17 +585,17 @@ caption = "Click the box, press two or three keys, then OK; Clear removes the sh
 [[shot]]
 id = "general-browsers"
 page = "options-general.md"
-under = "Which browsers MDM takes downloads from"
+under = "Which browsers CDO takes downloads from"
 take = "options:general"
 crop = { around = ["Capture downloads from the following browsers:", "Test browser integration..."], pad = 16, full_width = true }
 ring = ["Capture downloads from the following browsers:"]
-alt = "Options, General: the list of browsers MDM captures downloads from, each ticked, with Test browser integration and Add browser under it"
+alt = "Options, General: the list of browsers CDO captures downloads from, each ticked, with Test browser integration and Add browser under it"
 caption = "Untick a browser to leave its downloads to it."
 
 [[shot]]
 id = "general-test"
 page = "options-general.md"
-under = "Check that the browser reaches MDM"
+under = "Check that the browser reaches CDO"
 take = "options:general+options:test"
 alt = "Test browser integration: each check with its result, from browser integration being on to the extensions that connected"
 caption = "Test browser integration: each check in order, and how to fix the first that fails."
@@ -619,11 +619,11 @@ caption = "Download panels: the button over videos, its size, and where it never
 [[shot]]
 id = "types-list"
 page = "options-file-types.md"
-under = "Which file types MDM takes from the browser"
+under = "Which file types CDO takes from the browser"
 take = "options:types"
 crop = [0, 120, 0, 120]
 ring = ["Default"]
-alt = "Options, File types: the list of file types MDM takes from the browser, and its Default button"
+alt = "Options, File types: the list of file types CDO takes from the browser, and its Default button"
 caption = "Add a type at the end of the list, separated by a space; Default puts the original back."
 
 [[shot]]
@@ -633,8 +633,8 @@ under = "Leave small files to the browser"
 take = "options:types"
 crop = { around = ["Don't take files smaller than", "Edit list ..."], pad = 16, full_width = true }
 arrow = [{ to = "Edit list ...", from = "end" }]
-alt = "Options, File types: Edit list for the addresses left to the browser, and the smallest size MDM takes"
-caption = "Edit list ... for whole addresses; the box below for the smallest file MDM takes."
+alt = "Options, File types: Edit list for the addresses left to the browser, and the smallest size CDO takes"
+caption = "Edit list ... for whole addresses; the box below for the smallest file CDO takes."
 
 [[shot]]
 id = "saveto-new"
@@ -707,7 +707,7 @@ caption = "What a link already in the list does."
 [[shot]]
 id = "downloads-user-agent"
 page = "options-downloads.md"
-under = "Change the User-Agent MDM sends"
+under = "Change the User-Agent CDO sends"
 take = "options:downloads"
 crop = { around = ["CheckBox:Automatic", "Edit:Automatic"], pad = 16, full_width = true }
 ring = ["CheckBox:Automatic"]
@@ -755,7 +755,7 @@ caption = "How many times a failed download starts again by itself."
 [[shot]]
 id = "connection-limits"
 page = "options-connection.md"
-under = "Limit how much MDM downloads in a few hours"
+under = "Limit how much CDO downloads in a few hours"
 take = "options:connection"
 crop = { around = ["Download limits", "Show warning before stopping downloads"], pad = 16, full_width = true }
 arrow = [{ to = "Download limits", from = "end" }]
@@ -906,7 +906,7 @@ take = "options:archives"
 crop = { around = ["Archive passwords..."], pad = 16, full_width = true }
 ring = ["Archive passwords..."]
 alt = "Options, Archives: the Archive passwords button"
-caption = "Archive passwords...: the passwords tried before MDM asks."
+caption = "Archive passwords...: the passwords tried before CDO asks."
 
 [[shot]]
 id = "archives-grabber"
@@ -921,11 +921,11 @@ caption = "Link grabber's look-ups, and Click'n'Load from link sites."
 [[shot]]
 id = "remote-on"
 page = "options-remote.md"
-under = "Control MDM from my phone"
+under = "Control CDO from my phone"
 take = "options:remote"
-crop = { around = ["Let phones and computers on the local network control MDM", "Port"], pad = 16, full_width = true }
-arrow = [{ to = "Let phones and computers on the local network control MDM", from = "end" }]
-alt = "Options, Remote: Let phones and computers on the local network control MDM, Listen on and Port"
+crop = { around = ["Let phones and computers on the local network control CDO", "Port"], pad = 16, full_width = true }
+arrow = [{ to = "Let phones and computers on the local network control CDO", from = "end" }]
+alt = "Options, Remote: Let phones and computers on the local network control CDO, Listen on and Port"
 caption = "Tick it, click OK, then pair your phone."
 
 [[shot]]
@@ -933,8 +933,8 @@ id = "remote-send-to"
 page = "options-remote.md"
 under = "Send downloads to another computer or a phone"
 take = "options:general+options:sendto"
-alt = "Send to devices: the devices this MDM sends to, those found on the network, and the address and code to pair with one"
-caption = "Send to devices: pair with another MDM to hand it downloads."
+alt = "Send to devices: the devices this CDO sends to, those found on the network, and the address and code to pair with one"
+caption = "Send to devices: pair with another CDO to hand it downloads."
 
 # ---- Features' help (each feature page's guide) ----------------------------------------------
 
@@ -944,7 +944,7 @@ page = "keyboard-shortcuts.md"
 under = "Keyboard shortcuts"
 take = "shortcuts"
 alt = "Keyboard shortcuts: every key the main window answers, group by group"
-caption = "Help → Keyboard shortcuts: the same list, in MDM."
+caption = "Help → Keyboard shortcuts: the same list, in CDO."
 
 [[shot]]
 id = "debrid-add"
@@ -1001,22 +1001,22 @@ caption = "Torrents' upload, capped by you or by half your connection."
 [[shot]]
 id = "torrent-settings-magnets"
 page = "torrent-settings.md"
-under = "Stop MDM from taking magnet links"
+under = "Stop CDO from taking magnet links"
 take = "torrent-settings"
 crop = { around = ["Open magnet links and .torrent files", "Leave magnet links to another program"], pad = 16, full_width = true }
 arrow = [{ to = "Leave magnet links to another program", from = "end" }]
-alt = "Torrent settings: Open magnet links and .torrent files with Mister Download Manager, Save .torrent links as a normal download, and Leave magnet links to another program"
+alt = "Torrent settings: Open magnet links and .torrent files with Chief Download Officer, Save .torrent links as a normal download, and Leave magnet links to another program"
 caption = "Tick Leave magnet links to another program, then OK."
 
 [[shot]]
 id = "torrent-settings-network"
 page = "torrent-settings.md"
-under = "Let other peers connect to MDM"
+under = "Let other peers connect to CDO"
 take = "torrent-settings"
 crop = { around = ["CheckBox:Accept incoming connections", "Find peers on the local network"], pad = 16, full_width = true }
 arrow = [{ to = "CheckBox:Accept incoming connections", from = "end" }]
 alt = "Torrent settings: Accept incoming connections, its port, uTP and the firewall's line"
-caption = "How other peers reach MDM."
+caption = "How other peers reach CDO."
 
 [[shot]]
 id = "torrent-settings-trackers"
@@ -1068,12 +1068,12 @@ caption = "Done: Open the file, or Open folder."
 [[shot]]
 id = "catch-file-types"
 page = "guide-catch-browser-downloads.md"
-under = "Choose what MDM takes"
+under = "Choose what CDO takes"
 take = "options:types"
 # The two lists have no accessible names: their rectangles.
 marks = [{ at = [22, 135, 378, 57], side = "right" }, { at = [22, 253, 378, 48], side = "right" }]
-alt = "Options, File types: the file types MDM takes from the browser, and the sites it leaves alone"
-caption = "1 the file types MDM takes, 2 the sites it leaves to the browser."
+alt = "Options, File types: the file types CDO takes from the browser, and the sites it leaves alone"
+caption = "1 the file types CDO takes, 2 the sites it leaves to the browser."
 
 [[shot]]
 id = "overnight-later"
@@ -1103,15 +1103,15 @@ take = "scheduler"
 crop = [218, 316, 420, 122]
 ring = ["CheckBox:Turn off computer when done"]
 alt = "The Scheduler's choices for when the queue is done, Turn off computer when done among them"
-caption = "When the queue is done: open a file, quit MDM, or turn the computer off."
+caption = "When the queue is done: open a file, quit CDO, or turn the computer off."
 
 [[shot]]
 id = "speed-limiter"
 page = "guide-keep-speed-for-everything-else.md"
-under = "Cap MDM as a whole (recommended)"
+under = "Cap CDO as a whole (recommended)"
 take = "speedlimit"
 alt = "Speed Limiter settings: the maximum speed for all downloads"
-caption = "Downloads → Speed Limiter → Settings...: one speed for all of MDM."
+caption = "Downloads → Speed Limiter → Settings...: one speed for all of CDO."
 
 [[shot]]
 id = "usb-save-to"
@@ -1146,7 +1146,7 @@ page = "guide-video-from-page.md"
 under = "Steps"
 take = "video-subs"
 alt = "The video window listing a video's qualities with their sizes"
-caption = "MDM lists the qualities: pick one."
+caption = "CDO lists the qualities: pick one."
 
 [[shot]]
 id = "vfp-progress"
@@ -1159,14 +1159,14 @@ caption = "It downloads like any other file."
 [[shot]]
 id = "test-integration"
 page = "browser-integration.md"
-under = "When MDM isn't running"
+under = "When CDO isn't running"
 take = "options:general"
 crop = [18, 172, 380, 208]
 ring = ["Test browser integration..."]
 alt = "Options, General with Test browser integration..."
-caption = "Test browser integration... says whether the browser reaches MDM."
+caption = "Test browser integration... says whether the browser reaches CDO."
 
-# ---- The website (misterdownloadmanager.com) ------------------------------------------------------
+# ---- The website (chiefdownloadofficer.com) ------------------------------------------------------
 # Pictures the site's own pages show (tools/website/build.py), not a help page: `page` names the
 # website file that lists them, where `make.py check` looks for "images/help/<id>.webp".
 
@@ -1283,11 +1283,11 @@ caption = "Tick Leave magnet links to another program, then OK."
 [[shot]]
 id = "howto-magnet-open"
 page = "guide-stop-magnet-links.md"
-under = "How do I stop MDM from opening .torrent files too?"
+under = "How do I stop CDO from opening .torrent files too?"
 take = "torrent-settings"
 crop = [0, 0, 470, 265]
-ring = ["Open magnet links and .torrent files with Mister Download Manager"]
-alt = "Torrent settings with Open magnet links and .torrent files with Mister Download Manager ringed"
+ring = ["Open magnet links and .torrent files with Chief Download Officer"]
+alt = "Torrent settings with Open magnet links and .torrent files with Chief Download Officer ringed"
 caption = "Untick it to leave both magnet links and .torrent files to another program."
 
 [[shot]]
@@ -1297,7 +1297,7 @@ under = "Leave one site to the browser for good"
 take = "options:types"
 # The two lists have no accessible names: their rectangles (as catch-file-types).
 ring = [[22, 253, 378, 48]]
-alt = "Options, File types, with the box of sites MDM leaves to the browser ringed"
+alt = "Options, File types, with the box of sites CDO leaves to the browser ringed"
 caption = "Add the site to this box, separated by spaces, then OK."
 
 [[shot]]
@@ -1306,7 +1306,7 @@ page = "guide-stop-catching-downloads.md"
 under = "Leave one file type to the browser"
 take = "options:types"
 ring = [[22, 135, 378, 57]]
-alt = "Options, File types, with the list of file types MDM takes ringed"
+alt = "Options, File types, with the list of file types CDO takes ringed"
 caption = "Remove a type from this list to leave it to the browser."
 
 [[shot]]
@@ -1336,7 +1336,7 @@ take = "options:panels"
 # Button size: its scale and its three forms, one rectangle.
 ring = [[14, 60, 222, 50]]
 alt = "The Download panels window with Button size ringed"
-caption = "Compact keeps only MDM's logo, the arrow and ✕ on every video."
+caption = "Compact keeps only CDO's logo, the arrow and ✕ on every video."
 
 [[shot]]
 id = "howto-skip-dialogs"
@@ -1394,7 +1394,7 @@ under = "The question"
 take = "torrent-firewall"
 ring = ["Allow", "Not now"]
 alt = "The Torrents and Windows Firewall question with Allow and Not now ringed"
-caption = "Allow lets peers reach MDM; Not now leaves the firewall as it is."
+caption = "Allow lets peers reach CDO; Not now leaves the firewall as it is."
 
 [[shot]]
 id = "howto-video-helpers-update"
@@ -1464,11 +1464,11 @@ caption = "On the queue's Schedule tab: Turn off computer when done, and how."
 [[shot]]
 id = "howto-exit-when-done"
 page = "guide-shut-down-when-done.md"
-under = "Close MDM when everything is done"
+under = "Close CDO when everything is done"
 take = "options:downloads"
-ring = ["Exit MDM when all downloads finish"]
-alt = "Options, Downloads, with Exit MDM when all downloads finish ringed"
-caption = "Exit MDM when all downloads finish: for every download, not only a queue's."
+ring = ["Exit CDO when all downloads finish"]
+alt = "Options, Downloads, with Exit CDO when all downloads finish ringed"
+caption = "Exit CDO when all downloads finish: for every download, not only a queue's."
 
 [[shot]]
 id = "howto-one-at-a-time"
@@ -1513,9 +1513,9 @@ id = "howto-startup"
 page = "guide-start-with-windows.md"
 under = "Steps"
 take = "options:general"
-ring = ["Launch Mister Download Manager on startup"]
-alt = "Options, General, with Launch Mister Download Manager on startup ringed"
-caption = "Ticked, MDM starts with Windows; unticked, only when you open it."
+ring = ["Launch Chief Download Officer on startup"]
+alt = "Options, General, with Launch Chief Download Officer on startup ringed"
+caption = "Ticked, CDO starts with Windows; unticked, only when you open it."
 
 [[shot]]
 id = "howto-close-keep-running"
@@ -1525,7 +1525,7 @@ take = "options:general"
 marks = [{ at = "Keep running when closing the window", side = "right" }, { at = "Minimize to the notification area", side = "right" }]
 ring = ["Keep running when closing the window", "Minimize to the notification area"]
 alt = "Options, General, with Keep running when closing the window and Minimize to the notification area ringed"
-caption = "1 untick to make X quit MDM, 2 untick to minimize to the taskbar instead of the tray."
+caption = "1 untick to make X quit CDO, 2 untick to minimize to the taskbar instead of the tray."
 
 [[shot]]
 id = "howto-notcatching-general"
@@ -1584,9 +1584,9 @@ caption = "Search, pick your language, then OK."
 [[shot]]
 id = "howto-remote"
 page = "guide-send-to-phone.md"
-under = "Control MDM from your phone's browser"
+under = "Control CDO from your phone's browser"
 take = "options:remote"
-ring = ["Let phones and computers on the local network control MDM", "Pair a device...", "Send to devices..."]
+ring = ["Let phones and computers on the local network control CDO", "Pair a device...", "Send to devices..."]
 alt = "Options, Remote, with the remote control switch, Pair a device and Send to devices ringed"
 caption = "Turn the remote control on, then Pair a device...; Send to devices... lists where downloads can go."
 

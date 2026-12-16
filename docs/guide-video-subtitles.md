@@ -2,7 +2,7 @@
 
 [← Back to docs index](README.md)
 
-In MDM's video window, choose the language in the **Subtitles** list before you click **Download Now**. They are saved beside the video as an SRT file with the video's name, or inside the video when you tick **Put them into the video**. To keep only the subtitles, pick **Subtitles only**, the last line of the list of qualities.
+In CDO's video window, choose the language in the **Subtitles** list before you click **Download Now**. They are saved beside the video as an SRT file with the video's name, or inside the video when you tick **Put them into the video**. To keep only the subtitles, pick **Subtitles only**, the last line of the list of qualities.
 
 ## Subtitles with the video
 
@@ -27,7 +27,7 @@ Only the subtitle files are saved, named as the video would be. The video and it
 
 ## A subtitle is missing
 
-A site may refuse subtitles when it is asked too often; YouTube does, most of all for translated captions. The video is saved all the same. MDM asks once more after 20 seconds, and if they still don't come, the **Download complete** window and the download's log say which ones are missing. Try them again later.
+A site may refuse subtitles when it is asked too often; YouTube does, most of all for translated captions. The video is saved all the same. CDO asks once more after 20 seconds, and if they still don't come, the **Download complete** window and the download's log say which ones are missing. Try them again later.
 
 A sound-only line (**Audio only**, MP3, Opus, FLAC) has no subtitles.
 

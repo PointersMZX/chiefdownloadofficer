@@ -18,8 +18,8 @@
     `pr-shots` branch or GitHub's own uploads), or says why not in a line `Screenshots: none
     (<why>)`.
   * pr-feature-issue: a new feature (a `changes/*.md` entry under `### Added`) from anyone but
-    the maintainer, MDM's own agents and the dependency bots links the issue where its design
-    was agreed, as a full `https://github.com/anefzaoui/misterdownloadmanager/issues/N` address
+    the maintainer, CDO's own agents and the dependency bots links the issue where its design
+    was agreed, as a full `https://github.com/PointersMZX/chiefdownloadofficer/issues/N` address
     in the entry or in the description (`#N` can't be told from a pull request offline).
   * pr-private-path: the description holds no local private path (the patterns of
     lint_rules.py's private-path rule, which reads the same file beside this one).
@@ -31,8 +31,8 @@
 A pull request from this repository's own branches fails on the first two; one from a fork is
 only warned on those (and on the changelog), but fails on pr-screenshots and pr-feature-issue as
 well: forks are exactly where they were skipped. A fork's failure says plainly that it is
-required and that a pull request without it is not merged. A bot's (the dependency updates) is skipped, but not MDM's own agents'
-(`mdm-*[bot]`), which are checked like anyone's. CI runs the BASE branch's copy of this file,
+required and that a pull request without it is not merged. A bot's (the dependency updates) is skipped, but not CDO's own agents'
+(`cdo-*[bot]`), which are checked like anyone's. CI runs the BASE branch's copy of this file,
 through tools/ci/pr_gate.py (.github/workflows/pr-description.yml, which also drafts and labels
 an outside author's pull request that lacks screenshots): a pull request can't loosen the check
 that judges it. It reads the pull request's description and file list only, never its code.
@@ -83,7 +83,7 @@ NOT_USER_FACING = re.compile(
 NO_SHOTS = re.compile(r"(?mi)^\W*Screenshots:\s*none\s*\(\s*([^)\s][^)]*)\)")
 # An image embedded from where this repository keeps its pull requests' pictures (the `pr-shots`
 # branch), or from GitHub's own uploads (a picture dropped into the description).
-SHOT_HOSTS = (r"https://raw\.githubusercontent\.com/anefzaoui/misterdownloadmanager/pr-shots/"
+SHOT_HOSTS = (r"https://raw\.githubusercontent\.com/PointersMZX/chiefdownloadofficer/pr-shots/"
               r"|https://github\.com/user-attachments/"
               r"|https://user-images\.githubusercontent\.com/")
 SHOT = re.compile(r"(?i)!\[[^\]]*\]\(\s*<?(?:" + SHOT_HOSTS + r")"
@@ -105,11 +105,11 @@ ANDROID_SCREENS = re.compile(
     r"|java/.+/(?:[A-Za-z]*Activity|[A-Za-z]*Ui|Browser|BrowserTabs|Picker)\.kt)$")
 
 
-ISSUE_LINK = re.compile(r"https://github\.com/anefzaoui/misterdownloadmanager/issues/\d+")
+ISSUE_LINK = re.compile(r"https://github\.com/PointersMZX/chiefdownloadofficer/issues/\d+")
 ADDED = re.compile(r"(?m)^###[ \t]+Added[ \t]*$")
-# Who may add a feature without an issue first: the maintainer, MDM's own agents (their issue
+# Who may add a feature without an issue first: the maintainer, CDO's own agents (their issue
 # is in the description they write) and the dependency updates.
-NO_ISSUE_NEEDED = {"anefzaoui", "mdm-fixer[bot]", "mdm-reviewer[bot]", "mdm-triager[bot]",
+NO_ISSUE_NEEDED = {"anefzaoui", "cdo-fixer[bot]", "cdo-reviewer[bot]", "cdo-triager[bot]",
                    "dependabot[bot]"}
 
 
@@ -160,7 +160,7 @@ def check(event: dict, files: list[str], read=lambda path: "") -> list[Result]:
     body = pr.get("body") or ""
     user = pr.get("user") or {}
     login = user.get("login") or ""
-    own_agent = login.startswith("mdm-") and login.endswith("[bot]")
+    own_agent = login.startswith("cdo-") and login.endswith("[bot]")
     if not own_agent and (user.get("type") == "Bot" or login.endswith("[bot]")):
         return [Result("pr-body", "notice", f"{login}'s pull request: not checked (a bot's)")]
     repo = (event.get("repository") or {}).get("full_name")
@@ -210,7 +210,7 @@ def check(event: dict, files: list[str], read=lambda path: "") -> list[Result]:
             "website: tools/shots/README.md says how to take them, CONTRIBUTING.md#screenshots how to show them; push them to the `pr-shots` "
             "branch as `<pr number>/<name>.png` and embed them as "
             "`![what it shows](https://raw.githubusercontent.com/anefzaoui/"
-            "misterdownloadmanager/pr-shots/<pr number>/<name>.png)`, or drop the images into "
+            "chiefdownloadofficer/pr-shots/<pr number>/<name>.png)`, or drop the images into "
             "the description box on GitHub. A change with nothing to see (a text only the "
             "logs show, a hidden setting) says so in a line `Screenshots: none (<why>)`."))
     if login.lower() not in NO_ISSUE_NEEDED and not ISSUE_LINK.search(body):
@@ -222,7 +222,7 @@ def check(event: dict, files: list[str], read=lambda path: "") -> list[Result]:
                 f"a new feature ({', '.join(added[:3])}, under `### Added`) links no issue. Why: "
                 "a new feature needs an issue where its design was agreed first. Fix: open one "
                 "(or use the one the maintainer agreed it in) and link it as a full address, "
-                "`https://github.com/anefzaoui/misterdownloadmanager/issues/<N>`, in the entry "
+                "`https://github.com/PointersMZX/chiefdownloadofficer/issues/<N>`, in the entry "
                 "or in the description. Only the full /issues/ address counts: `#N` can't be "
                 "told from a pull request's number here."))
     private = [(n, kinds) for n, line in enumerate(body.splitlines(), 1)
@@ -277,13 +277,13 @@ def report(results: list[Result], files: list[str]) -> int:
     return 1 if errors else 0
 
 
-THIS_REPO = "anefzaoui/misterdownloadmanager"
+THIS_REPO = "PointersMZX/chiefdownloadofficer"
 
 
 def local_event(body: str, author: str, same_repo: bool) -> dict:
     """The event CI would see for a description written in a file: a fork's pull request by
     `author` (empty: an outside contributor), or a branch of this repository's."""
-    head = THIS_REPO if same_repo else "a-fork/misterdownloadmanager"
+    head = THIS_REPO if same_repo else "a-fork/chiefdownloadofficer"
     return {"repository": {"full_name": THIS_REPO},
             "pull_request": {"body": body, "user": {"login": author, "type": "User"},
                              "head": {"repo": {"full_name": head}}}}

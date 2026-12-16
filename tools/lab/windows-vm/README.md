@@ -1,7 +1,7 @@
 # The Windows test machines
 
-VirtualBox machines for the Windows versions MDM supports besides the developer's own:
-`mdm-win10`, `mdm-win7` (64-bit), `mdm-win7-x86` (32-bit) and `mdm-winsrv2022`. They run headless,
+VirtualBox machines for the Windows versions CDO supports besides the developer's own:
+`cdo-win10`, `cdo-win7` (64-bit), `cdo-win7-x86` (32-bit) and `cdo-winsrv2022`. They run headless,
 and everything goes through VirtualBox's guest control, so nothing opens on the host's screen and
 the host's keyboard, mouse and clipboard are never used.
 
@@ -10,17 +10,17 @@ the host's keyboard, mouse and clipboard are never used.
 
 ```powershell
 . tools/lab/windows-vm/guest.ps1
-$env:MDM_VM_ACCOUNT_DIR = '<the folder with the machines'' account files>'   # same call as below
+$env:CDO_VM_ACCOUNT_DIR = '<the folder with the machines'' account files>'   # same call as below
 try {
-    $wasRunning = Start-WinGuest mdm-win10 -CpuCap 40        # headless, CPU cap, waits for an answer
-    $r = Invoke-WinGuest mdm-win10 'C:\Windows\System32\cmd.exe' '/c', 'ver'
+    $wasRunning = Start-WinGuest cdo-win10 -CpuCap 40        # headless, CPU cap, waits for an answer
+    $r = Invoke-WinGuest cdo-win10 'C:\Windows\System32\cmd.exe' '/c', 'ver'
     $r.ExitCode; $r.StdOut; $r.StdErr
-    Copy-ToWinGuest mdm-win10 C:\some\probe.ps1 'C:\lab'
-    Copy-FromWinGuest mdm-win10 'C:\lab\result.txt' C:\some\folder
-    Get-WinGuestShot mdm-win10 C:\some\folder\screen.png     # VirtualBox's view of the screen
-    if (-not $wasRunning) { Stop-WinGuest mdm-win10 }        # off again if it was off
+    Copy-ToWinGuest cdo-win10 C:\some\probe.ps1 'C:\lab'
+    Copy-FromWinGuest cdo-win10 'C:\lab\result.txt' C:\some\folder
+    Get-WinGuestShot cdo-win10 C:\some\folder\screen.png     # VirtualBox's view of the screen
+    if (-not $wasRunning) { Stop-WinGuest cdo-win10 }        # off again if it was off
 } finally {
-    Remove-Item Env:\MDM_VM_ACCOUNT_DIR -ErrorAction SilentlyContinue
+    Remove-Item Env:\CDO_VM_ACCOUNT_DIR -ErrorAction SilentlyContinue
 }
 ```
 
@@ -35,13 +35,13 @@ try {
 
 ## The account
 
-The folder in `MDM_VM_ACCOUNT_DIR` holds one file per machine, `<vm>.txt`, with a `user: <name>`
+The folder in `CDO_VM_ACCOUNT_DIR` holds one file per machine, `<vm>.txt`, with a `user: <name>`
 line (the user defaults to `mdmtest`) and a `password: <word>` line. Only `guest.ps1` reads it:
 
 - The password is never printed, and neither is anything derived from it (its length or shape).
 - It never goes on a command line, where the host's or the guest's process list would show it,
   and never into the environment. VBoxManage reads it with `--passwordfile`, from a file in a
-  folder of the call's own (`%TEMP%\mdm-vm-<guid>`), which the same call removes in its `finally`.
+  folder of the call's own (`%TEMP%\cdo-vm-<guid>`), which the same call removes in its `finally`.
   Each function opens and closes the account for its own call. A folder is never removed by
   anything but the call that made it: several people or agents may use the helper at once.
 - A missing variable or file stops with an error that names the variable, never the folder.
@@ -74,7 +74,7 @@ shuts it down on its own. Read the error first; it says which of these it is.
 | `Guest Additions are not installed or not ready (yet)` | The same, before the guest reported anything. | The same. |
 | The call answers in 0.1 s with an error | The service is not ready; nothing is hanging. Poll `Start-WinGuest`, don't retry in a tight loop. | The same. |
 | The ACPI power button is ignored | The guest's power button action is not "Shut down". | In the guest run `powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS PBUTTONACTION 3`, the same with `/setdcvalueindex`, then `powercfg /setactive SCHEME_CURRENT`. `Stop-WinGuest` shuts down from inside first and needs no ACPI. |
-| Window contents garbled or stale after a window is resized, on `mdm-win7` | The machine's 3D acceleration (`accelerate3d`) is on and the Guest Additions' Windows 7 3D display driver is loaded. Apps that render through DirectX (a WPF test window) get stale or black areas, in the guest's own screenshot too. | Keep `accelerate3d` off for these machines: `VBoxManage modifyvm <vm> --accelerate3d off` while it is powered off. The Windows 7 guest then renders in software and resizes cleanly. |
+| Window contents garbled or stale after a window is resized, on `cdo-win7` | The machine's 3D acceleration (`accelerate3d`) is on and the Guest Additions' Windows 7 3D display driver is loaded. Apps that render through DirectX (a WPF test window) get stale or black areas, in the guest's own screenshot too. | Keep `accelerate3d` off for these machines: `VBoxManage modifyvm <vm> --accelerate3d off` while it is powered off. The Windows 7 guest then renders in software and resizes cleanly. |
 
 ### Installing or repairing the Guest Additions (Windows 7)
 
