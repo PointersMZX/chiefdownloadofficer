@@ -24,7 +24,16 @@ pub const DUPLICATE: [&str; 4] = [
         "If existing file is complete, show download complete dialog; otherwise resume it.",
     ),
 ];
-const SOUND_EVENTS: [&str; 4] = [
+/// Options → Archives → "What an archive holds goes:", by `Settings::extract_subfolder`.
+pub const EXTRACT_INTO: [&str; 3] = [
+    // i18n: Options → Archives: where extracted files go
+    crate::i18n::mark("Into a folder named after it, when it holds several things"),
+    // i18n: Options → Archives: where extracted files go
+    crate::i18n::mark("Always into a folder named after it"),
+    // i18n: Options → Archives: where extracted files go
+    crate::i18n::mark("Straight into the archive's folder"),
+];
+pub(crate) const SOUND_EVENTS: [&str; 4] = [
     crate::i18n::mark("Download complete"),
     crate::i18n::mark("Download failed"),
     crate::i18n::mark("Queue processing started"),
@@ -72,9 +81,13 @@ enum Sub {
     Panels(bool, PanelSize, u16, String, String),
     /// General → Keys...: (also take the files the browser would open).
     Keys(bool),
-    /// Downloads → Customize "Download progress" dialog → Edit... (#1041, #1966): (show it
-    /// when a download starts, starts it minimized).
-    Progress { show: bool, minimized: bool },
+    /// Downloads → Customize "Download progress" dialog → Edit... (#1041, #1966, #3020): (show
+    /// it when a download starts, starts it minimized, download windows stack in a corner).
+    Progress {
+        show: bool,
+        minimized: bool,
+        stack: bool,
+    },
     /// General → Test browser integration...: the checks, read beside the window (#1218) when it
     /// opened, and again once a Set it up finished.
     Test(crate::extension::Tester),
@@ -87,20 +100,38 @@ enum Sub {
     Account(AccountEdit),
     /// Remote → Pair a device...: the code shown, until a device pairs or it is closed.
     Pair,
+    /// Remote → Send to devices... (#2141): the MDMs this one sends to, those on the network,
+    /// and a pairing with one.
+    SendTo(Box<SendToEdit>),
+    /// Remote → aria2 RPC... (#2171): the server aria2's programs hand downloads to.
+    Aria2,
     /// Archives → Archive passwords...: one password per line (#37).
     Passwords(String),
     /// Connection → Site rules... (#1778): the rules, and the one being edited.
     Rules(Box<RulesEdit>),
     /// Sites Logins → Certificates... (#1964): the allowed HTTPS site certificates.
     Certs(winui::RowList),
+    /// Export / Import... (#1891): the settings to a file or the clipboard, and back.
+    Transfer,
+    /// Import settings: what an import changes, before it is applied, each ticked or not
+    /// (#2600). The changes that decide most, and the others: each list's own state; and
+    /// which changes show their list's entries.
+    Review(
+        Box<(
+            crate::settingsio::Review,
+            winui::RowList,
+            winui::RowList,
+            Vec<bool>,
+        )>,
+    ),
 }
 
 /// One row of Site rules: a rule and its number of connections (the exception under its
 /// pattern, Options → Connection → Exceptions).
 #[derive(Clone, Debug, PartialEq, Eq)]
-struct RuleRow {
-    rule: mdm_ipc::siterules::SiteRule,
-    connections: Option<u32>,
+pub(crate) struct RuleRow {
+    pub(crate) rule: mdm_ipc::siterules::SiteRule,
+    pub(crate) connections: Option<u32>,
 }
 
 /// Site rules' window (#1778): its rows, their order the order they are tried in.
@@ -113,7 +144,7 @@ struct RulesEdit {
 
 /// The settings' site rules and exceptions as Site rules' rows: each rule with the exception
 /// under its pattern, then the exceptions no rule has, each list in its order.
-fn rule_rows(s: &Settings) -> Vec<RuleRow> {
+pub(crate) fn rule_rows(s: &Settings) -> Vec<RuleRow> {
     use mdm_ipc::siterules::same_pattern;
     let mut rows: Vec<RuleRow> = s
         .site_rules
@@ -143,7 +174,7 @@ fn rule_rows(s: &Settings) -> Vec<RuleRow> {
 
 /// Site rules' rows back into the settings, in their order: the rules that set more than a
 /// number of connections, and the numbers as exceptions (which older versions read too).
-fn set_rule_rows(s: &mut Settings, rows: &[RuleRow]) {
+pub(crate) fn set_rule_rows(s: &mut Settings, rows: &[RuleRow]) {
     s.site_rules = rows
         .iter()
         .filter(|r| r.rule.sets_anything())
@@ -155,8 +186,28 @@ fn set_rule_rows(s: &mut Settings, rows: &[RuleRow]) {
         .collect();
 }
 
+// i18n: button at the bottom of Options, beside OK: opens the window that exports the settings to a file or as text, and imports them
+const TRANSFER: &str = crate::i18n::mark("Export / Import...");
+
 /// Options → Remote's page number (the tabs' numbers).
 const REMOTE_PAGE: usize = 11;
+
+/// The most tries Options → Connection's "Retries when a download fails" allows (#2694).
+const RETRIES_MAX: u32 = 20;
+
+/// Where General's checkboxes start, and how far apart they are (#2434: 15, were 16; on
+/// macOS, a row more, 14 from y 90, were 15 from y 94): Send crash reports automatically, the
+/// last, still ends before the shortcut's row.
+const GENERAL_TOP: f32 = if cfg!(target_os = "macos") {
+    90.0
+} else {
+    94.0
+};
+const GENERAL_STEP: f32 = if cfg!(target_os = "macos") {
+    14.0
+} else {
+    15.0
+};
 /// Test browser integration: from a check's line to the path under it (#818).
 const DETAIL_H: f32 = 18.0;
 /// What the Sites Logins list shows in place of a password: the same for every one; nothing
@@ -194,7 +245,7 @@ const TEST_SENTENCE: &str =
     crate::i18n::mark("Test archives when their download completes, up to {gb} GB");
 
 /// The largest limit for the archive test that can be typed, in GB.
-const TEST_GB_MAX: u32 = 1024;
+pub(crate) const TEST_GB_MAX: u32 = 1024;
 
 /// Archives → Link grabber (#1774): how deep a folder given to Link grabber is read, and its
 /// files of which types, one line.
@@ -298,7 +349,12 @@ fn cookie_browser_at(s: &Settings) -> usize {
 }
 
 /// Connection → DNS's list: the system's, the services by name, the user's own.
-fn dns_names() -> Vec<String> {
+/// A label's colon taken off, for a phone's field or row title ("Name:" gives "Name").
+pub(crate) fn no_colon_text(s: &str) -> &str {
+    s.trim_end_matches([':', '\u{ff1a}', ' '])
+}
+
+pub(crate) fn dns_names() -> Vec<String> {
     let mut out = vec![
         // i18n: Options → Connection → DNS: the operating system's own DNS (the default)
         crate::i18n::t("The system's DNS").to_owned(),
@@ -309,7 +365,7 @@ fn dns_names() -> Vec<String> {
     out
 }
 
-fn dns_index(s: &Settings) -> usize {
+pub(crate) fn dns_index(s: &Settings) -> usize {
     if s.dns_mode == 0 {
         return 0;
     }
@@ -320,7 +376,7 @@ fn dns_index(s: &Settings) -> usize {
         .map_or(presets.len() + 1, |i| i + 1)
 }
 
-fn set_dns_index(s: &mut Settings, i: usize) {
+pub(crate) fn set_dns_index(s: &mut Settings, i: usize) {
     let presets = mdm_engine::dns::PRESETS;
     if i == 0 {
         s.dns_mode = 0;
@@ -345,12 +401,19 @@ pub struct OptionsDialog {
     /// The settings it opened with: OK applies only what changed from them.
     pub from: Settings,
     page: usize,
+    /// A phone (phone.rs): a section's page is open, else the list of sections is shown.
+    phone_section: bool,
+    /// A phone's list of sections asked for the Helpers window (yt-dlp, ffmpeg, gallery-dl): the
+    /// app opens it ([`Self::take_programs_asked`]).
+    programs_asked: bool,
     /// The browsers check list's scroll and selection.
     browser_rows: winui::RowList,
     category: usize,
     cat_dir: String,
     /// Connection → "Default max. conn. number", as typed.
     conns: String,
+    /// Connection → "Retries when a download fails" (#2694), as typed.
+    retries: String,
     mb: String,
     /// File types → "Don't take files smaller than", as typed (KB).
     min_kb: String,
@@ -367,6 +430,10 @@ pub struct OptionsDialog {
     cat_edit: Option<crate::categories::CategoryDialog>,
     /// Save to → Restore the built-in categories: its question (#93).
     restore_ask: Option<crate::dialogs::Confirm>,
+    /// General → Keep download statistics unticked: whether to delete what is kept (#2434).
+    stats_ask: Option<crate::dialogs::Confirm>,
+    /// Its answer was Yes: the record is deleted when OK closes Options with it off.
+    delete_stats: bool,
     /// Connection caps the engine learned, shown as "(auto)" rows under Exceptions.
     learned: Vec<(String, u32)>,
     /// 7-Zip's program (Archives: RAR goes through it): the one chosen there, else the one
@@ -398,6 +465,9 @@ pub struct OptionsDialog {
     /// port as typed, and the paired devices list's scroll and selection.
     remote: Option<mdm_remote::Remote>,
     port: String,
+    /// Remote → aria2 RPC... (#2171): the running server (its state) and its port as typed.
+    aria2: Option<mdm_aria2::Server>,
+    aria2_port: String,
     /// Archives → Test archives ... up to {gb} GB (#1661): the number as typed.
     test_gb: String,
     /// Archives → Link grabber → Folders: {depth} levels deep (#1774): the number as typed.
@@ -419,6 +489,17 @@ pub struct OptionsDialog {
     pub snoozed_until: Option<crate::finish::Until>,
     /// Resume now was clicked: the app ends the snooze (at once, not on OK).
     pub resume_snooze: bool,
+    /// Export / Import settings (#1891): a pick, a paste or an import under way, what was said.
+    transfer: crate::settingsio::Transfer,
+    /// Import settings → Apply: the window closes as with OK.
+    imported: bool,
+    /// General → Send crash reports automatically (#2707): kept in its own file
+    /// (crash-reports.json, crashsend.rs), read beside the window as it opens. Asked for yet,
+    /// read yet, the answer as read (None: never answered), and the box.
+    crash_asked: bool,
+    crash_read: bool,
+    crash_was: Option<bool>,
+    crash_send: bool,
 }
 
 impl OptionsDialog {
@@ -460,10 +541,33 @@ impl OptionsDialog {
         self
     }
 
+    /// With the app's aria2 RPC server (Remote → aria2 RPC...: its state).
+    pub fn with_aria2(mut self, server: Option<mdm_aria2::Server>) -> Self {
+        self.aria2 = server;
+        self
+    }
+
+    /// With Remote → aria2 RPC... open (`/show options:aria2`).
+    pub fn with_aria2_window(mut self) -> Self {
+        self.page = REMOTE_PAGE;
+        self.sub = Some(Sub::Aria2);
+        self
+    }
+
     /// With Remote → Pair a device... open (`/show options:pair`).
     pub fn with_pairing(mut self) -> Self {
         self.page = REMOTE_PAGE;
         self.pair();
+        self
+    }
+
+    /// With Remote → Send to devices... open (`/show options:sendto`, the list's Send to →
+    /// Pair a device..., #2141).
+    pub fn with_send_to(mut self) -> Self {
+        self.page = REMOTE_PAGE;
+        if !matches!(self.sub, Some(Sub::SendTo(_))) {
+            self.sub = Some(Sub::SendTo(Box::default()));
+        }
         self
     }
 
@@ -495,9 +599,12 @@ impl OptionsDialog {
                 self.sub = Some(Sub::Progress {
                     show: self.s.show_progress,
                     minimized: self.s.show_progress_minimized,
+                    stack: self.s.stack_download_windows,
                 })
             }
             "keys" => self.sub = Some(Sub::Keys(self.s.capture_opened)),
+            // Export / Import... (#1891).
+            "settings" => self.sub = Some(Sub::Transfer),
             "certs" => {
                 self.page = 6;
                 self.sub = Some(Sub::Certs(Default::default()));
@@ -550,14 +657,21 @@ impl OptionsDialog {
         tick_manual_protocols(&mut s);
         OptionsDialog {
             from,
+            crash_asked: false,
+            crash_read: false,
+            crash_was: None,
+            crash_send: false,
             browser_rows: Default::default(),
             cat_dir: display_dir(&s.category_dir(Category::General, downloads)),
             conns: s.max_connections.clamp(1, s.connection_limit()).to_string(),
+            retries: s.retry_failed.min(RETRIES_MAX).to_string(),
             mb: s.limits_mb.to_string(),
             min_kb: s.capture_min_kb.to_string(),
             hours: s.limits_hours.to_string(),
             s,
             page: 0,
+            phone_section: false,
+            programs_asked: false,
             category: 0,
             exc_rows: Default::default(),
             login_rows: Default::default(),
@@ -566,6 +680,8 @@ impl OptionsDialog {
             sub: None,
             cat_edit: None,
             restore_ask: None,
+            stats_ask: None,
+            delete_stats: false,
             learned,
             seven_zip: None,
             checking_7zip: None,
@@ -579,6 +695,8 @@ impl OptionsDialog {
             proxy_test: None,
             remote: None,
             port: settings.remote_port.to_string(),
+            aria2: None,
+            aria2_port: settings.aria2_port.to_string(),
             test_gb: settings.test_archives_gb.to_string(),
             folder_depth: settings.grabber_depth.to_string(),
             device_rows: Default::default(),
@@ -588,6 +706,8 @@ impl OptionsDialog {
             ua_auto: settings.own_user_agent().is_none(),
             snoozed_until: None,
             resume_snooze: false,
+            transfer: Default::default(),
+            imported: false,
         }
     }
 
@@ -625,41 +745,93 @@ impl OptionsDialog {
     /// `Done(settings)` on OK.
     pub fn show(&mut self, ctx: &egui::Context, downloads: &std::path::Path) -> Outcome<Settings> {
         self.take_found(ctx);
-        let modal = self.sub.is_some() || self.cat_edit.is_some() || self.restore_ask.is_some();
+        // The answer to "Send crash reports automatically?", read beside the window.
+        if !std::mem::replace(&mut self.crash_asked, true) {
+            crate::crashsend::read_for_options(ctx);
+        }
+        if !self.crash_read
+            && let Some(was) = crate::crashsend::consent_read()
+        {
+            self.crash_read = true;
+            self.crash_was = was;
+            self.crash_send = was.unwrap_or(false);
+        }
+        let modal = self.sub.is_some()
+            || self.cat_edit.is_some()
+            || self.restore_ask.is_some()
+            || self.stats_ask.is_some();
         if modal || self.page != 0 {
             self.recording_hotkey = false;
         }
-        let outcome = window(
-            ctx,
-            "options",
-            "Mister Download Manager Configuration",
-            [430.0, 506.0],
-            false,
-            LIGHT_BG(),
-            |ui, o| {
-                // Ctrl+Tab through the pages in the tabs' order (Archives, 10, came last).
-                const ORDER: [usize; 12] = [0, 1, 2, 3, 4, 11, 5, 6, 7, 8, 9, 10];
-                let at = ORDER.iter().position(|p| *p == self.page).unwrap_or(0);
-                let by_key = winui::tab_keys(ui, ORDER.len(), at).map(|i| ORDER[i]);
-                if let Some(p) = tabs(ui, o, self.page).or(by_key) {
-                    self.page = p;
-                }
-                match self.page {
-                    0 => self.general(ui, o),
-                    1 => self.file_types(ui, o),
-                    2 => self.save_to(ui, o, downloads),
-                    3 => self.downloads(ui, o),
-                    4 => self.connection(ui, o),
-                    5 => self.proxy(ui, o),
-                    6 => self.logins(ui, o),
-                    7 => self.accounts(ui, o),
-                    9 => self.regional(ui, o),
-                    10 => self.archives(ui, o),
-                    REMOTE_PAGE => self.remote_page(ui, o),
-                    8 => self.sounds(ui, o),
-                    _ => self.regional(ui, o),
-                }
-                let ok = winui::button_light(
+        // A phone (phone.rs): the sections as a list of rows, each opening its page.
+        let phone = crate::app::phone::active(ctx);
+        let listing = phone && !self.phone_section;
+        let client = if listing {
+            // The sections, and Helpers after them.
+            let rows =
+                PHONE_SECTIONS.len() as f32 + f32::from(u8::from(crate::edition::SELF_UPDATE));
+            [
+                crate::app::phone::sheet_width(ctx),
+                rows * PHONE_ROW + 16.0 + 60.0,
+            ]
+        } else if phone {
+            // A section's page on a phone: no tabs, so its content (16 to 414 points) is laid
+            // out 412 wide, moved left by `PHONE_PAGE_SHIFT`: full size on most phones.
+            [430.0 - 2.0 * PHONE_PAGE_SHIFT, 506.0]
+        } else {
+            [430.0, 506.0]
+        };
+        // A section's page on a phone: its name in the top bar, with ← back to the list.
+        let title = if phone && !listing {
+            crate::app::phone::sheet_back(ctx);
+            PHONE_SECTIONS
+                .iter()
+                .find(|(p, _)| *p == self.page)
+                .map_or("General", |(_, l)| *l)
+        } else {
+            // i18n: window title: the Options window
+            "Mister Download Manager Configuration"
+        };
+        let outcome = window(ctx, "options", title, client, false, LIGHT_BG(), |ui, o| {
+            if listing {
+                return self.phone_list(ui, o, client[0]);
+            }
+            let o = if phone {
+                o - vec2(PHONE_PAGE_SHIFT, 0.0)
+            } else {
+                o
+            };
+            // A phone: ← in the top bar, or Back, goes back to the list.
+            if phone && winui::take_key(ui, egui::Key::Escape) {
+                self.phone_section = false;
+                return Outcome::Open;
+            }
+            // Ctrl+Tab through the pages in the tabs' order (Archives, 10, came last).
+            const ORDER: [usize; 12] = [0, 1, 2, 3, 4, 11, 5, 6, 7, 8, 9, 10];
+            let at = ORDER.iter().position(|p| *p == self.page).unwrap_or(0);
+            let by_key = winui::tab_keys(ui, ORDER.len(), at).map(|i| ORDER[i]);
+            let tabbed = if phone { None } else { tabs(ui, o, self.page) };
+            if let Some(p) = tabbed.or(by_key) {
+                self.page = p;
+            }
+            match self.page {
+                0 => self.general(ui, o),
+                1 => self.file_types(ui, o),
+                2 => self.save_to(ui, o, downloads),
+                3 => self.downloads(ui, o),
+                4 => self.connection(ui, o),
+                5 => self.proxy(ui, o),
+                6 => self.logins(ui, o),
+                7 => self.accounts(ui, o),
+                9 => self.regional(ui, o),
+                10 => self.archives(ui, o),
+                REMOTE_PAGE => self.remote_page(ui, o),
+                8 => self.sounds(ui, o),
+                _ => self.regional(ui, o),
+            }
+            // A phone's OK is under its list of sections (`phone_list`).
+            let ok = !phone
+                && winui::button_light(
                     ui,
                     r(o, 269.0, 477.0, 73.0, 21.0),
                     "OK",
@@ -667,7 +839,8 @@ impl OptionsDialog {
                     false,
                 )
                 .clicked();
-                if winui::button_light(
+            if !phone
+                && winui::button_light(
                     ui,
                     r(o, 350.0, 477.0, 73.0, 21.0),
                     // i18n: noun: button that opens the help
@@ -676,20 +849,37 @@ impl OptionsDialog {
                     false,
                 )
                 .clicked()
+            {
+                crate::help::open_page("options.md");
+            }
+            // Export / Import... (#1891), beside OK on every page but Save to, whose Restore the
+            // built-in categories has that place (a phone: Settings → Export and import).
+            if !phone && self.page != 2 {
+                let p = ui.painter().clone();
+                let at =
+                    winui::button_row_from_left(&p, &[(TRANSFER, 21.0, 120.0)], 8.0, 261.0, 240.0);
+                if winui::button_light(
+                    ui,
+                    r(o, at[0].0, 477.0, at[0].1, 21.0),
+                    TRANSFER,
+                    ButtonKind::Normal,
+                    false,
+                )
+                .clicked()
                 {
-                    crate::help::open_page("options.md");
+                    self.sub = Some(Sub::Transfer);
                 }
-                if modal {
-                    Outcome::Open
-                } else if winui::escape_pressed(ui) {
-                    Outcome::Closed
-                } else if ok || winui::enter_pressed(ui) {
-                    Outcome::Done(())
-                } else {
-                    Outcome::Open
-                }
-            },
-        );
+            }
+            if modal {
+                Outcome::Open
+            } else if winui::escape_pressed(ui) {
+                Outcome::Closed
+            } else if ok || winui::enter_pressed(ui) {
+                Outcome::Done(())
+            } else {
+                Outcome::Open
+            }
+        });
         if self.sub.is_some() {
             self.sub_dialog(ctx);
         }
@@ -708,6 +898,20 @@ impl OptionsDialog {
                 }
             }
         }
+        // Keep download statistics unticked: Yes deletes the record on OK, No keeps it.
+        if let Some(d) = &mut self.stats_ask {
+            match d.show(ctx) {
+                Outcome::Open => {}
+                Outcome::Closed => {
+                    self.stats_ask = None;
+                    self.delete_stats = false;
+                }
+                Outcome::Done(()) => {
+                    self.stats_ask = None;
+                    self.delete_stats = true;
+                }
+            }
+        }
         if let Some(d) = &mut self.restore_ask {
             match d.show(ctx) {
                 Outcome::Open => {}
@@ -723,36 +927,563 @@ impl OptionsDialog {
                 }
             }
         }
+        // Import settings → Apply (#1891): OK with the imported settings in.
+        let outcome = if std::mem::take(&mut self.imported) {
+            Outcome::Done(())
+        } else {
+            outcome
+        };
         match outcome {
             Outcome::Done(()) => {
-                let mut s = self.s.clone();
-                s.max_connections = self
-                    .conns
-                    .parse()
-                    .unwrap_or(8)
-                    .clamp(1, s.connection_limit());
-                s.limits_mb = self.mb.parse().unwrap_or(s.limits_mb).max(1);
-                s.capture_min_kb = self.min_kb.parse().unwrap_or(0);
-                s.limits_hours = self.hours.parse().unwrap_or(s.limits_hours).max(1);
-                s.remote_port = self.remote_port();
-                s.test_archives_gb = self
-                    .test_gb
-                    .trim()
-                    .parse()
-                    .unwrap_or(s.test_archives_gb)
-                    .clamp(1, TEST_GB_MAX);
-                s.grabber_depth = self
-                    .folder_depth
-                    .trim()
-                    .parse()
-                    .unwrap_or(s.grabber_depth)
-                    .min(mdm_engine::folder::MAX_DEPTH);
-                s.grabber_types = s.grabber_types.trim().to_owned();
-                Outcome::Done(s)
+                // Only a change is written: an unanswered question stays one (crashsend.rs).
+                if self.crash_read
+                    && let Some(send) =
+                        crate::crashsend::options_answer(self.crash_was, self.crash_send)
+                {
+                    crate::crashsend::save_from_options(send);
+                }
+                Outcome::Done(self.resolved())
             }
             Outcome::Closed => Outcome::Closed,
             Outcome::Open => Outcome::Open,
         }
+    }
+
+    /// The settings as OK keeps them: the copy, with the numbers as typed in their boxes.
+    fn resolved(&self) -> Settings {
+        let mut s = self.s.clone();
+        s.max_connections = self
+            .conns
+            .parse()
+            .unwrap_or(8)
+            .clamp(1, s.connection_limit());
+        s.retry_failed = self
+            .retries
+            .parse()
+            .unwrap_or(s.retry_failed)
+            .min(RETRIES_MAX);
+        s.limits_mb = self.mb.parse().unwrap_or(s.limits_mb).max(1);
+        s.capture_min_kb = self.min_kb.parse().unwrap_or(0);
+        s.limits_hours = self.hours.parse().unwrap_or(s.limits_hours).max(1);
+        s.remote_port = self.remote_port();
+        s.aria2_port = self.aria2_port();
+        s.aria2_token = self.aria2_secret();
+        s.test_archives_gb = self
+            .test_gb
+            .trim()
+            .parse()
+            .unwrap_or(s.test_archives_gb)
+            .clamp(1, TEST_GB_MAX);
+        s.grabber_depth = self
+            .folder_depth
+            .trim()
+            .parse()
+            .unwrap_or(s.grabber_depth)
+            .min(mdm_engine::folder::MAX_DEPTH);
+        s.grabber_types = s.grabber_types.trim().to_owned();
+        s
+    }
+
+    /// Import settings → Apply (#1891): `s` becomes the copy, its numbers in their boxes again
+    /// (OK reads them from there), and the window closes as with OK.
+    fn take_imported(&mut self, s: Settings) {
+        self.s = s;
+        strip_proxy_scheme(&mut self.s);
+        tick_manual_protocols(&mut self.s);
+        let s = &self.s;
+        self.conns = s.max_connections.clamp(1, s.connection_limit()).to_string();
+        self.retries = s.retry_failed.min(RETRIES_MAX).to_string();
+        self.mb = s.limits_mb.to_string();
+        self.min_kb = s.capture_min_kb.to_string();
+        self.hours = s.limits_hours.to_string();
+        self.port = s.remote_port.to_string();
+        self.aria2_port = s.aria2_port.to_string();
+        self.test_gb = s.test_archives_gb.to_string();
+        self.folder_depth = s.grabber_depth.to_string();
+        self.ua_auto = s.own_user_agent().is_none();
+        self.cookie_browser = cookie_browser_chosen(s);
+        self.imported = true;
+    }
+
+    /// With Export / Import settings open (`/show options:settings`), and an import of the
+    /// file at `path` (`options:import:<path>`) or of the clipboard's text (`options:paste`)
+    /// started in it: its review comes up as it would after a pick or a paste. Or the settings
+    /// exported to the file at `path` (`options:export:<path>`), as after a pick.
+    pub fn with_transfer(mut self, ctx: &egui::Context, what: &str, path: &str) -> Self {
+        self.sub = Some(Sub::Transfer);
+        match what {
+            "import" if !path.is_empty() => {
+                self.transfer.pending = Some(crate::settingsio::start_review(
+                    ctx,
+                    &self.resolved(),
+                    None,
+                    Some(path.into()),
+                ));
+            }
+            "paste" => self.transfer.paste(),
+            // options:export:<file>: Export to a file... with that file chosen.
+            "export" if !path.is_empty() => {
+                let s = self.resolved();
+                self.transfer.export_to(std::path::Path::new(path), &s);
+            }
+            _ => {}
+        }
+        self
+    }
+
+    /// Export / Import settings with `text` (settings as Export writes them) being read, as an
+    /// import of its file would be: a download list backup's settings, "Also import the
+    /// settings" ticked in Import download list (#2723). Its review comes up when it is read.
+    pub fn with_import_text(mut self, ctx: &egui::Context, text: String) -> Self {
+        self.sub = Some(Sub::Transfer);
+        self.transfer.pending = Some(crate::settingsio::start_review(
+            ctx,
+            &self.resolved(),
+            Some(text),
+            None,
+        ));
+        self
+    }
+
+    /// Export / Import settings (#1891): save them to a file or copy them as text, and bring
+    /// them in from either, each import reviewed before it is applied.
+    fn transfer_window(&mut self, ctx: &egui::Context) -> bool {
+        let current = self.resolved();
+        if let Some(review) = self.transfer.poll(ctx, &current) {
+            let mut first = winui::RowList::default();
+            // i18n: Import settings: what a screen reader calls the list of the changes to check first (programs, folders, connections)
+            first.name = crate::i18n::t("Changes to check first");
+            let mut list = winui::RowList::default();
+            // i18n: Import settings: what a screen reader calls the list of changes
+            list.name = crate::i18n::t("Changes");
+            // A list's entries show under it.
+            let open = vec![true; review.changes.len()];
+            self.sub = Some(Sub::Review(Box::new((review, first, list, open))));
+            return false;
+        }
+        let busy = self.transfer.busy();
+        // Grown by the lines its texts take beyond two each (German wraps to three).
+        let extra = crate::dialogs::grow_extra(ctx, "opt-settings-transfer");
+        let out = window(
+            ctx,
+            "opt-settings-transfer",
+            // i18n: window title: Options → Export / Import...: the settings saved to a file or copied as text, and brought back
+            "Export / Import settings",
+            [
+                430.0,
+                262.0 + extra + crate::app::phone::phone_buttons_extra(ctx, 1),
+            ],
+            false,
+            LIGHT_BG(),
+            |ui, o| {
+                let p = ui.painter().clone();
+                let beyond =
+                    |lines: usize, planned: usize| lines.saturating_sub(planned) as f32 * 14.0;
+                let mut grown = beyond(
+                    winui::paragraph(
+                        &p,
+                        o.x + 14.0,
+                        o.y + 22.0,
+                        // i18n: Options → Export / Import settings: above Export to a file... and Copy as text
+                        crate::i18n::t(
+                            "Take these settings to another computer or phone: save them in a file, or copy them as text to paste in a message or a note.",
+                        ),
+                        LIGHT_TEXT(),
+                        o.x + 416.0,
+                        14.0,
+                    ),
+                    2,
+                );
+                let two_buttons = |first: &str, second: &str, y: f32, ui: &mut Ui| {
+                    let row = winui::button_row_from_left(
+                        &p,
+                        &[(first, 14.0, 160.0), (second, 182.0, 160.0)],
+                        8.0,
+                        416.0,
+                        260.0,
+                    );
+                    let a = winui::button_light(
+                        ui,
+                        r(o, row[0].0, y, row[0].1, 23.0),
+                        first,
+                        if busy {
+                            ButtonKind::Disabled
+                        } else {
+                            ButtonKind::Normal
+                        },
+                        false,
+                    )
+                    .clicked();
+                    let b = winui::button_light(
+                        ui,
+                        r(o, row[1].0, y, row[1].1, 23.0),
+                        second,
+                        if busy {
+                            ButtonKind::Disabled
+                        } else {
+                            ButtonKind::Normal
+                        },
+                        false,
+                    )
+                    .clicked();
+                    (a, b)
+                };
+                use crate::settingsio::{COPY_TEXT, EXPORT_FILE, IMPORT_FILE, PASTE_TEXT};
+                let (export, copy) = two_buttons(EXPORT_FILE, COPY_TEXT, 54.0 + grown, ui);
+                grown += beyond(
+                    winui::paragraph(
+                        &p,
+                        o.x + 14.0,
+                        o.y + 100.0 + grown,
+                        // i18n: Options → Export / Import settings: above Import from a file... and Paste text
+                        crate::i18n::t(
+                            "Bring settings from another Mister Download Manager: choose its file, or copy its text there and paste it here. You see every change before it is made.",
+                        ),
+                        LIGHT_TEXT(),
+                        o.x + 416.0,
+                        14.0,
+                    ),
+                    2,
+                );
+                let (import, paste) = two_buttons(IMPORT_FILE, PASTE_TEXT, 132.0 + grown, ui);
+                grown += beyond(
+                    winui::paragraph(
+                        &p,
+                        o.x + 14.0,
+                        o.y + 178.0 + grown,
+                        crate::i18n::t(crate::settingsio::NEVER_INCLUDED),
+                        LIGHT_DISABLED(),
+                        o.x + 416.0,
+                        14.0,
+                    ),
+                    2,
+                );
+                if export {
+                    crate::settingsio::Transfer::pick_export(ui.ctx());
+                }
+                if copy {
+                    self.transfer.copy(ui.ctx(), &current);
+                }
+                if import {
+                    crate::settingsio::Transfer::pick_import(ui.ctx());
+                }
+                if paste {
+                    self.transfer.paste();
+                }
+                // What the last one did, or that an import is being read.
+                let said = if busy {
+                    // i18n: Options → Export / Import settings: an import is being read
+                    crate::i18n::t("Reading...").to_owned()
+                } else {
+                    self.transfer.said.clone()
+                };
+                let mut status = 0.0;
+                if !said.is_empty() {
+                    let ink = if self.transfer.failed && !busy {
+                        winui::ERROR()
+                    } else {
+                        LIGHT_TEXT()
+                    };
+                    let lines = winui::paragraph(
+                        &p,
+                        o.x + 14.0,
+                        o.y + 230.0 + grown,
+                        &said,
+                        ink,
+                        o.x + 330.0,
+                        13.0,
+                    );
+                    status = lines.saturating_sub(1) as f32 * 13.0;
+                }
+                crate::dialogs::grow_px(ui.ctx(), "opt-settings-transfer", grown + status);
+                let close = winui::button_light(
+                    ui,
+                    r(o, 338.0, 228.0 + grown, 78.0, 21.0),
+                    "Close",
+                    ButtonKind::Default,
+                    false,
+                )
+                .clicked();
+                if close || winui::escape_pressed(ui) {
+                    Outcome::<()>::Closed
+                } else {
+                    Outcome::Open
+                }
+            },
+        );
+        matches!(out, Outcome::Open)
+    }
+
+    /// Import settings' review (#1891): each setting the import changes, its value now and the
+    /// new one, with what to know about it, and its check box (#2600): a list's entries each
+    /// with their own, a group's heading ticking its changes, Select all and Select none all of
+    /// them. Apply makes those ticked (and closes Options as OK does), Cancel none.
+    fn review_window(
+        &mut self,
+        ctx: &egui::Context,
+        review: &mut crate::settingsio::Review,
+        first: &mut winui::RowList,
+        list: &mut winui::RowList,
+        open: &mut Vec<bool>,
+    ) -> Outcome<()> {
+        use crate::settingsio::{FIRST_GROUP, OTHER_GROUP, Risk, Tick};
+        let [top, rest] = review.groups();
+        let applied = review.applied();
+        // A setting that runs a program waits for its person's tick: said above the list.
+        let runs = review
+            .changes
+            .iter()
+            .any(|c| c.risk == Some(Risk::Runs) && c.applies());
+        open.resize(review.changes.len(), true);
+        window(
+            ctx,
+            "opt-settings-review",
+            // i18n: window title: the settings an import would change, shown before they are applied
+            "Import settings",
+            [
+                620.0,
+                400.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+            ],
+            false,
+            LIGHT_BG(),
+            |ui, o| {
+                let p = ui.painter().clone();
+                let head = crate::i18n::tn(
+                    applied as u64,
+                    // i18n: Import settings: above the list of changes; {n} is how many settings Apply changes
+                    "This import changes {n} setting. Check it, then choose Apply.",
+                    "This import changes {n} settings. Check them, then choose Apply.",
+                );
+                let mut lines = winui::paragraph(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 22.0,
+                    &head,
+                    LIGHT_TEXT(),
+                    o.x + 606.0,
+                    14.0,
+                );
+                if runs {
+                    lines += winui::paragraph(
+                        &p,
+                        o.x + 14.0,
+                        o.y + 22.0 + 14.0 * lines as f32,
+                        // i18n: Import settings: why the settings that run a program (the 7-Zip program, yt-dlp's own config) are not ticked when the review opens
+                        crate::i18n::t(
+                            "A setting that runs a program is not ticked: tick it only if you trust where the file comes from.",
+                        ),
+                        LIGHT_TEXT(),
+                        o.x + 606.0,
+                        14.0,
+                    );
+                }
+                if review.newer {
+                    lines += winui::paragraph(
+                        &p,
+                        o.x + 14.0,
+                        o.y + 22.0 + 14.0 * lines as f32,
+                        // i18n: Import settings: the settings were exported by a newer version of MDM
+                        crate::i18n::t(
+                            "They come from a newer Mister Download Manager: what this version doesn't know is kept for when it is updated.",
+                        ),
+                        LIGHT_TEXT(),
+                        o.x + 606.0,
+                        14.0,
+                    );
+                }
+                let cols: &[(&str, f32)] = &[
+                    // i18n: column title: Import settings: the setting's name
+                    (crate::i18n::mark("Setting"), 190.0),
+                    // i18n: column title: Import settings: the setting's value now
+                    (crate::i18n::mark("Now"), 310.0),
+                    // i18n: column title: Import settings: the value the import gives it
+                    (crate::i18n::mark("New"), 430.0),
+                    // i18n: column title: Import settings: what to know about a change (a folder not found here)
+                    (crate::i18n::mark("Note"), 606.0),
+                ];
+                // A group's heading: its check box ticks all its changes, or none (partly
+                // ticked, it shows so).
+                let heading = |ui: &mut Ui,
+                               review: &mut crate::settingsio::Review,
+                               group: std::ops::Range<usize>,
+                               caption: &str,
+                               y: f32| {
+                    let glyph = o + vec2(14.0, y);
+                    let tick = review.tick(group.clone());
+                    let mut on = tick == Tick::On;
+                    if winui::checkbox_light_until(
+                        ui,
+                        glyph,
+                        &mut on,
+                        caption,
+                        true,
+                        Some(o.x + 606.0),
+                    )
+                    .clicked()
+                    {
+                        review.set(group, on);
+                    }
+                    if tick == Tick::Part {
+                        winui::row_check_mixed(ui.painter(), glyph);
+                    }
+                };
+                // The lists under the lines above them, to the buttons: the changes that decide
+                // what runs, where files go and whom MDM connects to first, under their heading,
+                // then the others under theirs.
+                let bottom = 350.0;
+                let mut y = 22.0 + 14.0 * lines.max(1) as f32;
+                // A group's rows: each change, and a list's entries while it is open.
+                let shown = |review: &crate::settingsio::Review,
+                             open: &[bool],
+                             group: &std::ops::Range<usize>| {
+                    group
+                        .clone()
+                        .map(|c| {
+                            1 + if open[c] {
+                                review.changes[c].items.len()
+                            } else {
+                                0
+                            }
+                        })
+                        .sum::<usize>()
+                };
+                if !top.is_empty() {
+                    heading(ui, review, top.clone(), FIRST_GROUP, y);
+                    y += 16.0;
+                    // All its rows when both lists fit; else room for the other list's heading
+                    // and three of its rows, when it has any.
+                    // The header, the frame and its rows (the row list keeps a margin).
+                    let need = 31.0 + 17.0 * shown(review, open, &top) as f32;
+                    let rest_rows = shown(review, open, &rest);
+                    let room = if rest.is_empty() {
+                        0.0
+                    } else if need + 24.0 + 27.0 + 17.0 * rest_rows as f32 <= bottom - y {
+                        24.0 + 27.0 + 17.0 * rest_rows as f32
+                    } else {
+                        24.0 + 27.0 + 17.0 * rest_rows.min(3) as f32
+                    };
+                    let h = need.min(bottom - y - room);
+                    review_list(
+                        ui,
+                        o,
+                        r(o, 14.0, y, 592.0, h),
+                        cols,
+                        review,
+                        top.clone(),
+                        open,
+                        first,
+                        "opt-settings-review-first",
+                    );
+                    y += h;
+                    if !rest.is_empty() {
+                        heading(ui, review, rest.clone(), OTHER_GROUP, y + 8.0);
+                        y += 24.0;
+                    }
+                }
+                if !rest.is_empty() {
+                    review_list(
+                        ui,
+                        o,
+                        r(o, 14.0, y, 592.0, bottom - y),
+                        cols,
+                        review,
+                        rest.clone(),
+                        open,
+                        list,
+                        "opt-settings-review-list",
+                    );
+                }
+                // Select all, Select none at the start of the buttons' row; Apply, which says
+                // how many of the changes it makes, and Cancel at its end.
+                let ticked = review.ticked();
+                let apply_label = crate::i18n::fmt(
+                    // i18n: button: Import settings: makes the changes ticked; {n} is how many are ticked, {total} how many the import has
+                    crate::i18n::t("Apply {n} of {total}"),
+                    &[
+                        ("n", &crate::i18n::integer(ticked as u64)),
+                        ("total", &crate::i18n::integer(applied as u64)),
+                    ],
+                );
+                let [all_at, none_at] = winui::button_row_from_left(
+                    &p,
+                    &[("Select all", 14.0, 90.0), ("Select none", 112.0, 90.0)],
+                    8.0,
+                    300.0,
+                    150.0,
+                )[..] else {
+                    unreachable!("two buttons")
+                };
+                let from = none_at.0 + none_at.1 + 16.0;
+                let [apply_at, cancel_at] = winui::button_row(
+                    &p,
+                    &[
+                        (apply_label.as_str(), 420.0, 102.0),
+                        ("Cancel", 528.0, 78.0),
+                    ],
+                    8.0,
+                    from,
+                    200.0,
+                )[..] else {
+                    unreachable!("two buttons")
+                };
+                let everything = 0..review.changes.len();
+                let all = winui::button_light(
+                    ui,
+                    r(o, all_at.0, 362.0, all_at.1, 23.0),
+                    "Select all",
+                    if review.tick(everything.clone()) == Tick::On {
+                        ButtonKind::Disabled
+                    } else {
+                        ButtonKind::Normal
+                    },
+                    false,
+                )
+                .clicked();
+                let none = winui::button_light(
+                    ui,
+                    r(o, none_at.0, 362.0, none_at.1, 23.0),
+                    "Select none",
+                    if ticked == 0 {
+                        ButtonKind::Disabled
+                    } else {
+                        ButtonKind::Normal
+                    },
+                    false,
+                )
+                .clicked();
+                if all || none {
+                    review.set(everything, all);
+                }
+                let ticked = review.ticked();
+                let apply = winui::button_light(
+                    ui,
+                    r(o, apply_at.0, 362.0, apply_at.1, 23.0),
+                    &apply_label,
+                    if ticked > 0 {
+                        ButtonKind::Default
+                    } else {
+                        ButtonKind::Disabled
+                    },
+                    false,
+                )
+                .clicked();
+                let cancel = winui::button_light(
+                    ui,
+                    r(o, cancel_at.0, 362.0, cancel_at.1, 23.0),
+                    "Cancel",
+                    ButtonKind::Normal,
+                    false,
+                )
+                .clicked();
+                if apply && ticked > 0 {
+                    Outcome::Done(())
+                } else if cancel || winui::escape_pressed(ui) {
+                    Outcome::Closed
+                } else {
+                    Outcome::Open
+                }
+            },
+        )
     }
 
     // ---- pages --------------------------------------------------------------------------
@@ -769,59 +1500,97 @@ impl OptionsDialog {
             63.0,
             405.0,
         );
+        // A phone (phone.rs): only what means something there. No start with the system, no
+        // browser add-on to integrate with or keys for it, no notification-area icon, no global
+        // shortcut (Android has none of them for an app).
+        if crate::app::phone::active(ui.ctx()) {
+            let s = &mut self.s;
+            for (y, v, label) in [
+                (
+                    94.0,
+                    &mut s.clipboard_autostart,
+                    "Offer to download links copied to the clipboard",
+                ),
+                (
+                    122.0,
+                    &mut s.confirm_delete,
+                    "Confirm before deleting downloads",
+                ),
+            ] {
+                winui::checkbox_light(ui, o + vec2(30.0, y), v, label, true);
+            }
+            return;
+        }
         let portable = mdm_ipc::portable_dir().is_some();
+        let was_on = self.s.stats_record;
         let s = &mut self.s;
         if portable {
             s.launch_on_startup = false;
         }
-        let checks: [(f32, &mut bool, &str); 9] = [
+        #[cfg(target_os = "macos")]
+        let can_hide_dock = s.close_to_tray;
+        let checks = [
             (
-                94.0,
                 &mut s.launch_on_startup,
                 crate::i18n::mark("Launch Mister Download Manager on startup"),
             ),
             (
-                112.0,
                 &mut s.clipboard_autostart,
                 crate::i18n::mark("Offer to download links copied to the clipboard"),
             ),
             (
-                130.0,
                 &mut s.mv2_extensions,
                 crate::i18n::mark("Extend the availability of Manifest 2 Chrome extensions"),
             ),
             (
-                148.0,
                 &mut s.advanced_integration,
                 crate::i18n::mark("Use advanced browser integration"),
             ),
             // MDM's: turns back on the delete confirmation that "Don't show this dialog again"
             // turned off. The browsers' group below starts a row lower for it.
             (
-                166.0,
                 &mut s.confirm_delete,
                 crate::i18n::mark("Confirm before deleting downloads"),
+            ),
+            // MDM's (#2661): a finished file deleted with its download goes for good instead of
+            // to the system's bin. Under the confirmation, which says where the files go; every
+            // row after it, and the rest of the page, a row lower.
+            (
+                &mut s.delete_for_good,
+                if cfg!(windows) {
+                    // i18n: checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+                    crate::i18n::mark("Delete files for good, without the Recycle Bin")
+                } else {
+                    // i18n: checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+                    crate::i18n::mark("Delete files for good, without the Trash")
+                },
             ),
             // MDM's: a private window's downloads saved in the list like any other (off: memory
             // only, gone when MDM closes). The rows below, and the browsers' group, a row lower,
             // its list a row shorter again (it scrolls).
             (
-                184.0,
                 &mut s.keep_private_downloads,
                 // i18n: checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
                 crate::i18n::mark("Keep private-window downloads in the list"),
             ),
+            // MDM's (#2434): the statistics record (stats.rs) kept, or not: beside the private
+            // window's, the other setting about what MDM keeps of past downloads. Turning it
+            // off asks whether to delete what is kept (`stats_ask`). The rows 15 apart since
+            // (were 16; 14 on macOS, were 15) and on macOS from y 90, to end where they did.
+            (
+                &mut s.stats_record,
+                // i18n: checkbox, Options → General: MDM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+                crate::i18n::mark("Keep download statistics"),
+            ),
             // MDM's (#63): Minimize hides the main window and progress windows in the tray too.
             // The browsers' group starts a row lower again, its list a row shorter (it scrolls).
             (
-                202.0,
                 &mut s.minimize_to_tray,
                 // i18n: checkbox: the Minimize button hides MDM's windows to the notification area (system tray) instead of the taskbar
                 crate::i18n::mark("Minimize to the notification area"),
             ),
             // MDM's: the × hides the window in the notification area, or quits.
             (
-                220.0,
                 &mut s.close_to_tray,
                 // i18n: checkbox: closing keeps MDM running, in the notification area when available or else the taskbar, instead of quitting
                 crate::i18n::mark("Keep running when closing the window"),
@@ -830,20 +1599,32 @@ impl OptionsDialog {
             // unticked, it shows or hides the window as before. With MDM's other tray settings:
             // the rows are 18 apart (were 19 or 20) to make room, the rest of the page 9 lower.
             (
-                238.0,
                 &mut s.tray_panel,
                 // i18n: checkbox: a click on MDM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
                 crate::i18n::mark("Show downloads when the notification area icon is clicked"),
+            ),
+            #[cfg(target_os = "macos")]
+            (
+                &mut s.hide_dock_on_close,
+                // i18n: General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+                crate::i18n::mark("Hide the Dock icon when closing the main window"),
             ),
         ];
         // Greyed where no tray shows MDM's icon (some Linux desktops): nothing could bring the
         // window back from there.
         let tray = crate::tray::available();
-        for (i, (y, v, label)) in checks.into_iter().enumerate() {
+        // One row each, GENERAL_STEP apart from GENERAL_TOP: the last is Send crash reports
+        // automatically (#2707), whose answer has a file of its own.
+        let row_step = GENERAL_STEP;
+        let rows = checks.len();
+        for (i, (v, label)) in checks.into_iter().enumerate() {
+            let y = GENERAL_TOP + row_step * i as f32;
             // Portable: nothing is written to the registry, so no start with Windows. Manifest 2
             // extensions: an IDM-era Chrome policy with no meaning for MDM's extension (MV3):
             // shown as IDM has it, greyed (D-021).
-            let enabled = !(portable && i == 0) && i != 2 && (i < 6 || tray);
+            let enabled = !(portable && i == 0) && i != 2 && (i < 8 || tray);
+            #[cfg(target_os = "macos")]
+            let enabled = enabled && (i != 11 || can_hide_dock);
             let check = winui::checkbox_light(ui, o + vec2(30.0, y), v, label, enabled);
             // Where a start with the session leaves the window (#226).
             if i == 0 && enabled && check.hovered() {
@@ -857,22 +1638,88 @@ impl OptionsDialog {
                     )
                 });
             } else if i == 5 && check.hovered() {
+                check.on_hover_text(if cfg!(windows) {
+                    // i18n: tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+                    crate::i18n::t(
+                        "Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which",
+                    )
+                } else {
+                    // i18n: tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+                    crate::i18n::t(
+                        "Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which",
+                    )
+                });
+            } else if i == 6 && check.hovered() {
                 // i18n: tooltip of "Keep private-window downloads in the list": checked, downloads from a browser's private (incognito) window are saved in the list and survive MDM closing or restarting; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved.
                 check.on_hover_text(crate::i18n::t(
                     "Checked, downloads from a browser's private window are saved in the list and are still there when MDM restarts; unchecked, they are kept in memory only and are gone when MDM closes. Their cookies are never saved",
                 ));
-            } else if i == 8 && check.hovered() {
+            } else if i == 7 && check.hovered() {
+                // i18n: tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+                check.on_hover_text(crate::i18n::t(
+                    "Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted",
+                ));
+            } else if i == 10 && check.hovered() {
                 // i18n: tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
                 check.on_hover_text(crate::i18n::t(
                     "Checked, a click on MDM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window",
                 ));
-            } else if i == 7 && check.hovered() {
+            } else if i == 9 && check.hovered() {
                 // i18n: tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
                 check.on_hover_text(crate::i18n::t(
                     "Checked, closing the window keeps MDM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits MDM",
                 ));
             }
         }
+        // Unticked: whether the statistics kept so far go too (they do on OK, if so).
+        if was_on && !s.stats_record {
+            self.stats_ask = Some(crate::dialogs::Confirm::new(
+                // i18n: the title of the question that comes when "Keep download statistics" is unticked in Options → General
+                crate::i18n::mark("Download statistics"),
+                // i18n: the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+                crate::i18n::t(
+                    "New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.",
+                )
+                .to_owned(),
+            ));
+        } else if s.stats_record {
+            self.delete_stats = false;
+        }
+        // MDM's (#2707): the answer to the crash report window's "Send crash reports
+        // automatically?", changed here; the last report filed, to follow on GitHub.
+        let y = GENERAL_TOP + row_step * rows as f32;
+        let last = crate::crashsend::last_issue()
+            .filter(|_| self.crash_read)
+            .map(|n| {
+                crate::i18n::fmt(
+                    // i18n: Options → General, after "Send crash reports automatically": a link to the GitHub issue the last automatic crash report was filed as; {number} is the issue's number
+                    crate::i18n::t("Last report: #{number}"),
+                    &[("number", &n.to_string())],
+                )
+            });
+        let link_x = last.as_ref().map(|l| 392.0 - winui::text_width(&p, l));
+        let crash = winui::checkbox_light_until(
+            ui,
+            o + vec2(30.0, y),
+            &mut self.crash_send,
+            // i18n: checkbox: MDM sends its crash, freeze and internal error reports to its developers by itself (the user agreed); unticked, the crash report window offers to send each one from the browser
+            crate::i18n::mark("Send crash reports automatically"),
+            self.crash_read,
+            link_x.map(|x| x - 8.0),
+        );
+        if crash.hovered() {
+            // i18n: tooltip of "Send crash reports automatically": what is sent and what isn't, and what happens when unticked
+            crash.on_hover_text(crate::i18n::t(
+                "Checked, a crash, freeze or internal error is reported to MDM's developers by itself: where in MDM's code it happened, and which MDM and system it ran on. Nothing personal. Unchecked, the crash report window offers to send each report from your browser",
+            ));
+        }
+        if let (Some(label), Some(x), Some(n)) = (&last, link_x, crate::crashsend::last_issue())
+            && winui::link(ui, &p, o.x + x, o.y + y + 10.0, label, "crash-last-issue")
+        {
+            crate::launch::open(mdm_crash::auto::issue_url(n));
+        }
+        // The rest of the page a row lower, for "Delete files for good" (#2661).
+        let o = o + vec2(0.0, GENERAL_STEP);
         // MDM's (#558): global keyboard shortcut (2-key or 3-key combination) to show or hide
         // the main window (Windows and macOS).
         let hk_supported = cfg!(any(windows, target_os = "macos"));
@@ -1153,13 +2000,25 @@ impl OptionsDialog {
         {
             self.sub = Some(Sub::Keys(self.s.capture_opened));
         }
+        // The last two rows only 7 px lower, not a whole row: the gap under Keys gives the rest,
+        // so the panels row keeps its space above OK (#2661).
+        let o = o - vec2(0.0, 8.0);
+        // Its button as the panels' below it: as wide as its label, the caption ending 6 px before
+        // it (a fixed 103 px button at 289 ran 24 px over the end of the caption).
+        let menu_at = fit_right("Edit...");
         let label = crate::i18n::t("Customize MDM menu items in context menu of browsers");
-        let (rect, cut) = winui::text_right(&p, o.x + 313.0, o.y + 428.0, label, LIGHT_DISABLED());
+        let (rect, cut) = winui::text_right(
+            &p,
+            o.x + menu_at.0 - 6.0,
+            o.y + 428.0,
+            label,
+            LIGHT_DISABLED(),
+        );
         if cut {
             winui::full_on_hover(ui, rect, ("general-right", 419), label);
         }
         // i18n: verb: edit the item
-        let menu_edit = off(ui, r(o, 289.0, 415.0, 103.0, 21.0), "Edit...");
+        let menu_edit = off(ui, r(o, menu_at.0, 415.0, menu_at.1, 21.0), "Edit...");
         winui::name(&menu_edit, label);
         // The download button over videos in the browsers (our own panel, Sub::Panels).
         let label = crate::i18n::t("Customize MDM Download panels in browsers");
@@ -1251,7 +2110,7 @@ impl OptionsDialog {
         let spaces = text(
             &p,
             o.x + 21.0,
-            o.y + 293.0,
+            o.y + 297.0,
             crate::i18n::t("(separate names by spaces)"),
             LIGHT_TEXT(),
         );
@@ -1547,6 +2406,9 @@ impl OptionsDialog {
             ButtonKind::Disabled,
             false,
         );
+        // Inside its group box (right border at 401): the note's room ends 9 px before it, as
+        // its text starts 9 px after the left one. The window's far edge (426) let a longer
+        // translation wrap past the group box and the page frame's border.
         winui::paragraph_until(
             ui,
             &p,
@@ -1556,7 +2418,7 @@ impl OptionsDialog {
                 "Mister Download Manager writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.",
             ),
             LIGHT_TEXT(),
-            o.x + 426.0,
+            o.x + 392.0,
             o.y + 452.0,
             13.0,
         );
@@ -1639,6 +2501,7 @@ impl OptionsDialog {
             self.sub = Some(Sub::Progress {
                 show: self.s.show_progress,
                 minimized: self.s.show_progress_minimized,
+                stack: self.s.stack_download_windows,
             });
         }
         let s = &mut self.s;
@@ -1698,34 +2561,55 @@ impl OptionsDialog {
             );
         }
         winui::etched_h(&p, o.x + 21.0, o.y + 217.0, 381.0);
+        // Android starts nothing behind the dialog (app.rs `EARLY_START`): shown off and greyed.
+        let mut never = false;
         winui::checkbox_light(
             ui,
             o + vec2(24.0, 231.0),
-            &mut s.start_immediately,
+            if crate::app::EARLY_START {
+                &mut s.start_immediately
+            } else {
+                &mut never
+            },
             "Start downloading immediately while displaying \"Download File Info\" dialog",
-            true,
+            crate::app::EARLY_START,
         );
+        // Five rows 16 apart (#2487: were four 20 apart), ending where they ended.
         winui::checkbox_light(
             ui,
-            o + vec2(24.0, 251.0),
+            o + vec2(24.0, 247.0),
             &mut s.queue_panel_later,
             "Show queue selection panel on pressing \"Download Later\" button",
             true,
         );
         winui::checkbox_light(
             ui,
-            o + vec2(24.0, 271.0),
+            o + vec2(24.0, 263.0),
             &mut s.queue_panel_batch,
             "Show queue selection panel on closing batch download dialogs",
             true,
         );
         winui::checkbox_light(
             ui,
-            o + vec2(24.0, 291.0),
+            o + vec2(24.0, 279.0),
             &mut s.ignore_mtime,
             "Ignore file modification time changes when resuming a download",
             true,
         );
+        let exit = winui::checkbox_light(
+            ui,
+            o + vec2(24.0, 295.0),
+            &mut s.exit_when_all_done,
+            // i18n: checkbox, Options → Downloads (#2487): MDM exits once every download is finished
+            "Exit MDM when all downloads finish",
+            true,
+        );
+        if exit.hovered() {
+            // i18n: tooltip of "Exit MDM when all downloads finish"
+            exit.on_hover_text(crate::i18n::t(
+                "When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, MDM exits. Torrents that are only sharing don't keep it open, and exiting stops their sharing",
+            ));
+        }
         winui::etched_h(&p, o.x + 21.0, o.y + 314.0, 381.0);
         text(
             &p,
@@ -1837,12 +2721,13 @@ impl OptionsDialog {
             63.0,
             399.0,
         );
-        group(ui, o, 21.0, 102.0, 380.0, 195.0, "Max. connections number");
+        // 27 px shorter than it was (its list 28 px shorter), for Retries under it (#2694).
+        group(ui, o, 21.0, 102.0, 380.0, 168.0, "Max. connections number");
         let label = crate::i18n::t("Default max. conn. number");
         let (rect, cut) = winui::label_into(
             &p,
             o.x + 130.0,
-            o.y + 126.0,
+            o.y + 125.0,
             label,
             LIGHT_TEXT(),
             o.x + 268.0,
@@ -1934,7 +2819,7 @@ impl OptionsDialog {
         let (dbl, del_key) = report(
             ui,
             o,
-            r(o, 30.0, 184.0, col_x - 8.0 - 30.0, 100.0),
+            r(o, 30.0, 184.0, col_x - 8.0 - 30.0, 72.0),
             // i18n: column titles: the server, and the number of connections allowed to it
             &[
                 (crate::i18n::mark("Server"), 241.0),
@@ -1952,7 +2837,7 @@ impl OptionsDialog {
             .filter(|i| *i < self.s.conn_exceptions.len());
         let new = winui::button_light(
             ui,
-            r(o, col_x, 195.0, col_w, 21.0),
+            r(o, col_x, 186.0, col_w, 21.0),
             // i18n: button: create a new item
             "New",
             ButtonKind::Normal,
@@ -1965,12 +2850,12 @@ impl OptionsDialog {
             ButtonKind::Disabled
         };
         // i18n: verb: delete the item
-        let del = winui::button_light(ui, r(o, col_x, 224.0, col_w, 21.0), "Delete", kind, false)
+        let del = winui::button_light(ui, r(o, col_x, 212.0, col_w, 21.0), "Delete", kind, false)
             .clicked()
             || del_key;
         let edit =
             // i18n: verb: edit the item
-            winui::button_light(ui, r(o, col_x, 254.0, col_w, 21.0), "Edit", kind, false)
+            winui::button_light(ui, r(o, col_x, 238.0, col_w, 21.0), "Edit", kind, false)
                 .clicked();
         if new {
             self.sub = Some(Sub::Exception(None, String::new(), "1".into()));
@@ -1984,6 +2869,7 @@ impl OptionsDialog {
                 self.sub = Some(Sub::Exception(Some(i), server, n.to_string()));
             }
         }
+        self.retries_row(ui, o);
         // Download limits (shared with the Scheduler's page).
         let gp = r(o, 21.0, 315.0, 380.0, 82.0);
         let gap = winui::caption_gap(&p, o.x + 37.0, o.x + 132.0, "Download limits", true);
@@ -2042,7 +2928,7 @@ impl OptionsDialog {
         text(
             &p,
             o.x + 21.0,
-            o.y + 421.0,
+            o.y + 419.0,
             crate::i18n::t("DNS:"),
             LIGHT_TEXT(),
         );
@@ -2113,6 +2999,41 @@ impl OptionsDialog {
                 editing: None,
             })));
         }
+    }
+
+    /// Connection → "Retries when a download fails" (#2694): how many times a download that
+    /// failed for a reason that may pass starts again by itself (0: never), its box where the
+    /// default number of connections has its own.
+    fn retries_row(&mut self, ui: &mut Ui, o: Pos2) {
+        let p = ui.painter().clone();
+        // i18n: Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+        let label = crate::i18n::t("Retries when a download fails:");
+        let (rect, cut) = winui::label_into(
+            &p,
+            o.x + 21.0,
+            o.y + 291.0,
+            label,
+            LIGHT_TEXT(),
+            o.x + 260.0,
+            o.x + 21.0,
+        );
+        if cut {
+            winui::full_on_hover(ui, rect, "opt-retries-label", label);
+        }
+        let spin = winui::spin_box(
+            ui,
+            r(o, 268.0, 278.0, 101.0, 21.0),
+            &mut self.retries,
+            0,
+            u64::from(RETRIES_MAX),
+            true,
+            "opt-retries",
+        );
+        winui::name(&spin, label);
+        spin.on_hover_text(crate::i18n::t(
+            // i18n: tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+            "A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off",
+        ));
     }
 
     fn proxy(&mut self, ui: &mut Ui, o: Pos2) {
@@ -2791,7 +3712,7 @@ impl OptionsDialog {
         let (dbl, del_key) = report(
             ui,
             o,
-            r(o, 21.0, 93.0, 383.0, 140.0),
+            r(o, 21.0, 93.0, 383.0, 120.0),
             &[
                 // i18n: column title: the site (and path) a login is for
                 (crate::i18n::mark("Site/path"), 262.0),
@@ -2821,7 +3742,7 @@ impl OptionsDialog {
         };
         let new = winui::button_light(
             ui,
-            r(o, new_at.0, 241.0, new_at.1, 21.0),
+            r(o, new_at.0, 221.0, new_at.1, 21.0),
             // i18n: button: create a new item
             "New",
             ButtonKind::Normal,
@@ -2835,11 +3756,11 @@ impl OptionsDialog {
         };
         let edit =
             // i18n: verb: edit the item
-            winui::button_light(ui, r(o, edit_at.0, 241.0, edit_at.1, 21.0), "Edit", kind, false).clicked();
+            winui::button_light(ui, r(o, edit_at.0, 221.0, edit_at.1, 21.0), "Edit", kind, false).clicked();
         // i18n: verb: remove the item
         let remove = winui::button_light(
             ui,
-            r(o, remove_at.0, 241.0, remove_at.1, 21.0),
+            r(o, remove_at.0, 221.0, remove_at.1, 21.0),
             "Remove",
             kind,
             false,
@@ -2863,29 +3784,39 @@ impl OptionsDialog {
                 self.sub = Some(Sub::Login(Some(i), site, user, pass));
             }
         }
-        self.video_cookies(ui, o);
+        // Not on Android: a browser's cookies are in its own app's storage, which no other app
+        // can read.
+        if !cfg!(target_os = "android") {
+            self.video_cookies(ui, o);
+        }
     }
 
-    /// Sites Logins → Cookies for video sites (#229): Off, or the browser whose cookies yt-dlp
+    /// Sites Logins → Cookies for video sites (#229): Off, the browser whose cookies yt-dlp
     /// reads on this computer (`--cookies-from-browser`) when the extension passed none, and its
-    /// profile (a name, or a folder: a Chromium fork's).
+    /// profile (a name, or a folder: a Chromium fork's), or a cookie file of the person's own
+    /// (#2691, [`mdm_tools::cookiefile`]).
     fn video_cookies(&mut self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
         // i18n: Options → Sites Logins: group box title: yt-dlp signs in to video sites with a browser's cookies
-        group(ui, o, 16.0, 270.0, 392.0, 130.0, "Cookies for video sites");
+        group(ui, o, 16.0, 250.0, 392.0, 150.0, "Cookies for video sites");
         let browsers = mdm_tools::proc::cookie_browsers();
         let at = self.cookie_browser.min(browsers.len() - 1);
-        let on = !self.s.video_cookies.is_empty();
+        let from_file = self.s.video_cookies == crate::settings::VIDEO_COOKIES_FILE;
+        let on = !self.s.video_cookies.is_empty() && !from_file;
         // i18n: Options → Sites Logins → Cookies for video sites: the tooltip of its choices
         let tip = crate::i18n::t(
             "yt-dlp signs in to video sites with this browser's cookies, read from its files on this computer only. Used when the browser's extension didn't pass the page's own: a pasted address, a playlist.",
         );
+        // i18n: Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+        let file_tip = crate::i18n::t(
+            "A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.",
+        );
         // i18n: Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
-        let off =
-            winui::radio_light(ui, o + vec2(30.0, 288.0), !on, "Off", true).on_hover_text(tip);
+        let off = winui::radio_light(ui, o + vec2(30.0, 268.0), !on && !from_file, "Off", true)
+            .on_hover_text(tip);
         let from = winui::radio_light_until(
             ui,
-            o + vec2(30.0, 314.0),
+            o + vec2(30.0, 294.0),
             on,
             // i18n: Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
             "From browser:",
@@ -2893,15 +3824,30 @@ impl OptionsDialog {
             Some(194.0),
         )
         .on_hover_text(tip);
+        let file = winui::radio_light_until(
+            ui,
+            o + vec2(30.0, 346.0),
+            from_file,
+            // i18n: Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+            "From a file:",
+            true,
+            Some(194.0),
+        )
+        .on_hover_text(file_tip);
         let choose = |s: &mut Settings, i: usize| s.video_cookies = browsers[i].to_owned();
-        match winui::radio_keys(ui, &[off.clone(), from.clone()]) {
+        let choose_file =
+            |s: &mut Settings| s.video_cookies = crate::settings::VIDEO_COOKIES_FILE.to_owned();
+        match winui::radio_keys(ui, &[off.clone(), from.clone(), file.clone()]) {
             Some(0) => self.s.video_cookies.clear(),
-            Some(_) => choose(&mut self.s, at),
+            Some(1) => choose(&mut self.s, at),
+            Some(_) => choose_file(&mut self.s),
             None if off.clicked() => self.s.video_cookies.clear(),
             None if from.clicked() => choose(&mut self.s, at),
+            None if file.clicked() => choose_file(&mut self.s),
             None => {}
         }
-        let on = !self.s.video_cookies.is_empty();
+        let from_file = self.s.video_cookies == crate::settings::VIDEO_COOKIES_FILE;
+        let on = !self.s.video_cookies.is_empty() && !from_file;
         let names: Vec<&str> = browsers
             .iter()
             .map(|b| crate::videodlg::browser_label(b))
@@ -2913,7 +3859,7 @@ impl OptionsDialog {
             .collect();
         if let Some(i) = winui::combo_light_icons(
             ui,
-            r(o, 200.0, 311.0, 192.0, 21.0),
+            r(o, 200.0, 291.0, 192.0, 21.0),
             &names,
             &logos,
             at,
@@ -2929,13 +3875,13 @@ impl OptionsDialog {
         // i18n: Options → Sites Logins → Cookies for video sites: label before the browser profile's name or folder (may stay empty)
         let label = crate::i18n::t("Profile (optional):");
         let (rect, cut) =
-            winui::text_right_within(&p, o.x + 194.0, o.y + 354.0, label, ink, o.x + 30.0);
+            winui::text_right_within(&p, o.x + 194.0, o.y + 334.0, label, ink, o.x + 30.0);
         if cut {
             winui::full_on_hover(ui, rect, "cookie-profile", label);
         }
         winui::edit_light_on(
             ui,
-            r(o, 200.0, 338.0, 160.0, 23.0),
+            r(o, 200.0, 318.0, 160.0, 23.0),
             &mut self.s.video_cookies_profile,
             on,
             false,
@@ -2952,7 +3898,7 @@ impl OptionsDialog {
         } else {
             ButtonKind::Disabled
         };
-        if winui::button_light(ui, r(o, 365.0, 339.0, 27.0, 21.0), "...", kind, false)
+        if winui::button_light(ui, r(o, 365.0, 319.0, 27.0, 21.0), "...", kind, false)
             .on_hover_text(pick_title)
             .clicked()
         {
@@ -2964,10 +3910,53 @@ impl OptionsDialog {
         if let Some(dir) = winui::picked(ui.ctx(), "options-cookie-profile") {
             self.s.video_cookies_profile = dir.display().to_string();
         }
+        // The cookie file: typed, or chosen with "...".
+        winui::edit_light_on(
+            ui,
+            r(o, 200.0, 343.0, 160.0, 23.0),
+            &mut self.s.video_cookies_file,
+            from_file,
+            false,
+            LIGHT_PAGE(),
+        )
+        .on_hover_text(file_tip);
+        // i18n: Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+        let file_title = crate::i18n::t("Choose the cookie file");
+        let file_kind = if from_file {
+            ButtonKind::Normal
+        } else {
+            ButtonKind::Disabled
+        };
+        if winui::button_light(ui, r(o, 365.0, 344.0, 27.0, 21.0), "...", file_kind, false)
+            .on_hover_text(file_title)
+            .clicked()
+        {
+            let title = file_title.to_owned();
+            // i18n: Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+            let kinds = crate::i18n::t("Cookie files").to_owned();
+            let all = crate::i18n::t("All files").to_owned();
+            winui::start_pick(ui.ctx(), "options-cookie-file", move || {
+                crate::winui::file_dialog(&title)
+                    .add_filter(kinds, &["txt", "json"])
+                    .add_filter(all, &["*"])
+                    .pick_file()
+            });
+        }
+        if let Some(path) = winui::picked(ui.ctx(), "options-cookie-file") {
+            self.s.video_cookies_file = path.display().to_string();
+        }
         // What to expect: Chrome-family browsers on Windows lock their cookies (Chrome 127 and
         // later's app-bound encryption); yt-dlp says so when it meets it, Options says so first.
         let chromium = on && !matches!(self.s.video_cookies.as_str(), "firefox" | "safari");
-        let (note, ink) = if cfg!(windows) && chromium {
+        // Whether the file is there isn't looked at here: the window never waits on the disk.
+        let no_file = from_file && self.s.video_cookies_file.trim().is_empty();
+        let (note, ink) = if no_file {
+            (
+                // i18n: Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+                crate::i18n::t("Choose the cookie file: until then, no cookies are used."),
+                winui::ERROR(),
+            )
+        } else if cfg!(windows) && chromium {
             (
                 // i18n: Options → Sites Logins → Cookies for video sites, a Chrome-like browser chosen on Windows
                 crate::i18n::t(
@@ -2989,14 +3978,14 @@ impl OptionsDialog {
             ui,
             &p,
             o.x + 30.0,
-            o.y + 380.0,
+            o.y + 372.0,
             crate::icons::Mark::of_ink(ink),
         );
         winui::paragraph_until(
             ui,
             &p,
             x,
-            o.y + 380.0,
+            o.y + 372.0,
             note,
             ink,
             o.x + 400.0,
@@ -3098,18 +4087,10 @@ impl OptionsDialog {
             crate::i18n::t("What an archive holds goes:"),
             LIGHT_TEXT(),
         );
-        const INTO: [&str; 3] = [
-            // i18n: Options → Archives: where extracted files go
-            crate::i18n::mark("Into a folder named after it, when it holds several things"),
-            // i18n: Options → Archives: where extracted files go
-            crate::i18n::mark("Always into a folder named after it"),
-            // i18n: Options → Archives: where extracted files go
-            crate::i18n::mark("Straight into the archive's folder"),
-        ];
         if let Some(i) = winui::combo_light(
             ui,
             r(o, 30.0, 195.0, 364.0, 21.0),
-            &INTO,
+            &EXTRACT_INTO,
             s.extract_subfolder.min(2) as usize,
             true,
             "opt-extract-into",
@@ -3186,21 +4167,24 @@ impl OptionsDialog {
             "opt-rar-tool",
         );
         let has_hatchzip = self.hatch_zip.is_some();
+        // Not on Android, where the APK's own 7-Zip extracts them: no other program an app may run.
         // Its caption is long in some languages: it ends inside the group box, whole on hover.
-        winui::checkbox_light_until(
-            ui,
-            o + vec2(30.0, 300.0),
-            &mut s.extract_in_place,
-            if has_hatchzip {
-                // i18n: Options → Archives check box: HatchZip (a program's name) removes the archive while extracting it, so only the extracted files need disk space
-                "Extract in place with HatchZip: only the files need room"
-            } else {
-                // i18n: Options → Archives check box, greyed: HatchZip (a program's name, hatchzip.dev its site) isn't installed
-                "Extract in place with HatchZip (hatchzip.dev, not installed)"
-            },
-            has_hatchzip,
-            Some(o.x + 402.0),
-        );
+        if !cfg!(target_os = "android") {
+            winui::checkbox_light_until(
+                ui,
+                o + vec2(30.0, 300.0),
+                &mut s.extract_in_place,
+                if has_hatchzip {
+                    // i18n: Options → Archives check box: HatchZip (a program's name) removes the archive while extracting it, so only the extracted files need disk space
+                    "Extract in place with HatchZip: only the files need room"
+                } else {
+                    // i18n: Options → Archives check box, greyed: HatchZip (a program's name, hatchzip.dev its site) isn't installed
+                    "Extract in place with HatchZip (hatchzip.dev, not installed)"
+                },
+                has_hatchzip,
+                Some(o.x + 402.0),
+            );
+        }
         // The passwords tried on an encrypted archive before it is asked (#37).
         let (pw_x, pw_w) = winui::button_row_from_left(
             &p,
@@ -3233,18 +4217,20 @@ impl OptionsDialog {
         };
         let (tool_x, tool_w) =
             winui::buttons_to_right(&p, 394.0, 0.0, &[(tool_label, 150.0)], 200.0)[0];
-        if winui::button_light(
-            ui,
-            r(o, tool_x, 320.0, tool_w, 21.0),
-            tool_label,
-            if self.checking_7zip.is_some() {
-                ButtonKind::Disabled
-            } else {
-                ButtonKind::Normal
-            },
-            false,
-        )
-        .clicked()
+        // Not on Android either: Android runs no program an app saved itself.
+        if !cfg!(target_os = "android")
+            && winui::button_light(
+                ui,
+                r(o, tool_x, 320.0, tool_w, 21.0),
+                tool_label,
+                if self.checking_7zip.is_some() {
+                    ButtonKind::Disabled
+                } else {
+                    ButtonKind::Normal
+                },
+                false,
+            )
+            .clicked()
         {
             self.not_7zip = false;
             if own {
@@ -3447,7 +4433,7 @@ impl OptionsDialog {
             406.0,
         );
         let reg = &mut self.s.regional;
-        group(ui, o, 16.0, 92.0, 392.0, 250.0, "Write dates and times");
+        group(ui, o, 16.0, 92.0, 392.0, 222.0, "Write dates and times");
         let system = winui::radio_light(
             ui,
             o + vec2(30.0, 112.0),
@@ -3541,13 +4527,13 @@ impl OptionsDialog {
         let sample = crate::regional::format_with(crate::regional::effective(reg), now);
         // i18n: label before an example date and time written the chosen way
         let label = crate::i18n::t("Example:");
-        text(&p, o.x + 48.0, o.y + 290.0, label, LIGHT_TEXT());
+        text(&p, o.x + 48.0, o.y + 268.0, label, LIGHT_TEXT());
         let lw = winui::text_width(&p, label);
         winui::text_in_window(
             ui,
             &p,
             o.x + 48.0 + lw + 8.0,
-            o.y + 290.0,
+            o.y + 268.0,
             &crate::i18n::ltr(&sample),
             LIGHT_TEXT(),
         );
@@ -3556,9 +4542,18 @@ impl OptionsDialog {
             ui,
             &p,
             o.x + 30.0,
-            o.y + 320.0,
+            o.y + 294.0,
             crate::i18n::t("Used by the list of downloads and the Scheduler."),
             LIGHT_DISABLED(),
+        );
+        // #2674: speeds as internet lines are sold (Mbit/s), everywhere a speed shows.
+        winui::checkbox_light(
+            ui,
+            o + vec2(24.0, 326.0),
+            &mut self.s.speed_bits,
+            // i18n: checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+            "Show download speeds in bits per second (Mbit/s)",
+            true,
         );
         self.sound_language(ui, o);
     }
@@ -3653,29 +4648,40 @@ impl OptionsDialog {
         list_frame(&p, list_on_screen);
         let list = winui::rect(list_on_screen);
         let head_y = list.top() + 1.0;
-        // i18n: column title: the event a sound plays for
-        text(
-            &p,
-            list.left() + 8.0,
-            head_y + 16.0,
+        let file_name = |file: &str| {
+            std::path::Path::new(file)
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default()
+        };
+        // The shared table's header (columns.rs, #3000): Event, then Sound file.
+        let titles = [
+            // The column titles: the event a sound plays for, and its file.
             crate::i18n::t("Event"),
-            LIGHT_TEXT(),
-        );
-        fill(
-            &p,
-            o.x + 224.0,
-            head_y + 1.0,
-            o.x + 224.0,
-            head_y + 23.0,
-            winui::HEADER_LINE(),
-        );
-        text(
-            &p,
-            o.x + 231.0,
-            head_y + 16.0,
             crate::i18n::t("Sound file"),
-            LIGHT_TEXT(),
+        ];
+        let head = Rect::from_min_max(
+            pos2(list.left() + 1.0, head_y),
+            pos2(list.right() - 1.0, head_y + 24.0),
         );
+        let event_w = o.x + 225.0 - head.left();
+        let cols = crate::columns::Table {
+            key: "opt-sounds",
+            head,
+            titles: &titles,
+            defaults: &[event_w, head.right() - head.left() - event_w],
+        }
+        .show(ui, |c| {
+            if c == 0 {
+                let events: Vec<&str> = SOUND_EVENTS.iter().map(|e| crate::i18n::t(e)).collect();
+                // After its box.
+                crate::columns::fit_texts(&p, titles[0], 23.0, events)
+            } else {
+                let names: Vec<String> = self.s.sounds.iter().map(|(_, f)| file_name(f)).collect();
+                crate::columns::fit_texts(&p, titles[1], 7.0, names.iter().map(String::as_str))
+            }
+        });
+        let ((x0, x1), (y0, y1)) = (cols[0], cols[1]);
         // The events: the shared row list under the header (its frame on the list's). Space
         // ticks one, a double-click or Enter chooses its file, Delete clears it.
         let body = Rect::from_min_max(
@@ -3695,40 +4701,37 @@ impl OptionsDialog {
             |ui, clip, i, row, look| {
                 let top = row.top();
                 fill(clip, row.left(), top + 16.0, row.right(), top + 16.0, grid);
-                fill(clip, o.x + 225.0, top, o.x + 225.0, top + 16.0, grid);
+                fill(clip, x1 + 1.0, top, x1 + 1.0, top + 16.0, grid);
                 let (on, file) = &mut sounds[i];
                 let event = crate::i18n::t(SOUND_EVENTS[i]);
                 look.name = event.to_owned();
-                winui::row_check(
-                    ui,
-                    clip,
-                    pos2(o.x + 39.0, top + 2.0),
-                    on,
-                    event,
-                    ("sound", i),
-                );
+                winui::row_check(ui, clip, pos2(x0 + 5.0, top + 2.0), on, event, ("sound", i));
+                // Each cut to its own column.
+                let cell = |a: f32, b: f32| {
+                    clip.with_clip_rect(
+                        winui::rect(Rect::from_min_max(pos2(a, top), pos2(b, top + 16.0)))
+                            .intersect(clip.clip_rect()),
+                    )
+                };
                 winui::fit(
                     ui,
-                    clip,
-                    o.x + 57.0,
+                    &cell(x0, x1),
+                    x0 + 23.0,
                     top + 12.0,
                     event,
                     look.ink,
-                    o.x + 221.0,
+                    x1 - 3.0,
                     ("sound-event", i),
                 );
-                let name = std::path::Path::new(file.as_str())
-                    .file_name()
-                    .map(|n| n.to_string_lossy().into_owned())
-                    .unwrap_or_default();
+                let name = file_name(file);
                 let drawn = winui::fit(
                     ui,
-                    clip,
-                    o.x + 231.0,
+                    &cell(y0, y1),
+                    y0 + 6.0,
                     top + 12.0,
                     &name,
                     look.ink,
-                    row.right() - 4.0,
+                    y1.min(row.right()) - 3.0,
                     ("sound-file", i),
                 );
                 // The whole path on hover (the name alone says little).
@@ -3832,6 +4835,39 @@ impl OptionsDialog {
             .ok()
             .filter(|p| *p >= 1024)
             .unwrap_or(self.from.remote_port)
+    }
+
+    /// aria2 RPC's port as typed, or the one saved when it isn't a port MDM takes.
+    fn aria2_port(&self) -> u16 {
+        self.aria2_port
+            .trim()
+            .parse::<u16>()
+            .ok()
+            .filter(|p| *p >= 1024)
+            .unwrap_or(self.from.aria2_port)
+    }
+
+    /// aria2 RPC's secret as typed; one too short to be safe keeps the saved one (a new one
+    /// when none was: the app makes it as the server starts).
+    fn aria2_secret(&self) -> String {
+        let typed = self.s.aria2_token.trim();
+        if typed.chars().count() >= crate::app::aria2::MIN_SECRET
+            && !typed.contains(char::is_whitespace)
+        {
+            typed.to_owned()
+        } else {
+            self.from.aria2_token.clone()
+        }
+    }
+
+    /// Whether this draft changes the aria2 RPC (what OK would restart it with): its own
+    /// settings, and Remote's Listen on while it takes the local network.
+    fn aria2_changed(&self) -> bool {
+        let (d, f) = (&self.s, &self.from);
+        (d.aria2_on, d.aria2_network, d.aria2_pages) != (f.aria2_on, f.aria2_network, f.aria2_pages)
+            || self.aria2_port() != f.aria2_port
+            || self.aria2_secret() != f.aria2_token
+            || (d.aria2_network && d.remote_listen != f.remote_listen)
     }
 
     /// The remote control as this draft says (on, address, port).
@@ -4039,7 +5075,7 @@ impl OptionsDialog {
         let (_, del_key) = report(
             ui,
             o,
-            r(o, 16.0, 302.0, 392.0, 88.0),
+            r(o, 16.0, 302.0, 392.0, 64.0),
             &[
                 // i18n: column title: a paired phone's or computer's name
                 (crate::i18n::mark("Device"), 120.0),
@@ -4062,7 +5098,7 @@ impl OptionsDialog {
         let pair = winui::why_disabled(
             winui::button_light(
                 ui,
-                r(o, 16.0, 398.0, 130.0, 21.0),
+                r(o, 16.0, 374.0, 130.0, 21.0),
                 // i18n: Options → Remote button: shows a code (and a QR code) that pairs a phone
                 "Pair a device...",
                 pair_kind,
@@ -4080,13 +5116,57 @@ impl OptionsDialog {
         };
         let remove = winui::button_light(
             ui,
-            r(o, 154.0, 398.0, 90.0, 21.0),
+            r(o, 154.0, 374.0, 90.0, 21.0),
             "Remove",
             remove_kind,
             false,
         )
         .clicked()
             || del_key;
+        // Send to devices (#2141): the MDMs this one sends downloads to, which needs no
+        // remote control of its own.
+        let send_to = winui::button_light(
+            ui,
+            r(o, 252.0, 374.0, 156.0, 21.0),
+            // i18n: Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+            "Send to devices...",
+            ButtonKind::Normal,
+            false,
+        )
+        .clicked();
+        if send_to {
+            self.sub = Some(Sub::SendTo(Box::default()));
+        }
+        // aria2 RPC (#2171): programs made for aria2 hand their downloads to MDM.
+        let aria2 = winui::button_light(
+            ui,
+            r(o, 16.0, 402.0, 130.0, 21.0),
+            // i18n: Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+            "aria2 RPC...",
+            ButtonKind::Normal,
+            false,
+        )
+        .clicked();
+        if aria2 {
+            self.sub = Some(Sub::Aria2);
+        }
+        let state = self.aria2_state_line();
+        let (rect, cut) = winui::label_into(
+            &p,
+            o.x + 154.0,
+            o.y + 415.0,
+            &state.0,
+            if state.1 {
+                LIGHT_TEXT()
+            } else {
+                crate::theme::colors().error_strong
+            },
+            o.x + 408.0,
+            o.x + 154.0,
+        );
+        if cut {
+            winui::full_on_hover(ui, rect, "opt-aria2-state", &state.0);
+        }
         if pair && on {
             self.pair();
         }
@@ -4112,6 +5192,481 @@ impl OptionsDialog {
             o.y + 474.0,
             13.0,
         );
+    }
+
+    /// What the aria2 RPC does now, and whether that is well (else it is drawn as an error): as
+    /// saved, or that OK changes it.
+    fn aria2_state_line(&self) -> (String, bool) {
+        use mdm_aria2::Status;
+        let changed = self.aria2_changed();
+        match self.aria2.as_ref().map(|a| a.status()) {
+            _ if changed => (
+                crate::i18n::t("The changes apply when you click OK.").to_owned(),
+                true,
+            ),
+            None | Some(Status::Off) => (
+                // i18n: Options → Remote → aria2 RPC: it is off (the default)
+                crate::i18n::t("Off: no program can send downloads this way.").to_owned(),
+                true,
+            ),
+            Some(Status::Listening(addrs)) => (
+                crate::i18n::fmt(
+                    // i18n: Options → Remote → aria2 RPC: on; {address} = the address programs are given (http://127.0.0.1:6800/jsonrpc)
+                    crate::i18n::t("On at {address}"),
+                    &[(
+                        "address",
+                        &crate::i18n::ltr(&format!(
+                            "http://127.0.0.1:{}/jsonrpc",
+                            addrs.first().map_or(0, |a| a.port())
+                        )),
+                    )],
+                ),
+                true,
+            ),
+            Some(Status::PortInUse(port)) => (
+                crate::i18n::fmt(
+                    crate::i18n::t("Port {port} is used by another program: choose another."),
+                    &[("port", &port.to_string())],
+                ),
+                false,
+            ),
+            Some(Status::NoSecret) => (
+                // i18n: Options → Remote → aria2 RPC: on, but it has no secret yet
+                crate::i18n::t("It needs a secret first.").to_owned(),
+                false,
+            ),
+            Some(Status::Failed(e)) => (
+                crate::i18n::fmt(
+                    crate::i18n::t("It could not start: {error}"),
+                    &[("error", &e)],
+                ),
+                false,
+            ),
+        }
+    }
+
+    /// Remote → aria2 RPC... (#2171): on or off, its port, the local network and web pages, and
+    /// the secret (shown, copied, made anew or typed). Changes apply with Options' OK. False
+    /// when it closes.
+    fn aria2_window(&mut self, ctx: &egui::Context) -> bool {
+        ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        let out: Outcome<()> = window(
+            ctx,
+            "opt-aria2",
+            // i18n: window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+            "aria2 RPC",
+            [420.0, 412.0],
+            false,
+            LIGHT_BG(),
+            |ui, o| {
+                let p = ui.painter().clone();
+                winui::paragraph(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 20.0,
+                    // i18n: Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
+                    crate::i18n::t(
+                        "Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.",
+                    ),
+                    LIGHT_TEXT(),
+                    o.x + 406.0,
+                    14.0,
+                );
+                winui::checkbox_light(
+                    ui,
+                    o + vec2(14.0, 84.0),
+                    &mut self.s.aria2_on,
+                    // i18n: Options → Remote → aria2 RPC check box (off by default)
+                    "Answer aria2 RPC calls",
+                    true,
+                );
+                let on = self.s.aria2_on;
+                // Turned on without a secret yet: one is made at once, to copy before OK.
+                if on && self.s.aria2_token.trim().is_empty() {
+                    self.s.aria2_token = crate::app::aria2::new_secret();
+                }
+                let color = if on { LIGHT_TEXT() } else { LIGHT_DISABLED() };
+                text(&p, o.x + 14.0, o.y + 121.0, crate::i18n::t("Port:"), color);
+                winui::spin_box(
+                    ui,
+                    r(o, 130.0, 108.0, 80.0, 21.0),
+                    &mut self.aria2_port,
+                    1024,
+                    65535,
+                    on,
+                    "opt-aria2-port",
+                );
+                winui::checkbox_light(
+                    ui,
+                    o + vec2(14.0, 142.0),
+                    &mut self.s.aria2_network,
+                    // i18n: Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
+                    "Also from the local network (Remote's Listen on)",
+                    on,
+                );
+                winui::checkbox_light(
+                    ui,
+                    o + vec2(14.0, 166.0),
+                    &mut self.s.aria2_pages,
+                    // i18n: Options → Remote → aria2 RPC check box: web pages of other sites may call it (AriaNg opened in a browser tab); they still need the secret
+                    "Let web pages use it (AriaNg in a browser tab)",
+                    on,
+                );
+                text(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 203.0,
+                    // i18n: Options → Remote → aria2 RPC: label before the secret box (aria2's "RPC secret token")
+                    crate::i18n::t("Secret:"),
+                    color,
+                );
+                winui::edit_light(
+                    ui,
+                    r(o, 130.0, 190.0, 276.0, 21.0),
+                    &mut self.s.aria2_token,
+                    on,
+                    false,
+                );
+                let secret = self.aria2_secret();
+                let typed = self.s.aria2_token.trim().to_owned();
+                // i18n: Options → Remote → aria2 RPC button: copy the secret
+                if winui::button_light(
+                    ui,
+                    r(o, 130.0, 218.0, 134.0, 21.0),
+                    "Copy secret",
+                    if on && !secret.is_empty() {
+                        ButtonKind::Normal
+                    } else {
+                        ButtonKind::Disabled
+                    },
+                    false,
+                )
+                .clicked()
+                    && !secret.is_empty()
+                {
+                    crate::copy_text(ui.ctx(), secret.clone());
+                }
+                // i18n: Options → Remote → aria2 RPC button: make a new random secret (programs need the new one)
+                if winui::button_light(
+                    ui,
+                    r(o, 272.0, 218.0, 134.0, 21.0),
+                    "New secret",
+                    if on {
+                        ButtonKind::Normal
+                    } else {
+                        ButtonKind::Disabled
+                    },
+                    false,
+                )
+                .clicked()
+                {
+                    self.s.aria2_token = crate::app::aria2::new_secret();
+                }
+                text(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 263.0,
+                    // i18n: Options → Remote → aria2 RPC: label before the address programs are given
+                    crate::i18n::t("Address:"),
+                    color,
+                );
+                let address = format!("http://127.0.0.1:{}/jsonrpc", self.aria2_port());
+                readonly_ltr(ui, r(o, 130.0, 250.0, 276.0, 21.0), &address);
+                let short = on && !typed.is_empty() && typed != secret;
+                let (line, ok) = if short {
+                    (
+                        crate::i18n::fmt(
+                            // i18n: Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
+                            crate::i18n::t(
+                                "A secret needs at least {n} characters and no spaces: the one before stays.",
+                            ),
+                            &[("n", &crate::app::aria2::MIN_SECRET.to_string())],
+                        ),
+                        false,
+                    )
+                } else {
+                    self.aria2_state_line()
+                };
+                winui::paragraph(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 290.0,
+                    &line,
+                    if ok {
+                        LIGHT_TEXT()
+                    } else {
+                        crate::theme::colors().error_strong
+                    },
+                    o.x + 406.0,
+                    14.0,
+                );
+                winui::paragraph(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 322.0,
+                    // i18n: Options → Remote → aria2 RPC, at the bottom: what programs can and can't do
+                    crate::i18n::t(
+                        "Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.",
+                    ),
+                    LIGHT_TEXT(),
+                    o.x + 406.0,
+                    14.0,
+                );
+                let close = winui::button_light(
+                    ui,
+                    r(o, 333.0, 379.0, 73.0, 21.0),
+                    "Close",
+                    ButtonKind::Normal,
+                    false,
+                )
+                .clicked();
+                if close || winui::escape_pressed(ui) {
+                    Outcome::Closed
+                } else {
+                    Outcome::Open
+                }
+            },
+        );
+        matches!(out, Outcome::Open)
+    }
+
+    /// Remote → Send to devices... (#2141): the paired MDMs this one sends to (Remove unpairs
+    /// on both sides), the MDMs found on the network (discovery only lists: a click fills the
+    /// address), and the address and code that pair one. False when it closes.
+    fn send_to_window(&mut self, ctx: &egui::Context, edit: &mut SendToEdit) -> bool {
+        let Some(remote) = self.remote.clone() else {
+            return false;
+        };
+        ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        let got = edit
+            .pairing
+            .as_ref()
+            .and_then(|slot| slot.lock().unwrap().take());
+        if let Some(got) = got {
+            edit.pairing = None;
+            edit.said = Some(match got {
+                Ok(peer) => {
+                    edit.code.clear();
+                    edit.address.clear();
+                    (
+                        crate::i18n::fmt(
+                            // i18n: Options → Remote → Send to devices: paired; {device} = its name
+                            crate::i18n::t(
+                                "{device} is paired. Right-click a download, then Send to.",
+                            ),
+                            &[("device", &crate::i18n::isolate(&peer.name))],
+                        ),
+                        false,
+                    )
+                }
+                Err(e) => (pair_error(&e), true),
+            });
+        }
+        let out: Outcome<()> = window(
+            ctx,
+            "opt-send-to",
+            // i18n: window title: Options → Remote → Send to devices...
+            "Send to devices",
+            [420.0, 446.0],
+            false,
+            LIGHT_BG(),
+            |ui, o| {
+                let p = ui.painter().clone();
+                winui::paragraph(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 24.0,
+                    // i18n: Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+                    crate::i18n::t(
+                        "Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.",
+                    ),
+                    LIGHT_TEXT(),
+                    o.x + 406.0,
+                    14.0,
+                );
+                let peers = remote.peers();
+                let rows: Vec<Vec<String>> = peers
+                    .iter()
+                    .map(|d| {
+                        let host = d
+                            .url
+                            .trim_start_matches("https://")
+                            .trim_end_matches('/')
+                            .to_owned();
+                        vec![d.name.clone(), crate::i18n::ltr(&host)]
+                    })
+                    .collect();
+                text(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 82.0,
+                    // i18n: Options → Remote → Send to devices: label above the list of devices this MDM sends to
+                    crate::i18n::t("Devices this MDM sends to:"),
+                    LIGHT_TEXT(),
+                );
+                edit.peers.name = crate::i18n::t("Devices this MDM sends to:");
+                let (_, del_key) = report(
+                    ui,
+                    o,
+                    r(o, 14.0, 88.0, 392.0, 92.0),
+                    &[
+                        (crate::i18n::mark("Device"), 200.0),
+                        // i18n: column title: a paired device's network address
+                        (crate::i18n::mark("Address"), 392.0),
+                    ],
+                    &rows,
+                    &mut edit.peers,
+                    false,
+                    "opt-send-to-peers",
+                );
+                let sel = edit.peers.selected.filter(|i| *i < rows.len());
+                let remove = winui::button_light(
+                    ui,
+                    r(o, 14.0, 186.0, 90.0, 21.0),
+                    "Remove",
+                    if sel.is_some() {
+                        ButtonKind::Normal
+                    } else {
+                        ButtonKind::Disabled
+                    },
+                    false,
+                )
+                .clicked()
+                    || del_key;
+                // Unpaired at once on both sides (when the other answers).
+                if remove
+                    && let Some(i) = sel
+                    && let Some(d) = peers.get(i)
+                {
+                    remote.forget_peer(&d.id);
+                    edit.peers.selected = None;
+                }
+                // The network's MDMs: found, never trusted for it (a click fills the address).
+                let found = remote.found();
+                text(
+                    &p,
+                    o.x + 14.0,
+                    o.y + 232.0,
+                    // i18n: Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+                    crate::i18n::t("Found on this network:"),
+                    LIGHT_TEXT(),
+                );
+                let rows: Vec<Vec<String>> = found
+                    .iter()
+                    .map(|f| {
+                        let host = f
+                            .urls
+                            .first()
+                            .map(|u| u.trim_start_matches("https://").trim_end_matches('/'))
+                            .unwrap_or_default();
+                        vec![f.name.clone(), crate::i18n::ltr(host)]
+                    })
+                    .collect();
+                edit.found.name = crate::i18n::t("Found on this network:");
+                let before = edit.found.selected;
+                report(
+                    ui,
+                    o,
+                    r(o, 14.0, 238.0, 392.0, 76.0),
+                    &[
+                        (crate::i18n::mark("Device"), 200.0),
+                        (crate::i18n::mark("Address"), 392.0),
+                    ],
+                    &rows,
+                    &mut edit.found,
+                    false,
+                    "opt-send-to-found",
+                );
+                if edit.found.selected != before
+                    && let Some(f) = edit.found.selected.and_then(|i| found.get(i))
+                    && let Some(url) = f.urls.first()
+                {
+                    edit.address = url
+                        .trim_start_matches("https://")
+                        .trim_end_matches('/')
+                        .to_owned();
+                }
+                let busy = edit.pairing.is_some();
+                // i18n: Options → Remote → Send to devices: label before the other device's address box
+                winui::text_right(
+                    &p,
+                    o.x + 84.0,
+                    o.y + 341.0,
+                    crate::i18n::t("Address:"),
+                    LIGHT_TEXT(),
+                );
+                winui::edit_light(
+                    ui,
+                    r(o, 92.0, 327.0, 210.0, 23.0),
+                    &mut edit.address,
+                    !busy,
+                    false,
+                );
+                // i18n: Options → Remote → Send to devices: label before the pairing code box (8 digits the other device shows)
+                winui::text_right(
+                    &p,
+                    o.x + 84.0,
+                    o.y + 372.0,
+                    crate::i18n::t("Code:"),
+                    LIGHT_TEXT(),
+                );
+                winui::edit_light(
+                    ui,
+                    r(o, 92.0, 358.0, 110.0, 23.0),
+                    &mut edit.code,
+                    !busy,
+                    false,
+                );
+                let digits = edit.code.chars().filter(char::is_ascii_digit).count();
+                let ready = !busy && digits == 8 && !edit.address.trim().is_empty();
+                let pair = winui::button_light(
+                    ui,
+                    r(o, 210.0, 358.0, 92.0, 21.0),
+                    // i18n: button: pair with the device whose address and code are typed
+                    "Pair",
+                    if ready {
+                        ButtonKind::Default
+                    } else {
+                        ButtonKind::Disabled
+                    },
+                    false,
+                )
+                .clicked()
+                    || (ready && winui::enter_pressed(ui));
+                if pair {
+                    edit.said = None;
+                    edit.pairing = Some(remote.pair_with(&edit.address, &edit.code, None));
+                }
+                let line = match (&edit.said, busy) {
+                    // i18n: Options → Remote → Send to devices: pairing is going on
+                    (_, true) => Some((crate::i18n::t("Pairing...").to_owned(), false)),
+                    (Some(said), _) => Some(said.clone()),
+                    _ => None,
+                };
+                if let Some((line, bad)) = line {
+                    let ink = if bad {
+                        crate::theme::colors().error_strong
+                    } else {
+                        LIGHT_TEXT()
+                    };
+                    winui::paragraph(&p, o.x + 14.0, o.y + 400.0, &line, ink, o.x + 300.0, 14.0);
+                }
+                let close = winui::button_light(
+                    ui,
+                    r(o, 333.0, 413.0, 73.0, 21.0),
+                    "Close",
+                    ButtonKind::Normal,
+                    false,
+                )
+                .clicked();
+                if close || winui::escape_pressed(ui) {
+                    Outcome::Closed
+                } else {
+                    Outcome::Open
+                }
+            },
+        );
+        matches!(out, Outcome::Open)
     }
 
     /// Remote → Pair a device...: the address (and a QR code of it), the code, and the device
@@ -4200,7 +5755,7 @@ impl OptionsDialog {
                     14.0,
                 );
                 let link = match &shown {
-                    Some((code, _)) => format!("{url}#pair={code}"),
+                    Some((code, _)) => remote.pair_link(url, code),
                     None => url.clone(),
                 };
                 crate::remote::paint_qr(&p, r(o, 90.0, 56.0, 180.0, 180.0), &link);
@@ -4594,6 +6149,36 @@ impl OptionsDialog {
     fn sub_dialog(&mut self, ctx: &egui::Context) {
         let Some(sub) = self.sub.take() else { return };
         match sub {
+            Sub::Transfer => {
+                // Its review takes its place when an import has been read.
+                if self.transfer_window(ctx) && self.sub.is_none() {
+                    self.sub = Some(Sub::Transfer);
+                }
+            }
+            Sub::Review(mut review) => {
+                let (r, first, list, open) = &mut *review;
+                match self.review_window(ctx, r, first, list, open) {
+                    Outcome::Open => self.sub = Some(Sub::Review(review)),
+                    // Cancel: back to Export / Import, nothing changed.
+                    Outcome::Closed => self.sub = Some(Sub::Transfer),
+                    Outcome::Done(()) => {
+                        // Only what is ticked: a setting not ticked stays as Options has it.
+                        let (r, _, _, _) = *review;
+                        let s = Settings::merge_changes(&self.resolved(), &r.base, &r.picked());
+                        self.take_imported(s);
+                    }
+                }
+            }
+            Sub::SendTo(mut edit) => {
+                if self.send_to_window(ctx, &mut edit) {
+                    self.sub = Some(Sub::SendTo(edit));
+                }
+            }
+            Sub::Aria2 => {
+                if self.aria2_window(ctx) {
+                    self.sub = Some(Sub::Aria2);
+                }
+            }
             Sub::Pair => {
                 if self.pair_window(ctx) {
                     self.sub = Some(Sub::Pair);
@@ -4611,7 +6196,10 @@ impl OptionsDialog {
                     ctx,
                     "opt-login",
                     title,
-                    [300.0, 150.0],
+                    [
+                        300.0,
+                        150.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| {
@@ -4680,7 +6268,10 @@ impl OptionsDialog {
                     ctx,
                     "opt-exception",
                     title,
-                    [300.0, 118.0],
+                    [
+                        300.0,
+                        118.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| {
@@ -4746,7 +6337,10 @@ impl OptionsDialog {
                     "opt-panels",
                     // i18n: window title: the download button the extension shows over videos
                     "Download panels",
-                    [380.0, 241.0 + DY],
+                    [
+                        380.0,
+                        241.0 + DY + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| {
@@ -4973,7 +6567,10 @@ impl OptionsDialog {
                     "opt-dns",
                     // i18n: window title: the settings of the DNS chosen in Options → Connection
                     "DNS settings",
-                    [400.0, 312.0],
+                    [
+                        400.0,
+                        312.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| dns_dialog(ui, o, &mut e),
@@ -5132,7 +6729,10 @@ impl OptionsDialog {
                     "opt-archive-passwords",
                     // i18n: window title: the passwords tried on encrypted archives
                     "Archive passwords",
-                    [420.0, 230.0],
+                    [
+                        420.0,
+                        230.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| {
@@ -5173,7 +6773,10 @@ impl OptionsDialog {
                     "opt-addresses",
                     // i18n: window title: the addresses whose downloads stay with the browser
                     "Addresses left to the browser",
-                    [420.0, 230.0],
+                    [
+                        420.0,
+                        230.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| {
@@ -5218,7 +6821,10 @@ impl OptionsDialog {
                     "opt-keys",
                     // i18n: window title: the keys that force or prevent downloading with MDM
                     "Keys",
-                    [400.0, 160.0],
+                    [
+                        400.0,
+                        160.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+                    ],
                     false,
                     LIGHT_BG(),
                     |ui, o| {
@@ -5253,22 +6859,30 @@ impl OptionsDialog {
             Sub::Progress {
                 mut show,
                 mut minimized,
+                mut stack,
             } => {
                 let out = window(
                     ctx,
                     "opt-progress",
                     // i18n: window title: Options → Downloads → Edit... (the progress window's settings)
                     "Download progress dialog",
-                    [400.0, 196.0],
+                    [400.0, 242.0],
                     false,
                     LIGHT_BG(),
-                    |ui, o| progress_dialog(ui, o, &mut show, &mut minimized),
+                    |ui, o| progress_dialog(ui, o, &mut show, &mut minimized, &mut stack),
                 );
                 match out {
-                    Outcome::Open => self.sub = Some(Sub::Progress { show, minimized }),
+                    Outcome::Open => {
+                        self.sub = Some(Sub::Progress {
+                            show,
+                            minimized,
+                            stack,
+                        })
+                    }
                     Outcome::Done(()) => {
                         self.s.show_progress = show;
                         self.s.show_progress_minimized = minimized;
+                        self.s.stack_download_windows = stack;
                     }
                     Outcome::Closed => {}
                 }
@@ -5342,12 +6956,11 @@ impl OptionsDialog {
                             if let Some(path) = &c.detail {
                                 y += DETAIL_H;
                                 // A path reads left to right in a right-to-left language too.
-                                winui::fit_middle(
+                                winui::select_fit_middle(
                                     ui,
-                                    &p,
                                     o.x + 34.0,
                                     y,
-                                    &crate::i18n::ltr(path),
+                                    path,
                                     LIGHT_TEXT(),
                                     o.x + 440.0 - 14.0,
                                     ("test-detail", k),
@@ -5447,7 +7060,7 @@ impl OptionsDialog {
 /// with the keys), even while already on, or when the browser box changed while it is on; any
 /// other mode, chosen or brought by Get System, ends the choice. A page only looked at changes
 /// nothing, so the untouched default stays the default.
-fn note_proxy_choice(s: &mut Settings, mode_was: u8, box_was: bool, clicked: bool) {
+pub(crate) fn note_proxy_choice(s: &mut Settings, mode_was: u8, box_was: bool, clicked: bool) {
     if clicked || s.proxy_mode != mode_was || s.proxy_from_browser != box_was {
         s.proxy_none_chosen = s.proxy_mode == 0;
     }
@@ -5456,7 +7069,7 @@ fn note_proxy_choice(s: &mut Settings, mode_was: u8, box_was: bool, clicked: boo
 /// Proxy / Socks → Manual proxy/socks configuration with no protocol ticked uses the proxy for
 /// nothing, and the boxes start unticked (#1448: yt-dlp went straight to YouTube): chosen, or
 /// found so when Options opens, it is ticked for http and https, as Get System ticks it.
-fn tick_manual_protocols(s: &mut Settings) {
+pub(crate) fn tick_manual_protocols(s: &mut Settings) {
     if s.proxy_mode == 3 && !s.proxy_http && !s.proxy_https {
         s.proxy_http = true;
         s.proxy_https = true;
@@ -5530,7 +7143,7 @@ fn error_chain(e: &dyn std::error::Error) -> String {
 
 /// Proxy / Socks → Manual → Type chosen (#1558). An address typed with its scheme
 /// (`socks5://host`) loses it, so the address and Type never say two things.
-fn choose_proxy_kind(s: &mut Settings, kind: ProxyKind) {
+pub(crate) fn choose_proxy_kind(s: &mut Settings, kind: ProxyKind) {
     strip_proxy_scheme(s);
     s.proxy_kind = kind;
     tick_manual_protocols(s);
@@ -5823,7 +7436,7 @@ fn account_dialog(ui: &mut Ui, o: Pos2, e: &mut AccountEdit) -> Outcome<settings
     text(
         &p,
         o.x + 14.0,
-        o.y + 26.0,
+        o.y + 25.0,
         crate::i18n::t("Service:"),
         LIGHT_TEXT(),
     );
@@ -6070,7 +7683,7 @@ fn password_signin(ui: &mut Ui, o: Pos2, e: &mut AccountEdit, busy: bool) {
     let x =
         (14.0 + winui::text_width(&p, user_label).max(winui::text_width(&p, password_label)) + 8.0)
             .min(200.0);
-    text(&p, o.x + 14.0, o.y + 48.0, user_label, LIGHT_TEXT());
+    text(&p, o.x + 14.0, o.y + 57.0, user_label, LIGHT_TEXT());
     winui::edit_light(
         ui,
         r(o, x, 44.0, 300.0 - x + 14.0, 21.0),
@@ -6078,7 +7691,7 @@ fn password_signin(ui: &mut Ui, o: Pos2, e: &mut AccountEdit, busy: bool) {
         !busy,
         false,
     );
-    text(&p, o.x + 14.0, o.y + 76.0, password_label, LIGHT_TEXT());
+    text(&p, o.x + 14.0, o.y + 85.0, password_label, LIGHT_TEXT());
     winui::password_light(
         ui,
         r(o, x, 72.0, 300.0 - x + 14.0, 21.0),
@@ -6146,8 +7759,15 @@ fn read_sites_file(path: &std::path::Path) -> std::io::Result<String> {
 
 /// Downloads → Customize "Download progress" dialog → Edit... (#1041): whether a download's
 /// progress window opens when it starts, minimized or not (#1966), and where to find it when it
-/// doesn't.
-fn progress_dialog(ui: &mut Ui, o: Pos2, show: &mut bool, minimized: &mut bool) -> Outcome<()> {
+/// doesn't; and whether download windows (progress, Download complete) open stacked in a corner
+/// of the screen or over the main window (#3020).
+fn progress_dialog(
+    ui: &mut Ui,
+    o: Pos2,
+    show: &mut bool,
+    minimized: &mut bool,
+    stack: &mut bool,
+) -> Outcome<()> {
     let p = ui.painter().clone();
     let mut choice = match (*show, *minimized) {
         (false, _) => 2,
@@ -6213,7 +7833,15 @@ fn progress_dialog(ui: &mut Ui, o: Pos2, show: &mut bool, minimized: &mut bool) 
             14.0,
         );
     }
-    ok_cancel(ui, o, 232.0, 164.0, true)
+    // i18n: Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+    winui::checkbox_light(
+        ui,
+        o + vec2(14.0, 178.0),
+        stack,
+        "Stack download windows in a corner of the screen",
+        true,
+    );
+    ok_cancel(ui, o, 232.0, 210.0, true)
 }
 
 pub(crate) fn ok_cancel(ui: &mut Ui, o: Pos2, x: f32, y: f32, valid: bool) -> Outcome<()> {
@@ -6222,15 +7850,17 @@ pub(crate) fn ok_cancel(ui: &mut Ui, o: Pos2, x: f32, y: f32, valid: bool) -> Ou
     } else {
         ButtonKind::Disabled
     };
-    let ok = winui::button_light(ui, r(o, x, y, 73.0, 21.0), "OK", kind, false).clicked();
-    let cancel = winui::button_light(
-        ui,
+    // A phone: the two big across the window (its right edge is the buttons' and its margin).
+    let (ok_at, cancel_at) = crate::app::phone::pair_or(
+        ui.ctx(),
+        o,
+        y,
+        x + 81.0 + 73.0 + 11.0,
+        r(o, x, y, 73.0, 21.0),
         r(o, x + 81.0, y, 73.0, 21.0),
-        "Cancel",
-        ButtonKind::Normal,
-        false,
-    )
-    .clicked();
+    );
+    let ok = winui::button_light(ui, ok_at, "OK", kind, false).clicked();
+    let cancel = winui::button_light(ui, cancel_at, "Cancel", ButtonKind::Normal, false).clicked();
     if cancel || winui::escape_pressed(ui) {
         Outcome::Closed
     } else if valid && (ok || winui::enter_pressed(ui)) {
@@ -6280,6 +7910,123 @@ fn tab_row(
             tab
         })
         .collect()
+}
+
+/// The sections a phone lists (page, tab title), in the tabs' order. Not on Android: Sounds (no
+/// sound player there yet) and Remote (no desktop browser add-on to pair with a phone's MDM).
+const PHONE_SECTIONS: [(usize, &str); 10] = [
+    (0, "General"),
+    (1, "File types"),
+    (2, "Save to"),
+    (3, "Downloads"),
+    (4, "Connection"),
+    (5, "Proxy / Socks"),
+    (6, "Sites Logins"),
+    (7, "Accounts"),
+    (9, "Regional"),
+    (10, "Archives"),
+];
+
+/// A row of the phone's list of sections.
+const PHONE_ROW: f32 = 52.0;
+
+/// How far a section's page moves left on a phone (its tabs' frame isn't drawn there).
+const PHONE_PAGE_SHIFT: f32 = 9.0;
+
+impl OptionsDialog {
+    /// Whether Keep download statistics was unticked and its question answered Yes: the
+    /// record is to be deleted, as Options closes with OK (#2434).
+    pub fn take_delete_stats(&mut self) -> bool {
+        std::mem::take(&mut self.delete_stats)
+    }
+
+    /// Whether the phone's list asked for the Helpers window since the last call.
+    pub fn take_programs_asked(&mut self) -> bool {
+        std::mem::take(&mut self.programs_asked)
+    }
+
+    /// A phone's Options (phone.rs): its sections as rows a finger can hit, each opening its page
+    /// ([`PHONE_SECTIONS`]); OK and Cancel under them.
+    fn phone_list(&mut self, ui: &mut Ui, o: Pos2, width: f32) -> Outcome<()> {
+        let p = ui.painter().clone();
+        let mut y = 8.0;
+        // The sections, then Helpers (yt-dlp, ffmpeg, gallery-dl: a window of its own, as on
+        // the desktop, where Download video's Helpers... opens it).
+        let rows = PHONE_SECTIONS
+            .iter()
+            .map(|(p, l)| (Some(*p), *l))
+            // Helpers (installing and updating them) only where they may update (edition.rs).
+            .chain(crate::edition::SELF_UPDATE.then_some((None, "Helpers")));
+        for (page, label) in rows {
+            let row = r(o, 0.0, y, width, PHONE_ROW);
+            let resp = ui.interact(
+                row,
+                egui::Id::unique(("options-section", label)),
+                egui::Sense::click(),
+            );
+            if resp.is_pointer_button_down_on() {
+                p.rect_filled(row, 0.0, crate::theme::colors().toolbar_pressed);
+            }
+            let text = crate::i18n::t(label);
+            winui::expose(&resp, egui::Role::Button, text, true, None);
+            winui::text_font(
+                &p,
+                egui::FontId::new(16.0, winui::tahoma().family),
+                o.x + 16.0,
+                o.y + y + PHONE_ROW / 2.0 + 6.0,
+                text,
+                winui::TEXT(),
+            );
+            winui::text_font(
+                &p,
+                egui::FontId::new(16.0, winui::tahoma().family),
+                o.x + width - 28.0,
+                o.y + y + PHONE_ROW / 2.0 + 6.0,
+                if crate::i18n::rtl() { "‹" } else { "›" },
+                winui::MUTED(),
+            );
+            p.hline(
+                r(o, 16.0, y + PHONE_ROW - 1.0, width - 16.0, 1.0).x_range(),
+                o.y + y + PHONE_ROW - 0.5,
+                egui::Stroke::new(1.0, winui::HEADER_LINE()),
+            );
+            if resp.clicked() {
+                match page {
+                    Some(page) => {
+                        self.page = page;
+                        self.phone_section = true;
+                    }
+                    None => self.programs_asked = true,
+                }
+            }
+            y += PHONE_ROW;
+        }
+        y += 16.0;
+        let half = (width - 32.0 - 8.0) / 2.0;
+        let ok = winui::button_light(
+            ui,
+            r(o, 16.0, y, half, 44.0),
+            "OK",
+            ButtonKind::Default,
+            false,
+        )
+        .clicked();
+        let cancel = winui::button_light(
+            ui,
+            r(o, 16.0 + half + 8.0, y, half, 44.0),
+            "Cancel",
+            ButtonKind::Normal,
+            false,
+        )
+        .clicked();
+        if cancel || winui::escape_pressed(ui) {
+            Outcome::Closed
+        } else if ok {
+            Outcome::Done(())
+        } else {
+            Outcome::Open
+        }
+    }
 }
 
 /// The two-row tab strip and the page frame; returns the page clicked.
@@ -6517,9 +8264,37 @@ fn header(
     } else {
         winui::tahoma()
     };
-    page_title(&p, font, o.x + ink_x, o.y + 69.0, title);
+    // A translation ends where the English ends ([`page_title`]); one that would reach the icon
+    // there (Russian's Sites Logins, #2250) takes two lines beside it, above the rule.
+    let end = ink_x + winui::text_width_font(&p, font.clone(), title);
+    let room = end - TITLE_FROM;
+    let (lines, w) = page_title_lines(&p, font.clone(), title, room);
+    if lines.len() == 1 && w <= room {
+        page_title(&p, font, o.x + ink_x, o.y + 69.0, title);
+    } else {
+        // A line still wider than the room (no place to break it) ends in "...".
+        let lines: Vec<String> = lines
+            .iter()
+            .map(|l| winui::ellipsize(&p, &font, l, room))
+            .collect();
+        let w = lines
+            .iter()
+            .map(|l| winui::text_width_font(&p, font.clone(), l))
+            .fold(0.0, f32::max);
+        for (i, line) in lines.iter().enumerate() {
+            let y = TITLE_LAST_LINE - TITLE_ROW * (lines.len() - 1 - i) as f32;
+            winui::text_font(&p, font.clone(), o.x + end - w, o.y + y, line, LIGHT_TEXT());
+        }
+    }
     winui::etched_h(&p, o.x + rule_x0, o.y + 78.0, rule_x1 - rule_x0 + 2.0);
 }
+
+/// Where a page's title may start: 8 px after its icon (x 21..53).
+const TITLE_FROM: f32 = 53.0 + 8.0;
+/// A title in two lines: the second's baseline, its descenders clear of the rule (y 78), and
+/// the rows' distance (bold Tahoma's 15 px less a pixel, to stay off the page's top).
+const TITLE_LAST_LINE: f32 = 74.0;
+const TITLE_ROW: f32 = 14.0;
 
 /// A page title, right-aligned as IDM's: English at its measured pen `x`, a translation ending
 /// where the English ends (in RTL: starting there, at the mirrored edge).
@@ -6614,12 +8389,108 @@ pub(crate) fn list_frame(p: &egui::Painter, rc: Rect) {
 
 /// Where a [`report`] in the screen rect `rc` has its rows: under its header, inside its
 /// frame (on screen; an empty list's block goes there).
+/// Remote → Send to devices... (#2141): what is typed, the pairing going on and what it said.
+#[derive(Default)]
+pub struct SendToEdit {
+    address: String,
+    code: String,
+    pairing: Option<mdm_remote::Pending<Result<mdm_remote::Peer, mdm_remote::client::Error>>>,
+    /// The last pairing's outcome: (what it said, whether it failed).
+    said: Option<(String, bool)>,
+    peers: winui::RowList,
+    found: winui::RowList,
+}
+
+/// Why a pairing didn't work, in the interface's language.
+fn pair_error(e: &mdm_remote::client::Error) -> String {
+    use mdm_remote::client::Error;
+    match e {
+        Error::WrongCode { left } => crate::i18n::fmt(
+            // i18n: Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
+            crate::i18n::t("Wrong code. Tries left: {n}"),
+            &[("n", &left.to_string())],
+        ),
+        // i18n: Options → Remote → Send to devices: the other device shows no pairing code now
+        Error::NoCode => {
+            crate::i18n::t("It shows no code now. Click Pair a device there first.").to_owned()
+        }
+        // i18n: Options → Remote → Send to devices: codes were tried too fast
+        Error::TooSoon => crate::i18n::t("Wait a moment, then try again.").to_owned(),
+        // i18n: Options → Remote → Send to devices: the address typed is not on the local network (or this computer)
+        Error::NotLocal => {
+            crate::i18n::t("Type an address of the local network, such as 192.168.1.20.").to_owned()
+        }
+        // i18n: Options → Remote → Send to devices: nothing answered at the address
+        Error::Unreachable => crate::i18n::t(
+            "Nothing answers there. Check that its remote control is on, on the same network.",
+        )
+        .to_owned(),
+        // i18n: Options → Remote → Send to devices: the device's certificate is not the one expected
+        Error::CertChanged => crate::i18n::t(
+            "Its certificate is not the one expected. Pair it again from its own code.",
+        )
+        .to_owned(),
+        _ => crate::i18n::t("It could not be paired.").to_owned(),
+    }
+}
+
 fn report_body(rc: Rect) -> Rect {
     let rc = winui::rect(rc);
     winui::rect(Rect::from_min_max(
         pos2(rc.left() + 1.0, rc.top() + 1.0 + 25.0),
         pos2(rc.right() - 1.0, rc.bottom() - 1.0),
     ))
+}
+
+/// A report list's frame and its header (25 px, `cols` are (title, right edge in client x) as
+/// they first are): the shared table's (columns.rs), so its borders resize, a double-click fits
+/// a column to `cells` (row and column: where its text starts in the cell, and the text), and
+/// the widths are kept under `id`. Returns the
+/// list's English left edge, the rect its rows take (for [`winui::row_list`]) and each column's
+/// right edge now (English: its divider's pixel column).
+fn report_head(
+    ui: &mut Ui,
+    o: Pos2,
+    rc: Rect,
+    cols: &[(&str, f32)],
+    id: &str,
+    cells: &dyn Fn(usize, usize) -> Option<(f32, String)>,
+    rows: usize,
+) -> (f32, Rect, Vec<f32>) {
+    let p = ui.painter().clone();
+    list_frame(&p, rc);
+    // Laid out in English, as `cols` are; each part made on screen.
+    let rc = winui::rect(rc);
+    let left = rc.left();
+    let head = rc.top() + 1.0;
+    let titles: Vec<&str> = cols.iter().map(|(t, _)| crate::i18n::t(t)).collect();
+    let mut x = left;
+    let defaults: Vec<f32> = cols
+        .iter()
+        .map(|(_, right)| {
+            let w = o.x + right - x;
+            x = o.x + right;
+            w
+        })
+        .collect();
+    let spans = crate::columns::Table {
+        key: id,
+        head: Rect::from_min_max(pos2(left + 1.0, head), pos2(rc.right() - 1.0, head + 24.0)),
+        titles: &titles,
+        defaults: &defaults,
+    }
+    .show(ui, |c| {
+        (0..rows)
+            .filter_map(|k| cells(k, c))
+            .map(|(lead, text)| crate::columns::fit_texts(&p, "", lead, [text.as_str()]))
+            .fold(
+                crate::columns::fit_texts(&p, titles[c], 0.0, std::iter::empty()),
+                f32::max,
+            )
+    });
+    let rights = spans.iter().map(|&(_, x1)| x1).collect();
+    // The rows: the shared row list under the header (its frame on the list's).
+    (left, winui::rect(report_body(winui::rect(rc))), rights)
 }
 
 /// A report list (header 25 px, rows 17 px): `cols` are (title, right edge in client x).
@@ -6635,36 +8506,15 @@ fn report(
     grid: bool,
     id: &str,
 ) -> (bool, bool) {
-    let p = ui.painter().clone();
-    list_frame(&p, rc);
-    // Laid out in English, as `cols` are; each part made on screen.
-    let rc = winui::rect(rc);
-    let left = rc.left();
-    let head = rc.top() + 1.0;
-    let divider = winui::HEADER_LINE();
-    fill(
-        &p,
-        left + 1.0,
-        head,
-        rc.right() - 2.0,
-        head + 23.0,
-        winui::LIST_HEADER(),
+    let (left, body, rights) = report_head(
+        ui,
+        o,
+        rc,
+        cols,
+        id,
+        &|k, c| rows[k].get(c).map(|t| (6.0, t.clone())),
+        rows.len(),
     );
-    winui::header_shade(&p, left + 1.0, rc.right() - 2.0, head + 23.0, false);
-    let mut x0 = left;
-    for (i, (title, right)) in cols.iter().enumerate() {
-        let title = crate::i18n::t(title);
-        let right = o.x + right;
-        let tx = if i == 0 { x0 + 8.0 } else { x0 + 7.0 };
-        let (rect, cut) = winui::text_fit(&p, tx, head + 16.0, title, LIGHT_TEXT(), right - 3.0);
-        if cut {
-            winui::full_on_hover(ui, rect, (id, "head", i), title);
-        }
-        winui::header_divider(&p, right, head + 1.0, head + 23.0, divider);
-        x0 = right;
-    }
-    // The rows: the shared row list under the header (its frame on the list's).
-    let body = winui::rect(report_body(winui::rect(rc)));
     let gridc = winui::GRID();
     let ev = winui::row_list(
         ui,
@@ -6693,8 +8543,7 @@ fn report(
                 );
             }
             let mut cx = left;
-            for (i, (_, right)) in cols.iter().enumerate() {
-                let right = o.x + right;
+            for (i, &right) in rights.iter().enumerate() {
                 if grid {
                     fill(clip, right + 1.0, top, right + 1.0, top + 16.0, gridc);
                 }
@@ -6727,6 +8576,208 @@ fn report(
         ev.double_clicked.or(ev.entered).is_some(),
         ev.delete.is_some(),
     )
+}
+
+/// One group of Import settings' review (#2600) as a report list: each change with its check
+/// box, a list's entries under it (its arrow shows or hides them), each with its own; a value
+/// this version can't read has its box greyed. Space or a double-click ticks the selected row
+/// (a double-click opens or closes a list), Right and Left open and close a list.
+#[allow(clippy::too_many_arguments)]
+fn review_list(
+    ui: &mut Ui,
+    o: Pos2,
+    rc: Rect,
+    cols: &[(&str, f32)],
+    review: &mut crate::settingsio::Review,
+    group: std::ops::Range<usize>,
+    open: &mut [bool],
+    st: &mut winui::RowList,
+    id: &str,
+) {
+    use crate::settingsio::Tick;
+    #[derive(Clone, Copy)]
+    enum Line {
+        Change(usize),
+        Item(usize, usize),
+    }
+    let mut lines = Vec::new();
+    for c in group {
+        lines.push(Line::Change(c));
+        if open[c] {
+            lines.extend((0..review.changes[c].items.len()).map(|i| Line::Item(c, i)));
+        }
+    }
+    // Each row's cells, its depth, its tick (None: it can't be applied), and whether it is a
+    // list that opens (and is open).
+    type Row = ([String; 4], f32, Option<Tick>, Option<bool>);
+    let rows: Vec<Row> = lines
+        .iter()
+        .map(|line| match *line {
+            Line::Change(c) => {
+                let c_ = &review.changes[c];
+                (
+                    [c_.label(), c_.now.clone(), c_.new.clone(), c_.note()],
+                    0.0,
+                    c_.applies().then(|| c_.tick()),
+                    (!c_.items.is_empty()).then_some(open[c]),
+                )
+            }
+            Line::Item(c, i) => {
+                let it = &review.changes[c].items[i];
+                let tick = if it.on { Tick::On } else { Tick::Off };
+                // Each in its own direction (a site's `*.example.org` in a right-to-left
+                // language).
+                let iso = crate::i18n::isolate;
+                (
+                    [
+                        iso(&it.name),
+                        iso(&it.now_text()),
+                        iso(&it.new_text()),
+                        String::new(),
+                    ],
+                    1.0,
+                    Some(tick),
+                    None,
+                )
+            }
+        })
+        .collect();
+    // A row's first text starts after its indent, its arrow and its box.
+    let lead = |k: usize, c: usize| {
+        if c == 0 {
+            4.0 + 16.0 * rows[k].1 + 16.0 + 13.0 + 6.0
+        } else {
+            6.0
+        }
+    };
+    let (left, body, rights) = report_head(
+        ui,
+        o,
+        rc,
+        cols,
+        id,
+        &|k, c| rows[k].0.get(c).map(|t| (lead(k, c), t.clone())),
+        rows.len(),
+    );
+    let gridc = winui::GRID();
+    let (mut toggle, mut flip) = (None, None);
+    let ev = winui::row_list(
+        ui,
+        (id, "rows"),
+        winui::rect(body.expand(1.0)),
+        rows.len(),
+        17.0,
+        st,
+        |ui, clip, k, line, look| {
+            let top = line.top();
+            let (cells, depth, tick, list) = &rows[k];
+            // Read as its cells, joined, its box saying whether it is ticked.
+            look.name = cells
+                .iter()
+                .filter(|c| !c.is_empty())
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(", ");
+            fill(
+                clip,
+                line.left(),
+                top + 16.0,
+                line.right(),
+                top + 16.0,
+                gridc,
+            );
+            let x = left + 4.0 + 16.0 * depth;
+            let which = match lines[k] {
+                Line::Change(c) => (c, usize::MAX),
+                Line::Item(c, i) => (c, i),
+            };
+            if let Some(open) = list {
+                let arrow = Rect::from_min_size(pos2(x, top), vec2(14.0, 17.0));
+                if ui
+                    .interact(
+                        winui::rect(arrow),
+                        egui::Id::unique((id, "review-arrow", which)),
+                        winui::pointer_only(),
+                    )
+                    .clicked()
+                {
+                    flip = Some(k);
+                }
+                winui::tree_expander(clip, pos2(x + 3.0, top + 5.0), *open);
+            }
+            let glyph = pos2(x + 16.0, top + 2.0);
+            match tick {
+                Some(t) => {
+                    let mut on = *t == Tick::On;
+                    if winui::row_check(ui, clip, glyph, &mut on, &cells[0], (id, which)) {
+                        toggle = Some(k);
+                    }
+                    if *t == Tick::Part {
+                        winui::row_check_mixed(clip, glyph);
+                    }
+                }
+                None => winui::check_box_glyph(
+                    clip,
+                    winui::rect(Rect::from_min_size(glyph, vec2(13.0, 13.0))),
+                    false,
+                    winui::State::Disabled,
+                ),
+            }
+            let mut cx = left;
+            for (i, &right) in rights.iter().enumerate() {
+                fill(clip, right + 1.0, top, right + 1.0, top + 16.0, gridc);
+                let from = if i == 0 { glyph.x + 13.0 } else { cx };
+                winui::fit(
+                    ui,
+                    clip,
+                    from + 6.0,
+                    top + 12.0,
+                    &cells[i],
+                    look.ink,
+                    right - 3.0,
+                    (id, "cell", which, i),
+                );
+                cx = right;
+            }
+        },
+    );
+    if let Some(k) = ev.space {
+        toggle = Some(k);
+    }
+    if let Some(k) = ev.double_clicked {
+        if rows[k].3.is_some() {
+            flip = Some(k);
+        } else {
+            toggle = Some(k);
+        }
+    }
+    if ev.focused {
+        st.type_to(ui, id, rows.len(), |i| rows[i].0[0].clone());
+        // Right opens the selected list, Left closes it.
+        if let Some(k) = st.selected.filter(|k| *k < rows.len())
+            && let Some(open) = rows[k].3
+            && ((winui::take_key(ui, egui::Key::ArrowRight) && !open)
+                || (winui::take_key(ui, egui::Key::ArrowLeft) && open))
+        {
+            flip = Some(k);
+        }
+    }
+    if let Some(k) = flip
+        && let Line::Change(c) = lines[k]
+    {
+        open[c] = !open[c];
+    }
+    match toggle.map(|k| lines[k]) {
+        Some(Line::Change(c)) => {
+            let on = review.changes[c].tick() != Tick::On;
+            review.changes[c].set(on);
+        }
+        Some(Line::Item(c, i)) => {
+            let item = &mut review.changes[c].items[i];
+            item.on = !item.on;
+        }
+        None => {}
+    }
 }
 
 /// A multi-line edit that wraps its text (the shared one).
@@ -6965,6 +9016,37 @@ mod tests {
     /// #1558: an address typed the old way (`socks5://host`) opens as Type SOCKS5 with the host
     /// alone (names looked up here, as it worked); socks5h with them through the proxy. The
     /// change is the dialog's: OK saves it. Choosing a type drops a scheme left in the address.
+    /// #1891: Export and Copy as text take Options' copy of the settings, where a proxy typed as
+    /// `socks5://user:password@host` is already `user:password@host` (its scheme moved into
+    /// Type), as is one typed without its scheme: neither password reaches the text.
+    #[test]
+    fn an_export_from_options_carries_no_proxy_password() {
+        for typed in [
+            "socks5://ann:S3CRET@proxy.example.test:1080",
+            "ann:S3CRET@proxy.example.test:1080",
+        ] {
+            let mut s = Settings {
+                proxy_mode: 3,
+                proxy_host: typed.into(),
+                ..Settings::default()
+            };
+            s.site_rules.push(mdm_ipc::siterules::SiteRule {
+                site: "a.test".into(),
+                proxy: Some("bob:S3CRET-rule@rule.example.test:3128".into()),
+                ..Default::default()
+            });
+            let dialog = OptionsDialog::new(&s, std::path::Path::new("."), Vec::new());
+            let draft = dialog.resolved();
+            assert_eq!(draft.proxy_host, "ann:S3CRET@proxy.example.test:1080");
+            let text = crate::settingsio::export(&draft);
+            assert!(!text.contains("S3CRET"), "{text}");
+            assert!(
+                text.contains("\"proxy_host\": \"proxy.example.test:1080\""),
+                "{text}"
+            );
+        }
+    }
+
     #[test]
     fn an_old_socks_address_opens_as_its_type() {
         let s = Settings {
@@ -7118,6 +9200,28 @@ mod tests {
         }
     }
 
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn general_keeps_panel_and_dock_settings_separate() {
+        let ctx = context();
+        let settings = Settings::default();
+        let mut dlg = OptionsDialog::new(&settings, std::path::Path::new("."), Vec::new());
+        // The tray panel's row is the 11th, the Dock's the 12th (then Send crash reports
+        // automatically, #2707), after Delete files for good (#2661).
+        let row = |k: f32| GENERAL_TOP + GENERAL_STEP * k + 6.0;
+        let (panel, dock) = (row(10.0), row(11.0));
+        frame(&ctx, Vec::new(), |ui| dlg.general(ui, Pos2::ZERO));
+        click(&ctx, pos2(36.0, dock), |ui| dlg.general(ui, Pos2::ZERO));
+        assert!(dlg.s.hide_dock_on_close);
+        assert!(dlg.s.tray_panel);
+        click(&ctx, pos2(36.0, panel), |ui| dlg.general(ui, Pos2::ZERO));
+        assert!(!dlg.s.tray_panel);
+        assert!(dlg.s.hide_dock_on_close);
+        dlg.s.close_to_tray = false;
+        click(&ctx, pos2(36.0, dock), |ui| dlg.general(ui, Pos2::ZERO));
+        assert!(dlg.s.hide_dock_on_close, "disabled while closing quits");
+    }
+
     /// #1041: Downloads → Customize "Download progress" dialog → Edit... opens its dialog, with
     /// the setting as it is (it did nothing: drawn disabled).
     #[test]
@@ -7141,7 +9245,8 @@ mod tests {
             dlg.sub,
             Some(Sub::Progress {
                 show: false,
-                minimized: false
+                minimized: false,
+                stack: true
             })
         ));
     }
@@ -7152,17 +9257,18 @@ mod tests {
         let ctx = context();
         let mut show = true;
         let mut minimized = false;
+        let mut stack = true;
         let mut out = Outcome::Open;
         frame(&ctx, Vec::new(), |ui| {
-            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized)
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack)
         });
         click(&ctx, pos2(34.0, 94.0), |ui| {
-            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized);
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
         });
         assert!(!show);
         assert!(matches!(out, Outcome::Open));
-        click(&ctx, pos2(268.0, 174.0), |ui| {
-            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized);
+        click(&ctx, pos2(268.0, 220.0), |ui| {
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
         });
         assert!(matches!(out, Outcome::Done(())));
         assert!(!show);
@@ -7174,18 +9280,49 @@ mod tests {
         let ctx = context();
         let mut show = true;
         let mut minimized = false;
+        let mut stack = true;
         let mut out = Outcome::Open;
         frame(&ctx, Vec::new(), |ui| {
-            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized)
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack)
         });
         click(&ctx, pos2(34.0, 72.0), |ui| {
-            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized);
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
         });
         assert!(show && minimized);
-        click(&ctx, pos2(268.0, 174.0), |ui| {
-            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized);
+        click(&ctx, pos2(268.0, 220.0), |ui| {
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
         });
         assert!(matches!(out, Outcome::Done(())));
         assert!(show && minimized);
+        assert!(stack);
+    }
+
+    /// #3020: "Stack download windows in a corner of the screen" is on until unticked, and OK
+    /// keeps it off; ticked again, on.
+    #[test]
+    fn the_download_progress_dialog_turns_the_stack_off_and_on() {
+        let ctx = context();
+        let mut show = true;
+        let mut minimized = false;
+        let mut stack = Settings::default().stack_download_windows;
+        assert!(stack);
+        let mut out = Outcome::Open;
+        frame(&ctx, Vec::new(), |ui| {
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack)
+        });
+        click(&ctx, pos2(20.0, 184.0), |ui| {
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
+        });
+        assert!(!stack);
+        assert!(matches!(out, Outcome::Open));
+        click(&ctx, pos2(268.0, 220.0), |ui| {
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
+        });
+        assert!(matches!(out, Outcome::Done(())));
+        assert!(!stack && show && !minimized);
+        click(&ctx, pos2(20.0, 184.0), |ui| {
+            out = progress_dialog(ui, Pos2::ZERO, &mut show, &mut minimized, &mut stack);
+        });
+        assert!(stack);
     }
 }

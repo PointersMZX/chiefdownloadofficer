@@ -161,6 +161,29 @@ fn text<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
     v.get(key).and_then(Value::as_str).filter(|s| !s.is_empty())
 }
 
+/// A page's length in seconds, when yt-dlp says (none for a live stream).
+fn seconds(v: &Value) -> Option<f64> {
+    v.get("duration")
+        .and_then(Value::as_f64)
+        .filter(|d| d.is_finite() && *d > 0.0)
+}
+
+/// A stream's size from its bitrate (yt-dlp's `tbr`; `abr` only for a stream that is sound
+/// alone, whose `vcodec` is `none`: a picture's stream saying only its sound's rate would be
+/// reckoned a tenth of its size) and the page's length, when yt-dlp gives no size: an HLS
+/// stream's BANDWIDTH is often all a site says (#2980). As the Download video window's estimate
+/// (`resolve::estimate`), so the progress has a total from the start instead of only once every
+/// stream has begun.
+fn by_bitrate(f: &Value, duration: Option<f64>) -> Option<u64> {
+    let sound_only = text(f, "vcodec") == Some("none");
+    let rate = f
+        .get("tbr")
+        .and_then(Value::as_f64)
+        .or_else(|| f.get("abr").and_then(Value::as_f64).filter(|_| sound_only))
+        .filter(|r| r.is_finite() && *r > 0.0)?;
+    Some(crate::resolve::estimate(duration?, rate)).filter(|n| *n > 0)
+}
+
 fn number(v: &Value, key: &str) -> Option<u64> {
     let n = v.get(key)?;
     n.as_u64()
@@ -205,7 +228,11 @@ pub fn stream_path(output: &Path, merged: &str, id: &str, ext: &str) -> PathBuf 
 }
 
 /// The `Cookie` header of yt-dlp's `cookies` for a format (`a=1; Domain=.x.com; Path=/; b=2;
-/// Secure`): the pairs, without their attributes.
+/// Secure`): the pairs, without their attributes, each value as the site set it. yt-dlp writes
+/// that string with Python's `http.cookies`, which puts a value with characters such as `/`,
+/// `+` or `=` in double quotes (and escapes some inside them); its own requests send the value
+/// itself, and so must MDM's: TikTok's video servers refuse `tt_chain_token="…"` with 403
+/// (#2204).
 pub fn cookie_header(cookies: &str) -> Option<String> {
     const ATTRIBUTES: [&str; 9] = [
         "domain", "path", "expires", "max-age", "secure", "httponly", "version", "samesite",
@@ -220,7 +247,48 @@ pub fn cookie_header(cookies: &str) -> Option<String> {
             p.contains('=') && !ATTRIBUTES.contains(&name.to_ascii_lowercase().as_str())
         })
         .collect();
+    let pairs: Vec<String> = pairs
+        .into_iter()
+        .map(|p| match p.split_once('=') {
+            Some((name, value)) => format!("{}={}", name.trim(), python_unquoted(value.trim())),
+            None => p.to_owned(),
+        })
+        .collect();
     (!pairs.is_empty()).then(|| pairs.join("; "))
+}
+
+/// A cookie value as Python's `http.cookies` quoted it (`"a/b\054c"`), back to the value itself
+/// (`a/b,c`), as its `_unquote` does: the quotes gone, `\` and three octal digits the byte they
+/// name, `\` and another character that character. A value not in quotes is left as it is.
+fn python_unquoted(value: &str) -> String {
+    let Some(inner) = value
+        .strip_prefix('"')
+        .and_then(|v| v.strip_suffix('"'))
+        .filter(|_| value.len() >= 2)
+    else {
+        return value.to_owned();
+    };
+    let bytes = inner.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'\\' && i + 1 < bytes.len() {
+            let octal = bytes
+                .get(i + 1..i + 4)
+                .filter(|d| d.iter().all(|c| (b'0'..=b'7').contains(c)));
+            if let Some(d) = octal {
+                out.push((d[0] - b'0') * 64 + (d[1] - b'0') * 8 + (d[2] - b'0'));
+                i += 4;
+            } else {
+                out.push(bytes[i + 1]);
+                i += 2;
+            }
+        } else {
+            out.push(bytes[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
 }
 
 /// yt-dlp's headers for format `f` (`http_headers`), with its cookies as a `Cookie` header.
@@ -261,7 +329,7 @@ fn protocol_of(f: &Value) -> String {
 }
 
 /// Format `f` as the engine downloads it into `path`, or why yt-dlp downloads it.
-fn stream(f: &Value, path: PathBuf) -> Result<Stream, Helper> {
+fn stream(f: &Value, path: PathBuf, duration: Option<f64>) -> Result<Stream, Helper> {
     if f.get("has_drm").and_then(Value::as_bool) == Some(true) {
         return Err(Helper::Protected);
     }
@@ -305,7 +373,9 @@ fn stream(f: &Value, path: PathBuf) -> Result<Stream, Helper> {
     Ok(Stream {
         format_id: text(f, "format_id").unwrap_or("0").to_owned(),
         path,
-        size: exact.or_else(|| number(f, "filesize_approx")),
+        size: exact
+            .or_else(|| number(f, "filesize_approx"))
+            .or_else(|| by_bitrate(f, duration)),
         exact: exact.is_some(),
         url,
         headers: headers_of(f),
@@ -331,16 +401,17 @@ pub fn plan(selected: &Value) -> Result<Plan, Helper> {
         .map(PathBuf::from)
         .ok_or(Helper::NoAddress)?;
     let merged = text(selected, "ext").unwrap_or("");
+    let duration = seconds(selected);
     let streams = match selected.get("requested_formats").and_then(Value::as_array) {
         Some(formats) if !formats.is_empty() => formats
             .iter()
             .map(|f| {
                 let id = text(f, "format_id").unwrap_or("0");
                 let ext = text(f, "ext").unwrap_or(merged);
-                stream(f, stream_path(&output, merged, id, ext))
+                stream(f, stream_path(&output, merged, id, ext), duration)
             })
             .collect::<Result<Vec<_>, _>>()?,
-        _ => vec![stream(selected, output.clone())?],
+        _ => vec![stream(selected, output.clone(), duration)?],
     };
     Ok(Plan { output, streams })
 }
@@ -359,7 +430,9 @@ pub fn format_of<'a>(selected: &'a Value, id: &str) -> Option<&'a Value> {
 
 /// A format as yt-dlp gives it (a look-up's, again): its stream (no file of its own).
 pub fn stream_of(format: &Value) -> Option<Stream> {
-    stream(format, PathBuf::new()).ok()
+    // Its callers take its address and headers; a size estimated here would only change the
+    // part server's read-ahead hint (#2980's review), so none.
+    stream(format, PathBuf::new(), None).ok()
 }
 
 fn header_map(headers: &[(String, String)]) -> HeaderMap {
@@ -494,6 +567,9 @@ pub struct Current {
     limiter: Arc<mdm_engine::limiter::Limiter>,
     /// An engine download is under way or ending: its resume state isn't saved yet.
     busy: AtomicBool,
+    /// Part files a program (a player Preview opened) held as their stream's pieces were all
+    /// in: copied to the stream's file instead, each left to remove once the program lets go.
+    kept: Mutex<Vec<PathBuf>>,
 }
 
 impl Current {
@@ -504,6 +580,7 @@ impl Current {
             limit: Mutex::new(limit),
             limiter: Arc::new(mdm_engine::limiter::Limiter::new(limit)),
             busy: AtomicBool::new(false),
+            kept: Mutex::new(Vec::new()),
         }
     }
 
@@ -543,6 +620,12 @@ impl Current {
     pub fn limiter(&self) -> Arc<mdm_engine::limiter::Limiter> {
         self.limiter.clone()
     }
+
+    /// The part files a player held as their stream ended ([`Current::kept`]), every one since
+    /// the download started: Preview's leftovers, to remove once it lets go.
+    pub fn kept(&self) -> Vec<PathBuf> {
+        self.kept.lock().unwrap().clone()
+    }
 }
 
 /// What the engine's part showed last: the streams' segments one after another, the
@@ -555,6 +638,9 @@ pub struct View {
     /// The address the stream under way comes from, as yt-dlp gave it (#795): the windows'
     /// "Address", the page being the web page it was obtained from.
     pub address: Option<Url>,
+    /// The stream under way in pieces, joined so far from its start (#2541): what Preview
+    /// plays. None for a stream that comes as one file, and once its pieces are all joined.
+    pub growing: Option<crate::pieces::Growing>,
 }
 
 /// How the engine's part of a run ended.
@@ -592,28 +678,42 @@ fn segments(sizes: &[Option<u64>], at: usize, now: &[SegmentView]) -> Vec<Segmen
     let mut offset = 0u64;
     for (i, size) in sizes.iter().enumerate() {
         let len = size.unwrap_or(0);
+        let end = offset.saturating_add(len);
         if i < at {
             out.push(SegmentView {
                 start: offset,
-                cursor: offset + len,
-                end: offset + len,
+                cursor: end,
+                end,
             });
         } else if i == at {
             out.extend(now.iter().map(|s| SegmentView {
-                start: offset + s.start,
-                cursor: offset + s.cursor,
-                end: offset + s.end,
+                start: offset.saturating_add(s.start),
+                cursor: offset.saturating_add(s.cursor),
+                end: offset.saturating_add(s.end),
             }));
         } else if len > 0 {
             out.push(SegmentView {
                 start: offset,
                 cursor: offset,
-                end: offset + len,
+                end,
             });
         }
-        offset += len;
+        offset = end;
     }
     out
+}
+
+/// The sizes of the streams before stream `i` (unknown ones as 0) and of them all (none while
+/// one is unknown), saturating like `Plan::total`: an estimate from an absurd length or a
+/// site's absurd size can't overflow the progress.
+fn sums(sizes: &[Option<u64>], i: usize) -> (u64, Option<u64>) {
+    let before = sizes[..i]
+        .iter()
+        .fold(0u64, |sum, s| sum.saturating_add(s.unwrap_or(0)));
+    let total = sizes
+        .iter()
+        .try_fold(0u64, |sum, s| s.map(|n| sum.saturating_add(n)));
+    (before, total)
 }
 
 /// Download `plan`'s streams with the engine, one after another, each over every connection it
@@ -858,13 +958,12 @@ fn fetch_pieces(
         }
         known[i] = shared.total(n, s.size);
         let sizes = sizes(plan, known);
-        let before: u64 = sizes[..i].iter().map(|s| s.unwrap_or(0)).sum();
-        let total = sizes.iter().copied().sum::<Option<u64>>();
+        let (before, total) = sums(&sizes, i);
         let connections = shared.connections();
         let speed: u64 = connections.iter().map(|c| c.speed).sum();
         let here = shared.segments(known[i].unwrap_or(0));
         report.progress(
-            before + shared.downloaded(),
+            before.saturating_add(shared.downloaded()),
             total,
             speed as f64,
             View {
@@ -872,6 +971,7 @@ fn fetch_pieces(
                 connections,
                 server: None,
                 address: Some(s.url.clone()),
+                growing: shared.growing(),
             },
         );
         if report.stopped() && !cancelled {
@@ -883,6 +983,26 @@ fn fetch_pieces(
     let ended = engine.handle.block_on(task);
     for note in shared.take_notes() {
         report.note(format!("Format {}: {note}", s.format_id));
+    }
+    if let Some(part) = shared.kept() {
+        current.kept.lock().unwrap().push(part);
+    }
+    // The stream's pieces no longer grow (joined, stopped or failed): nothing to Preview of it.
+    {
+        let sizes = sizes(plan, known);
+        let (before, total) = sums(&sizes, i);
+        report.progress(
+            before.saturating_add(shared.downloaded()),
+            total,
+            0.0,
+            View {
+                segments: segments(&sizes, i, &shared.segments(known[i].unwrap_or(0))),
+                connections: Vec::new(),
+                server: None,
+                address: Some(s.url.clone()),
+                growing: None,
+            },
+        );
     }
     *current.pieces.lock().unwrap() = None;
     current.busy.store(false, Ordering::Release);
@@ -937,11 +1057,10 @@ fn follow(
             known[i] = s.size;
         }
         let sizes = sizes(plan, known);
-        let before: u64 = sizes[..i].iter().map(|s| s.unwrap_or(0)).sum();
-        let total = sizes.iter().copied().sum::<Option<u64>>();
+        let (before, total) = sums(&sizes, i);
         let speed: u64 = s.connections.iter().map(|c| c.speed).sum();
         report.progress(
-            before + s.downloaded,
+            before.saturating_add(s.downloaded),
             total,
             speed as f64,
             View {
@@ -949,6 +1068,7 @@ fn follow(
                 connections: s.connections.clone(),
                 server: s.server.clone(),
                 address: Some(plan.streams[i].url.clone()),
+                growing: None,
             },
         );
         if matches!(
@@ -999,6 +1119,24 @@ mod tests {
         assert_eq!(cookie_header(""), None);
     }
 
+    /// #2204: the values Python's `http.cookies` quoted (TikTok's `tt_chain_token`) go as the
+    /// site set them; its server answered the quoted one 403.
+    #[test]
+    fn cookies_quoted_by_python_go_as_they_were_set() {
+        assert_eq!(
+            cookie_header(
+                r#"ttwid=1%7Cabc; Domain=.tiktok.com; Path=/; Secure; tt_chain_token="tUg/x+y=="; Domain=.tiktok.com; Path=/"#
+            )
+            .as_deref(),
+            Some("ttwid=1%7Cabc; tt_chain_token=tUg/x+y==")
+        );
+        // Python's escapes inside the quotes: `\054` a comma, `\"` a quote.
+        assert_eq!(python_unquoted(r#""a\054b\"c""#), r#"a,b"c"#);
+        assert_eq!(python_unquoted(r#""""#), "");
+        assert_eq!(python_unquoted("plain"), "plain");
+        assert_eq!(python_unquoted("\""), "\"");
+    }
+
     fn youtube() -> Value {
         json!({
             "id": "aqz-KE-bpKQ", "ext": "mp4", "format_id": "399+258",
@@ -1030,6 +1168,109 @@ mod tests {
         });
         let p = plan(&v).unwrap();
         assert_eq!(p.total(), Some(u64::MAX));
+    }
+
+    /// #2980: streams whose site says no size, only a bitrate, have one from the start (the
+    /// bitrate times the page's length, as the Download video window shows it), so the progress
+    /// has a total before the second stream begins; without a bitrate or a length, none.
+    #[test]
+    fn a_stream_known_by_its_bitrate_has_a_size_from_the_start() {
+        let v = json!({
+            "id": "x", "ext": "mp4", "format_id": "1+2", "filename": "/v/x.mp4",
+            "duration": 100.0,
+            "requested_formats": [
+                {"format_id": "1", "ext": "mp4", "protocol": "https", "tbr": 800.0,
+                 "url": "https://x.test/1"},
+                {"format_id": "2", "ext": "m4a", "protocol": "https", "abr": 128.0,
+                 "vcodec": "none", "url": "https://x.test/2"}
+            ]
+        });
+        let p = plan(&v).unwrap();
+        assert_eq!(p.streams[0].size, Some(10_000_000));
+        assert_eq!(p.streams[1].size, Some(1_600_000));
+        assert!(!p.streams[0].exact);
+        assert_eq!(p.total(), Some(11_600_000));
+        // A stream with a picture that says only its sound's rate: no size from that.
+        let mut muxed = v.clone();
+        muxed["requested_formats"][1]["vcodec"] = json!("avc1");
+        assert_eq!(
+            plan(&muxed).unwrap().streams[1].size,
+            None,
+            "abr of a picture's stream"
+        );
+        let mut none = v.clone();
+        none["duration"] = Value::Null;
+        assert_eq!(plan(&none).unwrap().total(), None, "no length");
+        let mut said = v;
+        said["requested_formats"][0]["filesize"] = json!(123);
+        assert_eq!(
+            plan(&said).unwrap().streams[0].size,
+            Some(123),
+            "the site's size first"
+        );
+    }
+
+    /// #2992 review: `abr` is the sound's rate alone, so only a format that is sound alone
+    /// (`vcodec` "none") takes its size from it; one with picture and only `abr` gets none (it
+    /// would be about a tenth of the real size), and `tbr` still counts for any format.
+    #[test]
+    fn only_sound_alone_takes_its_size_from_abr() {
+        let one = |f: Value| {
+            let mut v = json!({
+                "id": "x", "ext": "mp4", "format_id": "1", "filename": "/v/x.mp4",
+                "duration": 100.0, "protocol": "https", "url": "https://x.test/1"
+            });
+            v.as_object_mut()
+                .unwrap()
+                .extend(f.as_object().unwrap().clone());
+            plan(&v).unwrap().streams[0].size
+        };
+        assert_eq!(
+            one(json!({"abr": 128.0, "vcodec": "none"})),
+            Some(1_600_000),
+            "sound alone"
+        );
+        assert_eq!(
+            one(json!({"abr": 128.0, "vcodec": "avc1.4d401f"})),
+            None,
+            "picture and sound, only abr"
+        );
+        assert_eq!(one(json!({"abr": 128.0})), None, "no vcodec, only abr");
+        assert_eq!(
+            one(json!({"tbr": 800.0, "abr": 128.0, "vcodec": "avc1.4d401f"})),
+            Some(10_000_000),
+            "tbr for a muxed format"
+        );
+    }
+
+    /// #2992 review: a format taken again by its id (`stream_of`, the part server's way) gets no
+    /// estimate, so its read-ahead hint rests only on a size the site gave.
+    #[test]
+    fn a_format_taken_again_has_no_estimate() {
+        let v = json!({
+            "id": "x", "ext": "mp4", "format_id": "1", "filename": "/v/x.mp4",
+            "duration": 100.0, "protocol": "https", "tbr": 800.0, "url": "https://x.test/1"
+        });
+        assert_eq!(plan(&v).unwrap().streams[0].size, Some(10_000_000));
+        let f = format_of(&v, "1").unwrap();
+        assert_eq!(stream_of(f).unwrap().size, None);
+    }
+
+    /// #2992 review: the progress's sums saturate like `Plan::total` (an absurd length or size
+    /// can't overflow them), and the segments' offsets with them.
+    #[test]
+    fn the_progress_sums_saturate() {
+        let sizes = [Some(u64::MAX - 1), Some(5), None];
+        assert_eq!(sums(&sizes, 2), (u64::MAX, None));
+        assert_eq!(sums(&sizes[..2], 1), (u64::MAX - 1, Some(u64::MAX)));
+        let now = [SegmentView {
+            start: 0,
+            cursor: 3,
+            end: 10,
+        }];
+        let seg = segments(&[Some(u64::MAX - 1), Some(20)], 1, &now);
+        assert_eq!(seg[1].start, u64::MAX - 1);
+        assert_eq!(seg[1].end, u64::MAX);
     }
 
     #[test]

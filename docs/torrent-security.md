@@ -34,6 +34,8 @@ Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM foll
 
 Peers on your local network are still found: with **Find peers on the local network** on, each one announces itself there, and MDM connects to those.
 
+A peer you add yourself (a torrent's **Peers** tab → **Add peers...**) is connected to wherever it is: you typed it. The peers a magnet link names (`x.pe`) follow the rule above. A peer you ban (**Ban this peer**) is never connected to again; it is listed in **Torrent settings** → **Banned peers...** ([how](torrents.md#adding-and-banning-peers)).
+
 ## Blocking addresses
 
 **Block the addresses in this list** takes the address of a public IP blocklist, in the P2P (PeerGuardian) or eMule `.dat` format, plain or gzipped. MDM downloads it with its own downloader (your Proxy / Socks settings apply), checks it, and fetches it again every 7 days. Peers in it are refused. A list MDM can't read is left out, and the last good one stays. The engine reads the list when it starts.
@@ -41,6 +43,8 @@ Peers on your local network are still found: with **Find peers on the local netw
 ## A public tracker list
 
 **Add the trackers of this public list to public torrents** (off by default) fetches a list of public trackers with MDM's own downloader, once a day (an hour later when a fetch failed): your Proxy / Socks settings and your network adapter apply, and while the adapter's kill switch holds downloads, the list isn't fetched either. Every tracker on it is checked like a torrent's own: none on your computer or your local network is ever asked. Those trackers then see that you have your public torrents, those already in your list too, as any tracker of a torrent does. A private torrent never gets them, a list MDM can't read leaves the last good one in place, and turning the switch off doesn't take away the trackers already added.
+
+**Tasks → Torrent settings... → Own trackers...** follows the same rules: every address is checked so none on your computer or local network is contacted, and private torrents never get them.
 
 ## Files from a torrent
 
@@ -57,7 +61,7 @@ To route *everything* through another network, use a VPN for the whole computer.
 
 ## A network adapter
 
-**Options → Proxy / Socks → Network adapter** holds MDM's connections to one adapter, usually a VPN's ([Options](options.md#proxy--socks)). The torrent engine binds every socket to it: peers (TCP, uTP, and through a SOCKS proxy), HTTP and UDP trackers, the DHT and the listening port. On Linux and macOS it binds the adapter itself. On Windows it binds the adapter's address (its IPv4 one when it has one), and Windows sends a packet only through the adapter that has its source address. UPnP and local peer discovery are turned off then, because they talk to the local network rather than through the adapter.
+**Options → Proxy / Socks → Network adapter** holds MDM's connections to one adapter, usually a VPN's ([Options](options-proxy.md#network-adapter)). The torrent engine binds every socket to it: peers (TCP, uTP, and through a SOCKS proxy), HTTP and UDP trackers, the DHT and the listening port. On Linux and macOS it binds the adapter itself. On Windows it binds the adapter's address (its IPv4 one when it has one), and Windows sends a packet only through the adapter that has its source address. UPnP and local peer discovery are turned off then, because they talk to the local network rather than through the adapter.
 
 It works as a kill switch. When the adapter disconnects, running torrents stop with "… is not connected; it goes on when it is back", and they start again through the adapter when it is. Until MDM notices (within a second), the engine's sockets are still bound to an address that is gone, so nothing can leave another way. A torrent added while the adapter isn't connected doesn't start, and says why. Tracker names are still looked up by the system's DNS.
 

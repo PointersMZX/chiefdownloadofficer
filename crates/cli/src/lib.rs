@@ -44,6 +44,11 @@ enum Cmd {
         /// Folder to save into (name from the server), or a file path ending in a name.
         #[arg(short, long, default_value = ".")]
         output: PathBuf,
+        /// Another address of the same file (repeatable): parts come from it too, once it is
+        /// shown to be the same file (its size and its bytes at a few places). It gets none of
+        /// the download's cookies, Referer or headers.
+        #[arg(long = "mirror")]
+        mirrors: Vec<url::Url>,
         /// Maximum connections (1 to 128). Default: the app's exception for the address's site
         /// (Options → Connection, #1778), else 8.
         #[arg(short, long,
@@ -81,7 +86,8 @@ enum Cmd {
         #[arg(long)]
         adapter: Option<String>,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -117,10 +123,12 @@ enum Cmd {
         limit: Option<usize>,
     },
     /// Install (or update) yt-dlp for video downloads: its checksum list is verified against
-    /// yt-dlp's signing key, the program against that list.
+    /// yt-dlp's signing key, the program against that list. On Windows 7, a yt-dlp built for
+    /// Windows 7, with QuickJS for YouTube, checked against MDM's signed list.
     InstallYtdlp {
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -128,12 +136,15 @@ enum Cmd {
         #[arg(long, value_parser = parse_proxy)]
         proxy: Option<Proxy>,
     },
-    /// Install (or update) ffmpeg, for the video qualities that merge video and audio: BtbN's
-    /// LGPL build, checked against its release's SHA-256 list (x64 and ARM64 Windows; elsewhere
-    /// the system's, and on 32-bit Windows one chosen in Helpers).
+    /// Install (or update) ffmpeg, for the video qualities that merge video and audio: MDM's own
+    /// slim build (Windows x64, ARM64 and 32-bit; Linux and macOS on x64 and ARM64), the one MDM's
+    /// signed list of checked builds names, its SHA-256 checked (on Windows, BtbN's LGPL build
+    /// where the list names none). The copy MDM's Windows installer or zip brought is put in place
+    /// first, with no download. Not in a Flatpak, whose runtime brings ffmpeg.
     InstallFfmpeg {
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -145,7 +156,8 @@ enum Cmd {
     /// its author's signing key, the program against that list (Windows and Linux x86-64).
     InstallGalleryDl {
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -162,7 +174,8 @@ enum Cmd {
     #[command(alias = "install-deno")]
     InstallJsRuntime {
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -194,7 +207,8 @@ enum Cmd {
         #[arg(long)]
         adapter: Option<String>,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -207,7 +221,8 @@ enum Cmd {
         /// The page's address (YouTube, Vimeo, ...).
         url: String,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -223,7 +238,8 @@ enum Cmd {
         /// the best single file; "ba" the sound alone as the site has it (not converted);
         /// "mp3:320", "mp3:256", "mp3:192" or "mp3:128" the sound as an MP3 at that bitrate,
         /// "mp3:0" at its best variable one; "opus:" as Opus; "flac:" as FLAC (lossless, but it
-        /// can't add quality a lossy source doesn't have). Conversions need ffmpeg. Without it
+        /// can't add quality a lossy source doesn't have). Conversions need ffmpeg. "subs:" the
+        /// subtitles alone, those `--subs` names, without the video (#2542). Without it
         /// (and `--quality`), the best, as the Download video window starts on: the best picture
         /// with the best sound joined to it (with ffmpeg), else the best file with both.
         #[arg(short, long, conflicts_with = "quality")]
@@ -250,6 +266,12 @@ enum Cmd {
         /// Split the video into multiple files based on its chapters (needs ffmpeg).
         #[arg(long)]
         split_chapters: bool,
+        /// The file a video is saved in (#2667): "mp4" (its streams joined into an MP4, a single
+        /// file kept as the site has it) or "mkv" (every stream copied into an MKV as it comes,
+        /// each sound and subtitle track kept, nothing encoded again; needs ffmpeg). A sound
+        /// alone and the subtitles alone keep their own files.
+        #[arg(long, default_value = "mp4", value_parser = parse_container)]
+        container: mdm_tools::video::Container,
         /// Connections per stream (1 to 128), as `get`'s: MDM's engine downloads the streams
         /// yt-dlp finds (#769), one in pieces (HLS, DASH) this many pieces at once.
         #[arg(short, long, default_value_t = Options::default().max_connections,
@@ -260,7 +282,8 @@ enum Cmd {
         #[arg(long)]
         adapter: Option<String>,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -279,7 +302,8 @@ enum Cmd {
         #[arg(long, value_parser = clap::value_parser!(u64).range(1..))]
         count: Option<u64>,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -305,6 +329,26 @@ enum Cmd {
         /// Split each video into multiple files based on its chapters (needs ffmpeg).
         #[arg(long)]
         split_chapters: bool,
+        /// Subtitles to save with every video (#2670), as for `video-get`: language codes
+        /// separated by commas ("en,fr"), "all" for every one the uploader gave, or "none". A
+        /// video without them is saved without them.
+        #[arg(long, default_value = "none")]
+        subs: String,
+        /// Take the subtitles from the site's automatic captions instead of the uploader's.
+        #[arg(long)]
+        auto_subs: bool,
+        /// Put the subtitles into each video file instead of beside it (needs ffmpeg).
+        #[arg(long)]
+        embed_subs: bool,
+        /// The file each video is saved in, as for `video-get`: "mp4" or "mkv" (needs ffmpeg).
+        #[arg(long, default_value = "mp4", value_parser = parse_container)]
+        container: mdm_tools::video::Container,
+        /// The name each video is saved under (#2653): {number} (its place in the list, with
+        /// leading zeros), {title}, {channel}, {date} (2026-12-06), {id}, with any text between
+        /// them, as "{number} - {title}"; a field the list doesn't give is left out. By default
+        /// its title.
+        #[arg(long, default_value = mdm_tools::playlist::TEMPLATE)]
+        name_template: String,
         /// The first entry (from 1).
         #[arg(long, default_value_t = 1, value_parser = clap::value_parser!(u64).range(1..))]
         from: u64,
@@ -312,7 +356,8 @@ enum Cmd {
         #[arg(long, value_parser = clap::value_parser!(u64).range(1..))]
         count: Option<u64>,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -436,6 +481,33 @@ enum Cmd {
     /// Show a new code that pairs a phone or a browser with the running app's remote control
     /// (#141, #157): its address, the code and a QR code to scan.
     Pair,
+    /// Send to device (#2141, automation API): the MDMs the running app sends to, and those
+    /// found on the local network.
+    Devices,
+    /// Pair the running app with the MDM at ADDRESS (`192.168.1.20`, `https://host:8463/`) with
+    /// the code it shows (its Pair a device...), to send it downloads (#2141).
+    PairWith {
+        /// The other MDM's remote control address.
+        address: String,
+        /// The 8-digit code it shows.
+        code: String,
+    },
+    /// Send downloads (by id) or an address to a paired MDM (#2141): a finished download as its
+    /// file, another as its address.
+    Send {
+        /// The paired MDM, by its id or name (`devices` lists them).
+        device: String,
+        /// The downloads to send, by id (`status` lists them).
+        ids: Vec<u64>,
+        /// An address to send instead of (or with) downloads of the list.
+        #[arg(long)]
+        url: Option<String>,
+    },
+    /// Unpair the running app from a paired MDM, on both sides (#2141).
+    Unpair {
+        /// The paired MDM, by its id or name.
+        device: String,
+    },
     /// Turn the running app's automation API on or off (off by default).
     Api {
         /// on or off.
@@ -485,7 +557,8 @@ enum Cmd {
         #[arg(long)]
         direct: bool,
         /// The proxy for this run, instead of the app's Options → Proxy / Socks: "none", "system"
-        /// (the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY variables, else the system's settings), or
+        /// (the system's settings; outside Windows the HTTPS_PROXY / HTTP_PROXY / ALL_PROXY
+        /// variables first), or
         /// an address: http://host:port, https://, socks5://, socks5h:// (the proxy looks the
         /// names up), socks4://, socks4a://. A login: the user name in the address
         /// (socks5://ann@host:1080) and the password in MDM_PROXY_PASSWORD, never on the command
@@ -821,6 +894,42 @@ fn pair(json: bool) -> anyhow::Result<()> {
     }
 }
 
+fn send_to(ask: mdm_ipc::SendTo) -> mdm_ipc::Command {
+    mdm_ipc::Command {
+        send_to: Some(ask),
+        ..Default::default()
+    }
+}
+
+/// `pair-with`: the running app pairs in the background; its devices are asked until the
+/// pairing is done (20 s at most), then printed.
+fn pair_with(address: String, code: String) -> anyhow::Result<()> {
+    let request = |cmd: &mdm_ipc::Command| {
+        mdm_ipc::request(cmd)
+            .map_err(|e| anyhow::anyhow!("Mister Download Manager isn't running ({e})"))
+    };
+    let first = request(&send_to(mdm_ipc::SendTo::Pair { address, code }))?;
+    if serde_json::from_str::<mdm_ipc::api::ErrorAnswer>(&first).is_ok() {
+        println!("{first}");
+        return Err(Reported.into());
+    }
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    loop {
+        std::thread::sleep(std::time::Duration::from_millis(250));
+        let answer = request(&send_to(mdm_ipc::SendTo::Devices))?;
+        let state: Option<mdm_ipc::api::DevicesAnswer> = serde_json::from_str(&answer).ok();
+        let pairing = state.and_then(|s| s.pairing);
+        if pairing.as_deref() != Some("pairing") || std::time::Instant::now() > until {
+            println!("{answer}");
+            return if pairing.as_deref() == Some("paired") {
+                Ok(())
+            } else {
+                Err(Reported.into())
+            };
+        }
+    }
+}
+
 /// An automation API action on the running app's downloads; prints its answer.
 fn act(action: &str, ids: Vec<u64>) -> anyhow::Result<()> {
     ask(mdm_ipc::Command {
@@ -912,6 +1021,8 @@ pub struct Net {
     /// Torrent settings' public tracker list (#1776), when it is on: `torrent-get` adds it to a
     /// public torrent as the app does.
     pub public_trackers: Option<PublicTrackers>,
+    /// User's own trackers from Torrent settings (#1959), added to new public torrents.
+    pub extra_trackers: Vec<String>,
     /// Options → Connection's site rules and exceptions (#1778): `get` and `resume` ask a site
     /// as the app does, where the command line doesn't say otherwise; a rule's proxy (#1960)
     /// for downloads and the helpers' runs, unless the command gives its own `--proxy`.
@@ -919,8 +1030,9 @@ pub struct Net {
 }
 
 /// Torrent settings → Network (#40) for `torrent-info` and `torrent-get`'s session, as the app's
-/// takes them: the DHT, finding peers on the local network, UPnP, incoming connections and uTP.
-/// Without the app's settings, all on (the engine's defaults, as the app's own are).
+/// takes them: the DHT, finding peers on the local network, UPnP, incoming connections, uTP and
+/// encryption (#2654). Without the app's settings, the engine's defaults (as the app's own are):
+/// all on, encryption preferred.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TorrentNet {
     pub dht: bool,
@@ -928,6 +1040,7 @@ pub struct TorrentNet {
     pub upnp: bool,
     pub listen: bool,
     pub utp: bool,
+    pub encryption: mdm_torrent::Encryption,
 }
 
 impl Default for TorrentNet {
@@ -938,6 +1051,7 @@ impl Default for TorrentNet {
             upnp: true,
             listen: true,
             utp: true,
+            encryption: mdm_torrent::Encryption::Prefer,
         }
     }
 }
@@ -979,6 +1093,7 @@ struct Conn {
     torrent_proxy: TorrentProxy,
     torrent_net: TorrentNet,
     public_trackers: Option<PublicTrackers>,
+    extra_trackers: Vec<String>,
     sites: SiteRules,
 }
 
@@ -1042,6 +1157,7 @@ impl Conn {
             torrent_proxy: net.torrent_proxy.clone(),
             torrent_net: net.torrent_net.clone(),
             public_trackers: net.public_trackers.clone(),
+            extra_trackers: net.extra_trackers.clone(),
             sites,
         }
     }
@@ -1053,6 +1169,8 @@ impl Conn {
         mdm_tools::proc::set_site_rules(&self.sites.rules);
         mdm_tools::proc::set_dns(self.dns.clone());
         mdm_tools::proc::set_route(self.route.clone());
+        // A video look-up's User-Agents, as the app keeps them (#2559).
+        mdm_tools::agents::use_tools_folder();
         *CONN.write().unwrap() = Some(self);
     }
 }
@@ -1252,6 +1370,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             cookie,
             checksum,
             direct,
+            mirrors,
             ..
         } => {
             let dest = if output.is_dir() {
@@ -1262,6 +1381,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             let mut headers = build_headers(&headers, referer, user_agent, cookie)?;
             let opts = Options {
                 checksum,
+                mirrors,
                 ..opts(Options::default().max_connections)
             };
             let opts = with_site_rules(&conn().sites, &url, connections, &mut headers, opts);
@@ -1432,7 +1552,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                     return Ok(());
                 }
             };
-            let merge = mdm_tools::ffmpeg::installed(&dir).is_some();
+            let merge = mdm_tools::ffmpeg::installed_or_bundled(&dir).is_some();
             let choices = mdm_tools::resolve::choices(&v, merge);
             // The subtitles a person would be offered (the automatic ones: the spoken
             // language's and English).
@@ -1533,13 +1653,25 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             from,
             count,
             split_chapters,
+            name_template,
+            subs,
+            auto_subs,
+            embed_subs,
+            container,
             ..
         } => {
             mdm_tools::video::set_split_chapters(split_chapters);
+            // None with the sound alone, as the window does (#2670).
+            let subs = if mdm_tools::resolve::sound_only(&format, "") {
+                Default::default()
+            } else {
+                subs_arg(&subs, auto_subs, embed_subs)
+            };
             let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
             let tool = mdm_tools::installed(&dir)
                 .ok_or_else(|| anyhow::anyhow!("yt-dlp is not installed (install-ytdlp)"))?;
-            let ffmpeg = mdm_tools::ffmpeg::installed(&dir).map(|f| f.exe);
+            let ffmpeg = mdm_tools::ffmpeg::installed_or_bundled(&dir).map(|f| f.exe);
+            let container = video_container(container, ffmpeg.is_some(), &format)?;
             let to = count.map(|c| from.saturating_add(c).saturating_sub(1));
             let listing = mdm_tools::playlist::Listing::start(
                 &tool.exe,
@@ -1565,17 +1697,25 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                 p.title.as_deref().unwrap_or("playlist"),
             ));
             std::fs::create_dir_all(&folder)?;
-            let ext = mdm_tools::resolve::mp3_quality(&format).map_or("mp4", |_| "mp3");
+            let ext = match container {
+                mdm_tools::video::Container::Mkv => "mkv",
+                mdm_tools::video::Container::Mp4 => {
+                    mdm_tools::resolve::mp3_quality(&format).map_or("mp4", |_| "mp3")
+                }
+            };
             let n = entries.len();
+            let last = entries.iter().map(|e| e.index).max().unwrap_or(0);
+            let width = mdm_tools::playlist::number_width(p.total.unwrap_or(0).max(last));
             let mut failed = 0;
             for (i, e) in entries.iter().enumerate() {
-                let name = format!("{}.{ext}", mdm_engine::naming::sanitize(&e.title));
+                let named = mdm_tools::playlist::fill(&name_template, e, width);
+                let name = format!("{}.{ext}", mdm_engine::naming::sanitize(&named));
                 let free = mdm_engine::naming::stem_destination(&folder, &name, |_| false);
                 let stem = free
                     .file_stem()
                     .map(|s| s.to_string_lossy().into_owned())
                     .unwrap_or_else(|| "video".into());
-                let job = mdm_tools::video::VideoJob::start(
+                let job = mdm_tools::video::VideoJob::start_with(
                     &tool.exe,
                     &e.url,
                     &format,
@@ -1585,8 +1725,13 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                     ffmpeg.as_deref(),
                     None,
                     &Default::default(),
-                    &Default::default(),
+                    &subs,
+                    Vec::new(),
+                    None,
                     Some(video_engine(connections, &e.url)),
+                    None,
+                    None,
+                    container,
                 )?;
                 let state = loop {
                     tokio::time::sleep(std::time::Duration::from_millis(500)).await;
@@ -1688,7 +1833,8 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                 );
             }
             let folder = m.folder_in(&output);
-            let torrent = with_public_list(&m.torrent).await;
+            let torrent = with_extra_trackers(&m.torrent);
+            let torrent = with_public_list(&torrent).await;
             let hash = t
                 .add(&torrent, &folder, files, m.peers.clone(), false)
                 .await?;
@@ -1753,6 +1899,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             auto_subs,
             embed_subs,
             split_chapters,
+            container,
             connections,
             ..
         } => {
@@ -1783,7 +1930,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                 Some(d) => (d.address.clone(), d.browser(&Default::default())),
                 None => (url.clone(), Default::default()),
             };
-            let ffmpeg = mdm_tools::ffmpeg::installed(&dir).map(|f| f.exe);
+            let ffmpeg = mdm_tools::ffmpeg::installed_or_bundled(&dir).map(|f| f.exe);
             // The qualities Download video lists for it (#1240), and the one it starts on, or
             // the height asked's nearest.
             let choices = mdm_tools::resolve::choices(&v, ffmpeg.is_some());
@@ -1791,16 +1938,23 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                 Some(f) => f,
                 None => pick_quality(&v, &choices, quality, ffmpeg.is_some(), json)?,
             };
+            let container = video_container(container, ffmpeg.is_some(), &format)?;
             // A stem no file in the folder has, whatever the extension: yt-dlp takes any
             // `<stem>.*` there as its own (#32). The extension only sizes the name.
-            let ext = mdm_tools::resolve::audio_conversion(&format).map_or("mp4", |a| a.format);
+            let ext = if mdm_tools::resolve::subtitles_only(&format) {
+                "srt"
+            } else if container == mdm_tools::video::Container::Mkv {
+                "mkv"
+            } else {
+                mdm_tools::resolve::audio_conversion(&format).map_or("mp4", |a| a.format)
+            };
             let name = format!("{}.{ext}", mdm_engine::naming::sanitize(&v.title));
             let free = mdm_engine::naming::stem_destination(&output, &name, |_| false);
             let stem = free
                 .file_stem()
                 .map(|s| s.to_string_lossy().into_owned())
                 .unwrap_or_else(|| "video".into());
-            let job = mdm_tools::video::VideoJob::start(
+            let job = mdm_tools::video::VideoJob::start_with(
                 &tool.exe,
                 &address,
                 &format,
@@ -1812,7 +1966,12 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                 None,
                 &browser,
                 &subs,
+                Vec::new(),
+                None,
                 Some(video_engine(connections, &address)),
+                None,
+                None,
+                container,
             )?;
             // The download's log as it comes (a quality not served falling back to the
             // nearest, #94; a server given up), as the window's log has it.
@@ -1960,6 +2119,10 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             ..Default::default()
         }),
         Cmd::Pair => pair(json),
+        Cmd::Devices => ask(send_to(mdm_ipc::SendTo::Devices)),
+        Cmd::PairWith { address, code } => pair_with(address, code),
+        Cmd::Send { device, ids, url } => ask(send_to(mdm_ipc::SendTo::Send { device, ids, url })),
+        Cmd::Unpair { device } => ask(send_to(mdm_ipc::SendTo::Forget { device })),
         Cmd::Api { state } => ask(mdm_ipc::Command {
             api: Some(state == "on"),
             ..Default::default()
@@ -2073,6 +2236,31 @@ enum Quality {
     Height(u32),
     /// The window's "Most compatible (H.264 + AAC)".
     Compatible,
+}
+
+/// `video-get --container` and `playlist-get --container` (#2667): "mp4" or "mkv".
+fn parse_container(s: &str) -> Result<mdm_tools::video::Container, String> {
+    mdm_tools::video::Container::parse(s).ok_or_else(|| format!("\"{s}\": mp4 or mkv"))
+}
+
+/// The file a video of `format` is saved in when `asked` is (#2667): an MKV needs ffmpeg, which
+/// moves the streams into it (an error without it, never an MP4 in its place); a sound alone and
+/// the subtitles alone keep their own files.
+fn video_container(
+    asked: mdm_tools::video::Container,
+    ffmpeg: bool,
+    format: &str,
+) -> anyhow::Result<mdm_tools::video::Container> {
+    use mdm_tools::video::Container;
+    let video =
+        !mdm_tools::resolve::subtitles_only(format) && !mdm_tools::resolve::sound_only(format, "");
+    match asked {
+        Container::Mkv if !video => Ok(Container::Mp4),
+        Container::Mkv if !ffmpeg => {
+            anyhow::bail!("an MKV needs ffmpeg to move the streams into it (install-ffmpeg)")
+        }
+        c => Ok(c),
+    }
 }
 
 /// `video-get --quality`: a height, as "1080" or "1080p", or "compatible" (#1439).
@@ -2454,6 +2642,8 @@ async fn watch(dl: Download, json: bool) -> anyhow::Result<()> {
     let mut last = (Instant::now(), dl.snapshot().downloaded);
     let mut speed = 0.0;
     let mut tick = tokio::time::interval(Duration::from_millis(500));
+    // The mirrors' events said so far (#1693).
+    let mut said = 0u64;
     loop {
         tokio::select! {
             _ = tick.tick() => {}
@@ -2473,6 +2663,22 @@ async fn watch(dl: Download, json: bool) -> anyhow::Result<()> {
             0.7 * speed + 0.3 * inst
         };
         last = (Instant::now(), s.downloaded);
+        // What its mirrors do (#1693), each on a line of its own as it happens.
+        if !s.mirrors.is_empty() {
+            let from = said;
+            for e in s.events.iter().filter(|e| e.seq > from) {
+                said = e.seq;
+                let t = &e.text;
+                if t.starts_with("Mirror ") || t.starts_with("Comparing ") || t.contains("mirrors")
+                {
+                    if json {
+                        emit(json!({ "event": "mirror", "text": t }));
+                    } else {
+                        println!("\r{t}");
+                    }
+                }
+            }
+        }
         let active = s
             .connections
             .iter()
@@ -2510,7 +2716,40 @@ async fn watch(dl: Download, json: bool) -> anyhow::Result<()> {
     if !json {
         println!();
     }
-    let file = dl.snapshot().file;
+    let end = dl.snapshot();
+    let file = end.file.clone();
+    // Where the bytes came from (#1693).
+    if !end.mirrors.is_empty() {
+        let from_mirrors: u64 = end.mirrors.iter().map(|m| m.bytes).sum();
+        let own = end.downloaded.saturating_sub(from_mirrors);
+        if json {
+            emit(json!({
+                "event": "sources",
+                "own": own,
+                "mirrors": end.mirrors.iter().map(|m| {
+                    // Never a password the address carries.
+                    let mut url = m.url.clone();
+                    let _ = url.set_password(None);
+                    json!({
+                        "url": url.as_str(),
+                        "bytes": m.bytes,
+                        "state": m.state.to_string(),
+                    })
+                }).collect::<Vec<_>>(),
+            }));
+        } else {
+            println!("from its own address: {} ({own} bytes)", mb(own));
+            for m in &end.mirrors {
+                println!(
+                    "from mirror {}: {} ({} bytes), {}",
+                    m.place(),
+                    mb(m.bytes),
+                    m.bytes,
+                    m.state
+                );
+            }
+        }
+    }
     match dl.wait().await {
         Ok(out) => {
             let secs = started.elapsed().as_secs_f64();
@@ -2521,11 +2760,19 @@ async fn watch(dl: Download, json: bool) -> anyhow::Result<()> {
                     algo.name()
                 )
             });
+            // The server never said the file's size, not even asked again (#2222): whether all
+            // of it arrived couldn't be checked.
+            let unchecked = out.size_unchecked.then_some(
+                "the server never said the file's size, so it couldn't be checked that all of it arrived",
+            );
             if json {
                 let mut done =
                     json!({ "event": "done", "path": out.path, "size": out.size, "seconds": secs });
                 if let Some(w) = &warning {
                     done["warning"] = json!(w);
+                }
+                if let Some(u) = unchecked {
+                    done["size_unchecked"] = json!(u);
                 }
                 emit(done);
             } else {
@@ -2534,7 +2781,7 @@ async fn watch(dl: Download, json: bool) -> anyhow::Result<()> {
                     out.path.display(),
                     mb(out.size)
                 );
-                if let Some(w) = &warning {
+                for w in warning.as_deref().into_iter().chain(unchecked) {
                     eprintln!("warning: {w}");
                 }
             }
@@ -2593,6 +2840,7 @@ fn session_config(c: &Conn, dir: std::path::PathBuf) -> anyhow::Result<mdm_torre
         upnp: n.upnp,
         listen: n.listen,
         utp: n.utp,
+        encryption: n.encryption,
         ..mdm_torrent::Config::new(dir)
     })
 }
@@ -2620,23 +2868,60 @@ async fn with_public_list(torrent: &[u8]) -> Vec<u8> {
     out
 }
 
+/// `torrent` with user's own trackers from Torrent settings (#1959), never to a private torrent.
+/// Said on stderr.
+fn with_extra_trackers(torrent: &[u8]) -> Vec<u8> {
+    let extra = conn().extra_trackers;
+    let (out, said) = extra_trackers_added(torrent, &extra);
+    if let Some(said) = said {
+        eprintln!("{said}");
+    }
+    out
+}
+
+/// [`with_extra_trackers`] once the list is in hand: the bytes, and what to say (nothing when
+/// nothing is added).
+fn extra_trackers_added(torrent: &[u8], list: &[String]) -> (Vec<u8>, Option<String>) {
+    trackers_added(
+        torrent,
+        list,
+        "a private torrent: your own trackers aren't added",
+        "from Torrent settings",
+        mdm_torrent::trackers::add_if_public,
+    )
+}
+
 /// [`with_public_list`] once the list is in hand: the bytes, and what to say (nothing when the
 /// list added nothing).
 fn public_list_added(torrent: &[u8], list: &[String]) -> (Vec<u8>, Option<String>) {
-    if mdm_torrent::trackers::private(torrent) {
-        let said = "a private torrent: the public tracker list isn't added";
-        return (
-            torrent.to_vec(),
-            (!list.is_empty()).then(|| said.to_owned()),
-        );
+    trackers_added(
+        torrent,
+        list,
+        "a private torrent: the public tracker list isn't added",
+        "from the public list",
+        mdm_torrent::public_trackers::add_to,
+    )
+}
+
+fn trackers_added(
+    torrent: &[u8],
+    list: &[String],
+    private_msg: &str,
+    from_label: &str,
+    add: impl FnOnce(&[u8], &[String]) -> Option<Vec<u8>>,
+) -> (Vec<u8>, Option<String>) {
+    if list.is_empty() {
+        return (torrent.to_vec(), None);
     }
-    match mdm_torrent::public_trackers::add_to(torrent, list) {
+    if mdm_torrent::trackers::private(torrent) {
+        return (torrent.to_vec(), Some(private_msg.to_owned()));
+    }
+    match add(torrent, list) {
         Some(with) => {
             let n = mdm_torrent::trackers::listed(&with)
                 .len()
                 .saturating_sub(mdm_torrent::trackers::listed(torrent).len());
-            let said = format!("{n} tracker(s) added from the public list");
-            (with, Some(said))
+            (with, Some(format!("{n} tracker(s) added {from_label}")))
         }
         None => (torrent.to_vec(), None),
     }
@@ -2899,6 +3184,67 @@ mod tests {
         assert_eq!(public_list_added(&private, &[]), (private, None));
     }
 
+    /// #1959: `torrent-get` adds user's own trackers to public torrents only, before the public
+    /// list, deduplicated across both, preserving the info hash and filtering local trackers.
+    #[test]
+    fn torrent_get_adds_own_trackers_to_public_torrents_only() {
+        let info = |private: bool| {
+            format!(
+                "d6:lengthi5e4:name1:a12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaa{}e",
+                if private { "7:privatei1e" } else { "" }
+            )
+        };
+        let torrent = |private: bool| {
+            let own = "http://own.example/announce";
+            format!("d8:announce{}:{own}4:info{}e", own.len(), info(private)).into_bytes()
+        };
+        let hash = |t: &[u8]| {
+            mdm_torrent::librqbit::torrent_from_bytes(t)
+                .unwrap()
+                .info_hash
+        };
+        let extra = [
+            "https://extra.example/announce".to_owned(),
+            "udp://shared.example:1337/announce".to_owned(),
+            "http://192.168.1.1/announce".to_owned(),
+        ];
+        let public_list = [
+            "udp://shared.example:1337/announce".to_owned(),
+            "https://pub.example/announce".to_owned(),
+        ];
+        let public = torrent(false);
+        let (after_extra, said) = extra_trackers_added(&public, &extra);
+        assert_eq!(
+            said.as_deref(),
+            Some("2 tracker(s) added from Torrent settings")
+        );
+        let (after_both, said_pub) = public_list_added(&after_extra, &public_list);
+        assert_eq!(
+            said_pub.as_deref(),
+            Some("1 tracker(s) added from the public list")
+        );
+        assert_eq!(
+            mdm_torrent::trackers::listed(&after_both),
+            [
+                "http://own.example/announce",
+                "https://extra.example/announce",
+                "udp://shared.example:1337/announce",
+                "https://pub.example/announce",
+            ]
+        );
+        assert_eq!(hash(&after_both), hash(&public));
+
+        // Private: untouched, note emitted.
+        let private = torrent(true);
+        let (out, said) = extra_trackers_added(&private, &extra);
+        assert_eq!(out, private);
+        assert!(said.unwrap().contains("private"));
+
+        // Empty list: untouched, nothing said.
+        assert_eq!(extra_trackers_added(&public, &[]), (public.clone(), None));
+        assert_eq!(extra_trackers_added(&private, &[]), (private, None));
+    }
+
     /// `torrent-info` and `torrent-get` take Torrent settings' network switches: the DHT turned
     /// off there isn't started here, nor local discovery, UPnP, incoming connections or uTP.
     #[test]
@@ -2909,6 +3255,7 @@ mod tests {
             upnp: false,
             listen: false,
             utp: false,
+            encryption: mdm_torrent::Encryption::Require,
         };
         let net = Net {
             torrent_net: off,
@@ -2923,6 +3270,7 @@ mod tests {
             (c.dht, c.lsd, c.upnp, c.listen, c.utp),
             (false, false, false, false, false)
         );
+        assert_eq!(c.encryption, mdm_torrent::Encryption::Require);
         assert_eq!((c.proxy, c.require_authorization), (None, false));
         // Without the app's settings: the engine's defaults.
         let c = session_config(&Conn::of(&cmd, &Net::default()), dir).unwrap();
@@ -3007,6 +3355,7 @@ mod tests {
             torrent_proxy: TorrentProxy::Through("socks5://127.0.0.1:1080".into()),
             torrent_net: TorrentNet::default(),
             public_trackers: None,
+            extra_trackers: vec!["https://extra.example/announce".into()],
             sites: SiteRules::default(),
         };
         let cmd = |args: &[&str]| {
@@ -3016,8 +3365,13 @@ mod tests {
         };
         let c = Conn::of(&cmd(&["get", "http://a.test/f"]), &net);
         assert_eq!(
-            (c.proxy, c.dns, c.route),
-            (net.proxy.clone(), net.dns.clone(), mdm_engine::Route::Any)
+            (c.proxy, c.dns, c.route, c.extra_trackers),
+            (
+                net.proxy.clone(),
+                net.dns.clone(),
+                mdm_engine::Route::Any,
+                net.extra_trackers.clone(),
+            )
         );
         let c = Conn::of(
             &cmd(&[
@@ -3093,6 +3447,39 @@ mod tests {
         );
     }
 
+    /// #2667: `--container mkv` for a video needs ffmpeg (said, never an MP4 instead); a sound
+    /// alone and the subtitles alone keep their own files; anything but mp4 or mkv is refused.
+    #[test]
+    fn an_mkv_is_a_video_with_ffmpeg() {
+        use mdm_tools::video::Container;
+        assert_eq!(
+            video_container(Container::Mkv, true, "bv*+ba/b").unwrap(),
+            Container::Mkv
+        );
+        let err = video_container(Container::Mkv, false, "b").unwrap_err();
+        assert!(err.to_string().contains("install-ffmpeg"), "{err}");
+        for sound in ["ba", "mp3:320", "opus:", "subs:"] {
+            assert_eq!(
+                video_container(Container::Mkv, false, sound).unwrap(),
+                Container::Mp4,
+                "{sound}"
+            );
+        }
+        assert_eq!(
+            video_container(Container::Mp4, false, "b").unwrap(),
+            Container::Mp4
+        );
+        let cli = Cli::try_parse_from([NAME, "video-get", "u", "--container", "MKV"]).unwrap();
+        assert!(matches!(
+            cli.cmd,
+            Cmd::VideoGet {
+                container: Container::Mkv,
+                ..
+            }
+        ));
+        assert!(Cli::try_parse_from([NAME, "video-get", "u", "--container", "webm"]).is_err());
+    }
+
     /// #1240: `video-get --quality` takes a height as people write it.
     #[test]
     fn a_quality_is_a_height() {
@@ -3118,6 +3505,42 @@ mod tests {
         assert!(parse_quality("best").unwrap_err().contains("compatible"));
         // One or the other.
         assert!(Cli::try_parse_from([NAME, "video-get", "u", "-q", "720", "-f", "b"]).is_err());
+    }
+
+    /// #2670: a playlist's videos with their subtitles, asked as `video-get` asks them.
+    #[test]
+    fn playlist_get_takes_subtitles() {
+        let cli = Cli::try_parse_from([
+            NAME,
+            "playlist-get",
+            "https://v.example/list",
+            "--subs",
+            "en,fr",
+            "--auto-subs",
+            "--embed-subs",
+        ]);
+        let Ok(Cmd::PlaylistGet {
+            subs,
+            auto_subs,
+            embed_subs,
+            ..
+        }) = cli.map(|c| c.cmd)
+        else {
+            panic!("playlist-get");
+        };
+        assert_eq!(
+            subs_arg(&subs, auto_subs, embed_subs),
+            mdm_tools::video::Subs {
+                langs: vec!["en".into(), "fr".into()],
+                automatic: true,
+                embed: true,
+            }
+        );
+        let plain = Cli::try_parse_from([NAME, "playlist-get", "https://v.example/list"]);
+        assert!(matches!(
+            plain.map(|c| c.cmd),
+            Ok(Cmd::PlaylistGet { subs, auto_subs: false, embed_subs: false, .. }) if subs == "none"
+        ));
     }
 
     /// #1240: a page like Bilibili's (pictures and sounds apart): with ffmpeg, the best picture
@@ -3832,6 +4255,36 @@ mod tests {
         assert_eq!(via(&host, false, None).await, None);
         let broken: &'static Fake = Box::leak(Box::new(Fake { broken: true }));
         assert_eq!(via(&host, false, Some(broken)).await, None);
+    }
+
+    #[test]
+    fn send_to_commands_parse() {
+        let cli = Cli::try_parse_from([
+            "misterdownloadmanager-cli",
+            "send",
+            "Phone",
+            "3",
+            "4",
+            "--url",
+            "https://example.com/a.zip",
+        ])
+        .unwrap();
+        let Cmd::Send { device, ids, url } = cli.cmd else {
+            panic!("not send")
+        };
+        assert_eq!(device, "Phone");
+        assert_eq!(ids, [3, 4]);
+        assert_eq!(url.as_deref(), Some("https://example.com/a.zip"));
+        let cli = Cli::try_parse_from([
+            "misterdownloadmanager-cli",
+            "pair-with",
+            "192.168.1.20",
+            "12345678",
+        ])
+        .unwrap();
+        assert!(matches!(cli.cmd, Cmd::PairWith { .. }));
+        let line = serde_json::to_string(&send_to(mdm_ipc::SendTo::Devices)).unwrap();
+        assert!(line.contains(r#""send_to":{"do":"devices"}"#), "{line}");
     }
 
     #[test]
