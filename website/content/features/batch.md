@@ -4,7 +4,7 @@ title: Batch download numbered files and lists of links
 headline: A whole numbered series from one address.
 line: One address with an asterisk fetches a numbered series; a text file of links adds them all.
 lede: Files named photo001.jpg to photo150.jpg don't need 150 clicks. Write the address once with an asterisk where the number changes, and MDM queues every file. A list of links in a text file goes in just as easily.
-description: Batch downloads in Chief Download Officer: a numbered series of files from one address with an asterisk, or every link in a text file at once.
+description: Batch downloads in Mister Download Manager: a numbered series of files from one address with an asterisk, or every link in a text file at once.
 group: downloading
 order: 80
 since: 0.1.0
@@ -55,3 +55,10 @@ Imported lists open in [Link grabber](/features/link-grabber.html): the links so
 packages, each one checked online with its real name and size, and offline links unticked. A
 batch download of links from a file host goes through your
 [debrid account](/features/debrid.html) when its service supports the host.
+
+<!--@coming 0.6.0-->
+
+## Links from anything you copy
+
+Copy a forum post or a list, in any shape, and MDM finds every link and opens them in Link
+grabber, ticked and sorted. Magnet links are added as torrents.

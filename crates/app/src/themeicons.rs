@@ -32,10 +32,18 @@ pub const NEEDS: &[(&str, &str)] = &[
     ("tb-stop-all", "Toolbar: Stop all"),
     ("tb-delete", "Toolbar: Delete"),
     ("tb-delete-completed", "Toolbar: Delete completed"),
+    (
+        "tb-delete-missing",
+        "Toolbar: Delete the entries whose file is gone",
+    ),
     ("tb-options", "Toolbar: Options"),
     ("tb-scheduler", "Toolbar: Scheduler"),
     ("tb-start-queue", "Toolbar: Start queue"),
     ("tb-stop-queue", "Toolbar: Stop queue"),
+    (
+        "tb-preview",
+        "Toolbar: Preview pane (drawn mirrored in a right-to-left interface)",
+    ),
     ("cat-all", "Categories: All downloads"),
     ("cat-compressed", "Categories: Compressed"),
     ("cat-documents", "Categories: Documents (and General)"),
@@ -319,9 +327,9 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
             "st-checking.svg", "st-complete.svg", "st-downloading.svg", "st-error.svg",
             "st-paused.svg", "st-queued.svg", "st-seeding.svg", "tb-add-torrent.svg",
             "tb-add-url.svg",
-            "tb-delete-completed.svg", "tb-delete.svg", "tb-options.svg", "tb-resume.svg",
+            "tb-delete-completed.svg", "tb-delete-missing.svg", "tb-delete.svg", "tb-options.svg", "tb-resume.svg",
             "tb-scheduler.svg", "tb-start-queue.svg", "tb-stop-all.svg", "tb-stop-queue.svg",
-            "tb-stop.svg", "ui-close.svg", "ui-maximize.svg", "ui-minimize.svg", "ui-restore.svg",
+            "tb-stop.svg", "tb-preview.svg", "ui-close.svg", "ui-maximize.svg", "ui-minimize.svg", "ui-restore.svg",
             "ui-to-tray-symbolic.png"];
         24: ["cat-all.svg", "cat-compressed.svg", "cat-documents.svg", "cat-finished.svg",
             "cat-folder-open.svg", "cat-folder.svg", "cat-music.svg", "cat-programs.svg",
@@ -332,8 +340,8 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
             "misc-emblem-ok.svg", "misc-remove.svg", "misc-up.svg", "st-checking.svg",
             "st-complete.svg", "st-downloading.svg", "st-error.svg", "st-paused.svg", "st-queued.svg",
             "st-seeding.svg", "tb-add-torrent.svg", "tb-add-url.svg", "tb-delete-completed.svg",
-            "tb-delete.svg", "tb-options.svg", "tb-resume.svg", "tb-scheduler.svg",
-            "tb-stop-all.svg", "tb-stop-queue.svg", "tb-stop.svg", "ui-close.svg",
+            "tb-delete-missing.svg", "tb-delete.svg", "tb-options.svg", "tb-resume.svg", "tb-scheduler.svg",
+            "tb-stop-all.svg", "tb-stop-queue.svg", "tb-stop.svg", "tb-preview.svg", "ui-close.svg",
             "ui-maximize.svg", "ui-minimize.svg", "ui-restore.svg", "ui-to-tray-symbolic.png"];
         32: ["ui-to-tray-symbolic.png"];
         48: ["ui-to-tray-symbolic.png"]);
@@ -354,9 +362,9 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
             "st-complete-symbolic.svg", "st-downloading-symbolic.svg", "st-error-symbolic.svg",
             "st-paused-symbolic.svg", "st-queued-symbolic.svg", "st-seeding-symbolic.svg",
             "tb-add-torrent-symbolic.svg", "tb-add-url-symbolic.svg",
-            "tb-delete-completed-symbolic.svg", "tb-delete-symbolic.svg", "tb-options-symbolic.svg",
+            "tb-delete-completed-symbolic.svg", "tb-delete-missing-symbolic.svg", "tb-delete-symbolic.svg", "tb-options-symbolic.svg",
             "tb-resume-symbolic.svg", "tb-scheduler-symbolic.svg", "tb-start-queue-symbolic.svg",
-            "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg", "tb-stop-symbolic.svg",
+            "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg", "tb-stop-symbolic.svg", "tb-preview-symbolic.svg",
             "ui-close-symbolic.svg", "ui-maximize-symbolic.svg", "ui-minimize-symbolic.svg",
             "ui-restore-symbolic.svg", "ui-to-tray-symbolic.png"];
         24: ["cat-all.svg", "cat-compressed.svg", "cat-documents.svg", "cat-finished.svg",
@@ -369,10 +377,10 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
             "misc-remove-symbolic.svg", "misc-up-symbolic.svg", "st-complete-symbolic.svg",
             "st-downloading-symbolic.svg", "st-error-symbolic.svg", "st-paused-symbolic.svg",
             "st-queued-symbolic.svg", "st-seeding-symbolic.svg", "tb-add-torrent-symbolic.svg",
-            "tb-add-url-symbolic.svg", "tb-delete-completed-symbolic.svg", "tb-delete-symbolic.svg",
+            "tb-add-url-symbolic.svg", "tb-delete-completed-symbolic.svg", "tb-delete-missing-symbolic.svg", "tb-delete-symbolic.svg",
             "tb-options-symbolic.svg", "tb-resume-symbolic.svg", "tb-scheduler-symbolic.svg",
             "tb-start-queue-symbolic.svg", "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg",
-            "tb-stop-symbolic.svg", "ui-close-symbolic.svg", "ui-maximize-symbolic.svg",
+            "tb-stop-symbolic.svg", "tb-preview-symbolic.svg", "ui-close-symbolic.svg", "ui-maximize-symbolic.svg",
             "ui-minimize-symbolic.svg", "ui-restore-symbolic.svg", "ui-to-tray-symbolic.png"];
         32: ["ft-pdf.png", "ft-torrent.png", "ui-to-tray-symbolic.png"];
         48: ["ft-pdf.png", "ft-torrent.png", "ui-to-tray-symbolic.png"]);
@@ -396,9 +404,9 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
             "misc-emblem-ok-symbolic.svg", "misc-remove.svg", "misc-up-symbolic.svg",
             "st-complete-symbolic.svg", "st-downloading-symbolic.svg", "st-error-symbolic.svg",
             "st-paused-symbolic.svg", "st-queued-symbolic.svg", "st-seeding-symbolic.svg",
-            "tb-add-url-symbolic.svg", "tb-delete-completed-symbolic.svg", "tb-delete.svg",
+            "tb-add-url-symbolic.svg", "tb-delete-completed-symbolic.svg", "tb-delete-missing-symbolic.svg", "tb-delete.svg",
             "tb-options-symbolic.svg", "tb-resume-symbolic.svg", "tb-scheduler-symbolic.svg",
-            "tb-stop-symbolic.svg", "ui-close-symbolic.svg", "ui-maximize-symbolic.svg",
+            "tb-stop-symbolic.svg", "tb-preview-symbolic.svg", "ui-close-symbolic.svg", "ui-maximize-symbolic.svg",
             "ui-minimize-symbolic.svg", "ui-restore-symbolic.svg", "ui-to-tray-symbolic.png"];
         24: ["cat-all-symbolic.svg", "cat-compressed.svg", "cat-documents.svg",
             "cat-finished-symbolic.svg", "cat-folder-open-symbolic.svg", "cat-folder-symbolic.svg",
@@ -411,9 +419,9 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
             "misc-up-symbolic.svg", "st-complete-symbolic.svg", "st-downloading-symbolic.svg",
             "st-error-symbolic.svg", "st-paused-symbolic.svg", "st-queued-symbolic.svg",
             "st-seeding-symbolic.svg", "tb-add-torrent-symbolic.svg", "tb-add-url-symbolic.svg",
-            "tb-delete-completed-symbolic.svg", "tb-delete.svg", "tb-options-symbolic.svg",
+            "tb-delete-completed-symbolic.svg", "tb-delete-missing-symbolic.svg", "tb-delete.svg", "tb-options-symbolic.svg",
             "tb-resume-symbolic.svg", "tb-scheduler-symbolic.svg", "tb-start-queue-symbolic.svg",
-            "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg", "tb-stop-symbolic.svg",
+            "tb-stop-all-symbolic.svg", "tb-stop-queue-symbolic.svg", "tb-stop-symbolic.svg", "tb-preview-symbolic.svg",
             "ui-close-symbolic.svg", "ui-maximize-symbolic.svg", "ui-minimize-symbolic.svg",
             "ui-restore-symbolic.svg", "ui-to-tray-symbolic.png"];
         32: ["ft-pdf.png", "ui-to-tray-symbolic.png"];
@@ -422,6 +430,159 @@ static SETS: LazyLock<Mutex<HashMap<String, Arc<Set>>>> = LazyLock::new(|| {
         "breeze".to_owned(),
         Arc::new(Set::from_files(breeze, false)),
     );
+    // The era themes' sets (#45): pictures drawn for MDM in the manner of Windows XP, Windows 7
+    // and Mac OS X, in colour, at 16, 24, 32 and 48 pixels. The title bar's buttons are MDM's own
+    // vector glyphs (drawn by `winui::caption`), but for Hide to the notification area.
+    let luna = builtin_files!("luna";
+        16: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        24: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        32: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        48: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"]);
+    sets.insert("luna".to_owned(), Arc::new(Set::from_files(luna, false)));
+    let aero = builtin_files!("aero";
+        16: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        24: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        32: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        48: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"]);
+    sets.insert("aero".to_owned(), Arc::new(Set::from_files(aero, false)));
+    let aqua = builtin_files!("aqua";
+        16: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        24: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        32: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"];
+        48: ["cat-all.png", "cat-compressed.png", "cat-documents.png", "cat-finished.png",
+            "cat-folder-open.png", "cat-folder.png", "cat-music.png", "cat-programs.png",
+            "cat-queues.png", "cat-torrents.png", "cat-unfinished.png", "cat-video.png",
+            "ft-archive.png", "ft-audio.png", "ft-code.png", "ft-disk-image.png", "ft-document.png",
+            "ft-executable.png", "ft-font.png", "ft-generic.png", "ft-image.png", "ft-pdf.png",
+            "ft-presentation.png", "ft-spreadsheet.png", "ft-text.png", "ft-torrent.png",
+            "ft-video.png", "misc-down.png", "misc-emblem-ok.png", "misc-remove.png", "misc-up.png",
+            "st-complete.png", "st-downloading.png", "st-error.png", "st-paused.png",
+            "st-queued.png", "st-seeding.png", "tb-add-torrent.png", "tb-add-url.png",
+            "tb-delete-completed.png", "tb-delete-missing.png", "tb-delete.png", "tb-options.png", "tb-resume.png",
+            "tb-scheduler.png", "tb-start-queue.png", "tb-stop-all.png", "tb-stop-queue.png",
+            "tb-stop.png", "tb-preview.png", "ui-to-tray.png"]);
+    sets.insert("aqua".to_owned(), Arc::new(Set::from_files(aqua, false)));
     Mutex::new(sets)
 });
 
@@ -520,7 +681,7 @@ pub fn source(
                 };
                 // Kept for the program's life, as its texture is.
                 let uri: &'static str = Box::leak(
-                    format!("bytes://cdo/icon-set/{name}/{size}/{ink_name}/{need}.{ext}")
+                    format!("bytes://mdm/icon-set/{name}/{size}/{ink_name}/{need}.{ext}")
                         .into_boxed_str(),
                 );
                 let paint = match (file.mono, file.png) {
@@ -655,7 +816,7 @@ mod tests {
     fn a_need_added_later_is_drawn_by_every_built_in_set() {
         for (need, stand_in) in STAND_INS {
             assert!(NEEDS.iter().any(|(n, _)| n == need), "{need}");
-            for name in ["metro", "adwaita", "breeze"] {
+            for name in ["metro", "adwaita", "breeze", "luna", "aero", "aqua"] {
                 let set = set(name).unwrap();
                 assert!(
                     set.has(need) || set.has(stand_in),
@@ -697,12 +858,43 @@ mod tests {
         assert_eq!(&whitened(b"nope")[..], b"nope");
     }
 
+    /// Luna, Aero and Aqua have a colour picture for every need, at 16, 24, 32 and 48 pixels, but
+    /// the title bar's four, which their title bars draw themselves; Hide to the notification area
+    /// is a picture.
+    #[test]
+    fn era_sets_have_every_picture_but_the_title_bars_glyphs() {
+        for name in ["luna", "aero", "aqua"] {
+            let set = set(name).unwrap();
+            for (need, _) in NEEDS.iter().filter(|(n, _)| !stood_in(n)) {
+                let bar = matches!(
+                    *need,
+                    "ui-minimize" | "ui-maximize" | "ui-restore" | "ui-close"
+                );
+                for px in SIZES {
+                    let f = set.files.get(&((*need).to_owned(), px));
+                    assert_eq!(f.is_none(), bar, "{name} {need} {px}");
+                    let Some(f) = f else { continue };
+                    assert!(f.png && !f.mono, "{name} {need} {px}");
+                    let img = image::load_from_memory(&f.bytes).unwrap();
+                    assert_eq!((img.width(), img.height()), (px, px), "{name} {need}");
+                }
+            }
+            // Each picture up to a pixel over its size on screen, the next one above.
+            for (px, size) in [(16.0, 16), (17.0, 16), (18.0, 24), (26.0, 32), (34.0, 32)] {
+                assert_eq!(set.file("tb-resume", px).unwrap().0, size, "{name} {px}");
+            }
+            assert_eq!(set.file("tb-resume", 40.0).unwrap().0, 48);
+            assert_eq!(set.file("tb-resume", 96.0).unwrap().0, 48);
+            assert!(set.file("ui-close", 16.0).is_none());
+        }
+    }
+
     /// Every file in a built-in set's folders is named for a need MDM asks for, and is in the
     /// program (the lists above match the folders).
     #[test]
     fn every_built_in_icon_file_is_a_need_and_carried() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/themes");
-        for name in ["metro", "adwaita", "breeze"] {
+        for name in ["metro", "adwaita", "breeze", "luna", "aero", "aqua"] {
             let carried = set(name).unwrap();
             let mut n = 0;
             for px in SIZES {
@@ -734,7 +926,7 @@ mod tests {
     /// drawing's largest scales cleanly), so no picture is stretched.
     #[test]
     fn pictures_come_in_every_size_the_loader_asks_for() {
-        for name in ["metro", "adwaita", "breeze"] {
+        for name in ["metro", "adwaita", "breeze", "luna", "aero", "aqua"] {
             let set = set(name).unwrap();
             for (need, _) in NEEDS {
                 let sizes: Vec<u32> = SIZES
@@ -859,7 +1051,7 @@ mod tests {
 
     #[test]
     fn a_folder_set_reads_only_known_needs() {
-        let dir = std::env::temp_dir().join(format!("cdo-iconset-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mdm-iconset-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("16")).unwrap();
         std::fs::write(dir.join("16").join("tb-resume.svg"), "<svg/>").unwrap();
         std::fs::write(dir.join("16").join("not-a-need.svg"), "<svg/>").unwrap();
@@ -880,7 +1072,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         assert!(!load_folder(
             "empty",
-            &std::env::temp_dir().join("cdo-no-such-set"),
+            &std::env::temp_dir().join("mdm-no-such-set"),
             false
         ));
     }

@@ -1,18 +1,19 @@
 //! #1292: the window never waits on the disk. An antivirus that checks each file a program opens
 //! (Bitdefender) held a file open made on the window's thread for 8 s, and the window froze
-//! meanwhile. The real app, off the screens (CDO_OFFSCREEN), with a data folder and a download
+//! meanwhile. The real app, off the screens (MDM_OFFSCREEN), with a data folder and a download
 //! folder of its own and the lab server on 127.0.0.1: from its first frame on, every file call
-//! MDM makes waits [`SLOW_MS`] first, on whatever thread (CDO_TEST_SLOW_DISK, as such an
-//! antivirus makes it wait), the window thread's own calls are logged (CDO_DISK_WATCH) and its
-//! frames timed (CDO_TEST_FRAME_STATS). Downloads named in several scripts (their names need
-//! fonts the window doesn't have yet) come down and finish, windows open, and the main window
-//! goes to the notification area: the window thread makes no file call, no frame is slow, and no
-//! freeze is reported.
+//! MDM makes waits [`SLOW_MS`] first, on whatever thread (MDM_TEST_SLOW_DISK, as such an
+//! antivirus makes it wait), the window thread's own calls are logged (MDM_DISK_WATCH) and its
+//! frames timed (MDM_TEST_FRAME_STATS). Downloads named in several scripts (their names need
+//! fonts the window doesn't have yet) come down and finish, internet shortcuts are dropped on the
+//! drop target (one followed, one refused: #2684, read beside the window), windows open, and the
+//! main window goes to the notification area: the window thread makes no file call, no frame is
+//! slow, and no freeze is reported.
 //!
 //! Windows only: the watch and the slow disk go through the program's import table, which only
 //! Windows programs have (diskwatch.rs); Linux is checked with strace on the test machine.
 //! It opens windows, which needs OpenGL or Direct3D, so it runs on request:
-//! `cargo test -p cdo-app --test disk_beside_window -- --ignored`.
+//! `cargo test -p mdm-app --test disk_beside_window -- --ignored`.
 
 #![cfg(windows)]
 
@@ -20,9 +21,9 @@ use std::path::Path;
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-use cdo_labserver::{Config, LabServer};
+use mdm_labserver::{Config, LabServer};
 
-const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
+const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
 
 /// How long each file call waits: past the slow frame the log names (500 ms), well short of a
 /// freeze (8 s), so a call on the window thread shows as a slow frame and the test ends in time.
@@ -60,8 +61,8 @@ fn wait_until(app: &mut Child, data: &Path, what: &str, wait: Duration, done: im
 fn second_launch(data: &Path, args: &[&str]) {
     let status = Command::new(APP)
         .args(args)
-        .env("CDO_DATA_DIR", data)
-        .env("CDO_OFFSCREEN", "1")
+        .env("MDM_DATA_DIR", data)
+        .env("MDM_OFFSCREEN", "1")
         .status()
         .unwrap();
     assert!(status.success(), "second launch {args:?}: {status}");
@@ -83,6 +84,7 @@ async fn the_window_draws_on_while_every_file_call_waits() {
         "torrent_dht": false, "torrent_lsd": false, "torrent_upnp": false,
         "torrent_incoming": false,
         "category_dirs": [["General", files.to_string_lossy()]],
+        "drop_target": true,
     });
     std::fs::write(
         data.join("downloads.json"),
@@ -90,12 +92,33 @@ async fn the_window_draws_on_while_every_file_call_waits() {
             .to_string(),
     )
     .unwrap();
+    // Shortcuts dragged off a desktop, dropped on the drop target as Explorer drops files.
+    let links = dir.path().join("links");
+    std::fs::create_dir_all(&links).unwrap();
+    let followed = links.join("followed.url");
+    let address = server.url("/gen/64K/shortcut.bin?seed=9");
+    std::fs::write(
+        &followed,
+        format!("[InternetShortcut]\r\nURL={address}\r\n"),
+    )
+    .unwrap();
+    let refused = links.join("refused.url");
+    std::fs::write(
+        &refused,
+        "[InternetShortcut]\r\nURL=file:///C:/notes.txt\r\n",
+    )
+    .unwrap();
     let mut app = Command::new(APP)
-        .env("CDO_DATA_DIR", &data)
-        .env("CDO_OFFSCREEN", "1")
-        .env("CDO_DISK_WATCH", "1")
-        .env("CDO_TEST_FRAME_STATS", "1")
-        .env("CDO_TEST_SLOW_DISK", SLOW_MS.to_string())
+        .current_dir(dir.path())
+        .env(
+            "MDM_TEST_DROP",
+            format!("files:{}|{}", followed.display(), refused.display()),
+        )
+        .env("MDM_DATA_DIR", &data)
+        .env("MDM_OFFSCREEN", "1")
+        .env("MDM_DISK_WATCH", "1")
+        .env("MDM_TEST_FRAME_STATS", "1")
+        .env("MDM_TEST_SLOW_DISK", SLOW_MS.to_string())
         .spawn()
         .unwrap();
     let ended = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -110,6 +133,13 @@ async fn the_window_draws_on_while_every_file_call_waits() {
             log(&data).contains("disk watch: the window thread's file calls are logged"),
             "the watch is on:\n{}",
             log(&data)
+        );
+        wait_until(
+            &mut app,
+            &data,
+            "the dropped shortcuts read",
+            Duration::from_secs(60),
+            || log(&data).contains("1 dropped shortcuts refused"),
         );
         // Names in scripts the interface's fonts don't have: their fonts are found on demand.
         let names = [

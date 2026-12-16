@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "ब्राउज़र से Chief Download Officer पर डाउनलोड भेजता है।"
+    "message": "ब्राउज़र से Mister Download Manager पर डाउनलोड भेजता है।"
   },
   "menu": {
-    "message": "Chief Download Officer से डाउनलोड करें"
+    "message": "Mister Download Manager से डाउनलोड करें"
   },
   "video_download": {
     "message": "वीडियो डाउनलोड करें"
@@ -30,19 +30,19 @@
     "message": "बटन सेटिंग्स..."
   },
   "video_sent": {
-    "message": "Chief Download Officer को भेजा गया"
+    "message": "Mister Download Manager को भेजा गया"
   },
   "menu_selected": {
-    "message": "Chief Download Officer के साथ चयनित लिंक डाउनलोड करें"
+    "message": "Mister Download Manager के साथ चयनित लिंक डाउनलोड करें"
   },
   "menu_all": {
-    "message": "Chief Download Officer के साथ सभी लिंक डाउनलोड करें"
+    "message": "Mister Download Manager के साथ सभी लिंक डाउनलोड करें"
   },
   "status_connected": {
-    "message": "Chief Download Officer से कनेक्ट है"
+    "message": "Mister Download Manager से कनेक्ट है"
   },
   "status_connected_version": {
-    "message": "Chief Download Officer $version$ से कनेक्ट है",
+    "message": "Mister Download Manager $version$ से कनेक्ट है",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "रोका गया: डाउनलोड ब्राउज़र के साथ रहते हैं"
   },
+  "status_site_paused": {
+    "message": "इस साइट पर रोका गया: इसके डाउनलोड ब्राउज़र के साथ रहते हैं"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer स्थापित नहीं है, या इसका ब्राउज़र एकीकरण सेट अप नहीं है"
+    "message": "Mister Download Manager स्थापित नहीं है, या इसका ब्राउज़र एकीकरण सेट अप नहीं है"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer एक्सटेंशन की इस कॉपी को स्वीकार नहीं करता है"
+    "message": "Mister Download Manager एक्सटेंशन की इस कॉपी को स्वीकार नहीं करता है"
   },
   "status_not_running": {
-    "message": "Chief Download Officer समय पर शुरू नहीं हुआ"
+    "message": "Mister Download Manager समय पर शुरू नहीं हुआ"
   },
   "status_host_failed": {
-    "message": "Chief Download Officer से कनेक्शन विफल रहा"
+    "message": "Mister Download Manager से कनेक्शन विफल रहा"
   },
   "status_too_large": {
     "message": "इस डाउनलोड का विवरण सौंपने के लिए बहुत बड़ा था"
   },
   "status_update_app": {
-    "message": "इस एक्सटेंशन द्वारा प्रदान की जाने वाली सभी चीज़ों का उपयोग करने के लिए Chief Download Officer को अपडेट करें"
+    "message": "इस एक्सटेंशन द्वारा प्रदान की जाने वाली सभी चीज़ों का उपयोग करने के लिए Mister Download Manager को अपडेट करें"
   },
   "popup_take": {
     "message": "इस ब्राउज़र से डाउनलोड लें"
@@ -78,10 +81,10 @@
     "message": "इस ब्राउज़र के प्रॉक्सी या VPN एक्सटेंशन के ज़रिए डाउनलोड भेजें"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer तब इसी ब्राउज़र के प्रॉक्सी के ज़रिए डाउनलोड करता है। ब्राउज़र एक बार इसकी अनुमति माँगता है; इसे बंद करने से वह अनुमति वापस ले ली जाती है।"
+    "message": "Mister Download Manager तब इसी ब्राउज़र के प्रॉक्सी के ज़रिए डाउनलोड करता है। ब्राउज़र एक बार इसकी अनुमति माँगता है; इसे बंद करने से वह अनुमति वापस ले ली जाती है।"
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer फिर इसी ब्राउज़र के प्रॉक्सी के माध्यम से डाउनलोड करता है। जब यह बंद होता है, तो एक्सटेंशन ब्राउज़र के प्रॉक्सी को नहीं पढ़ता है।"
+    "message": "Mister Download Manager फिर इसी ब्राउज़र के प्रॉक्सी के माध्यम से डाउनलोड करता है। जब यह बंद होता है, तो एक्सटेंशन ब्राउज़र के प्रॉक्सी को नहीं पढ़ता है।"
   },
   "popup_exclude_site": {
     "message": "$site$ से डाउनलोड कभी न लें",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "$site$ पर रोकें",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "जब तक आप इसे बंद नहीं करते या ब्राउज़र बंद नहीं करते, इसके डाउनलोड ब्राउज़र में जाते हैं"
+  },
   "popup_open": {
-    "message": "Chief Download Officer खोलें"
+    "message": "Mister Download Manager खोलें"
   },
   "popup_options": {
     "message": "विकल्प..."
@@ -111,7 +126,7 @@
     "message": "सहायता"
   },
   "popup_support": {
-    "message": "CDO का समर्थन करें"
+    "message": "MDM का समर्थन करें"
   },
   "popup_fix": {
     "message": "इसे कैसे ठीक करें"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "इसे Chrome वेब स्टोर से जोड़ें"
+  },
+  "popup_access": {
+    "message": "यह ब्राउज़र अभी Mister Download Manager को वेबसाइटें पढ़ने नहीं देता, इसलिए उनके डाउनलोड ब्राउज़र में ही रहते हैं।"
+  },
+  "popup_access_allow": {
+    "message": "सभी साइटों पर अनुमति दें"
   },
   "popup_store_firefox": {
     "message": "इसे addons.mozilla.org से जोड़ें"
@@ -159,7 +180,7 @@
     "message": "विकल्प → सामान्य में उन्नत ब्राउज़र एकीकरण का उपयोग करें बंद है।"
   },
   "declined_torrents": {
-    "message": "यह एक टॉरेंट है, और टॉरेंट सेटिंग्स में Chief Download Officer के साथ मैग्नेट लिंक और .torrent फ़ाइलें खोलें बंद है।"
+    "message": "यह एक टॉरेंट है, और टॉरेंट सेटिंग्स में Mister Download Manager के साथ मैग्नेट लिंक और .torrent फ़ाइलें खोलें बंद है।"
   },
   "declined_site_access": {
     "message": "एक्सटेंशन को इस साइट को पढ़ने की अनुमति नहीं है (ब्राउज़र की साइट एक्सेस)।"
@@ -204,16 +225,16 @@
     "message": "यहाँ डाउनलोड करने के लिए कोई वीडियो नहीं है"
   },
   "video_playlist": {
-    "message": "वीडियो की सूची: उन्हें Chief Download Officer में चुनें"
+    "message": "वीडियो की सूची: उन्हें Mister Download Manager में चुनें"
   },
   "video_no_ytdlp": {
-    "message": "इस वीडियो के लिए Chief Download Officer को yt-dlp की आवश्यकता है"
+    "message": "इस वीडियो के लिए Mister Download Manager को yt-dlp की आवश्यकता है"
   },
   "video_too_long": {
     "message": "खोजने में बहुत समय लगा"
   },
   "video_busy": {
-    "message": "Chief Download Officer अन्य वीडियो में व्यस्त है"
+    "message": "Mister Download Manager अन्य वीडियो में व्यस्त है"
   },
   "video_queued": {
     "message": "कतार में जोड़ा गया"
@@ -237,7 +258,7 @@
     "message": "यह कंप्यूटर"
   },
   "popup_send_remote": {
-    "message": "कोई अन्य Chief Download Officer (एक सर्वर)"
+    "message": "कोई अन्य Mister Download Manager (एक सर्वर)"
   },
   "popup_remote_code": {
     "message": "युग्मन कोड"
@@ -249,7 +270,7 @@
     "message": "युग्मित करें"
   },
   "popup_remote_help": {
-    "message": "इसका पता एक बार खोलें और इसके प्रमाणपत्र को स्वीकार करें, फिर इसके विकल्प, रिमोट, एक डिवाइस युग्मित करें (या chiefdownloadofficer-cli pair) से एक कोड दर्ज करें।"
+    "message": "इसका पता एक बार खोलें और इसके प्रमाणपत्र को स्वीकार करें, फिर इसके विकल्प, रिमोट, एक डिवाइस युग्मित करें (या misterdownloadmanager-cli pair) से एक कोड दर्ज करें।"
   },
   "status_remote": {
     "message": "डाउनलोड $address$ पर जाते हैं",
@@ -364,19 +385,19 @@
     "message": "सर्वश्रेष्ठ गुणवत्ता डाउनलोड करें"
   },
   "video_sending": {
-    "message": "CDO को भेजा जा रहा है..."
+    "message": "MDM को भेजा जा रहा है..."
   },
   "video_added": {
-    "message": "CDO में जोड़ा गया"
+    "message": "MDM में जोड़ा गया"
   },
   "video_show": {
     "message": "दिखाएँ"
   },
   "video_no_answer": {
-    "message": "CDO ने जवाब नहीं दिया"
+    "message": "MDM ने जवाब नहीं दिया"
   },
   "video_get_mdm": {
-    "message": "CDO प्राप्त करें"
+    "message": "MDM प्राप्त करें"
   },
   "video_retry": {
     "message": "पुनः प्रयास करें"
@@ -394,7 +415,7 @@
     "message": "यहां से एक भाग डाउनलोड करें..."
   },
   "video_failed": {
-    "message": "Chief Download Officer स्थापित नहीं है या शुरू नहीं हुआ"
+    "message": "Mister Download Manager स्थापित नहीं है या शुरू नहीं हुआ"
   },
   "video_download_best": {
     "message": "सर्वश्रेष्ठ डाउनलोड करें"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "सबसे संगत"
   },
+  "video_choice_expired": {
+    "message": "यह विकल्प समाप्त हो गया है। कृपया फिर से गुणवत्ता चुनें।"
+  },
   "popup_video_hide_fullscreen": {
     "message": "पूर्ण स्क्रीन में डाउनलोड बटन छिपाएँ"
+  },
+  "popup_video_miniplayer": {
+    "message": "YouTube के मिनीप्लेयर पर डाउनलोड बटन दिखाएँ"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "जब पेज पूर्ण स्क्रीन में हो, तो उसके वीडियो कोई डाउनलोड वीडियो बटन नहीं दिखाते हैं"
@@ -415,7 +442,7 @@
     "message": "भूलें"
   },
   "popup_gear": {
-    "message": "Chief Download Officer के विकल्प"
+    "message": "Mister Download Manager के विकल्प"
   },
   "popup_tabs": {
     "message": "पॉपअप अनुभाग"
@@ -448,7 +475,7 @@
     "message": "रोका गया"
   },
   "popup_conn_update": {
-    "message": "Chief Download Officer अपडेट करें"
+    "message": "Mister Download Manager अपडेट करें"
   },
   "popup_conn_remote": {
     "message": "$server$ पर भेजा जा रहा है",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "ये $server$ पर मौजूद Chief Download Officer के डाउनलोड हैं। उनकी फ़ाइलें वहीं खोलें।",
+    "message": "ये $server$ पर मौजूद Mister Download Manager के डाउनलोड हैं। उनकी फ़ाइलें वहीं खोलें।",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "$total$ में से सबसे नए $shown$। Chief Download Officer उन सभी को सूचीबद्ध करता है।",
+    "message": "$total$ में से सबसे नए $shown$। Mister Download Manager उन सभी को सूचीबद्ध करता है।",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "अभी तक कोई डाउनलोड नहीं"
   },
   "popup_dl_none_text": {
-    "message": "आप Chief Download Officer के साथ जो डाउनलोड करते हैं वह यहाँ दिखाई देता है।"
+    "message": "आप Mister Download Manager के साथ जो डाउनलोड करते हैं वह यहाँ दिखाई देता है।"
   },
   "popup_dl_no_match": {
     "message": "कुछ भी मेल नहीं खाता"
@@ -597,28 +624,28 @@
     "message": "सभी डाउनलोड दिखाएँ"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer नहीं चल रहा है"
+    "message": "Mister Download Manager नहीं चल रहा है"
   },
   "popup_list_off_text": {
     "message": "अपने डाउनलोड यहाँ देखने के लिए इसे प्रारंभ करें।"
   },
   "popup_list_start": {
-    "message": "Chief Download Officer प्रारंभ करें"
+    "message": "Mister Download Manager प्रारंभ करें"
   },
   "popup_list_old": {
-    "message": "Chief Download Officer अपडेट करें"
+    "message": "Mister Download Manager अपडेट करें"
   },
   "popup_list_old_text": {
     "message": "यह संस्करण अभी तक अपने डाउनलोड यहाँ सूचीबद्ध नहीं कर सकता।"
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer व्यस्त है। पुनः प्रयास कर रहा है..."
+    "message": "Mister Download Manager व्यस्त है। पुनः प्रयास कर रहा है..."
   },
   "popup_list_unreached": {
-    "message": "Chief Download Officer तक नहीं पहुँच सकते"
+    "message": "Mister Download Manager तक नहीं पहुँच सकते"
   },
   "popup_list_remote_unreachable": {
-    "message": "$server$ पर Chief Download Officer तक नहीं पहुँच सकते",
+    "message": "$server$ पर Mister Download Manager तक नहीं पहुँच सकते",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "यह सिस्टम ऐसा नहीं कर सकता।"
   },
   "popup_act_off": {
-    "message": "Chief Download Officer नहीं चल रहा है।"
+    "message": "Mister Download Manager नहीं चल रहा है।"
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer ने समय पर जवाब नहीं दिया। फिर से कोशिश करें।"
+    "message": "Mister Download Manager ने समय पर जवाब नहीं दिया। फिर से कोशिश करें।"
   },
   "popup_act_failed": {
     "message": "यह काम नहीं हुआ। फिर से प्रयास करें।"
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "केवल ऑडियो"
+  },
+  "video_filter_silent": {
+    "message": "केवल वीडियो, बिना आवाज़"
   },
   "video_filter_kind": {
     "message": "दिखाएँ"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "सर्वर तक नहीं पहुँचा जा सका"
+  },
+  "video_subs": {
+    "message": "उपशीर्षक"
+  },
+  "video_sub_none": {
+    "message": "कोई नहीं"
+  },
+  "popup_video_qualities": {
+    "message": "इस पृष्ठ का वीडियो"
   }
 }

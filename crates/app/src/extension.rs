@@ -1,13 +1,12 @@
 //! The browser extension's offer: at each start, until a browser's extension has reached the
-//! app (the native host notes it: cdo_ipc::extension::seen), a window lists the browsers
-//! installed and opens the extension's page in the one picked (CDO's releases: its
-//! cdo-firefox.xpi for Firefox and its family, the unpacked cdo-chromium.zip for Chrome, Edge,
-//! Brave, Opera and Vivaldi), with the
+//! app (the native host notes it: mdm_ipc::extension::seen), a window lists the browsers
+//! installed and opens the extension's page in the one picked (addons.mozilla.org for Firefox
+//! and its family, the Chrome Web Store for Chrome, Edge, Brave, Opera and Vivaldi), with the
 //! tutorial that adds it by hand as the fallback. Chrome may ask by itself too: registering the
 //! host also names the store's extension to it (crates/nmhost). "Don't ask again" stops the
 //! offer; `/show extension` brings it back.
 //!
-//! Safari (macOS) has its extension in the app already: its row says "How to
+//! Safari (macOS) has its extension in the app already (tools/safari): its row says "How to
 //! Add", which opens the steps that turn on an extension Apple hasn't notarized.
 //!
 //! Where it stands (the browsers' folders, the extension's notes) is read beside the window,
@@ -35,10 +34,12 @@ const SAFARI: &str = "Apple Safari";
 /// Whether to offer the extension at this start: browser integration on and registered (not a
 /// portable copy, which registers nothing), no browser's extension seen yet, not refused.
 pub fn worth_asking(settings: &crate::settings::Settings) -> bool {
-    !settings.extension_never_ask
+    // Android: a phone's browsers take no add-on (links come through Share and Open with).
+    !cfg!(target_os = "android")
+        && !settings.extension_never_ask
         && settings.advanced_integration
-        && cdo_ipc::portable_dir().is_none()
-        && !cdo_ipc::extension::seen()
+        && mdm_ipc::portable_dir().is_none()
+        && !mdm_ipc::extension::seen()
 }
 
 pub struct Extension {
@@ -74,7 +75,7 @@ const FIRST_WAIT: Duration = Duration::from_millis(100);
 struct Status {
     /// A browser's extension has reached the app.
     connected: bool,
-    /// The browsers whose extension has (Options' names, cdo_ipc::extension::seen_browsers).
+    /// The browsers whose extension has (Options' names, mdm_ipc::extension::seen_browsers).
     seen: Vec<String>,
     /// The browsers can find the app (the native host is registered).
     registered: bool,
@@ -89,7 +90,7 @@ impl Status {
         let registration = registration();
         let registered = registration == Registration::Ready;
         Status {
-            connected: cdo_ipc::extension::seen(),
+            connected: mdm_ipc::extension::seen(),
             seen: seen_names(),
             registered,
             refused: if registered {
@@ -102,22 +103,22 @@ impl Status {
 }
 
 /// Whether `row` (a browser as the window lists it) is among the browsers seen (as Options
-/// names them). Vivaldi, Chromium, Helium, Thorium and Arc say they are Chrome (no brand of
-/// their own, or Chrome's on purpose): they share Chrome's status. Firefox's forks give their
+/// names them). Vivaldi, Chromium, Helium, Thorium, Arc, Dia and Cra say they are Chrome (no
+/// brand of their own, or Chrome's on purpose): they share Chrome's status. Firefox's forks give their
 /// own name (`capture::browser_named`).
 fn is_seen(seen: &[String], row: &str) -> bool {
     let named = match row {
         "Brave" => "Brave Browser",
-        "Vivaldi" | "Chromium" | "Helium" | "Thorium" | "Arc" => "Google Chrome",
+        "Vivaldi" | "Chromium" | "Helium" | "Thorium" | "Arc" | "Dia" | "Cra" => "Google Chrome",
         other => other,
     };
     seen.iter().any(|b| b == named)
 }
 
 /// A row for a browser of Firefox's family (Firefox, Zen, LibreWolf …): it gets the add-on's
-/// xpi from CDO's releases, not the unpacked zip.
+/// page on addons.mozilla.org, not the Chrome Web Store.
 fn is_gecko(row: &str) -> bool {
-    cdo_ipc::browsers::named(row).is_some_and(|b| b.family == cdo_ipc::browsers::Family::Gecko)
+    mdm_ipc::browsers::named(row).is_some_and(|b| b.family == mdm_ipc::browsers::Family::Gecko)
 }
 
 impl Extension {
@@ -165,7 +166,7 @@ impl Extension {
 
         // The table's order (Chrome first, its button the accent one), others after.
         browsers.sort_by_key(|(n, _)| {
-            cdo_ipc::browsers::BROWSERS
+            mdm_ipc::browsers::BROWSERS
                 .iter()
                 .position(|b| b.name == n.as_str())
                 .unwrap_or(usize::MAX)
@@ -234,7 +235,7 @@ impl Extension {
             ctx,
             "extension",
             // i18n: title of the window that offers the browser extension
-            "Add Chief Download Officer to your browser",
+            "Add Mister Download Manager to your browser",
             [W, h + extra],
             false,
             winui::BG(),
@@ -375,13 +376,13 @@ impl Extension {
         });
 
         // One row per browser: its name, and the button that opens the extension's page in it:
-        // CDO's releases (the add-on's xpi for Firefox, the unpacked zip for the others; the
-        // tutorial while STORE_ID is a placeholder, as in a build of its own).
-        let store = cdo_ipc::extension::store_page();
+        // Firefox's on addons.mozilla.org, the Chrome Web Store's for the others (the tutorial
+        // while STORE_ID is a placeholder, as in a build of its own).
+        let store = mdm_ipc::extension::store_page();
         for (k, (name, program)) in self.browsers.iter().enumerate() {
             let y = top + k as f32 * ROW;
             let page = if is_gecko(name) {
-                Some(cdo_ipc::extension::FIREFOX_PAGE.to_owned())
+                Some(mdm_ipc::extension::FIREFOX_PAGE.to_owned())
             } else {
                 store.clone()
             };
@@ -486,7 +487,7 @@ impl Extension {
             } else if add.clicked() {
                 // No store page: the tutorial on the website, in the interface language.
                 let url = page.clone().unwrap_or_else(|| {
-                    crate::help::page_url(cdo_ipc::extension::GUIDE_DOC, crate::i18n::code())
+                    crate::help::page_url(mdm_ipc::extension::GUIDE_DOC, crate::i18n::code())
                 });
                 let url = url.as_str();
                 match program {
@@ -515,7 +516,7 @@ impl Extension {
             let why = match &refused {
                 Some(refused) => format!("{} {}", refused_line(refused), refused_how()),
                 None => crate::i18n::t(
-                    "Browser integration isn't set up on this computer, so no browser can reach Chief Download Officer yet.",
+                    "Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.",
                 )
                 .to_owned(),
             };
@@ -598,7 +599,7 @@ const PAGE_TOP: f32 = 12.0;
 /// The fallback, when a store can't be used (a managed browser, a store turned off): the link to
 /// the tutorial that adds it by hand, at English `x` and `baseline`.
 fn by_hand(ui: &Ui, p: &egui::Painter, x: f32, baseline: f32) {
-    if cdo_ipc::extension::store_page().is_some()
+    if mdm_ipc::extension::store_page().is_some()
         && winui::link(
             ui,
             p,
@@ -609,23 +610,44 @@ fn by_hand(ui: &Ui, p: &egui::Painter, x: f32, baseline: f32) {
             "by-hand",
         )
     {
-        crate::help::open_page(cdo_ipc::extension::GUIDE_DOC);
+        crate::help::open_page(mdm_ipc::extension::GUIDE_DOC);
     }
 }
 
-/// Is Safari on this computer (macOS)? Its extension is in the app.
+/// Is Safari on this computer (macOS), on a macOS its extension loads on? The extension is in
+/// the app, built for macOS 14 (tools/installer/build-macos.sh); on an older macOS Safari never
+/// lists it, so the window doesn't offer it there (the other browsers' rows stay).
 fn safari_here() -> bool {
-    cfg!(target_os = "macos")
-        && [
+    #[cfg(target_os = "macos")]
+    {
+        [
             "/Applications/Safari.app",
             "/System/Cryptexes/App/System/Applications/Safari.app",
         ]
         .iter()
         .any(|p| std::path::Path::new(p).exists())
+            && safari_extension_loads(crate::unix::macos_version().as_deref())
+    }
+    // Safari is macOS's only.
+    #[cfg(not(target_os = "macos"))]
+    false
+}
+
+/// The oldest macOS Safari's extension loads on: the version it is built for.
+#[cfg(any(target_os = "macos", test))]
+const SAFARI_MIN_MACOS: u32 = 14;
+
+/// Does Safari's extension load on macOS `version` ("12.7.6", `sw_vers -productVersion`)? A
+/// version that can't be read counts as new enough: the row then shows, as before.
+#[cfg(any(target_os = "macos", test))]
+fn safari_extension_loads(version: Option<&str>) -> bool {
+    version
+        .and_then(|v| v.trim().split('.').next()?.parse::<u32>().ok())
+        .is_none_or(|major| major >= SAFARI_MIN_MACOS)
 }
 
 /// The steps that turn Safari's extension on. It is in the app, but an app Apple has not
-/// notarized (a build of our own, the experimental downloads) has Safari list its extension only
+/// notarized (a build of our own, the release downloads) has Safari list its extension only
 /// while it allows unsigned ones, which it forgets each time it quits.
 pub struct SafariSteps;
 
@@ -757,12 +779,12 @@ const STEPS: [&str; 8] = [
     // i18n: step 7 of turning on the Safari extension; the quoted tab name is what Safari's settings show in this language: use Apple's own word for it, or keep the English name when unsure
     "Switch to the \"Extensions\" tab (the puzzle piece).",
     // i18n: step 8 of turning on the Safari extension
-    "Turn on \"Chief Download Officer\" and allow it on all websites.",
+    "Turn on \"Mister Download Manager\" and allow it on all websites.",
 ];
 
 /// The browsers whose extension reached the app, by Options' names.
 fn seen_names() -> Vec<String> {
-    cdo_ipc::extension::seen_browsers()
+    mdm_ipc::extension::seen_browsers()
         .into_iter()
         .map(|(b, _)| b)
         .collect()
@@ -789,10 +811,10 @@ pub enum Registration {
     /// WOW6432Node), which the browsers read before the 64-bit one, leads nowhere or elsewhere
     /// than it (what it leads to): the right entry is never read.
     #[cfg_attr(unix, allow(dead_code))]
-    InTheWay(String, cdo_ipc::browsers::Holder),
+    InTheWay(String, mdm_ipc::browsers::Holder),
     /// macOS refused to let MDM read this browser folder ("Operation not permitted", #1218):
     /// its protection of other apps' data. Other systems never say it (their folders don't
-    /// refuse that way); an off-screen test copy can, for its screenshots (CDO_TEST_REFUSED).
+    /// refuse that way); an off-screen test copy can, for its screenshots (MDM_TEST_REFUSED).
     Refused(PathBuf),
 }
 
@@ -800,21 +822,21 @@ pub enum Registration {
 /// browsers look, and the helper they name. It reads the browsers' folders, which can take
 /// seconds (#1218): never on the window's thread ([`Status::read`], [`Tester`]).
 ///
-/// Off-screen test copies only: CDO_TEST_SLOW_REGISTRATION=<seconds> makes it take that long
-/// first (a folder that doesn't answer), CDO_TEST_REFUSED=<folder> says macOS refused that one.
+/// Off-screen test copies only: MDM_TEST_SLOW_REGISTRATION=<seconds> makes it take that long
+/// first (a folder that doesn't answer), MDM_TEST_REFUSED=<folder> says macOS refused that one.
 pub fn registration() -> Registration {
     if crate::offscreen() {
-        if let Some(secs) = std::env::var("CDO_TEST_SLOW_REGISTRATION")
+        if let Some(secs) = std::env::var("MDM_TEST_SLOW_REGISTRATION")
             .ok()
             .and_then(|s| s.trim().parse::<f64>().ok())
             .filter(|s| s.is_finite() && *s > 0.0)
         {
             tracing::info!(
-                "browser integration: a slow read ({secs} s, CDO_TEST_SLOW_REGISTRATION)"
+                "browser integration: a slow read ({secs} s, MDM_TEST_SLOW_REGISTRATION)"
             );
             std::thread::sleep(Duration::from_secs_f64(secs.min(600.0)));
         }
-        if let Some(folder) = std::env::var_os("CDO_TEST_REFUSED").filter(|f| !f.is_empty()) {
+        if let Some(folder) = std::env::var_os("MDM_TEST_REFUSED").filter(|f| !f.is_empty()) {
             return Registration::Refused(PathBuf::from(folder));
         }
     }
@@ -851,7 +873,7 @@ impl Refused {
 fn browser_of_folder(path: &str) -> Option<&'static str> {
     const SUPPORT: &str = "Library/Application Support/";
     let under = &path[path.rfind(SUPPORT)? + SUPPORT.len()..];
-    cdo_ipc::browsers::BROWSERS
+    mdm_ipc::browsers::BROWSERS
         .iter()
         .find(|b| {
             b.mac_data.iter().chain(b.mac_hosts.iter()).any(|d| {
@@ -876,7 +898,7 @@ fn refused_in(error: &str, macos: bool) -> Option<Refused> {
     let at = error.find(EPERM)?;
     let before = &error[..at];
     let head = &before[..before.rfind("/Library/Application Support/")?];
-    // The folder starts after the words before it ("chiefdownloadofficer-nmhost: /Users/…"),
+    // The folder starts after the words before it ("misterdownloadmanager-nmhost: /Users/…"),
     // or the error before it ("…; /Users/…").
     let start = [head.rfind(": "), head.rfind("; ")]
         .into_iter()
@@ -899,11 +921,11 @@ fn refused_now(registration: &Registration) -> Option<Refused> {
 fn refused_line(refused: &Refused) -> String {
     if refused.browser.is_empty() {
         // i18n: a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write a browser's folder (where the browser finds MDM's helper)
-        crate::i18n::t("macOS keeps Chief Download Officer out of a browser's folder.").to_owned()
+        crate::i18n::t("macOS keeps Mister Download Manager out of a browser's folder.").to_owned()
     } else {
         crate::i18n::fmt(
             // i18n: a check of Test browser integration, and the browser extension's window (macOS): macOS refused to let MDM read or write {browser}'s folder (where the browser finds MDM's helper); {browser} is a browser's name
-            crate::i18n::t("macOS keeps Chief Download Officer out of {browser}'s folder."),
+            crate::i18n::t("macOS keeps Mister Download Manager out of {browser}'s folder."),
             &[("browser", &refused.browser)],
         )
     }
@@ -914,9 +936,9 @@ fn refused_line(refused: &Refused) -> String {
 /// apps", Apple's Platform Support guide; the prompt macOS shows is "… would like to access data
 /// from other apps").
 fn refused_how() -> &'static str {
-    // i18n: under "macOS keeps Chief Download Officer out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
+    // i18n: under "macOS keeps Mister Download Manager out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
     crate::i18n::t(
-        "If macOS asks whether it may access data from other apps, allow it. Or turn on Chief Download Officer in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.",
+        "If macOS asks whether it may access data from other apps, allow it. Or turn on Mister Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.",
     )
 }
 
@@ -989,21 +1011,21 @@ pub fn temporary_copy() -> bool {
         let program = image
             .map(PathBuf::from)
             .or_else(|| std::env::current_exe().ok());
-        program.is_some_and(|p| cdo_ipc::browsers::in_temporary_folder(&p))
+        program.is_some_and(|p| mdm_ipc::browsers::in_temporary_folder(&p))
     })
 }
 
 /// At each start, on a thread of its own (not in a portable copy, which registers nothing, nor an
 /// off-screen test run, whose browsers are the person's): a browser's registration that leads
 /// nowhere is repaired for this copy, one that works is left alone, whichever copy it names
-/// (#818); when nothing is registered anywhere, this copy's is registered for this user, so
-/// the extension reaches CDO. Linux and macOS, which have no installer step, do the same.
+/// (#818). Linux and macOS, which have no installer step, also register with a browser that has
+/// none yet.
 pub fn repair_at_start() {
     // An off-screen test copy repairs nothing, unless a test registry stands in for the real
-    // one (#1688, `cdo_ipc::browsers::test_registry`: Windows only).
+    // one (#1688, `mdm_ipc::browsers::test_registry`: Windows only).
     let test_copy =
-        crate::offscreen() && !(cfg!(windows) && cdo_ipc::browsers::test_registry().is_some());
-    if cdo_ipc::portable_dir().is_some() || test_copy {
+        crate::offscreen() && !(cfg!(windows) && mdm_ipc::browsers::test_registry().is_some());
+    if mdm_ipc::portable_dir().is_some() || test_copy {
         return;
     }
     if temporary_copy() {
@@ -1049,7 +1071,7 @@ pub fn set_up(ctx: &egui::Context) {
                     .map_err(|e| e.to_string())
                     .and_then(|exe| {
                         run_host(
-                            &exe.with_file_name("chiefdownloadofficer-nmhost.exe"),
+                            &exe.with_file_name("misterdownloadmanager-nmhost.exe"),
                             "--register",
                             SET_UP_LIMIT,
                         )
@@ -1141,7 +1163,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             Some("options"),
         ),
         check(
-            cdo_ipc::portable_dir().is_none(),
+            mdm_ipc::portable_dir().is_none(),
             // i18n: a check of Test browser integration: a portable copy can't be connected
             "This is the installed copy, not a portable one",
             Some("not-installed"),
@@ -1160,7 +1182,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
         Registration::Ready | Registration::Missing => check(
             registration == Registration::Ready,
             // i18n: a check of Test browser integration: the browsers find MDM's helper program
-            "The browsers can find Chief Download Officer",
+            "The browsers can find Mister Download Manager",
             Some("not-installed"),
         ),
         Registration::NoBrowser => check(
@@ -1173,7 +1195,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             tracing::warn!("browser integration: {} is missing", path.display());
             check(
                 false,
-                // i18n: a check of Test browser integration: the browsers are set up, but the small helper program they start (chiefdownloadofficer-nmhost) is gone
+                // i18n: a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
                 "The helper program the browsers start is missing",
                 Some("not-installed"),
             )
@@ -1192,7 +1214,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             }
         }
         Registration::InTheWay(entry, read) => {
-            use cdo_ipc::browsers::Holder;
+            use mdm_ipc::browsers::Holder;
             let (Holder::Alive(leads) | Holder::ManifestGone(leads) | Holder::ProgramGone(leads)) =
                 read;
             Check {
@@ -1204,7 +1226,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
                 how: Some(
                     // i18n: under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
                     crate::i18n::t(
-                        "The browsers read it before the right one, and it leads to another copy of Chief Download Officer or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.",
+                        "The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.",
                     )
                     .to_owned(),
                 ),
@@ -1245,7 +1267,7 @@ pub fn checks(advanced: bool) -> Vec<Check> {
             browser: None,
         });
     }
-    let seen = cdo_ipc::extension::seen_browsers();
+    let seen = mdm_ipc::extension::seen_browsers();
     if seen.is_empty() {
         out.push(check(
             false,
@@ -1305,11 +1327,57 @@ fn refused_check(refused: &Refused) -> Check {
 mod tests {
     use super::*;
 
+    /// macOS before 14 doesn't offer Safari: its extension, built for macOS 14, never loads there
+    /// (#2735, seen on macOS 12.7.6).
+    #[test]
+    fn safari_is_offered_only_from_macos_14() {
+        for (version, loads) in [
+            (Some("12.7.6"), false),
+            (Some("13.6"), false),
+            (Some("10.16"), false),
+            (Some("14.0"), true),
+            (Some("15.1"), true),
+            (Some("26.0"), true),
+            (Some(" 14\n"), true),
+            (Some(""), true),
+            (None, true),
+        ] {
+            assert_eq!(safari_extension_loads(version), loads, "macOS {version:?}");
+        }
+    }
+
+    /// [`worth_asking`] offers the add-on on Windows 7 and 8.1 too, so the add-on must take their
+    /// last browsers, Chrome 109 and Firefox ESR 115 (#2733). Raising either minimum needs the
+    /// Windows 7 build's gate back (#2792), or that first start offers what leads nowhere.
+    #[test]
+    fn the_add_on_takes_windows_7s_last_browsers() {
+        let read_min = |manifest: &str, at: &[&str]| -> u32 {
+            let manifest: serde_json::Value = serde_json::from_str(manifest).unwrap();
+            let value = at.iter().fold(&manifest, |v, key| &v[*key]);
+            let text = value.as_str().unwrap();
+            text.split('.').next().unwrap().parse().unwrap()
+        };
+        let chrome = read_min(
+            include_str!("../../../extension/manifest.json"),
+            &["minimum_chrome_version"],
+        );
+        let firefox = read_min(
+            include_str!("../../../extension/manifest.firefox.json"),
+            &["browser_specific_settings", "gecko", "strict_min_version"],
+        );
+        assert!(chrome <= 109, "Chrome {chrome}: Windows 7's last is 109");
+        assert!(
+            firefox <= 115,
+            "Firefox {firefox}: Windows 7's last is ESR 115"
+        );
+    }
+
     /// #41: Helium says it is Chrome; Zen gives its own name; each row reads its own status.
     #[test]
     fn rows_match_the_names_browsers_report() {
         let seen = vec!["Google Chrome".to_owned(), "Zen Browser".to_owned()];
         assert!(is_seen(&seen, "Helium") && is_seen(&seen, "Google Chrome"));
+        assert!(is_seen(&seen, "Cra"));
         assert!(is_seen(&seen, "Zen Browser"));
         assert!(!is_seen(&seen, "Mozilla Firefox") && !is_seen(&seen, "Brave"));
         assert!(is_seen(&["Brave Browser".to_owned()], "Brave"));
@@ -1324,7 +1392,7 @@ mod tests {
         assert!(is_seen(&[SAFARI.to_owned()], SAFARI));
         assert_eq!(SAFARI, "Apple Safari");
         assert!(
-            cdo_ipc::capture::browser_of(
+            mdm_ipc::capture::browser_of(
                 "Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15"
             ) == SAFARI
         );
@@ -1451,9 +1519,9 @@ mod tests {
     fn a_folder_macos_refused_is_named_with_its_browser() {
         let chrome = "/Users/a b/Library/Application Support/Google/Chrome/NativeMessagingHosts";
         let error = format!(
-            "/Applications/Chief Download Officer.app/Contents/MacOS/chiefdownloadofficer-nmhost \
-             --repair: exit status: 1: registered com.chiefdownloadofficer.host in /Users/a b/\
-             Library/Application Support/Vivaldi/NativeMessagingHosts chiefdownloadofficer-nmhost: \
+            "/Applications/Mister Download Manager.app/Contents/MacOS/misterdownloadmanager-nmhost \
+             --repair: exit status: 1: registered com.misterdownloadmanager.host in /Users/a b/\
+             Library/Application Support/Vivaldi/NativeMessagingHosts misterdownloadmanager-nmhost: \
              {chrome}: Operation not permitted (os error 1)"
         );
         let refused = refused_in(&error, true).unwrap();
@@ -1521,11 +1589,11 @@ mod tests {
         println!("{line}\n{unknown}\n{}", refused_how());
         assert_eq!(
             line,
-            "macOS keeps Chief Download Officer out of Google Chrome's folder."
+            "macOS keeps Mister Download Manager out of Google Chrome's folder."
         );
         assert_eq!(
             unknown,
-            "macOS keeps Chief Download Officer out of a browser's folder."
+            "macOS keeps Mister Download Manager out of a browser's folder."
         );
         assert!(refused_how().contains("Privacy & Security → Full Disk Access"));
         let check = refused_check(&chrome);

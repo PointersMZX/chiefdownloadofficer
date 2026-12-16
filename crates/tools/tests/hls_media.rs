@@ -3,7 +3,7 @@
 //! the MP4 a player opens, checked with ffprobe and a full decode.
 //!
 //! They need yt-dlp and ffmpeg (with ffprobe beside it), so they're ignored by default:
-//! `CDO_MEDIA_YTDLP=<yt-dlp> CDO_MEDIA_FFMPEG=<ffmpeg> cargo test -p cdo-tools --test hls_media
+//! `MDM_MEDIA_YTDLP=<yt-dlp> MDM_MEDIA_FFMPEG=<ffmpeg> cargo test -p mdm-tools --test hls_media
 //! -- --ignored --test-threads 2`. The media is made by that ffmpeg from its own test sources,
 //! served by the lab server on 127.0.0.1.
 
@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use cdo_tools::video::{State, VideoJob};
+use mdm_tools::video::{State, VideoJob};
 
 struct Tools {
     ytdlp: PathBuf,
@@ -21,14 +21,14 @@ struct Tools {
 
 fn tools() -> Tools {
     let var = |k: &str| PathBuf::from(std::env::var(k).unwrap_or_else(|_| panic!("{k}")));
-    let ffmpeg = var("CDO_MEDIA_FFMPEG");
+    let ffmpeg = var("MDM_MEDIA_FFMPEG");
     let name = ffmpeg
         .file_name()
         .unwrap()
         .to_string_lossy()
         .replace("ffmpeg", "ffprobe");
     Tools {
-        ytdlp: var("CDO_MEDIA_YTDLP"),
+        ytdlp: var("MDM_MEDIA_YTDLP"),
         ffprobe: ffmpeg.with_file_name(name),
         ffmpeg,
     }
@@ -94,8 +94,8 @@ fn stream(t: &Tools, dir: &Path, name: &str, video: &[&str], audio: &[&str], hls
 }
 
 /// The lab server, serving `media` under `/files/`.
-fn lab(rt: &tokio::runtime::Runtime, media: &Path) -> cdo_labserver::LabServer {
-    rt.block_on(cdo_labserver::LabServer::start(cdo_labserver::Config {
+fn lab(rt: &tokio::runtime::Runtime, media: &Path) -> mdm_labserver::LabServer {
+    rt.block_on(mdm_labserver::LabServer::start(mdm_labserver::Config {
         files: Some(media.to_owned()),
         ..Default::default()
     }))
@@ -109,7 +109,7 @@ fn start(
     out: &Path,
     limit: Option<u64>,
 ) -> VideoJob {
-    let opts = cdo_engine::Options {
+    let opts = mdm_engine::Options {
         max_connections: 3,
         speed_limit: limit,
         retry_delay: Duration::from_millis(200),
@@ -126,7 +126,7 @@ fn start(
         None,
         &Default::default(),
         &Default::default(),
-        Some(cdo_tools::streams::Engine {
+        Some(mdm_tools::streams::Engine {
             handle: rt.handle().clone(),
             opts,
         }),
@@ -135,7 +135,7 @@ fn start(
 }
 
 /// The job to its end (or Stop once `stop_at` bytes came): its last progress.
-fn follow(job: &VideoJob, stop_at: Option<u64>) -> cdo_tools::video::Progress {
+fn follow(job: &VideoJob, stop_at: Option<u64>) -> mdm_tools::video::Progress {
     let end = Instant::now() + Duration::from_secs(100);
     let mut stopped = false;
     loop {
@@ -156,7 +156,7 @@ fn follow(job: &VideoJob, stop_at: Option<u64>) -> cdo_tools::video::Progress {
     }
 }
 
-fn log_of(p: &cdo_tools::video::Progress) -> Vec<String> {
+fn log_of(p: &mdm_tools::video::Progress) -> Vec<String> {
     p.events.iter().map(|(_, e)| e.clone()).collect()
 }
 
@@ -233,7 +233,7 @@ fn plays_through(t: &Tools, file: &Path) {
     }
 }
 
-fn done(p: &cdo_tools::video::Progress) -> PathBuf {
+fn done(p: &mdm_tools::video::Progress) -> PathBuf {
     match &p.state {
         State::Done(f) => f.clone(),
         other => panic!("{other:?}: {:#?}", log_of(p)),
@@ -459,4 +459,221 @@ fn ts_an_mp4_cant_hold_is_kept_as_mpeg_ts() {
             .any(|l| l.contains("kept as the MPEG-TS it came as")),
         "{log:#?}"
     );
+}
+
+/// The files a stream's playlist (`dir/index.m3u8`) lists, in order, as served: its init
+/// section (`#EXT-X-MAP`, fMP4's) first.
+fn served(dir: &Path) -> Vec<u8> {
+    let text = std::fs::read_to_string(dir.join("index.m3u8")).unwrap();
+    let mut out = Vec::new();
+    for line in text.lines() {
+        let name = match line.strip_prefix("#EXT-X-MAP:URI=\"") {
+            Some(rest) => rest.split('"').next().unwrap(),
+            None if !line.starts_with('#') && !line.trim().is_empty() => line.trim(),
+            None => continue,
+        };
+        out.extend(std::fs::read(dir.join(name)).unwrap());
+    }
+    out
+}
+
+/// What ffprobe decodes of `file`'s picture: how many frames, and where it starts (seconds).
+fn decoded(t: &Tools, file: &Path) -> (u64, f64) {
+    let out = Command::new(&t.ffprobe)
+        .args([
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-count_frames",
+            "-show_entries",
+            "stream=nb_read_frames,start_time",
+            "-of",
+            "json",
+        ])
+        .arg(file)
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let s = &v["streams"][0];
+    let n = s["nb_read_frames"].as_str().unwrap_or("0").parse().unwrap();
+    let start = s["start_time"].as_str().unwrap_or("0").parse().unwrap();
+    (n, start)
+}
+
+/// Every file's size under `dir`, its folders' too.
+fn on_disk(dir: &Path) -> u64 {
+    std::fs::read_dir(dir).map_or(0, |d| {
+        d.flatten()
+            .map(|e| match e.metadata() {
+                Ok(m) if m.is_dir() => on_disk(&e.path()),
+                Ok(m) => m.len(),
+                Err(_) => 0,
+            })
+            .sum()
+    })
+}
+
+/// A player's open of a file: reading, sharing reading and writing but not deleting (the C
+/// runtime's, as VLC opens files on Windows).
+fn player_opens(file: &Path) -> std::fs::File {
+    let mut o = std::fs::OpenOptions::new();
+    o.read(true);
+    #[cfg(windows)]
+    std::os::windows::fs::OpenOptionsExt::share_mode(&mut o, 1 | 2);
+    o.open(file).unwrap()
+}
+
+/// [`stream`] of a clip `seconds` long (the test picture and a beep each second).
+fn long_stream(t: &Tools, dir: &Path, name: &str, seconds: u32, hls: &[&str]) {
+    let picture = format!("testsrc2=size=320x180:rate=25:duration={seconds}");
+    let sound = format!("sine=frequency=1000:beep_factor=4:sample_rate=48000:duration={seconds}");
+    let mut a: Vec<&str> = vec!["-f", "lavfi", "-i", &picture, "-f", "lavfi", "-i", &sound];
+    a.extend(H264);
+    a.extend(["-c:a", "aac", "-b:a", "96k"]);
+    a.extend(HLS);
+    a.extend(hls);
+    a.push("index.m3u8");
+    make(t, dir, name, &a);
+}
+
+/// #2541: Preview of a minute-long HLS stream (30 pieces) while it downloads under a speed limit
+/// (the MPEG-TS one over a minute): at about 30 % what it plays is the stream's first pieces as served (fMP4's
+/// after its init section; AES-128 ones decrypted), decoding from the start; at about 60 %
+/// more of it decodes. A player holding it as the pieces are all in doesn't stop the download,
+/// whose MP4 is byte for byte the one a run without Preview makes, and the disk never holds the
+/// stream twice while it downloads. The numbers are printed for the pull request.
+#[test]
+#[ignore]
+fn a_stream_plays_from_its_start_while_it_downloads() {
+    let t = tools();
+    let media = tempfile::tempdir().unwrap();
+    let m = media.path();
+    long_stream(&t, m, "ts", 60, &[]);
+    long_stream(&t, m, "fmp4", 60, &["-hls_segment_type", "fmp4"]);
+    let aes = m.join("aes");
+    std::fs::create_dir_all(&aes).unwrap();
+    std::fs::write(aes.join("key.bin"), (1..=16u8).collect::<Vec<_>>()).unwrap();
+    std::fs::write(
+        aes.join("keyinfo.txt"),
+        format!("key.bin\n{}\n", aes.join("key.bin").display()),
+    )
+    .unwrap();
+    long_stream(&t, m, "aes", 60, &["-hls_key_info_file", "keyinfo.txt"]);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let lab = lab(&rt, m);
+    for (name, seconds, container) in [
+        ("ts", 75, mdm_tools::pieces::Container::Ts),
+        ("fmp4", 25, mdm_tools::pieces::Container::Mp4),
+        ("aes", 25, mdm_tools::pieces::Container::Ts),
+    ] {
+        let stream_bytes = served(&m.join(name));
+        let size = stream_bytes.len() as u64;
+        let url = lab.url(&format!("/files/{name}/index.m3u8"));
+        let out = tempfile::tempdir().unwrap();
+        let began = Instant::now();
+        let job = start(&t, &rt, &url, out.path(), Some(size / seconds));
+        let mut looked: Vec<(u64, u64, u64)> = Vec::new();
+        let mut player = None;
+        let mut most = 0u64;
+        let end = Instant::now() + Duration::from_secs(300);
+        let p = loop {
+            let p = job.progress();
+            if p.state != State::Running {
+                break p;
+            }
+            assert!(Instant::now() < end, "still running: {:#?}", log_of(&p));
+            if p.merging.is_none() && p.stage() == mdm_tools::video::Stage::Downloading {
+                most = most.max(on_disk(out.path()));
+            }
+            let share = [30, 60].get(looked.len()).copied();
+            if let Some(share) = share
+                && p.downloaded * 100 >= size * share
+                && let Ok(g) = job.preview()
+            {
+                assert_eq!(g.container, Some(container), "{name}");
+                let part = std::fs::read(&g.part).unwrap();
+                let part = &part[..g.bytes as usize];
+                if name != "aes" {
+                    assert!(
+                        part == &stream_bytes[..part.len()],
+                        "{name}: the stream's start as served"
+                    );
+                }
+                let (frames, start) = decoded(&t, &g.part);
+                assert!(
+                    frames > 0 && start < 2.0,
+                    "{name}: {frames} frames from {start} s"
+                );
+                looked.push((p.downloaded, g.bytes, frames));
+                player.get_or_insert_with(|| (player_opens(&g.part), g.part.clone()));
+            }
+            // sleep-ok: the interval of the look at the download as it runs.
+            std::thread::sleep(Duration::from_millis(100));
+        };
+        let took = began.elapsed().as_secs();
+        let f = done(&p);
+        let probed = probe(&t, &f);
+        assert!(
+            probed.container.starts_with("mov,mp4"),
+            "{}",
+            probed.container
+        );
+        assert!(
+            (probed.duration - 60.0).abs() < 0.3,
+            "{name}: {}",
+            probed.duration
+        );
+        assert_eq!(probed.codecs, ["h264", "aac"]);
+        plays_through(&t, &f);
+        assert_eq!(
+            looked.len(),
+            2,
+            "{name}: looked at 30 % and 60 %: {looked:?}"
+        );
+        assert!(
+            looked[1].1 > looked[0].1 && looked[1].2 > looked[0].2,
+            "{name}: more plays later: {looked:?}"
+        );
+        assert!(
+            most < 2 * size,
+            "{name}: {most} on disk for a {size}-byte stream"
+        );
+        // The player still holds the joined pieces (Windows refuses their rename): they were
+        // copied to the stream's file, and are Preview's to remove once it lets go.
+        let (held, part) = player.unwrap();
+        let kept = job.preview_kept();
+        if cfg!(windows) {
+            assert_eq!(
+                kept,
+                std::slice::from_ref(&part),
+                "{name}: {:#?}",
+                log_of(&p)
+            );
+        }
+        drop(held);
+        for k in &kept {
+            std::fs::remove_file(k).unwrap();
+        }
+        alone(out.path(), &f);
+        // The same stream without Preview, at full speed: the same file.
+        let plain = tempfile::tempdir().unwrap();
+        let again = done(&follow(&start(&t, &rt, &url, plain.path(), None), None));
+        let same = std::fs::read(&f).unwrap() == std::fs::read(&again).unwrap();
+        eprintln!(
+            "{name}: {size} bytes served in {took} s; Preview at {:?} (downloaded, joined, frames); \
+             most on disk while downloading {most}; finished {} bytes, the same as without Preview: {same}",
+            looked,
+            std::fs::metadata(&f).unwrap().len()
+        );
+        assert!(
+            same,
+            "{name}: the finished file differs from one without Preview"
+        );
+    }
 }

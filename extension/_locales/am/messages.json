@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "ማውረዶችን ከብሮውዘር ወደ Chief Download Officer ያስተላልፋል።"
+    "message": "ማውረዶችን ከብሮውዘር ወደ Mister Download Manager ያስተላልፋል።"
   },
   "menu": {
-    "message": "በChief Download Officer ያውርዱ"
+    "message": "በMister Download Manager ያውርዱ"
   },
   "video_download": {
     "message": "ቪዲዮ አውርድ"
@@ -30,19 +30,19 @@
     "message": "የአዝራር ቅንብሮች..."
   },
   "video_sent": {
-    "message": "ወደ Chief Download Officer ተልኳል"
+    "message": "ወደ Mister Download Manager ተልኳል"
   },
   "menu_selected": {
-    "message": "የተመረጡ አገናኞችን በChief Download Officer ያውርዱ"
+    "message": "የተመረጡ አገናኞችን በMister Download Manager ያውርዱ"
   },
   "menu_all": {
-    "message": "ሁሉንም አገናኞች በChief Download Officer ያውርዱ"
+    "message": "ሁሉንም አገናኞች በMister Download Manager ያውርዱ"
   },
   "status_connected": {
-    "message": "ከChief Download Officer ጋር ተገናኝቷል"
+    "message": "ከMister Download Manager ጋር ተገናኝቷል"
   },
   "status_connected_version": {
-    "message": "ከChief Download Officer $version$ ጋር ተገናኝቷል",
+    "message": "ከMister Download Manager $version$ ጋር ተገናኝቷል",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "ባለበት ቆሟል፦ ውርዶች በአሳሹ ይቀራሉ"
   },
+  "status_site_paused": {
+    "message": "በዚህ ጣቢያ ላይ ባለበት ቆሟል፦ ውርዶቹ በአሳሹ ይቀራሉ"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer አልተጫነም፣ ወይም የአሳሽ ውህደቱ አልተዘጋጀም"
+    "message": "Mister Download Manager አልተጫነም፣ ወይም የአሳሽ ውህደቱ አልተዘጋጀም"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer የዚህን ቅጥያ ቅጂ አይቀበልም"
+    "message": "Mister Download Manager የዚህን ቅጥያ ቅጂ አይቀበልም"
   },
   "status_not_running": {
-    "message": "Chief Download Officer በጊዜ አልጀመረም"
+    "message": "Mister Download Manager በጊዜ አልጀመረም"
   },
   "status_host_failed": {
-    "message": "ከChief Download Officer ጋር ያለው ግንኙነት አልተሳካም"
+    "message": "ከMister Download Manager ጋር ያለው ግንኙነት አልተሳካም"
   },
   "status_too_large": {
     "message": "የዚህ ውርድ ዝርዝሮች ለማስተላለፍ በጣም ትልቅ ነበሩ"
   },
   "status_update_app": {
-    "message": "ይህ ቅጥያ የሚያቀርበውን ሁሉ ለመጠቀም Chief Download Officerን ያዘምኑ"
+    "message": "ይህ ቅጥያ የሚያቀርበውን ሁሉ ለመጠቀም Mister Download Managerን ያዘምኑ"
   },
   "popup_take": {
     "message": "ውርዶችን ከዚህ አሳሽ ይውሰዱ"
@@ -78,10 +81,10 @@
     "message": "ውርዶችን በዚህ አሳሽ ፕሮክሲ ወይም ቪፒኤን ቅጥያ በኩል ይላኩ"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer ከዚያ በዚህ አሳሽ ከሚጠቀምበት ፕሮክሲ በኩል ያወርዳል። አሳሹ አንድ ጊዜ እንዲፈቅዱ ይጠይቅዎታል፤ ይህን ማጥፋት ፈቃዱን ይሽራል።"
+    "message": "Mister Download Manager ከዚያ በዚህ አሳሽ ከሚጠቀምበት ፕሮክሲ በኩል ያወርዳል። አሳሹ አንድ ጊዜ እንዲፈቅዱ ይጠይቅዎታል፤ ይህን ማጥፋት ፈቃዱን ይሽራል።"
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer ከዚያም በዚህ አሳሽ በኩል በተመሳሳይ ፕሮክሲ ያወርዳል። ይህ ሲጠፋ፣ ቅጥያው የአሳሹን ፕሮክሲ አያነብም።"
+    "message": "Mister Download Manager ከዚያም በዚህ አሳሽ በኩል በተመሳሳይ ፕሮክሲ ያወርዳል። ይህ ሲጠፋ፣ ቅጥያው የአሳሹን ፕሮክሲ አያነብም።"
   },
   "popup_exclude_site": {
     "message": "ከ$site$ የሚመጡ ውርዶችን ዳግም አትውሰዱ",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "በ$site$ ላይ ባለበት አቁም",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "ይህን እስኪያጠፉት ወይም አሳሹን እስኪዘጉት ድረስ ውርዶቹ ወደ አሳሹ ይሄዳሉ"
+  },
   "popup_open": {
-    "message": "Chief Download Officerን ይክፈቱ"
+    "message": "Mister Download Managerን ይክፈቱ"
   },
   "popup_options": {
     "message": "አማራጮች..."
@@ -111,7 +126,7 @@
     "message": "እርዳታ"
   },
   "popup_support": {
-    "message": "CDOን ይደግፉ"
+    "message": "MDMን ይደግፉ"
   },
   "popup_fix": {
     "message": "እንዴት ማስተካከል ይቻላል"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "ከChrome Web Store ያክሉት"
+  },
+  "popup_access": {
+    "message": "ይህ አሳሽ Mister Download Manager ድረ-ገጾችን እንዲያነብ ገና አልፈቀደም፣ ስለዚህ የእነሱ ውርዶች ከአሳሹ ጋር ይቆያሉ።"
+  },
+  "popup_access_allow": {
+    "message": "በሁሉም ድረ-ገጾች ላይ ፍቀድ"
   },
   "popup_store_firefox": {
     "message": "ከaddons.mozilla.org ያክሉት"
@@ -159,7 +180,7 @@
     "message": "የላቀ የአሳሽ ውህደትን ተጠቀም በአማራጮች → አጠቃላይ ውስጥ ጠፍቷል።"
   },
   "declined_torrents": {
-    "message": "ቶረንት ነው፣ እና በቶረንት ቅንብሮች ውስጥ Open magnet links and .torrent files with Chief Download Officer ተሰናክሏል።"
+    "message": "ቶረንት ነው፣ እና በቶረንት ቅንብሮች ውስጥ Open magnet links and .torrent files with Mister Download Manager ተሰናክሏል።"
   },
   "declined_site_access": {
     "message": "ቅጥያው ይህንን ጣቢያ ለማንበብ አልተፈቀደለትም (የአሳሹ የጣቢያ መዳረሻ)።"
@@ -204,16 +225,16 @@
     "message": "እዚህ የሚወርድ ቪዲዮ የለም"
   },
   "video_playlist": {
-    "message": "የቪዲዮዎች ዝርዝር፦ በChief Download Officer ውስጥ ይምረጧቸው"
+    "message": "የቪዲዮዎች ዝርዝር፦ በMister Download Manager ውስጥ ይምረጧቸው"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer ለዚህ ቪዲዮ yt-dlp ይፈልጋል"
+    "message": "Mister Download Manager ለዚህ ቪዲዮ yt-dlp ይፈልጋል"
   },
   "video_too_long": {
     "message": "መፈለጉ በጣም ረጅም ጊዜ ወሰደ"
   },
   "video_busy": {
-    "message": "Chief Download Officer በሌሎች ቪዲዮዎች ተጠምዷል"
+    "message": "Mister Download Manager በሌሎች ቪዲዮዎች ተጠምዷል"
   },
   "video_queued": {
     "message": "ወደ ወረፋው ታክሏል"
@@ -237,7 +258,7 @@
     "message": "ይህ ኮምፒውተር"
   },
   "popup_send_remote": {
-    "message": "ሌላ Chief Download Officer (አገልጋይ)"
+    "message": "ሌላ Mister Download Manager (አገልጋይ)"
   },
   "popup_remote_code": {
     "message": "የማጣመሪያ ኮድ"
@@ -249,7 +270,7 @@
     "message": "ያጣምሩ"
   },
   "popup_remote_help": {
-    "message": "አድራሻውን አንድ ጊዜ ይክፈቱ እና የምስክር ወረቀቱን ይቀበሉ፣ ከዚያ ከ Options, Remote, Pair a device (ወይም chiefdownloadofficer-cli pair) ኮድ ያስገቡ።"
+    "message": "አድራሻውን አንድ ጊዜ ይክፈቱ እና የምስክር ወረቀቱን ይቀበሉ፣ ከዚያ ከ Options, Remote, Pair a device (ወይም misterdownloadmanager-cli pair) ኮድ ያስገቡ።"
   },
   "status_remote": {
     "message": "ውርዶች ወደ $address$ ይሄዳሉ",
@@ -364,19 +385,19 @@
     "message": "ምርጡን ጥራት ያውርዱ"
   },
   "video_sending": {
-    "message": "ወደ CDO በመላክ ላይ..."
+    "message": "ወደ MDM በመላክ ላይ..."
   },
   "video_added": {
-    "message": "ወደ CDO ታክሏል"
+    "message": "ወደ MDM ታክሏል"
   },
   "video_show": {
     "message": "አሳይ"
   },
   "video_no_answer": {
-    "message": "CDO ምላሽ አልሰጠም"
+    "message": "MDM ምላሽ አልሰጠም"
   },
   "video_get_mdm": {
-    "message": "CDO ያግኙ"
+    "message": "MDM ያግኙ"
   },
   "video_retry": {
     "message": "እንደገና ይሞክሩ"
@@ -394,7 +415,7 @@
     "message": "ከዚህ ከፊሉን ያውርዱ..."
   },
   "video_failed": {
-    "message": "Chief Download Officer አልተጫነም ወይም አልጀመረም"
+    "message": "Mister Download Manager አልተጫነም ወይም አልጀመረም"
   },
   "video_download_best": {
     "message": "ምርጡን አውርድ"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "በጣም ተኳሃኝ"
   },
+  "video_choice_expired": {
+    "message": "ይህ ምርጫ ጊዜው አልፎበታል። ጥራት እንደገና ይምረጡ።"
+  },
   "popup_video_hide_fullscreen": {
     "message": "የማውረጃ ቁልፉን በሙሉ ማያ ገጽ ላይ ደብቅ"
+  },
+  "popup_video_miniplayer": {
+    "message": "የማውረጃ ቁልፉን በYouTube ትንሽ ማጫወቻ ላይ አሳይ"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "ገጹ በሙሉ ማያ ገጽ ላይ እያለ፣ ቪዲዮዎቹ የቪዲዮ ማውረጃ ቁልፍ አያሳዩም።"
@@ -415,7 +442,7 @@
     "message": "እርሳ"
   },
   "popup_gear": {
-    "message": "በChief Download Officer ውስጥ ያሉ አማራጮች"
+    "message": "በMister Download Manager ውስጥ ያሉ አማራጮች"
   },
   "popup_tabs": {
     "message": "ብቅ-ባይ ክፍሎች"
@@ -448,7 +475,7 @@
     "message": "ለአፍታ ቆሟል"
   },
   "popup_conn_update": {
-    "message": "Chief Download Officer ያዘምኑ"
+    "message": "Mister Download Manager ያዘምኑ"
   },
   "popup_conn_remote": {
     "message": "ወደ $server$ በመላክ ላይ",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "እነዚህ በ$server$ ላይ ያሉት የChief Download Officer ውርዶች ናቸው። ፋይሎቻቸውን እዚያ ይክፈቱ።",
+    "message": "እነዚህ በ$server$ ላይ ያሉት የMister Download Manager ውርዶች ናቸው። ፋይሎቻቸውን እዚያ ይክፈቱ።",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "ከ$total$ ውስጥ $shown$ አዳዲሶቹ። Chief Download Officer ሁሉንም ይዘረዝራል።",
+    "message": "ከ$total$ ውስጥ $shown$ አዳዲሶቹ። Mister Download Manager ሁሉንም ይዘረዝራል።",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "እስካሁን ምንም ማውረዶች የሉም"
   },
   "popup_dl_none_text": {
-    "message": "በChief Download Officer የሚያወርዱት እዚህ ይታያል።"
+    "message": "በMister Download Manager የሚያወርዱት እዚህ ይታያል።"
   },
   "popup_dl_no_match": {
     "message": "ምንም አይዛመድም"
@@ -597,28 +624,28 @@
     "message": "ሁሉንም ውርዶች አሳይ"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer እየሰራ አይደለም"
+    "message": "Mister Download Manager እየሰራ አይደለም"
   },
   "popup_list_off_text": {
     "message": "ውርዶችዎን እዚህ ለማየት ያስጀምሩት።"
   },
   "popup_list_start": {
-    "message": "Chief Download Officer ያስጀምሩ"
+    "message": "Mister Download Manager ያስጀምሩ"
   },
   "popup_list_old": {
-    "message": "Chief Download Officer ያዘምኑ"
+    "message": "Mister Download Manager ያዘምኑ"
   },
   "popup_list_old_text": {
     "message": "ይህ ስሪት ውርዶቹን እዚህ መዘርዘር አይችልም።"
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer ስራ በዝቶበታል። እንደገና በመሞከር ላይ..."
+    "message": "Mister Download Manager ስራ በዝቶበታል። እንደገና በመሞከር ላይ..."
   },
   "popup_list_unreached": {
-    "message": "Chief Download Officerን ማግኘት አልተቻለም"
+    "message": "Mister Download Managerን ማግኘት አልተቻለም"
   },
   "popup_list_remote_unreachable": {
-    "message": "Chief Download Officerን ከ$server$ ማግኘት አልተቻለም",
+    "message": "Mister Download Managerን ከ$server$ ማግኘት አልተቻለም",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "ይህ ስርዓት ያንን ማድረግ አይችልም።"
   },
   "popup_act_off": {
-    "message": "Chief Download Officer እየሰራ አይደለም።"
+    "message": "Mister Download Manager እየሰራ አይደለም።"
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer በጊዜው ምላሽ አልሰጠም። እንደገና ይሞክሩ።"
+    "message": "Mister Download Manager በጊዜው ምላሽ አልሰጠም። እንደገና ይሞክሩ።"
   },
   "popup_act_failed": {
     "message": "ይህ አልሰራም። እንደገና ይሞክሩ።"
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "ድምጽ ብቻ"
+  },
+  "video_filter_silent": {
+    "message": "ቪዲዮ ብቻ፣ ያለ ድምጽ"
   },
   "video_filter_kind": {
     "message": "አሳይ"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "አገልጋይ አልተደረሰበትም"
+  },
+  "video_subs": {
+    "message": "የግርጌ ጽሑፎች"
+  },
+  "video_sub_none": {
+    "message": "ምንም"
+  },
+  "popup_video_qualities": {
+    "message": "በዚህ ገጽ ላይ ያለ ቪዲዮ"
   }
 }

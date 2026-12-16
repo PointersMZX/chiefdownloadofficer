@@ -1,7 +1,7 @@
 ---
 title: License
-description: Chief Download Officer is free software under the GNU General Public License, version 3. What that means for you, and the licences of every component it is built from.
-lede: Chief Download Officer is free software under the GNU General Public License, version 3 (GPL-3.0). Here's what that means, and who else's work it is built on.
+description: Mister Download Manager is free software under the GNU General Public License, version 3. What that means for you, and the licences of every component it is built from.
+lede: Mister Download Manager is free software under the GNU General Public License, version 3 (GPL-3.0). Here's what that means, and who else's work it is built on.
 fine: Applies to version {{VERSION}}
 priority: 0.4
 ---
@@ -20,17 +20,17 @@ priority: 0.4
 
 This summary is not the licence. The full text is in the [LICENSE file]({{REPO}}/blob/main/LICENSE) and at [gnu.org/licenses/gpl-3.0](https://www.gnu.org/licenses/gpl-3.0.html).
 
-Copyright © 2026 ChiefDownloadOfficer All Rights Reserved
+Copyright © 2026 Ahmed Nefzaoui and contributors.
 
-> Chief Download Officer is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+> Mister Download Manager is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 >
-> Chief Download Officer is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+> Mister Download Manager is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 ## Artwork and fonts
 
 | Component | By | Licence |
 |---|---|---|
-| The MDM logo and app icon | Pointers, made with ChatGPT image generation | Part of MDM |
+| The MDM logo and app icon | Ahmed Nefzaoui, made with ChatGPT image generation | Part of MDM |
 | Lucide icons 1.63 (toolbar, dialogs, status icons) | Lucide Icons and contributors | ISC |
 | Tango Icon Theme 0.8.90 (file icons where the system has none) | The Tango Desktop Project | Public domain |
 | flag-icons 7.6 (language flags, and the country flags where a download's server is) | Panayiotis Lipiridis and contributors | MIT |

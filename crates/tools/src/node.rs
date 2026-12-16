@@ -75,9 +75,11 @@ const OLDEST: &str = "26.0.0";
 const OLDEST_WIN_X86: &str = "22.0.0";
 
 /// Node.js's build for this system and processor; None where nodejs.org has none MDM takes
-/// (other processors; Linux with musl isn't told apart yet, and gets the glibc build).
+/// (other processors; Linux with musl isn't told apart yet, and gets the glibc build), and in
+/// Windows 7's build of MDM (`windows7`, [`crate::OS`]): Node.js stopped running on Windows 7 with
+/// version 14, far older than the lines MDM takes.
 pub fn build() -> Option<Build> {
-    build_for(std::env::consts::OS, std::env::consts::ARCH)
+    build_for(crate::OS, std::env::consts::ARCH)
 }
 
 /// Whether MDM downloads a Node.js of its own on this system ([`build`]).
@@ -189,7 +191,7 @@ pub fn installed(dir: &Path) -> Option<Installed> {
 /// afterwards.
 pub async fn install_latest(
     dir: &Path,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     install_with(dir, net, progress, None).await?;
@@ -215,7 +217,7 @@ const NODEJS_ORG: Source<'static> = Source {
 /// once the runs using Node.js end.
 pub(crate) async fn install_with(
     dir: &Path,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
 ) -> Result<crate::autoupdate::Got, Error> {
@@ -225,7 +227,7 @@ pub(crate) async fn install_with(
 /// [`install_with`] from `source`.
 pub(crate) async fn install_from(
     dir: &Path,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
     source: &Source<'_>,
@@ -440,6 +442,9 @@ mod tests {
     /// pre-release, 32-bit Windows the newest LTS line still built for it.
     #[test]
     fn the_newest_lts_with_a_build_is_picked() {
+        // Windows 7's build: none (Node.js 14 was the last to start there).
+        assert!(build_for("windows7", "x86_64").is_none());
+        assert!(build_for("windows7", "x86").is_none());
         let win = build_for("windows", "x86_64").unwrap();
         assert_eq!(newest_lts(INDEX_SAMPLE, &win).unwrap(), "26.13.1");
         let x86 = build_for("windows", "x86").unwrap();
@@ -615,13 +620,13 @@ mod tests {
             ),
         )
         .unwrap();
-        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
+        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
             files: Some(files.path().to_owned()),
             ..Default::default()
         })
         .await
         .unwrap();
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         let (index, dist) = (lab.url("/files/index.json"), lab.url("/files/"));
         let source = |signed: fn(&[u8], &[u8]) -> bool| Source {
             index: &index,

@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Transfiere las descargas del navegador a Chief Download Officer."
+    "message": "Transfiere las descargas del navegador a Mister Download Manager."
   },
   "menu": {
-    "message": "Descargar con Chief Download Officer"
+    "message": "Descargar con Mister Download Manager"
   },
   "video_download": {
     "message": "Descargar video"
@@ -30,19 +30,19 @@
     "message": "Configuración del botón..."
   },
   "video_sent": {
-    "message": "Enviado a Chief Download Officer"
+    "message": "Enviado a Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Descargar los enlaces seleccionados con Chief Download Officer"
+    "message": "Descargar los enlaces seleccionados con Mister Download Manager"
   },
   "menu_all": {
-    "message": "Descargar todos los enlaces con Chief Download Officer"
+    "message": "Descargar todos los enlaces con Mister Download Manager"
   },
   "status_connected": {
-    "message": "Conectado a Chief Download Officer"
+    "message": "Conectado a Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Conectado a Chief Download Officer $version$",
+    "message": "Conectado a Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "En pausa: las descargas se quedan en el navegador"
   },
+  "status_site_paused": {
+    "message": "En pausa en este sitio: sus descargas se quedan en el navegador"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer no está instalado o su integración con el navegador no está configurada"
+    "message": "Mister Download Manager no está instalado o su integración con el navegador no está configurada"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer no acepta esta copia de la extensión"
+    "message": "Mister Download Manager no acepta esta copia de la extensión"
   },
   "status_not_running": {
-    "message": "Chief Download Officer no se inició a tiempo"
+    "message": "Mister Download Manager no se inició a tiempo"
   },
   "status_host_failed": {
-    "message": "La conexión a Chief Download Officer falló"
+    "message": "La conexión a Mister Download Manager falló"
   },
   "status_too_large": {
     "message": "Los detalles de esta descarga eran demasiado grandes para transferirlos"
   },
   "status_update_app": {
-    "message": "Actualiza Chief Download Officer para usar todo lo que ofrece esta extensión"
+    "message": "Actualiza Mister Download Manager para usar todo lo que ofrece esta extensión"
   },
   "popup_take": {
     "message": "Tomar descargas de este navegador"
@@ -78,10 +81,10 @@
     "message": "Enviar descargas a través del proxy o la extensión VPN de este navegador"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer descarga entonces a través del mismo proxy que este navegador. El navegador te pedirá una vez que lo permitas; al desactivar esto, se revoca el permiso."
+    "message": "Mister Download Manager descarga entonces a través del mismo proxy que este navegador. El navegador te pedirá una vez que lo permitas; al desactivar esto, se revoca el permiso."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer descarga a través del mismo proxy que este navegador. Cuando está desactivada, la extensión no lee el proxy del navegador."
+    "message": "Mister Download Manager descarga a través del mismo proxy que este navegador. Cuando está desactivada, la extensión no lee el proxy del navegador."
   },
   "popup_exclude_site": {
     "message": "Nunca tomar descargas de $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Pausar en $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Sus descargas van al navegador hasta que desactives esto o cierres el navegador"
+  },
   "popup_open": {
-    "message": "Abrir Chief Download Officer"
+    "message": "Abrir Mister Download Manager"
   },
   "popup_options": {
     "message": "Opciones..."
@@ -111,7 +126,7 @@
     "message": "Ayuda"
   },
   "popup_support": {
-    "message": "Apoyar a CDO"
+    "message": "Apoyar a MDM"
   },
   "popup_fix": {
     "message": "Cómo solucionarlo"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Agrégalo desde Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Este navegador todavía no permite que Mister Download Manager lea los sitios web, así que sus descargas se quedan en el navegador."
+  },
+  "popup_access_allow": {
+    "message": "Permitir en todos los sitios"
   },
   "popup_store_firefox": {
     "message": "Agrégalo desde addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "La opción Usar integración avanzada del navegador está desactivada en Opciones → General."
   },
   "declined_torrents": {
-    "message": "Es un torrent y la opción Abrir enlaces magnet y archivos .torrent con Chief Download Officer está desactivada en la configuración de Torrent."
+    "message": "Es un torrent y la opción Abrir enlaces magnet y archivos .torrent con Mister Download Manager está desactivada en la configuración de Torrent."
   },
   "declined_site_access": {
     "message": "La extensión no tiene permiso para leer este sitio (acceso al sitio del navegador)."
@@ -204,16 +225,16 @@
     "message": "No hay video que descargar aquí"
   },
   "video_playlist": {
-    "message": "Es una lista de videos: elíjalos en Chief Download Officer"
+    "message": "Es una lista de videos: elíjalos en Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer necesita yt-dlp para este video"
+    "message": "Mister Download Manager necesita yt-dlp para este video"
   },
   "video_too_long": {
     "message": "La búsqueda tardó demasiado"
   },
   "video_busy": {
-    "message": "Chief Download Officer está ocupado con otros videos"
+    "message": "Mister Download Manager está ocupado con otros videos"
   },
   "video_queued": {
     "message": "Agregado a la cola"
@@ -237,7 +258,7 @@
     "message": "Esta computadora"
   },
   "popup_send_remote": {
-    "message": "Otro Chief Download Officer (un servidor)"
+    "message": "Otro Mister Download Manager (un servidor)"
   },
   "popup_remote_code": {
     "message": "Código de emparejamiento"
@@ -249,7 +270,7 @@
     "message": "Emparejar"
   },
   "popup_remote_help": {
-    "message": "Abra su dirección una vez y acepte su certificado, luego escriba un código de sus Opciones, Remoto, Emparejar un dispositivo (o chiefdownloadofficer-cli pair)."
+    "message": "Abra su dirección una vez y acepte su certificado, luego escriba un código de sus Opciones, Remoto, Emparejar un dispositivo (o misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Las descargas van a $address$",
@@ -364,19 +385,19 @@
     "message": "Descargar la mejor calidad"
   },
   "video_sending": {
-    "message": "Enviando a CDO..."
+    "message": "Enviando a MDM..."
   },
   "video_added": {
-    "message": "Agregado a CDO"
+    "message": "Agregado a MDM"
   },
   "video_show": {
     "message": "Mostrar"
   },
   "video_no_answer": {
-    "message": "CDO no respondió"
+    "message": "MDM no respondió"
   },
   "video_get_mdm": {
-    "message": "Obtener CDO"
+    "message": "Obtener MDM"
   },
   "video_retry": {
     "message": "Reintentar"
@@ -394,7 +415,7 @@
     "message": "Descargar una parte desde aquí..."
   },
   "video_failed": {
-    "message": "Chief Download Officer no está instalado o no se inició"
+    "message": "Mister Download Manager no está instalado o no se inició"
   },
   "video_download_best": {
     "message": "Descargar mejor"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Más compatible"
   },
+  "video_choice_expired": {
+    "message": "Esta opción caducó. Elige una calidad de nuevo."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Ocultar el botón de descarga en pantalla completa"
+  },
+  "popup_video_miniplayer": {
+    "message": "Mostrar el botón de descarga sobre el minirreproductor de YouTube"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Mientras la página está en pantalla completa, sus videos no muestran el botón Descargar video"
@@ -415,7 +442,7 @@
     "message": "Olvidar"
   },
   "popup_gear": {
-    "message": "Opciones en Chief Download Officer"
+    "message": "Opciones en Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Secciones de la ventana emergente"
@@ -448,7 +475,7 @@
     "message": "En pausa"
   },
   "popup_conn_update": {
-    "message": "Actualizar Chief Download Officer"
+    "message": "Actualizar Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Enviando a $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Estas son las descargas de Chief Download Officer en $server$. Abre sus archivos allí.",
+    "message": "Estas son las descargas de Mister Download Manager en $server$. Abre sus archivos allí.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Las $shown$ más recientes de $total$. Chief Download Officer las enumera todas.",
+    "message": "Las $shown$ más recientes de $total$. Mister Download Manager las enumera todas.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Aún no hay descargas"
   },
   "popup_dl_none_text": {
-    "message": "Lo que descargues con Chief Download Officer aparecerá aquí."
+    "message": "Lo que descargues con Mister Download Manager aparecerá aquí."
   },
   "popup_dl_no_match": {
     "message": "Nada coincide"
@@ -597,28 +624,28 @@
     "message": "Mostrar todas las descargas"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer no se está ejecutando"
+    "message": "Mister Download Manager no se está ejecutando"
   },
   "popup_list_off_text": {
     "message": "Inícialo para ver tus descargas aquí."
   },
   "popup_list_start": {
-    "message": "Iniciar Chief Download Officer"
+    "message": "Iniciar Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Actualizar Chief Download Officer"
+    "message": "Actualizar Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Esta versión aún no puede enumerar sus descargas aquí."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer está ocupado. Intentando de nuevo..."
+    "message": "Mister Download Manager está ocupado. Intentando de nuevo..."
   },
   "popup_list_unreached": {
-    "message": "No se puede conectar con Chief Download Officer"
+    "message": "No se puede conectar con Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "No se puede conectar con Chief Download Officer en $server$",
+    "message": "No se puede conectar con Mister Download Manager en $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Este sistema no puede hacer eso."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer no se está ejecutando."
+    "message": "Mister Download Manager no se está ejecutando."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer no respondió a tiempo. Intenta de nuevo."
+    "message": "Mister Download Manager no respondió a tiempo. Intenta de nuevo."
   },
   "popup_act_failed": {
     "message": "Eso no funcionó. Intenta de nuevo."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Solo audio"
+  },
+  "video_filter_silent": {
+    "message": "Solo video, sin sonido"
   },
   "video_filter_kind": {
     "message": "Mostrar"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "No se pudo conectar con el servidor"
+  },
+  "video_subs": {
+    "message": "Subtítulos"
+  },
+  "video_sub_none": {
+    "message": "Ninguno"
+  },
+  "popup_video_qualities": {
+    "message": "Video en esta página"
   }
 }

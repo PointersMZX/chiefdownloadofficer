@@ -174,7 +174,7 @@ fn ffmetadata(key: &str, value: &str) -> String {
 
 /// The first of `urls` that brings a picture, through `opts` (the download's proxy, DNS and
 /// network adapter): its bytes. Why none did, else.
-pub async fn fetch(urls: &[String], opts: &cdo_engine::Options) -> Result<Vec<u8>, String> {
+pub async fn fetch(urls: &[String], opts: &mdm_engine::Options) -> Result<Vec<u8>, String> {
     let mut why = String::from("the site names no picture of the video");
     for u in urls.iter().take(TRIES) {
         match tokio::time::timeout(FETCH_TIMEOUT, fetch_one(u, opts)).await {
@@ -193,9 +193,9 @@ fn host_of(u: &str) -> String {
         .unwrap_or_default()
 }
 
-async fn fetch_one(u: &str, opts: &cdo_engine::Options) -> Result<Vec<u8>, String> {
+async fn fetch_one(u: &str, opts: &mdm_engine::Options) -> Result<Vec<u8>, String> {
     let url = url::Url::parse(u).map_err(|e| e.to_string())?;
-    let client = cdo_engine::http_client(opts, &url).map_err(|e| e.to_string())?;
+    let client = mdm_engine::http_client(opts, &url).map_err(|e| e.to_string())?;
     let mut resp = client
         .get(url.clone())
         .send()
@@ -225,7 +225,7 @@ impl Scratch {
         use std::sync::atomic::{AtomicU64, Ordering};
         static N: AtomicU64 = AtomicU64::new(0);
         Scratch(crate::workdir::temp_dir().join(format!(
-            "cdo-cover-{}-{}.{ext}",
+            "mdm-cover-{}-{}.{ext}",
             std::process::id(),
             N.fetch_add(1, Ordering::Relaxed)
         )))
@@ -328,7 +328,7 @@ pub fn embed(file: &Path, picture: &[u8], ffmpeg: &Path) -> Result<(), String> {
 
 /// `from` renamed to `to` in its place, tried again for a few seconds (Windows: a player or an
 /// antivirus may hold the file a moment).
-fn replace(from: &Path, to: &Path) -> std::io::Result<()> {
+pub(crate) fn replace(from: &Path, to: &Path) -> std::io::Result<()> {
     let end = std::time::Instant::now() + Duration::from_secs(10);
     loop {
         match std::fs::rename(from, to) {

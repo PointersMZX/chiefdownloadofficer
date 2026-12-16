@@ -9,10 +9,10 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OURS = {"cdo-app", "cdo-cli", "cdo-nmhost", "cdo-engine", "cdo-ipc", "cdo-tools", "cdo-torrent"}
+OURS = {"mdm-app", "mdm-cli", "mdm-nmhost", "mdm-engine", "mdm-ipc", "mdm-tools", "mdm-torrent"}
 
 rows = set()
-for package in ("cdo-app", "cdo-cli", "cdo-nmhost"):
+for package in ("mdm-app", "mdm-cli", "mdm-nmhost"):
     out = subprocess.run(
         ["cargo", "tree", "-p", package, "-e", "normal,build", "--prefix", "none", "--target", "all",
          "-f", "{p}\t{l}\t{r}"],

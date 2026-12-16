@@ -5,7 +5,7 @@
 //! (the services forbid sharing them).
 //!
 //! The engine knows nothing of accounts: the app asks [`Debrid::unlocker_for`] for each download
-//! (`cdo_engine::Options::unlocker`). Secrets (tokens) are kept by the app, in the system's
+//! (`mdm_engine::Options::unlocker`). Secrets (tokens) are kept by the app, in the system's
 //! keychain; here they are only in memory, and never written to a log.
 //!
 //! The services: Real-Debrid (`realdebrid`), AllDebrid (`alldebrid`), Premiumize (`premiumize`)
@@ -24,8 +24,8 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 
-use cdo_engine::{ServiceFault, Unlocked};
 use futures::future::BoxFuture;
+use mdm_engine::{ServiceFault, Unlocked};
 use serde::{Deserialize, Serialize};
 use tokio_util::sync::CancellationToken;
 use url::Url;
@@ -233,8 +233,8 @@ struct Budget {
 
 impl Http {
     /// `net`: the downloads' options (proxy, DNS, adapter); `services`: where they answer.
-    pub fn new(net: &cdo_engine::Options, services: Services) -> Result<Self, String> {
-        let client = cdo_engine::http_client(net, &services.rd.rest).map_err(|e| e.to_string())?;
+    pub fn new(net: &mdm_engine::Options, services: Services) -> Result<Self, String> {
+        let client = mdm_engine::http_client(net, &services.rd.rest).map_err(|e| e.to_string())?;
         Ok(Http {
             client,
             services,
@@ -392,7 +392,7 @@ impl Http {
     }
 }
 
-const USER_AGENT: &str = concat!("ChiefDownloadOfficer/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("MisterDownloadManager/", env!("CARGO_PKG_VERSION"));
 
 /// One account, signed in: its access token in memory (Real-Debrid's device flow gives tokens
 /// that expire; Mega-Debrid's sign-in one that lasts until the next sign-in; a pasted token
@@ -737,6 +737,12 @@ impl Debrid {
         *sessions = kept;
     }
 
+    /// No account any more: every session and host list let go (no client is needed for that).
+    pub fn clear(&self) {
+        self.sessions.write().unwrap().clear();
+        self.domains.write().unwrap().clear();
+    }
+
     /// Read each account's service's supported domains. A service that doesn't answer leaves
     /// the others' lists read: the first failure is returned, with its service, once every
     /// account was asked.
@@ -791,8 +797,8 @@ impl Debrid {
         })
     }
 
-    /// The unlocker for `url` (`cdo_engine::Options::unlocker`), when an account takes its host.
-    pub fn unlocker_for(&self, url: &Url) -> Option<Arc<dyn cdo_engine::Unlocker>> {
+    /// The unlocker for `url` (`mdm_engine::Options::unlocker`), when an account takes its host.
+    pub fn unlocker_for(&self, url: &Url) -> Option<Arc<dyn mdm_engine::Unlocker>> {
         let (id, _) = self.account_for(url)?;
         let session = self
             .sessions
@@ -978,7 +984,7 @@ impl std::fmt::Debug for AccountUnlocker {
     }
 }
 
-impl cdo_engine::Unlocker for AccountUnlocker {
+impl mdm_engine::Unlocker for AccountUnlocker {
     fn name(&self) -> &str {
         self.session.account.service.name()
     }
@@ -1153,7 +1159,7 @@ pub mod signin {
             assert!(
                 own_page(
                     tb,
-                    "https://torbox.app/oauth/device?app=ChiefDownloadOfficer"
+                    "https://torbox.app/oauth/device?app=MisterDownloadManager"
                 )
                 .is_ok()
             );

@@ -37,7 +37,10 @@ mod imp {
     use windows_sys::Win32::System::Ioctl::{FILE_SET_SPARSE_BUFFER, FSCTL_SET_SPARSE};
 
     pub fn set(file: &std::fs::File, sparse: bool) -> bool {
-        let input = FILE_SET_SPARSE_BUFFER { SetSparse: sparse };
+        // SetSparse is a BOOLEAN (one byte), as in the SDK's winioctl.h.
+        let input = FILE_SET_SPARSE_BUFFER {
+            SetSparse: u8::from(sparse),
+        };
         let mut returned = 0u32;
         // SAFETY: `file` owns the handle and outlives the call; the input pointer and size
         // describe `input`, a FILE_SET_SPARSE_BUFFER on the stack; there is no output buffer;
@@ -181,12 +184,12 @@ mod linux_tests {
         assert!(!set(&f, false));
     }
 
-    /// An NTFS folder mounted with ntfs3: `CDO_TEST_NTFS_DIR=/mnt/ntfs cargo test -p cdo-engine
+    /// An NTFS folder mounted with ntfs3: `MDM_TEST_NTFS_DIR=/mnt/ntfs cargo test -p mdm-engine
     /// sparse -- --ignored`.
     #[test]
-    #[ignore = "needs an NTFS folder (ntfs3) in CDO_TEST_NTFS_DIR"]
+    #[ignore = "needs an NTFS folder (ntfs3) in MDM_TEST_NTFS_DIR"]
     fn an_ntfs3_part_file_is_written_far_in_without_a_fill() {
-        let root = std::env::var_os("CDO_TEST_NTFS_DIR").expect("CDO_TEST_NTFS_DIR");
+        let root = std::env::var_os("MDM_TEST_NTFS_DIR").expect("MDM_TEST_NTFS_DIR");
         let dir = tempfile::tempdir_in(root).unwrap();
         let f = part_file(dir.path());
         assert!(set(&f, true), "ntfs3 takes the sparse attribute");

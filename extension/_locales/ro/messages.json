@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Transferă descărcările din browser către Chief Download Officer."
+    "message": "Transferă descărcările din browser către Mister Download Manager."
   },
   "menu": {
-    "message": "Descărcați cu Chief Download Officer"
+    "message": "Descărcați cu Mister Download Manager"
   },
   "video_download": {
     "message": "Descărcați videoclipul"
@@ -30,19 +30,19 @@
     "message": "Setări buton..."
   },
   "video_sent": {
-    "message": "Trimis la Chief Download Officer"
+    "message": "Trimis la Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Descărcați linkurile selectate cu Chief Download Officer"
+    "message": "Descărcați linkurile selectate cu Mister Download Manager"
   },
   "menu_all": {
-    "message": "Descărcați toate linkurile cu Chief Download Officer"
+    "message": "Descărcați toate linkurile cu Mister Download Manager"
   },
   "status_connected": {
-    "message": "Conectat la Chief Download Officer"
+    "message": "Conectat la Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Conectat la Chief Download Officer $version$",
+    "message": "Conectat la Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Întrerupt: descărcările rămân în browser"
   },
+  "status_site_paused": {
+    "message": "Întrerupt pe acest site: descărcările sale rămân în browser"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer nu este instalat sau integrarea browserului nu este configurată"
+    "message": "Mister Download Manager nu este instalat sau integrarea browserului nu este configurată"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer nu acceptă această copie a extensiei"
+    "message": "Mister Download Manager nu acceptă această copie a extensiei"
   },
   "status_not_running": {
-    "message": "Chief Download Officer nu a pornit la timp"
+    "message": "Mister Download Manager nu a pornit la timp"
   },
   "status_host_failed": {
-    "message": "Conexiunea la Chief Download Officer a eșuat"
+    "message": "Conexiunea la Mister Download Manager a eșuat"
   },
   "status_too_large": {
     "message": "Detaliile acestei descărcări au fost prea mari pentru a fi transferate"
   },
   "status_update_app": {
-    "message": "Actualizați Chief Download Officer pentru a utiliza tot ce oferă această extensie"
+    "message": "Actualizați Mister Download Manager pentru a utiliza tot ce oferă această extensie"
   },
   "popup_take": {
     "message": "Preluare descărcări din acest browser"
@@ -78,10 +81,10 @@
     "message": "Trimiteți descărcările prin proxy-ul sau extensia VPN a acestui browser"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer descarcă apoi prin același proxy ca și acest browser. Browserul vă va cere o singură dată să permiteți acest lucru; dezactivarea acestei opțiuni anulează permisiunea."
+    "message": "Mister Download Manager descarcă apoi prin același proxy ca și acest browser. Browserul vă va cere o singură dată să permiteți acest lucru; dezactivarea acestei opțiuni anulează permisiunea."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer descarcă apoi prin același proxy ca acest browser. Cât timp această opțiune este dezactivată, extensia nu citește setările proxy ale browserului."
+    "message": "Mister Download Manager descarcă apoi prin același proxy ca acest browser. Cât timp această opțiune este dezactivată, extensia nu citește setările proxy ale browserului."
   },
   "popup_exclude_site": {
     "message": "Nu preluați niciodată descărcări de pe $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Întrerupe pe $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Descărcările sale merg în browser până când dezactivați aceasta sau închideți browserul"
+  },
   "popup_open": {
-    "message": "Deschideți Chief Download Officer"
+    "message": "Deschideți Mister Download Manager"
   },
   "popup_options": {
     "message": "Opțiuni..."
@@ -111,7 +126,7 @@
     "message": "Ajutor"
   },
   "popup_support": {
-    "message": "Susține CDO"
+    "message": "Susține MDM"
   },
   "popup_fix": {
     "message": "Cum se remediază"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Adăugați-l din Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Acest browser nu îi permite încă lui Mister Download Manager să citească site-urile web, așa că descărcările lor rămân în browser."
+  },
+  "popup_access_allow": {
+    "message": "Permite pe toate site-urile"
   },
   "popup_store_firefox": {
     "message": "Adăugați-l de pe addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Opțiunea „Utilizare integrare avansată browser” este dezactivată în Opțiuni → General."
   },
   "declined_torrents": {
-    "message": "Este un torrent, iar „Deschideți linkurile magnet și fișierele .torrent cu Chief Download Officer” este dezactivat în setările Torrent."
+    "message": "Este un torrent, iar „Deschideți linkurile magnet și fișierele .torrent cu Mister Download Manager” este dezactivat în setările Torrent."
   },
   "declined_site_access": {
     "message": "Extensia nu are permisiunea de a citi acest site (accesul la site al browserului)."
@@ -204,16 +225,16 @@
     "message": "Nu există niciun videoclip de descărcat aici"
   },
   "video_playlist": {
-    "message": "O listă de videoclipuri: alegeți-le în Chief Download Officer"
+    "message": "O listă de videoclipuri: alegeți-le în Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer are nevoie de yt-dlp pentru acest videoclip"
+    "message": "Mister Download Manager are nevoie de yt-dlp pentru acest videoclip"
   },
   "video_too_long": {
     "message": "Căutarea a durat prea mult"
   },
   "video_busy": {
-    "message": "Chief Download Officer este ocupat cu alte videoclipuri"
+    "message": "Mister Download Manager este ocupat cu alte videoclipuri"
   },
   "video_queued": {
     "message": "Adăugat la coadă"
@@ -237,7 +258,7 @@
     "message": "Acest computer"
   },
   "popup_send_remote": {
-    "message": "Alt Chief Download Officer (un server)"
+    "message": "Alt Mister Download Manager (un server)"
   },
   "popup_remote_code": {
     "message": "Cod de asociere"
@@ -249,7 +270,7 @@
     "message": "Asociați"
   },
   "popup_remote_help": {
-    "message": "Deschideți adresa o dată și acceptați certificatul, apoi introduceți un cod din Opțiuni, la distanță, Asociați un dispozitiv (sau chiefdownloadofficer-cli pair)."
+    "message": "Deschideți adresa o dată și acceptați certificatul, apoi introduceți un cod din Opțiuni, la distanță, Asociați un dispozitiv (sau misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Descărcările merg la $address$",
@@ -364,19 +385,19 @@
     "message": "Descărcați cea mai bună calitate"
   },
   "video_sending": {
-    "message": "Se trimite către CDO..."
+    "message": "Se trimite către MDM..."
   },
   "video_added": {
-    "message": "Adăugat la CDO"
+    "message": "Adăugat la MDM"
   },
   "video_show": {
     "message": "Afișați"
   },
   "video_no_answer": {
-    "message": "CDO nu a răspuns"
+    "message": "MDM nu a răspuns"
   },
   "video_get_mdm": {
-    "message": "Obțineți CDO"
+    "message": "Obțineți MDM"
   },
   "video_retry": {
     "message": "Reîncercați"
@@ -394,7 +415,7 @@
     "message": "Descărcați o parte de aici..."
   },
   "video_failed": {
-    "message": "Chief Download Officer nu este instalat sau nu a pornit"
+    "message": "Mister Download Manager nu este instalat sau nu a pornit"
   },
   "video_download_best": {
     "message": "Descărcați cea mai bună calitate"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Cea mai compatibilă"
   },
+  "video_choice_expired": {
+    "message": "Această alegere a expirat. Alegeți din nou o calitate."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Ascundeți butonul de descărcare în modul ecran complet"
+  },
+  "popup_video_miniplayer": {
+    "message": "Afișați butonul de descărcare peste miniplayerul YouTube"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "În timp ce pagina este în modul ecran complet, videoclipurile sale nu afișează butonul Descărcați videoclipul"
@@ -415,7 +442,7 @@
     "message": "Uită"
   },
   "popup_gear": {
-    "message": "Opțiuni în Chief Download Officer"
+    "message": "Opțiuni în Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Secțiuni pop-up"
@@ -448,7 +475,7 @@
     "message": "În pauză"
   },
   "popup_conn_update": {
-    "message": "Actualizați Chief Download Officer"
+    "message": "Actualizați Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Se trimite la $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Acestea sunt descărcările aplicației Chief Download Officer de pe $server$. Deschideți fișierele acolo.",
+    "message": "Acestea sunt descărcările aplicației Mister Download Manager de pe $server$. Deschideți fișierele acolo.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Se afișează cele mai noi $shown$ din $total$. Chief Download Officer le afișează pe toate.",
+    "message": "Se afișează cele mai noi $shown$ din $total$. Mister Download Manager le afișează pe toate.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Nicio descărcare încă"
   },
   "popup_dl_none_text": {
-    "message": "Ceea ce descărcați cu Chief Download Officer apare aici."
+    "message": "Ceea ce descărcați cu Mister Download Manager apare aici."
   },
   "popup_dl_no_match": {
     "message": "Nimic nu se potrivește"
@@ -597,28 +624,28 @@
     "message": "Afișați toate descărcările"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer nu rulează"
+    "message": "Mister Download Manager nu rulează"
   },
   "popup_list_off_text": {
     "message": "Porniți-l pentru a vedea descărcările aici."
   },
   "popup_list_start": {
-    "message": "Porniți Chief Download Officer"
+    "message": "Porniți Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Actualizați Chief Download Officer"
+    "message": "Actualizați Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Această versiune nu poate lista încă descărcările aici."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer este ocupat. Se încearcă din nou..."
+    "message": "Mister Download Manager este ocupat. Se încearcă din nou..."
   },
   "popup_list_unreached": {
-    "message": "Nu se poate accesa Chief Download Officer"
+    "message": "Nu se poate accesa Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Nu se poate accesa Chief Download Officer la $server$",
+    "message": "Nu se poate accesa Mister Download Manager la $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Acest sistem nu poate face asta."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer nu rulează."
+    "message": "Mister Download Manager nu rulează."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer nu a răspuns la timp. Încercați din nou."
+    "message": "Mister Download Manager nu a răspuns la timp. Încercați din nou."
   },
   "popup_act_failed": {
     "message": "Nu a funcționat. Încercați din nou."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Doar audio"
+  },
+  "video_filter_silent": {
+    "message": "Doar video, fără sunet"
   },
   "video_filter_kind": {
     "message": "Afișați"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Serverul nu a fost accesibil"
+  },
+  "video_subs": {
+    "message": "Subtitrări"
+  },
+  "video_sub_none": {
+    "message": "Niciunul"
+  },
+  "popup_video_qualities": {
+    "message": "Videoclip pe această pagină"
   }
 }

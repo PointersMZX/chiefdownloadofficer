@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Odovzdá sťahovanie z prehliadača do Chief Download Officer."
+    "message": "Odovzdá sťahovanie z prehliadača do Mister Download Manager."
   },
   "menu": {
-    "message": "Stiahnuť pomocou Chief Download Officer"
+    "message": "Stiahnuť pomocou Mister Download Manager"
   },
   "video_download": {
     "message": "Stiahnuť video"
@@ -30,19 +30,19 @@
     "message": "Nastavenia tlačidla..."
   },
   "video_sent": {
-    "message": "Odoslané do Chief Download Officer"
+    "message": "Odoslané do Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Stiahnuť vybrané odkazy pomocou Chief Download Officer"
+    "message": "Stiahnuť vybrané odkazy pomocou Mister Download Manager"
   },
   "menu_all": {
-    "message": "Stiahnuť všetky odkazy pomocou Chief Download Officer"
+    "message": "Stiahnuť všetky odkazy pomocou Mister Download Manager"
   },
   "status_connected": {
-    "message": "Pripojené k Chief Download Officer"
+    "message": "Pripojené k Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Pripojené k Chief Download Officer $version$",
+    "message": "Pripojené k Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Pozastavené: sťahovania zostávajú v prehliadači"
   },
+  "status_site_paused": {
+    "message": "Na tomto webe pozastavené: jeho sťahovania zostávajú v prehliadači"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer nie je nainštalovaný alebo jeho integrácia prehliadača nie je nastavená"
+    "message": "Mister Download Manager nie je nainštalovaný alebo jeho integrácia prehliadača nie je nastavená"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer neprijíma túto kópiu rozšírenia"
+    "message": "Mister Download Manager neprijíma túto kópiu rozšírenia"
   },
   "status_not_running": {
-    "message": "Chief Download Officer sa nespustil včas"
+    "message": "Mister Download Manager sa nespustil včas"
   },
   "status_host_failed": {
-    "message": "Pripojenie k aplikácii Chief Download Officer zlyhalo"
+    "message": "Pripojenie k aplikácii Mister Download Manager zlyhalo"
   },
   "status_too_large": {
     "message": "Podrobnosti tohto sťahovania boli príliš veľké na odovzdanie"
   },
   "status_update_app": {
-    "message": "Aktualizujte aplikáciu Chief Download Officer, aby ste mohli používať všetko, čo toto rozšírenie ponúka"
+    "message": "Aktualizujte aplikáciu Mister Download Manager, aby ste mohli používať všetko, čo toto rozšírenie ponúka"
   },
   "popup_take": {
     "message": "Preberať sťahovania z tohto prehliadača"
@@ -78,10 +81,10 @@
     "message": "Odosielať sťahovania cez proxy alebo rozšírenie VPN tohto prehliadača"
   },
   "popup_proxy_title": {
-    "message": "Aplikácia Chief Download Officer potom sťahuje cez rovnaký server proxy ako tento prehliadač. Prehliadač vás raz požiada o povolenie; vypnutím tejto možnosti sa povolenie odoberie."
+    "message": "Aplikácia Mister Download Manager potom sťahuje cez rovnaký server proxy ako tento prehliadač. Prehliadač vás raz požiada o povolenie; vypnutím tejto možnosti sa povolenie odoberie."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer potom sťahuje cez rovnaký server proxy ako tento prehliadač. Keď je táto možnosť vypnutá, rozšírenie nečíta server proxy prehliadača."
+    "message": "Mister Download Manager potom sťahuje cez rovnaký server proxy ako tento prehliadač. Keď je táto možnosť vypnutá, rozšírenie nečíta server proxy prehliadača."
   },
   "popup_exclude_site": {
     "message": "Nikdy nepreberať sťahovania z webu $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Pozastaviť na webe $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Jeho sťahovania prevezme prehliadač, kým toto nevypnete alebo nezatvoríte prehliadač"
+  },
   "popup_open": {
-    "message": "Otvoriť Chief Download Officer"
+    "message": "Otvoriť Mister Download Manager"
   },
   "popup_options": {
     "message": "Možnosti..."
@@ -111,7 +126,7 @@
     "message": "Pomocník"
   },
   "popup_support": {
-    "message": "Podporte CDO"
+    "message": "Podporte MDM"
   },
   "popup_fix": {
     "message": "Ako to opraviť"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Pridať z obchodu Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Tento prehliadač zatiaľ nedovoľuje Mister Download Manager čítať webové stránky, takže ich sťahovania zostávajú v prehliadači."
+  },
+  "popup_access_allow": {
+    "message": "Povoliť na všetkých weboch"
   },
   "popup_store_firefox": {
     "message": "Pridať z addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Použiť rozšírenú integráciu prehliadača je vypnuté v Možnostiach → Všeobecné."
   },
   "declined_torrents": {
-    "message": "Je to torrent a možnosť Otvoriť magnetické odkazy a súbory .torrent pomocou Chief Download Officer je v nastaveniach torrentov vypnutá."
+    "message": "Je to torrent a možnosť Otvoriť magnetické odkazy a súbory .torrent pomocou Mister Download Manager je v nastaveniach torrentov vypnutá."
   },
   "declined_site_access": {
     "message": "Rozšírenie nemá povolené čítať túto stránku (prístup prehliadača k stránke)."
@@ -204,16 +225,16 @@
     "message": "Tu nie je žiadne video na stiahnutie"
   },
   "video_playlist": {
-    "message": "Zoznam videí: vyberte ich v Chief Download Officer"
+    "message": "Zoznam videí: vyberte ich v Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer potrebuje pre toto video yt-dlp"
+    "message": "Mister Download Manager potrebuje pre toto video yt-dlp"
   },
   "video_too_long": {
     "message": "Vyhľadávanie trvalo príliš dlho"
   },
   "video_busy": {
-    "message": "Chief Download Officer je zaneprázdnený inými videami"
+    "message": "Mister Download Manager je zaneprázdnený inými videami"
   },
   "video_queued": {
     "message": "Pridané do radu"
@@ -237,7 +258,7 @@
     "message": "Tento počítač"
   },
   "popup_send_remote": {
-    "message": "Iný Chief Download Officer (server)"
+    "message": "Iný Mister Download Manager (server)"
   },
   "popup_remote_code": {
     "message": "Párovací kód"
@@ -249,7 +270,7 @@
     "message": "Spárovať"
   },
   "popup_remote_help": {
-    "message": "Otvorte jeho adresu raz a prijmite jeho certifikát, potom zadajte kód z jeho Možnosti, Vzdialené, Spárovať zariadenie (alebo chiefdownloadofficer-cli pair)."
+    "message": "Otvorte jeho adresu raz a prijmite jeho certifikát, potom zadajte kód z jeho Možnosti, Vzdialené, Spárovať zariadenie (alebo misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Sťahovania idú na $address$",
@@ -364,19 +385,19 @@
     "message": "Stiahnuť najlepšiu kvalitu"
   },
   "video_sending": {
-    "message": "Odosiela sa do CDO..."
+    "message": "Odosiela sa do MDM..."
   },
   "video_added": {
-    "message": "Pridané do CDO"
+    "message": "Pridané do MDM"
   },
   "video_show": {
     "message": "Zobraziť"
   },
   "video_no_answer": {
-    "message": "CDO neodpovedal"
+    "message": "MDM neodpovedal"
   },
   "video_get_mdm": {
-    "message": "Získať CDO"
+    "message": "Získať MDM"
   },
   "video_retry": {
     "message": "Znova"
@@ -394,7 +415,7 @@
     "message": "Stiahnuť časť odtiaľto..."
   },
   "video_failed": {
-    "message": "Chief Download Officer nie je nainštalovaný alebo sa nespustil"
+    "message": "Mister Download Manager nie je nainštalovaný alebo sa nespustil"
   },
   "video_download_best": {
     "message": "Stiahnuť najlepšiu kvalitu"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Najkompatibilnejší"
   },
+  "video_choice_expired": {
+    "message": "Táto voľba vypršala. Znova vyberte kvalitu."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Skryť tlačidlo sťahovania v režime celej obrazovky"
+  },
+  "popup_video_miniplayer": {
+    "message": "Zobraziť tlačidlo sťahovania nad miniprehrávačom YouTube"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Keď je stránka v režime celej obrazovky, pri jej videách sa nezobrazuje tlačidlo Stiahnuť video"
@@ -415,7 +442,7 @@
     "message": "Zabudnúť"
   },
   "popup_gear": {
-    "message": "Možnosti v aplikácii Chief Download Officer"
+    "message": "Možnosti v aplikácii Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Sekcie kontextovej ponuky"
@@ -448,7 +475,7 @@
     "message": "Pozastavené"
   },
   "popup_conn_update": {
-    "message": "Aktualizovať Chief Download Officer"
+    "message": "Aktualizovať Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Odosiela sa na $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Toto sú sťahovania aplikácie Chief Download Officer na $server$. Otvorte ich súbory tam.",
+    "message": "Toto sú sťahovania aplikácie Mister Download Manager na $server$. Otvorte ich súbory tam.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Najnovších $shown$ z $total$. Chief Download Officer ich zobrazuje všetky.",
+    "message": "Najnovších $shown$ z $total$. Mister Download Manager ich zobrazuje všetky.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Zatiaľ žiadne sťahovania"
   },
   "popup_dl_none_text": {
-    "message": "To, čo stiahnete pomocou aplikácie Chief Download Officer, sa zobrazí tu."
+    "message": "To, čo stiahnete pomocou aplikácie Mister Download Manager, sa zobrazí tu."
   },
   "popup_dl_no_match": {
     "message": "Nič sa nezhoduje"
@@ -597,28 +624,28 @@
     "message": "Zobraziť všetky sťahovania"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer nie je spustený"
+    "message": "Mister Download Manager nie je spustený"
   },
   "popup_list_off_text": {
     "message": "Spustite ho, aby ste tu videli svoje sťahovania."
   },
   "popup_list_start": {
-    "message": "Spustiť Chief Download Officer"
+    "message": "Spustiť Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Aktualizovať Chief Download Officer"
+    "message": "Aktualizovať Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Táto verzia zatiaľ nemôže zobraziť svoje sťahovania."
   },
   "popup_list_busy": {
-    "message": "Aplikácia Chief Download Officer je zaneprázdnená. Skúša sa znova..."
+    "message": "Aplikácia Mister Download Manager je zaneprázdnená. Skúša sa znova..."
   },
   "popup_list_unreached": {
-    "message": "Nedá sa pripojiť k Chief Download Officer"
+    "message": "Nedá sa pripojiť k Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Nedá sa pripojiť k aplikácii Chief Download Officer na serveri $server$",
+    "message": "Nedá sa pripojiť k aplikácii Mister Download Manager na serveri $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Tento systém to nedokáže."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer nie je spustený."
+    "message": "Mister Download Manager nie je spustený."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer neodpovedal včas. Skúste to znova."
+    "message": "Mister Download Manager neodpovedal včas. Skúste to znova."
   },
   "popup_act_failed": {
     "message": "Nepodarilo sa. Skúste to znova."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Len zvuk"
+  },
+  "video_filter_silent": {
+    "message": "Len video, bez zvuku"
   },
   "video_filter_kind": {
     "message": "Zobraziť"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Server nebol dosiahnutý"
+  },
+  "video_subs": {
+    "message": "Titulky"
+  },
+  "video_sub_none": {
+    "message": "Žiadne"
+  },
+  "popup_video_qualities": {
+    "message": "Video na tejto stránke"
   }
 }

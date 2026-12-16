@@ -4,7 +4,7 @@ title: Download image galleries with gallery-dl
 headline: A whole gallery at once. Only new pictures next time.
 line: Paste a gallery's address and MDM saves all its pictures into a folder of their own.
 lede: MDM downloads the pictures of a gallery, a Flickr album, a DeviantArt gallery, a Wikimedia Commons category and many more, with gallery-dl, a free program that reads several hundred sites.
-description: Download whole image galleries from Flickr, DeviantArt, Imgur, Wikimedia Commons and more with Chief Download Officer and gallery-dl.
+description: Download whole image galleries from Flickr, DeviantArt, Imgur, Wikimedia Commons and more with Mister Download Manager and gallery-dl.
 group: downloading
 order: 40
 since: 0.5
@@ -41,9 +41,11 @@ own address, one ending in `.jpg` or `.png`, still downloads as a single file.
 
 ## A helper you can check
 
-gallery-dl is an optional helper, like yt-dlp for [videos](/features/video.html). MDM installs it
-the first time you need it, from its releases on Codeberg, and only when the release is signed
-by its author's key. **Helpers...** also takes a copy you installed yourself.
+gallery-dl is an optional helper, like yt-dlp for [videos](/features/video.html). On Windows and
+Linux, MDM installs it the first time you need it, from its releases on Codeberg, and only when
+the release is signed by its author's key. On macOS, install it with Homebrew or pip and choose
+it in **Helpers...**, which also takes your own copy on any system, such as the gallery-dl your
+Linux distribution ships (version 1.20 or later).
 
 It asks sites for one picture a second at most, and names itself as MDM, because some servers,
 Wikimedia's among them, refuse tools that ask faster or without a name. It uses no
@@ -52,3 +54,11 @@ configuration file of yours.
 Two things to know: **Stop** keeps the pictures saved so far, and **Delete** takes the gallery
 off the list but leaves its folder and pictures on disk. Delete the folder yourself if you want
 it gone.
+
+<!--@coming 0.6.0-->
+
+## All the pictures on a page
+
+The browser add-on's **Find images** lists a page's pictures at their largest size, filtered by
+size, and sends the ones you tick to Link grabber. See [the browser
+extension](/features/browser-extension.html).

@@ -1,7 +1,7 @@
 //! Extracting archives when their download completes (#37): a Link grabber package's that says
 //! so, or every archive with Options → Archives → "Extract archives when their download
 //! completes"; and right-click → Extract on a finished one. A split archive waits for its last
-//! volume. One archive at a time, on a thread of its own (cdo-extract does the work, into a
+//! volume. One archive at a time, on a thread of its own (mdm-extract does the work, into a
 //! staging folder, so a failure leaves only the archive); each extracted file is marked as
 //! downloaded from the archive's site, as the archive is. Afterwards the archive goes to the
 //! Recycle Bin (the Trash) only when its package or Options says so.
@@ -10,14 +10,14 @@
 //! tried with its package's password, then with each of Options → Archives → Archive passwords
 //! in turn, and only then is its password asked. A password that opened it moves to the top of
 //! that list, as does one typed with "Remember it" (unticked at first). 7-Zip gets each one on
-//! its standard input, never on its command line (cdo-extract).
+//! its standard input, never on its command line (mdm-extract).
 
 use std::collections::{HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use cdo_extract::{Error, Report, volume_key};
+use mdm_extract::{Error, Report, volume_key};
 
 use egui::vec2;
 
@@ -58,7 +58,7 @@ struct Job {
     in_place: bool,
     /// Right-click → Extract (said again, a missing 7-Zip, each time).
     by_hand: bool,
-    subfolder: cdo_extract::Subfolder,
+    subfolder: mdm_extract::Subfolder,
     /// Where the archive came from, for the mark on what it holds.
     url: url::Url,
     referer: Option<String>,
@@ -129,6 +129,13 @@ pub(crate) fn volume_set<'a>(item: &'a Item, items: &'a [Item]) -> Vec<(u32, &'a
 }
 
 impl Extracts {
+    pub fn new(hide_auto_7zip_notice: bool) -> Self {
+        Self {
+            told_7zip: hide_auto_7zip_notice,
+            ..Default::default()
+        }
+    }
+
     /// Download `id` just finished: queue its archive when it is to be extracted and its last
     /// volume is there.
     pub fn finished(&mut self, id: u64, items: &[Item], settings: &Settings) {
@@ -212,6 +219,16 @@ impl Extracts {
         self.running
             .as_ref()
             .is_some_and(|r| r.job.ids.contains(&id))
+    }
+
+    /// The downloads whose archive is queued or being extracted: their finishing isn't over
+    /// (a "when done" waits for them, #2535). Not one waiting for its password: that is asked,
+    /// and it is left until Extract.
+    pub fn busy_ids(&self) -> impl Iterator<Item = u64> + '_ {
+        self.queue
+            .iter()
+            .chain(self.running.as_ref().map(|r| &r.job))
+            .flat_map(|j| j.ids.iter().copied())
     }
 
     /// Stop extracting the archive of any of `ids` (they are being deleted), and forget the
@@ -320,7 +337,10 @@ impl Extracts {
                 note(items, failed(&name, &e));
                 if matches!(e, Error::NoTool) && (job.by_hand || !self.told_7zip) {
                     self.told_7zip = true;
-                    self.needs_7zip = Some(ToolDialog { name });
+                    self.needs_7zip = Some(ToolDialog {
+                        name,
+                        dont_show: (!job.by_hand).then_some(false),
+                    });
                 }
                 return;
             }
@@ -431,7 +451,7 @@ impl Extracts {
 
 /// Tests only: the 7-Zip program to use instead of the one installed; empty or `none`: as if
 /// 7-Zip weren't installed (the "needs 7-Zip" message). Never set for users.
-const TEST_7ZIP: &str = "CDO_TEST_7ZIP";
+const TEST_7ZIP: &str = "MDM_TEST_7ZIP";
 
 /// The 7-Zip program chosen in Options → Archives (`Settings::seven_zip_path`, #1525; empty:
 /// none), kept here for the extractions, which run beside the window.
@@ -445,7 +465,7 @@ pub fn share_chosen_7zip(path: &str) {
 }
 
 /// 7-Zip's program, which extracts 7z and RAR archives: the one chosen in Options → Archives,
-/// else the installed one (Options → Archives says which), or a test's `CDO_TEST_7ZIP`.
+/// else the installed one (Options → Archives says which), or a test's `MDM_TEST_7ZIP`.
 pub fn seven_zip() -> Option<PathBuf> {
     let chosen = CHOSEN_7ZIP.read().unwrap().clone();
     seven_zip_for(&chosen)
@@ -459,18 +479,91 @@ pub fn seven_zip_for(chosen: &str) -> Option<PathBuf> {
         Some(v) => Some(PathBuf::from(v)),
         None => Some(PathBuf::from(chosen))
             .filter(|p| !chosen.is_empty() && p.is_file())
-            .or_else(cdo_extract::find_7zip),
+            .or_else(found_7zip),
     }
 }
 
+/// The 7-Zip found here: on Android the APK's own (mdm-tools), elsewhere one installed
+/// ([`mdm_extract::find_7zip`]).
+fn found_7zip() -> Option<PathBuf> {
+    #[cfg(target_os = "android")]
+    if let Some(exe) = mdm_tools::android::seven_zip() {
+        return Some(exe);
+    }
+    mdm_extract::find_7zip()
+}
+
+/// How long [`is_7zip`] lets a program run before taking it for hung and ending it: a breaker
+/// for a program that never ends, never the time an answer is judged by. 7-Zip answers in
+/// milliseconds, but started from a process at Idle priority (Task Manager's Efficiency mode, a
+/// test run beside builds) on a busy computer it waited seconds for the processor, up to 10 s
+/// measured: a 5 s limit took the real 7-Zip for "not 7-Zip".
+const HUNG: std::time::Duration = std::time::Duration::from_secs(60);
+
 /// Whether `exe` answers as 7-Zip's command line (#1525: a program chosen in Options →
-/// Archives): run with nothing to do, it lists its commands, the one MDM uses among them. An
-/// archiver's window (`peazip.exe`, `7zFM.exe`) doesn't, and is closed after 5 s. Never on the
-/// window's thread.
+/// Archives): run with nothing to do, it lists its commands, the one MDM uses among them, and
+/// ends. A program with a window (an archiver's: `peazip.exe`, `7zFM.exe`, `7zG.exe`) isn't it:
+/// on Windows that is read from its file, which isn't run ([`opens_a_window`]); on Linux it is
+/// run without a display, where such a program ends at once ([`check_command`]). One that is
+/// still running after [`HUNG`] is ended and isn't it. Never on the window's thread.
 pub fn is_7zip(exe: &Path) -> bool {
-    let run = std::process::Command::new(exe);
-    cdo_tools::proc::output(run, "7-Zip", std::time::Duration::from_secs(5))
-        .is_ok_and(|out| lists_extract(&String::from_utf8_lossy(&out)))
+    if opens_a_window(exe) {
+        tracing::info!("7-Zip check: {} has a window, not run", exe.display());
+        return false;
+    }
+    match mdm_tools::proc::output(check_command(exe), "7-Zip", HUNG) {
+        Ok(out) => lists_extract(&String::from_utf8_lossy(&out)),
+        Err(mdm_tools::proc::ProcError::Timeout(_)) => {
+            tracing::warn!(
+                "7-Zip check: {} still ran after {} s, ended",
+                exe.display(),
+                HUNG.as_secs()
+            );
+            false
+        }
+        Err(_) => false,
+    }
+}
+
+/// [`is_7zip`]'s run of `exe`: no arguments, and no display (X11's `DISPLAY`, Wayland's
+/// `WAYLAND_DISPLAY`), so a program with a window ends at once on Linux and the BSDs instead of
+/// showing it until [`HUNG`]; 7-Zip's command line needs none.
+fn check_command(exe: &Path) -> std::process::Command {
+    let mut cmd = std::process::Command::new(exe);
+    cmd.env_remove("DISPLAY").env_remove("WAYLAND_DISPLAY");
+    cmd
+}
+
+/// Whether `exe` is a Windows program with a window, read from its file's header (never run): a
+/// command line program, a file that isn't a Windows program or one that can't be read (an app
+/// execution alias such as NanaZip's `NanaZipC.exe`) isn't.
+fn opens_a_window(exe: &Path) -> bool {
+    use std::io::Read;
+    let mut head = Vec::new();
+    std::fs::File::open(exe)
+        .and_then(|f| f.take(64 * 1024).read_to_end(&mut head))
+        .is_ok()
+        && windows_gui(&head)
+}
+
+/// Whether `head`, the start of a file, is a Windows program's whose subsystem is "Windows GUI"
+/// (2): the DOS header's `MZ`, at its offset 0x3C where the `PE\0\0` signature is, then the
+/// 20-byte file header and the optional header, whose subsystem is at its byte 68 (PE32 and
+/// PE32+ alike).
+fn windows_gui(head: &[u8]) -> bool {
+    const SUBSYSTEM_WINDOWS_GUI: u16 = 2;
+    let bytes = |at: usize, n: usize| head.get(at..at.checked_add(n)?);
+    let word = |at: usize| bytes(at, 2).map(|b| u16::from_le_bytes([b[0], b[1]]));
+    let Some(pe) = bytes(0x3C, 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])) else {
+        return false;
+    };
+    let pe = pe as usize;
+    bytes(0, 2) == Some(&b"MZ"[..])
+        && bytes(pe, 4) == Some(&b"PE\0\0"[..])
+        && pe
+            .checked_add(4 + 20 + 68)
+            .and_then(word)
+            .is_some_and(|subsystem| subsystem == SUBSYSTEM_WINDOWS_GUI)
 }
 
 /// 7-Zip's list of commands has the one MDM extracts with, as 7z, 7za, 7zz and NanaZipC print
@@ -481,36 +574,16 @@ fn lists_extract(usage: &str) -> bool {
 
 /// Tests only: the HatchZip program to use instead of the one installed; empty or `none`: as
 /// if it weren't installed. Never set for users.
-const TEST_HATCHZIP: &str = "CDO_TEST_HATCHZIP";
+const TEST_HATCHZIP: &str = "MDM_TEST_HATCHZIP";
 
 /// HatchZip's command line program (hatchzip.dev), optional: the installed one, or a test's
-/// `CDO_TEST_HATCHZIP`.
+/// `MDM_TEST_HATCHZIP`.
 pub fn hatch_zip() -> Option<PathBuf> {
     match std::env::var_os(TEST_HATCHZIP) {
         Some(v) if v.is_empty() || v.eq_ignore_ascii_case("none") => None,
         Some(v) => Some(PathBuf::from(v)),
-        None => cdo_extract::find_hatchzip(),
+        None => mdm_extract::find_hatchzip(),
     }
-}
-
-/// Tests only: archives "moved to the Recycle Bin" go into this folder instead, so a test never
-/// fills the real (per-user, shared) Recycle Bin or Trash. Never set for users.
-const TEST_TRASH: &str = "CDO_TEST_TRASH_DIR";
-
-/// Move `files` to the Recycle Bin (the Trash), or into `CDO_TEST_TRASH_DIR` when a test set it.
-fn to_trash(files: &[PathBuf]) -> bool {
-    if let Some(dir) = std::env::var_os(TEST_TRASH).filter(|d| !d.is_empty()) {
-        let dir = PathBuf::from(dir);
-        return std::fs::create_dir_all(&dir).is_ok()
-            && files.iter().all(|f| {
-                let name = f.file_name().unwrap_or_default();
-                std::fs::rename(f, dir.join(name)).is_ok()
-            });
-    }
-    #[cfg(windows)]
-    return crate::win32::to_recycle_bin(files);
-    #[cfg(unix)]
-    return crate::unix::to_trash(files);
 }
 
 /// Why `name` wasn't extracted, for its download's log.
@@ -590,7 +663,7 @@ pub(crate) fn reason(name: &str, e: &Error) -> String {
         Error::Unsupported => crate::i18n::t("it is not an archive MDM extracts").to_owned(),
         // i18n: why an archive wasn't extracted (after "Couldn't extract {name}: ")
         Error::Cancelled => crate::i18n::t("it was stopped").to_owned(),
-        Error::Io(e) => crate::errors::describe(&cdo_engine::Error::Io(Arc::new(
+        Error::Io(e) => crate::errors::describe(&mdm_engine::Error::Io(Arc::new(
             std::io::Error::new(e.kind(), e.to_string()),
         ))),
     }
@@ -611,7 +684,8 @@ fn start(job: Job, ctx: &egui::Context) -> Running {
             let trashed = (r.is_ok() && j.delete && !in_place).then(|| {
                 let present: Vec<PathBuf> =
                     j.files.iter().filter(|f| f.exists()).cloned().collect();
-                to_trash(&present)
+                // The shared bin (#2661): one the bin can't take is kept, never deleted for good.
+                crate::trash::all_to_bin(&present)
             });
             *slot.lock().unwrap() = Some((r, trashed));
             ctx.request_repaint();
@@ -638,16 +712,16 @@ fn run(job: &Job, cancel: &AtomicBool) -> Result<Report, Error> {
         .filter_map(|f| f.metadata().ok())
         .map(|m| m.len())
         .sum();
-    let mut limits = cdo_extract::Limits::for_archive(size);
+    let mut limits = mdm_extract::Limits::for_archive(size);
     // No more than the disk has room for (keeping the engine's margin free).
-    if let Some(v) = cdo_engine::disk::volume_of(&dest) {
+    if let Some(v) = mdm_engine::disk::volume_of(&dest) {
         limits.total = limits
             .total
-            .min(v.free.saturating_sub(cdo_engine::disk::MARGIN));
+            .min(v.free.saturating_sub(mdm_engine::disk::MARGIN));
     }
     let hook = crate::app::mark_hook(&job.url, job.referer.as_deref());
     let mut on_file = |p: &Path| (hook.0)(p);
-    let mut policy = cdo_extract::Policy {
+    let mut policy = mdm_extract::Policy {
         dest,
         subfolder: job.subfolder,
         password: job.password.clone(),
@@ -655,27 +729,39 @@ fn run(job: &Job, cancel: &AtomicBool) -> Result<Report, Error> {
         tool: seven_zip(),
         hatchzip: hatch_zip(),
         in_place: job.in_place,
-        runs: cdo_ipc::data_dir().map(|d| d.join("hatchzip-runs")),
+        runs: mdm_ipc::data_dir().map(|d| d.join("hatchzip-runs")),
         on_file: &mut on_file,
         cancel: Some(cancel),
     };
-    cdo_extract::extract(&job.archive, &mut policy)
+    mdm_extract::extract(&job.archive, &mut policy)
 }
 
 /// "7-Zip needed": a 7z or RAR archive, and 7-Zip isn't installed. Get 7-Zip opens its site.
 pub struct ToolDialog {
     name: String,
+    /// Offered only for a reminder raised by automatic extraction.
+    dont_show: Option<bool>,
 }
 
 impl ToolDialog {
-    /// `Done(())` or Closed: the window goes.
-    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
+    /// OK returns whether future automatic reminders should be suppressed.
+    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<bool> {
+        if crate::app::phone::active(ctx) {
+            return self.phone(ctx);
+        }
         window(
             ctx,
             "needs-7zip",
             // i18n: window title: 7-Zip (a program's name) must be installed
             "7-Zip needed",
-            [400.0, 118.0],
+            [
+                400.0,
+                if self.dont_show.is_some() {
+                    146.0
+                } else {
+                    118.0
+                },
+            ],
             false,
             LIGHT_BG(),
             |ui, o| {
@@ -715,11 +801,23 @@ impl ToolDialog {
                     o.x + 389.0,
                     14.0,
                 );
+                let buttons_y = if let Some(mute) = &mut self.dont_show {
+                    winui::checkbox_light(
+                        ui,
+                        o + egui::vec2(12.0, 85.0),
+                        mute,
+                        "Don't show this dialog again",
+                        true,
+                    );
+                    114.0
+                } else {
+                    86.0
+                };
                 let row = winui::buttons_light_right(
                     ui,
                     o,
                     389.0,
-                    86.0,
+                    buttons_y,
                     &[
                         // i18n: button: opens 7-Zip's website (7-Zip is a program's name)
                         (crate::i18n::mark("Get 7-Zip"), ButtonKind::Normal),
@@ -729,8 +827,10 @@ impl ToolDialog {
                 if row[0].clicked() {
                     crate::launch::open("https://www.7-zip.org/");
                 }
-                if row[1].clicked() || winui::escape_pressed(ui) || winui::enter_pressed(ui) {
-                    Outcome::Done(())
+                if winui::escape_pressed(ui) {
+                    Outcome::Closed
+                } else if row[1].clicked() || winui::enter_pressed(ui) {
+                    Outcome::Done(self.dont_show.unwrap_or(false))
                 } else {
                     Outcome::Open
                 }
@@ -769,6 +869,9 @@ impl PasswordDialog {
     /// `Done(Some((password, remember)))`: extract with it; `Done(None)` or Closed: leave the
     /// archive.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<Option<(String, bool)>> {
+        if crate::app::phone::active(ctx) {
+            return self.phone(ctx);
+        }
         let name = self
             .job
             .archive
@@ -877,11 +980,171 @@ impl PasswordDialog {
     }
 }
 
+impl ToolDialog {
+    /// The window for archive `name` (`/show needs-7zip`).
+    pub(crate) fn named(name: &str) -> Self {
+        ToolDialog {
+            name: name.to_owned(),
+            dont_show: Some(false),
+        }
+    }
+
+    /// The phone's "7-Zip needed": why, and OK. Android has no 7-Zip to install: the line about
+    /// installing it and Get 7-Zip are the desktop's only.
+    fn phone(&mut self, ctx: &egui::Context) -> Outcome<bool> {
+        use crate::phonekit::{self as kit, AskOut};
+        let t = kit::tones();
+        let line = crate::i18n::fmt(
+            crate::i18n::t(
+                "{name} is a 7z or RAR archive. MDM extracts those with 7-Zip, which isn't installed.",
+            ),
+            &[("name", &crate::i18n::isolate(&self.name))],
+        );
+        // (cfg: a desktop's MDM_PHONE preview keeps Get 7-Zip, which opens its site.)
+        let desktop = !cfg!(target_os = "android");
+        let mut buttons = Vec::new();
+        if desktop {
+            buttons.push((crate::i18n::t("Get 7-Zip"), kit::Style::Outlined, true));
+        }
+        buttons.push((crate::i18n::t("OK"), kit::Style::Primary, true));
+        let ok = buttons.len() - 1;
+        let mute = self.dont_show.map(|checked| {
+            kit::Row::new(crate::i18n::t("Don't show this dialog again"))
+                .trailing(kit::Trailing::Switch(checked))
+        });
+        match kit::ask_sheet(
+            ctx,
+            egui::Id::unique("needs-7zip-phone"),
+            crate::i18n::t("7-Zip needed"),
+            &[(line.as_str(), t.on_surface)],
+            mute.as_slice(),
+            &buttons,
+        ) {
+            AskOut::Row(_) => {
+                if let Some(checked) = &mut self.dont_show {
+                    *checked = !*checked;
+                }
+                Outcome::Open
+            }
+            AskOut::Button(k) if k == ok => Outcome::Done(self.dont_show.unwrap_or(false)),
+            AskOut::Button(_) => {
+                crate::launch::open("https://www.7-zip.org/");
+                Outcome::Open
+            }
+            AskOut::Closed => Outcome::Closed,
+            AskOut::Open => Outcome::Open,
+        }
+    }
+}
+
+impl PasswordDialog {
+    /// The phone's "Archive password": why, a full-width password field (label above), the
+    /// "remember it" switch row, Cancel and Extract (only with a password typed).
+    fn phone(&mut self, ctx: &egui::Context) -> Outcome<Option<(String, bool)>> {
+        use crate::phonekit::{self as kit, Row, Trailing};
+        let name = self
+            .job
+            .archive
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let t = kit::tones();
+        let line = crate::i18n::fmt(
+            if self.wrong {
+                crate::i18n::t("Wrong password for {name}. Type it again:")
+            } else {
+                crate::i18n::t("{name} is protected by a password:")
+            },
+            &[("name", &crate::i18n::isolate(&name))],
+        );
+        let ink = if self.wrong { t.error } else { t.on_surface };
+        let has = !self.password.is_empty();
+        let id = egui::Id::unique("archive-password-phone");
+        let (submitted, foot, closed) = kit::sheet_with_footer(
+            ctx,
+            id,
+            Some(crate::i18n::t("Archive password")),
+            |ui| {
+                ui.spacing_mut().item_spacing.y = 0.0;
+                let w = ui.available_width();
+                let g = kit::layout(ui, &line, kit::Type::BodyMedium.font(), ink, w - 48.0, 0);
+                let (r, _) =
+                    ui.allocate_exact_size(egui::vec2(w, g.size().y + 12.0), egui::Sense::hover());
+                kit::draw_from_start(ui, g, kit::start_x(r, 24.0), r.min.y);
+                let mut field = ui.new_child(
+                    egui::UiBuilder::new().max_rect(
+                        ui.available_rect_before_wrap()
+                            .shrink2(egui::vec2(24.0, 0.0)),
+                    ),
+                );
+                let out = kit::field(
+                    &mut field,
+                    id.with("field"),
+                    crate::i18n::t("Archive password"),
+                    &mut self.password,
+                    kit::Keyboard::Text,
+                    true,
+                    "",
+                    None,
+                );
+                if !self.focused {
+                    out.response.request_focus();
+                    self.focused = true;
+                }
+                let used = field.min_rect().height();
+                ui.allocate_exact_size(egui::vec2(w, used + 8.0), egui::Sense::hover());
+                let row = Row::new(crate::i18n::t("Remember it for other archives"))
+                    .trailing(Trailing::Switch(self.remember));
+                if kit::row(ui, id.with("remember"), &row).clicked() {
+                    self.remember = !self.remember;
+                }
+                out.submitted
+            },
+            16.0 + 48.0 + 16.0,
+            |ui, foot| {
+                let bw = (foot.width() - 32.0 - 8.0) / 2.0;
+                let x0 = kit::start_x(foot, 16.0);
+                let dir = if crate::winui::rtl() { -1.0 } else { 1.0 };
+                let cancel = kit::button(
+                    ui,
+                    kit::from_start(x0, foot.min.y + 16.0, bw, 48.0),
+                    id.with("cancel"),
+                    crate::i18n::t("Cancel"),
+                    kit::Style::Outlined,
+                    true,
+                    false,
+                )
+                .clicked();
+                let go = kit::button(
+                    ui,
+                    kit::from_start(x0 + dir * (bw + 8.0), foot.min.y + 16.0, bw, 48.0),
+                    id.with("go"),
+                    crate::i18n::t("Extract"),
+                    kit::Style::Primary,
+                    has,
+                    false,
+                )
+                .clicked();
+                (cancel, go)
+            },
+        );
+        let (cancel, go) = foot;
+        if cancel || closed {
+            Outcome::Done(None)
+        } else if (go || submitted) && has {
+            kit::haptic();
+            Outcome::Done(Some((self.password.clone(), self.remember)))
+        } else {
+            Outcome::Open
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::model::{Category, PackageTag};
-    use cdo_extract::VolumeKind;
+    use mdm_extract::VolumeKind;
 
     /// #1525: a program chosen in Options → Archives is 7-Zip's command line when it lists the
     /// command MDM extracts with, as 7z, 7zz and NanaZipC do; anything else isn't.
@@ -897,12 +1160,75 @@ mod tests {
     }
 
     /// The 7-Zip found on this computer, when there is one, answers as 7-Zip's command line
-    /// (the real program, run as Options → Archives runs a chosen one).
+    /// (the real program, run as Options → Archives runs a chosen one). Its answer is waited for:
+    /// a run at Idle priority beside builds took up to 10 s, past the 5 s it once had.
     #[test]
     fn the_7zip_found_here_answers_as_7zip() {
-        if let Some(exe) = cdo_extract::find_7zip() {
+        if let Some(exe) = mdm_extract::find_7zip() {
+            assert!(!opens_a_window(&exe), "{}", exe.display());
             assert!(is_7zip(&exe), "{}", exe.display());
         }
+    }
+
+    /// The start of a Windows program: `MZ`, the PE header at 0x80, `subsystem` in its optional
+    /// header (`machine`: x64's, the optional header PE32+'s).
+    fn pe_head(subsystem: u16) -> Vec<u8> {
+        let mut head = vec![0u8; 0x200];
+        head[..2].copy_from_slice(b"MZ");
+        head[0x3C..0x40].copy_from_slice(&0x80u32.to_le_bytes());
+        head[0x80..0x84].copy_from_slice(b"PE\0\0");
+        head[0x84..0x86].copy_from_slice(&0x8664u16.to_le_bytes());
+        head[0x98..0x9A].copy_from_slice(&0x20Bu16.to_le_bytes());
+        head[0x80 + 92..0x80 + 94].copy_from_slice(&subsystem.to_le_bytes());
+        head
+    }
+
+    /// A program with a window (an archiver's, picked by mistake) is known from its header and
+    /// never run, so it neither shows its window nor waits out the check's limit; a command line
+    /// program, or anything that isn't a whole Windows program's header, is run and answers.
+    #[test]
+    fn a_program_with_a_window_is_known_from_its_header() {
+        assert!(windows_gui(&pe_head(2)));
+        assert!(!windows_gui(&pe_head(3)), "a command line program");
+        let mut cut = pe_head(2);
+        cut.truncate(0x80 + 93);
+        assert!(!windows_gui(&cut), "cut short");
+        let mut far = pe_head(2);
+        far[0x3C..0x40].copy_from_slice(&u32::MAX.to_le_bytes());
+        assert!(!windows_gui(&far), "a header beyond the file");
+        assert!(!windows_gui(b"#!/bin/sh\necho\n"));
+        assert!(!windows_gui(b""));
+        // Real programs: this test's own (a console's) and Windows' File Explorer (a window's),
+        // read only.
+        let me = std::env::current_exe().unwrap();
+        assert!(!opens_a_window(&me), "{}", me.display());
+        if let Some(windows) = std::env::var_os("SystemRoot") {
+            let explorer = Path::new(&windows).join("explorer.exe");
+            assert!(opens_a_window(&explorer), "{}", explorer.display());
+            let cmd = Path::new(&windows).join("System32").join("cmd.exe");
+            assert!(!opens_a_window(&cmd), "{}", cmd.display());
+        }
+        // 7-Zip's own window, beside its command line where 7-Zip is installed.
+        let window = mdm_extract::find_7zip().map(|exe| exe.with_file_name("7zFM.exe"));
+        if let Some(fm) = window.filter(|fm| fm.is_file()) {
+            assert!(opens_a_window(&fm), "{}", fm.display());
+        }
+        assert!(!opens_a_window(Path::new("no-such-program.exe")));
+    }
+
+    /// The check runs a program without a display: on Linux one with a window ends at once
+    /// instead of showing it.
+    #[test]
+    fn the_check_runs_a_program_without_a_display() {
+        let cmd = check_command(Path::new("7z"));
+        let envs: Vec<_> = cmd.get_envs().collect();
+        for var in ["DISPLAY", "WAYLAND_DISPLAY"] {
+            assert!(
+                envs.contains(&(std::ffi::OsStr::new(var), None)),
+                "{var} kept"
+            );
+        }
+        assert_eq!(cmd.get_args().count(), 0);
     }
 
     /// #1525: the chosen program is the one used while its file is there; none chosen, or one
@@ -913,7 +1239,7 @@ mod tests {
         let own = dir.path().join("7z.exe");
         std::fs::write(&own, b"").unwrap();
         assert_eq!(seven_zip_for(&own.display().to_string()), Some(own.clone()));
-        let found = cdo_extract::find_7zip();
+        let found = mdm_extract::find_7zip();
         assert_eq!(seven_zip_for(""), found);
         std::fs::remove_file(&own).unwrap();
         assert_eq!(seven_zip_for(&own.display().to_string()), found);
@@ -953,6 +1279,25 @@ mod tests {
         for n in ["a.exe", "zip", ".zip", "notes.txt", "movie.mkv"] {
             assert!(!archive_name(n), "{n}");
         }
+    }
+
+    #[test]
+    fn a_muted_automatic_7zip_reminder_still_explains_a_manual_extract() {
+        let mut q = Extracts::new(true);
+        let settings = Settings {
+            extract_auto: true,
+            ..Default::default()
+        };
+        let mut items = vec![item(1, "sample.rar", Status::Complete, None)];
+        q.finished(1, &items, &settings);
+        let automatic = q.queue.pop_front().unwrap();
+        q.finish(automatic, Err(Error::NoTool), None, &mut items);
+        assert!(q.needs_7zip.is_none());
+        assert!(!items[0].log.is_empty());
+        q.offer(&items[0], &items, &settings, true);
+        let manual = q.queue.pop_front().unwrap();
+        q.finish(manual, Err(Error::NoTool), None, &mut items);
+        assert!(q.needs_7zip.unwrap().dont_show.is_none());
     }
 
     #[test]

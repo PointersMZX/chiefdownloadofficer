@@ -8,7 +8,7 @@
 
 use std::collections::HashMap;
 use std::sync::mpsc::{Sender, channel};
-use std::sync::{LazyLock, Mutex};
+use std::sync::{Condvar, LazyLock, Mutex};
 
 use egui::emath::GuiRounding as _;
 use egui::{Color32, ImageSource, Painter, Rect, Ui, pos2};
@@ -60,8 +60,8 @@ pub enum Native {
 
 /// The system's icon for `what` at about `px` pixels (None: it has none).
 pub(crate) fn system(what: &What, px: u32) -> Option<Native> {
-    // CDO_SYSTEM_ICONS=0: Tango's only, as a desktop without icons shows them (checks, shots).
-    if std::env::var_os("CDO_SYSTEM_ICONS").is_some_and(|v| v == "0") {
+    // MDM_SYSTEM_ICONS=0: Tango's only, as a desktop without icons shows them (checks, shots).
+    if std::env::var_os("MDM_SYSTEM_ICONS").is_some_and(|v| v == "0") {
         return None;
     }
     #[cfg(windows)]
@@ -174,7 +174,7 @@ fn to_shown(ctx: &egui::Context, what: &What, px: u32, got: Option<Native>) -> S
         Some(Native::File(path)) => match std::fs::read(&path) {
             Ok(bytes) => Shown::Image(ImageSource::Bytes {
                 // The file's own name ends the address: the loaders go by its extension.
-                uri: format!("bytes://cdo/file-icon/system/{}", path.display()).into(),
+                uri: format!("bytes://mdm/file-icon/system/{}", path.display()).into(),
                 bytes: egui::load::Bytes::Shared(bytes.into()),
             }),
             Err(_) => Shown::Fallback,
@@ -219,6 +219,9 @@ struct Pictures {
 
 static PICTURES: LazyLock<Mutex<Pictures>> = LazyLock::new(Default::default);
 
+/// Woken each time a popup icon's lookup is done (with [`PICTURES`]), so a waiter needs no clock.
+static PICTURE_DONE: Condvar = Condvar::new();
+
 /// The system's icon for `what` at `px` pixels as a `data:` address for the browser popup's list
 /// (#1496): a PNG (a Linux icon theme's SVG as it is), Tango's where the system has none. None
 /// while it is looked up: asked now, on a thread of its own as [`paint`]'s are (a type's first
@@ -252,6 +255,7 @@ fn start_pictures() -> Sender<(What, u32)> {
                     .unwrap_or_else(|e| e.into_inner())
                     .urls
                     .insert((what, px), Some(url));
+                PICTURE_DONE.notify_all();
             }
         });
     if spawned.is_err() {
@@ -452,6 +456,13 @@ static TANGO: &[Tango] = tango!(
     "x-office-spreadsheet-template",
 );
 
+/// The kind of file `name` is, by its extension, as the icons sort types: Tango's icon name
+/// (`audio-x-generic`, `video-x-generic`, `image-x-generic`, `package-x-generic`...), the plain
+/// page's (`text-x-generic`) for an unknown type. The phone's torrent file list filters by it.
+pub fn kind_name(name: &str) -> &'static str {
+    tango_name(&What::of(Kind::File(name)))
+}
+
 /// Tango's icon for `what`: by the type's kind, the plain page when it is none of them.
 fn tango_name(what: &What) -> &'static str {
     let ext = match what {
@@ -512,7 +523,7 @@ fn tango_source(name: &str, px: u32) -> ImageSource<'static> {
         _ => (icon.svg, format!("scalable/{name}.svg")),
     };
     ImageSource::Bytes {
-        uri: format!("bytes://cdo/file-icon/tango/{file}").into(),
+        uri: format!("bytes://mdm/file-icon/tango/{file}").into(),
         bytes: egui::load::Bytes::Static(bytes),
     }
 }
@@ -555,17 +566,23 @@ mod tests {
         let tango = tango_url(&What::File(Some("zip".into())), 32);
         assert_eq!(decoded(&tango).dimensions(), (32, 32));
         assert!(tango_url(&What::Folder, 24).starts_with("data:image/svg+xml;base64,"));
-        // Asked once, ready later (a thread looks it up), then the same each time.
+        // Asked once, ready later (a thread looks it up), then the same each time. The system's
+        // first lookup of a type can take seconds on a busy machine (it loads the type's shell
+        // handler), so the test waits for the lookup thread's signal, not a clock; the bound only
+        // stops a hang.
         let what = What::File(Some("pdf".into()));
-        let mut url = data_url(&what, 20);
-        for _ in 0..200 {
-            if url.is_some() {
-                break;
-            }
-            std::thread::sleep(std::time::Duration::from_millis(25));
-            url = data_url(&what, 20);
-        }
-        let url = url.expect("the icon came");
+        data_url(&what, 20);
+        let key = (what.clone(), 20);
+        let (p, waited) = PICTURE_DONE
+            .wait_timeout_while(
+                PICTURES.lock().unwrap_or_else(|e| e.into_inner()),
+                std::time::Duration::from_secs(120),
+                |p| !matches!(p.urls.get(&key), Some(Some(_))),
+            )
+            .unwrap_or_else(|e| e.into_inner());
+        assert!(!waited.timed_out(), "the icon came");
+        drop(p);
+        let url = data_url(&what, 20).expect("the icon came");
         assert!(url.starts_with("data:image/"), "{url}");
         assert_eq!(data_url(&what, 20), Some(url));
     }
@@ -667,7 +684,7 @@ mod tests {
     #[test]
     fn a_lookup_is_asked_once_and_answers_later() {
         let ctx = egui::Context::default();
-        let what = What::File(Some("cdo-test-type".into()));
+        let what = What::File(Some("mdm-test-type".into()));
         // First ask: nothing yet (Tango's is drawn), the lookup queued.
         assert!(shown(&ctx, &what, 16).is_none());
         assert!(cache().icons.contains_key(&(what.clone(), 16)));
@@ -687,7 +704,7 @@ mod tests {
         assert!(matches!(shown(&ctx, &what, 16), Some(Shown::Texture(_))));
         assert!(matches!(shown(&ctx, &what, 24), Some(Shown::Texture(_))));
         // A system with nothing for a type: Tango's, for good.
-        let none = What::File(Some("cdo-test-none".into()));
+        let none = What::File(Some("mdm-test-none".into()));
         cache()
             .icons
             .insert((none.clone(), 16), Some(to_shown(&ctx, &none, 16, None)));

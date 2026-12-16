@@ -8,10 +8,17 @@ use std::path::{Path, PathBuf};
 use crate::github::REPO;
 
 /// This build's system and processor in the zip's name: one zip per download that has programs
-/// of its own (the release process, given the platform, runs tools/installer/symbols.py).
+/// of its own (release.yml, the platform tools/installer/symbols.py is given). Windows 7's build
+/// (Rust's win7 targets, docs/windows-7.md) has programs of its own, so a zip of its own.
 pub fn platform() -> &'static str {
     let arm = cfg!(target_arch = "aarch64");
-    if cfg!(windows) {
+    if cfg!(target_vendor = "win7") {
+        if cfg!(target_arch = "x86") {
+            "windows-win7-x86"
+        } else {
+            "windows-win7-x64"
+        }
+    } else if cfg!(windows) {
         if arm {
             "windows-arm64"
         } else if cfg!(target_arch = "x86") {
@@ -30,7 +37,7 @@ pub fn platform() -> &'static str {
 
 /// The release asset holding `version`'s symbols for this system.
 pub fn asset_name(version: &str) -> String {
-    format!("ChiefDownloadOfficer-{version}-symbols-{}.zip", platform())
+    format!("MisterDownloadManager-{version}-symbols-{}.zip", platform())
 }
 
 pub fn asset_url(version: &str) -> String {
@@ -70,14 +77,14 @@ pub fn have(data: &Path, version: &str) -> bool {
 pub async fn fetch(
     data: &Path,
     version: &str,
-    net: cdo_engine::Options,
+    net: mdm_engine::Options,
     progress: &(dyn Fn(u64, Option<u64>) + Send + Sync),
 ) -> Result<(), String> {
     let url = url::Url::parse(&asset_url(version)).map_err(|e| e.to_string())?;
     let parent = data.join("symbols");
     std::fs::create_dir_all(&parent).map_err(|e| e.to_string())?;
     let zip = parent.join(asset_name(version));
-    cdo_engine::fetch(url, &zip, net, progress)
+    mdm_engine::fetch(url, &zip, net, progress)
         .await
         .map_err(|e| e.to_string())?;
     let bytes = std::fs::read(&zip).map_err(|e| e.to_string())?;
@@ -122,7 +129,7 @@ mod tests {
 
     #[test]
     fn names_follow_the_release() {
-        assert!(asset_name("0.2.3").starts_with("ChiefDownloadOfficer-0.2.3-symbols-"));
+        assert!(asset_name("0.2.3").starts_with("MisterDownloadManager-0.2.3-symbols-"));
         assert!(asset_url("0.2.3").contains("/releases/download/v0.2.3/"));
     }
 

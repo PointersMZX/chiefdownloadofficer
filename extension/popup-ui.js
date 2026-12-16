@@ -234,7 +234,7 @@ function actionsOf(d, { local = true, share = false } = {}) {
   };
 }
 
-// The popup's word for why a button did nothing (cdo_ipc::api::recent_why, the host's
+// The popup's word for why a button did nothing (mdm_ipc::api::recent_why, the host's
 // appState, the remote control's), or null when it worked.
 function actWhyText(why) {
   const known = {
@@ -519,10 +519,10 @@ async function copyText(text) {
 
 // ---- a copy loaded by hand ----------------------------------------------------------------------
 
-// The add-on's releases page on GitHub (the README's and the website's): the copy there is
-// signed, stays after a restart, and a new release shows up in the browser's update check.
-const STORE_FIREFOX = "https://github.com/PointersMZX/chiefdownloadofficer/releases";
-const STORE_CHROME = "https://github.com/PointersMZX/chiefdownloadofficer/releases";
+// The add-on's pages in the browsers' stores (the README's and the website's): the copy there is
+// signed, stays after a restart and the browser keeps it up to date.
+const STORE_FIREFOX = "https://addons.mozilla.org/firefox/addon/mister-download-manager/";
+const STORE_CHROME = "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp";
 
 // What the popup says about how this copy was installed (#1613), from management.getSelf()'s
 // `installType` (it needs no "management" permission, in Chromium or Firefox). Only a copy loaded

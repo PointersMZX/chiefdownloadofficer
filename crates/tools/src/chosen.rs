@@ -80,6 +80,8 @@ fn write(dir: &Path, p: &Programs) -> Result<(), Error> {
     let tmp = dir.join(format!("{FILE}.tmp"));
     std::fs::write(&tmp, text)?;
     std::fs::rename(&tmp, dir.join(FILE))?;
+    // A program chosen or forgotten: what the helpers are has changed (the app reads them again).
+    crate::autoupdate::bump();
     Ok(())
 }
 
@@ -245,7 +247,7 @@ mod tests {
         assert_eq!(crate::installed(dir.path()), Some(mine.clone()));
         assert_eq!(crate::ffmpeg::installed(dir.path()), Some(mine.clone()));
         assert_eq!(crate::gallery::installed(dir.path()), Some(mine.clone()));
-        let net = cdo_engine::Options::default();
+        let net = mdm_engine::Options::default();
         assert_eq!(
             crate::install_latest(dir.path(), &net, None).await.unwrap(),
             mine

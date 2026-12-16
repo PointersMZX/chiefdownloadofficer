@@ -11,11 +11,11 @@ pub const STORE_ID: &str = "ejoleppdfgjdndddcjoehopknmlglojp";
 /// Its IDs in Microsoft Edge Add-ons and Opera add-ons, which give their own; placeholders until
 /// listed there, never served then (`valid_id`).
 pub const OTHER_STORE_IDS: [&str; 2] = ["EDGE_ADDONS_ID_PENDING", "OPERA_ADDONS_ID_PENDING"];
-/// The Firefox add-on's page: CDO's releases, where its `cdo-firefox.xpi` is, until the add-on is
-/// listed in a store that installs and updates it.
-pub const FIREFOX_PAGE: &str = "https://github.com/PointersMZX/chiefdownloadofficer/releases";
+/// The Firefox add-on's page on addons.mozilla.org (listed: Firefox installs and updates it from
+/// there).
+pub const FIREFOX_PAGE: &str = "https://addons.mozilla.org/firefox/addon/mister-download-manager/";
 /// The Firefox add-on's ID (extension/manifest.firefox.json).
-pub const FIREFOX_ID: &str = "integration@chiefdownloadofficer.com";
+pub const FIREFOX_ID: &str = "integration@misterdownloadmanager.com";
 /// Chrome's update service: an external-install entry naming it makes Chrome offer the store's
 /// extension at its next start (developer.chrome.com, "Alternative extension distribution
 /// options").
@@ -43,11 +43,11 @@ pub fn chromium_ids() -> Vec<&'static str> {
         .collect()
 }
 
-/// The extension's page, until it is listed in a store that installs and updates it: CDO's
-/// releases, where its `cdo-chromium.zip` (unzipped, loaded unpacked in Chrome, Edge, Brave,
-/// Opera and Vivaldi) is.
+/// The extension's page in the Chrome Web Store (Chrome, Edge, Brave, Opera and Vivaldi all
+/// install from it), once it is listed: the listing's own address, its name then its ID.
 pub fn store_page() -> Option<String> {
-    store_id().map(|_| "https://github.com/PointersMZX/chiefdownloadofficer/releases".to_owned())
+    store_id()
+        .map(|id| format!("https://chromewebstore.google.com/detail/mister-download-manager/{id}"))
 }
 
 /// The tutorial that adds the extension: from the stores, and by hand (a build of its own, or
@@ -55,7 +55,7 @@ pub fn store_page() -> Option<String> {
 /// the interface language (the app's help::page_url).
 pub const GUIDE_DOC: &str = "guide-catch-browser-downloads.md";
 
-/// The help page for a browser that doesn't reach Chief Download Officer, at the section for
+/// The help page for a browser that doesn't reach Mister Download Manager, at the section for
 /// `why` (the native host's reasons, and the app's own checks): its file in docs/ and the
 /// section, as GUIDE_DOC.
 pub fn help_doc(why: &str) -> String {
@@ -138,7 +138,9 @@ mod tests {
         );
         assert_eq!(
             store_page().as_deref(),
-            Some("https://github.com/PointersMZX/chiefdownloadofficer/releases")
+            Some(
+                "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"
+            )
         );
     }
 

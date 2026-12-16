@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Прехвърля изтеглянията от браузъра към Chief Download Officer."
+    "message": "Прехвърля изтеглянията от браузъра към Mister Download Manager."
   },
   "menu": {
-    "message": "Изтеглете с Chief Download Officer"
+    "message": "Изтеглете с Mister Download Manager"
   },
   "video_download": {
     "message": "Изтеглете видео"
@@ -30,19 +30,19 @@
     "message": "Настройки на бутона..."
   },
   "video_sent": {
-    "message": "Изпратено до Chief Download Officer"
+    "message": "Изпратено до Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Изтеглете избрани връзки с Chief Download Officer"
+    "message": "Изтеглете избрани връзки с Mister Download Manager"
   },
   "menu_all": {
-    "message": "Изтеглете всички връзки с Chief Download Officer"
+    "message": "Изтеглете всички връзки с Mister Download Manager"
   },
   "status_connected": {
-    "message": "Свързан с Chief Download Officer"
+    "message": "Свързан с Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Свързан с Chief Download Officer $version$",
+    "message": "Свързан с Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "На пауза: изтеглянията остават в браузъра"
   },
+  "status_site_paused": {
+    "message": "На пауза за този сайт: изтеглянията му остават в браузъра"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer не е инсталиран или интеграцията му с браузъра не е настроена"
+    "message": "Mister Download Manager не е инсталиран или интеграцията му с браузъра не е настроена"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer не приема това копие на разширението"
+    "message": "Mister Download Manager не приема това копие на разширението"
   },
   "status_not_running": {
-    "message": "Chief Download Officer не стартира навреме"
+    "message": "Mister Download Manager не стартира навреме"
   },
   "status_host_failed": {
-    "message": "Връзката с Chief Download Officer прекъсна"
+    "message": "Връзката с Mister Download Manager прекъсна"
   },
   "status_too_large": {
     "message": "Данните за това изтегляне бяха твърде големи, за да бъдат предадени"
   },
   "status_update_app": {
-    "message": "Актуализирайте Chief Download Officer, за да използвате всичко, което предлага това разширение"
+    "message": "Актуализирайте Mister Download Manager, за да използвате всичко, което предлага това разширение"
   },
   "popup_take": {
     "message": "Приемайте изтегляния от този браузър"
@@ -78,10 +81,10 @@
     "message": "Изпращайте изтеглянията през прокси или VPN разширението на този браузър"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer след това изтегля през същия прокси сървър като този браузър. Браузърът ще ви попита веднъж дали да го разрешите; изключването на тази опция отменя това."
+    "message": "Mister Download Manager след това изтегля през същия прокси сървър като този браузър. Браузърът ще ви попита веднъж дали да го разрешите; изключването на тази опция отменя това."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer изтегля през същия прокси сървър като този браузър. Докато тази опция е изключена, разширението не чете прокси сървъра на браузъра."
+    "message": "Mister Download Manager изтегля през същия прокси сървър като този браузър. Докато тази опция е изключена, разширението не чете прокси сървъра на браузъра."
   },
   "popup_exclude_site": {
     "message": "Никога не вземайте изтегляния от $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Пауза за $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Изтеглянията му отиват в браузъра, докато не изключите това или не затворите браузъра"
+  },
   "popup_open": {
-    "message": "Отворете Chief Download Officer"
+    "message": "Отворете Mister Download Manager"
   },
   "popup_options": {
     "message": "Опции..."
@@ -111,7 +126,7 @@
     "message": "Помощ"
   },
   "popup_support": {
-    "message": "Подкрепете CDO"
+    "message": "Подкрепете MDM"
   },
   "popup_fix": {
     "message": "Как да го поправите"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Добавете го от Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Този браузър все още не позволява на Mister Download Manager да чете уеб сайтове, така че изтеглянията от тях остават в браузъра."
+  },
+  "popup_access_allow": {
+    "message": "Разрешаване за всички сайтове"
   },
   "popup_store_firefox": {
     "message": "Добавете го от addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "„Използване на разширена интеграция с браузъра“ е изключено в Опции → Общи."
   },
   "declined_torrents": {
-    "message": "Това е торент и „Отваряне на магнитни връзки и .torrent файлове с Chief Download Officer“ е изключено в настройките за торенти."
+    "message": "Това е торент и „Отваряне на магнитни връзки и .torrent файлове с Mister Download Manager“ е изключено в настройките за торенти."
   },
   "declined_site_access": {
     "message": "Разширението няма разрешение да чете този сайт (достъпът на браузъра до сайта)."
@@ -204,16 +225,16 @@
     "message": "Тук няма видео за изтегляне"
   },
   "video_playlist": {
-    "message": "Списък с видеоклипове: изберете ги в Chief Download Officer"
+    "message": "Списък с видеоклипове: изберете ги в Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer се нуждае от yt-dlp за това видео"
+    "message": "Mister Download Manager се нуждае от yt-dlp за това видео"
   },
   "video_too_long": {
     "message": "Търсенето отне твърде много време"
   },
   "video_busy": {
-    "message": "Chief Download Officer е зает с други видеоклипове"
+    "message": "Mister Download Manager е зает с други видеоклипове"
   },
   "video_queued": {
     "message": "Добавено към опашката"
@@ -237,7 +258,7 @@
     "message": "Този компютър"
   },
   "popup_send_remote": {
-    "message": "Друг Chief Download Officer (сървър)"
+    "message": "Друг Mister Download Manager (сървър)"
   },
   "popup_remote_code": {
     "message": "Код за сдвояване"
@@ -249,7 +270,7 @@
     "message": "Сдвояване"
   },
   "popup_remote_help": {
-    "message": "Отворете адреса му веднъж и приемете сертификата му, след което въведете код от неговите Опции, Отдалечен, Сдвояване на устройство (или chiefdownloadofficer-cli pair)."
+    "message": "Отворете адреса му веднъж и приемете сертификата му, след което въведете код от неговите Опции, Отдалечен, Сдвояване на устройство (или misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Изтеглянията отиват на $address$",
@@ -364,19 +385,19 @@
     "message": "Изтеглете най-доброто качество"
   },
   "video_sending": {
-    "message": "Изпращане към CDO..."
+    "message": "Изпращане към MDM..."
   },
   "video_added": {
-    "message": "Добавено към CDO"
+    "message": "Добавено към MDM"
   },
   "video_show": {
     "message": "Покажете"
   },
   "video_no_answer": {
-    "message": "CDO не отговори"
+    "message": "MDM не отговори"
   },
   "video_get_mdm": {
-    "message": "Вземете CDO"
+    "message": "Вземете MDM"
   },
   "video_retry": {
     "message": "Опитайте отново"
@@ -394,7 +415,7 @@
     "message": "Изтегляне на част оттук..."
   },
   "video_failed": {
-    "message": "Chief Download Officer не е инсталиран или не е стартиран"
+    "message": "Mister Download Manager не е инсталиран или не е стартиран"
   },
   "video_download_best": {
     "message": "Изтегляне на най-доброто"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Най-съвместим"
   },
+  "video_choice_expired": {
+    "message": "Този избор е изтекъл. Изберете отново качество."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Скриване на бутона за изтегляне в режим на цял екран"
+  },
+  "popup_video_miniplayer": {
+    "message": "Показване на бутона за изтегляне върху мини плейъра на YouTube"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Докато страницата е на цял екран, нейните видеоклипове не показват бутон за изтегляне на видео"
@@ -415,7 +442,7 @@
     "message": "Забрави"
   },
   "popup_gear": {
-    "message": "Опции в Chief Download Officer"
+    "message": "Опции в Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Раздели на изскачащия прозорец"
@@ -448,7 +475,7 @@
     "message": "На пауза"
   },
   "popup_conn_update": {
-    "message": "Актуализирайте Chief Download Officer"
+    "message": "Актуализирайте Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Изпращане до $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Това са изтеглянията на Chief Download Officer на сървъра $server$. Отворете файловете им там.",
+    "message": "Това са изтеглянията на Mister Download Manager на сървъра $server$. Отворете файловете им там.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Показани са най-новите $shown$ от $total$. Chief Download Officer показва всички.",
+    "message": "Показани са най-новите $shown$ от $total$. Mister Download Manager показва всички.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Все още няма изтегляния"
   },
   "popup_dl_none_text": {
-    "message": "Тук се показват изтеглянията с Chief Download Officer."
+    "message": "Тук се показват изтеглянията с Mister Download Manager."
   },
   "popup_dl_no_match": {
     "message": "Няма съвпадения"
@@ -597,28 +624,28 @@
     "message": "Покажете всички изтегляния"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer не работи"
+    "message": "Mister Download Manager не работи"
   },
   "popup_list_off_text": {
     "message": "Стартирайте го, за да видите изтеглянията си тук."
   },
   "popup_list_start": {
-    "message": "Стартирайте Chief Download Officer"
+    "message": "Стартирайте Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Актуализирайте Chief Download Officer"
+    "message": "Актуализирайте Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Тази версия все още не може да показва изтеглянията си тук."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer е зает. Опитва се отново..."
+    "message": "Mister Download Manager е зает. Опитва се отново..."
   },
   "popup_list_unreached": {
-    "message": "Няма връзка с Chief Download Officer"
+    "message": "Няма връзка с Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Няма връзка с Chief Download Officer на $server$",
+    "message": "Няма връзка с Mister Download Manager на $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Тази система не може да го направи."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer не работи."
+    "message": "Mister Download Manager не работи."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer не отговори навреме. Опитайте отново."
+    "message": "Mister Download Manager не отговори навреме. Опитайте отново."
   },
   "popup_act_failed": {
     "message": "Неуспешно действие. Опитайте отново."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Само аудио"
+  },
+  "video_filter_silent": {
+    "message": "Само видео, без звук"
   },
   "video_filter_kind": {
     "message": "Покажете"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Сървърът не е достигнат"
+  },
+  "video_subs": {
+    "message": "Субтитри"
+  },
+  "video_sub_none": {
+    "message": "Нито един"
+  },
+  "popup_video_qualities": {
+    "message": "Видео на тази страница"
   }
 }

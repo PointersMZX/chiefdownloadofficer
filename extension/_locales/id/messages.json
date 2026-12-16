@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Menyerahkan unduhan dari browser ke Chief Download Officer."
+    "message": "Menyerahkan unduhan dari browser ke Mister Download Manager."
   },
   "menu": {
-    "message": "Unduh dengan Chief Download Officer"
+    "message": "Unduh dengan Mister Download Manager"
   },
   "video_download": {
     "message": "Unduh video"
@@ -30,19 +30,19 @@
     "message": "Pengaturan tombol..."
   },
   "video_sent": {
-    "message": "Dikirim ke Chief Download Officer"
+    "message": "Dikirim ke Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Unduh tautan yang dipilih dengan Chief Download Officer"
+    "message": "Unduh tautan yang dipilih dengan Mister Download Manager"
   },
   "menu_all": {
-    "message": "Unduh semua tautan dengan Chief Download Officer"
+    "message": "Unduh semua tautan dengan Mister Download Manager"
   },
   "status_connected": {
-    "message": "Terhubung ke Chief Download Officer"
+    "message": "Terhubung ke Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Terhubung ke Chief Download Officer $version$",
+    "message": "Terhubung ke Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Dijeda: unduhan tetap di browser"
   },
+  "status_site_paused": {
+    "message": "Dijeda di situs ini: unduhannya tetap di browser"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer tidak terinstal, atau integrasi browsernya tidak diatur"
+    "message": "Mister Download Manager tidak terinstal, atau integrasi browsernya tidak diatur"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer tidak menerima salinan ekstensi ini"
+    "message": "Mister Download Manager tidak menerima salinan ekstensi ini"
   },
   "status_not_running": {
-    "message": "Chief Download Officer tidak dimulai tepat waktu"
+    "message": "Mister Download Manager tidak dimulai tepat waktu"
   },
   "status_host_failed": {
-    "message": "Koneksi ke Chief Download Officer gagal"
+    "message": "Koneksi ke Mister Download Manager gagal"
   },
   "status_too_large": {
     "message": "Detail unduhan ini terlalu besar untuk diserahkan"
   },
   "status_update_app": {
-    "message": "Perbarui Chief Download Officer untuk menggunakan semua yang ditawarkan ekstensi ini"
+    "message": "Perbarui Mister Download Manager untuk menggunakan semua yang ditawarkan ekstensi ini"
   },
   "popup_take": {
     "message": "Ambil unduhan dari browser ini"
@@ -78,10 +81,10 @@
     "message": "Kirim unduhan melalui proxy atau ekstensi VPN browser ini"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer kemudian mengunduh melalui proxy yang sama dengan browser ini. Browser meminta Anda sekali untuk mengizinkannya; mematikan ini akan membatalkannya."
+    "message": "Mister Download Manager kemudian mengunduh melalui proxy yang sama dengan browser ini. Browser meminta Anda sekali untuk mengizinkannya; mematikan ini akan membatalkannya."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer kemudian mengunduh melalui proxy yang sama dengan browser ini. Saat opsi ini nonaktif, ekstensi tidak membaca proxy browser."
+    "message": "Mister Download Manager kemudian mengunduh melalui proxy yang sama dengan browser ini. Saat opsi ini nonaktif, ekstensi tidak membaca proxy browser."
   },
   "popup_exclude_site": {
     "message": "Jangan pernah mengambil unduhan dari $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Jeda di $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Unduhannya masuk ke browser sampai Anda mematikan ini atau menutup browser"
+  },
   "popup_open": {
-    "message": "Buka Chief Download Officer"
+    "message": "Buka Mister Download Manager"
   },
   "popup_options": {
     "message": "Opsi..."
@@ -111,7 +126,7 @@
     "message": "Bantuan"
   },
   "popup_support": {
-    "message": "Dukung CDO"
+    "message": "Dukung MDM"
   },
   "popup_fix": {
     "message": "Cara memperbaikinya"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Tambahkan dari Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Browser ini belum mengizinkan Mister Download Manager membaca situs web, jadi unduhannya tetap di browser."
+  },
+  "popup_access_allow": {
+    "message": "Izinkan di semua situs"
   },
   "popup_store_firefox": {
     "message": "Tambahkan dari addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Integrasi browser lanjutan tidak aktif di Opsi → Umum."
   },
   "declined_torrents": {
-    "message": "Ini adalah torrent, dan Buka tautan magnet dan file .torrent dengan Chief Download Officer tidak aktif di pengaturan Torrent."
+    "message": "Ini adalah torrent, dan Buka tautan magnet dan file .torrent dengan Mister Download Manager tidak aktif di pengaturan Torrent."
   },
   "declined_site_access": {
     "message": "Ekstensi tidak diizinkan untuk membaca situs ini (akses situs browser)."
@@ -204,16 +225,16 @@
     "message": "Tidak ada video untuk diunduh di sini"
   },
   "video_playlist": {
-    "message": "Daftar video: pilih di Chief Download Officer"
+    "message": "Daftar video: pilih di Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer memerlukan yt-dlp untuk video ini"
+    "message": "Mister Download Manager memerlukan yt-dlp untuk video ini"
   },
   "video_too_long": {
     "message": "Pencarian memakan waktu terlalu lama"
   },
   "video_busy": {
-    "message": "Chief Download Officer sedang sibuk dengan video lain"
+    "message": "Mister Download Manager sedang sibuk dengan video lain"
   },
   "video_queued": {
     "message": "Ditambahkan ke antrean"
@@ -237,7 +258,7 @@
     "message": "Komputer ini"
   },
   "popup_send_remote": {
-    "message": "Chief Download Officer lain (server)"
+    "message": "Mister Download Manager lain (server)"
   },
   "popup_remote_code": {
     "message": "Kode pemasangan"
@@ -249,7 +270,7 @@
     "message": "Pasangkan"
   },
   "popup_remote_help": {
-    "message": "Buka alamatnya sekali dan terima sertifikatnya, lalu masukkan kode dari Opsi, Jarak Jauh, Pasangkan perangkat (atau chiefdownloadofficer-cli pair)."
+    "message": "Buka alamatnya sekali dan terima sertifikatnya, lalu masukkan kode dari Opsi, Jarak Jauh, Pasangkan perangkat (atau misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Unduhan masuk ke $address$",
@@ -364,19 +385,19 @@
     "message": "Unduh kualitas terbaik"
   },
   "video_sending": {
-    "message": "Mengirim ke CDO..."
+    "message": "Mengirim ke MDM..."
   },
   "video_added": {
-    "message": "Ditambahkan ke CDO"
+    "message": "Ditambahkan ke MDM"
   },
   "video_show": {
     "message": "Tampilkan"
   },
   "video_no_answer": {
-    "message": "CDO tidak menjawab"
+    "message": "MDM tidak menjawab"
   },
   "video_get_mdm": {
-    "message": "Dapatkan CDO"
+    "message": "Dapatkan MDM"
   },
   "video_retry": {
     "message": "Coba lagi"
@@ -394,7 +415,7 @@
     "message": "Unduh sebagian dari sini..."
   },
   "video_failed": {
-    "message": "Chief Download Officer tidak terinstal atau tidak dimulai"
+    "message": "Mister Download Manager tidak terinstal atau tidak dimulai"
   },
   "video_download_best": {
     "message": "Unduh terbaik"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Paling kompatibel"
   },
+  "video_choice_expired": {
+    "message": "Pilihan ini kedaluwarsa. Pilih kualitas lagi."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Sembunyikan tombol unduh dalam layar penuh"
+  },
+  "popup_video_miniplayer": {
+    "message": "Tampilkan tombol unduh di atas pemutar mini YouTube"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Saat halaman dalam layar penuh, videonya tidak menampilkan tombol Unduh video"
@@ -415,7 +442,7 @@
     "message": "Lupakan"
   },
   "popup_gear": {
-    "message": "Opsi di Chief Download Officer"
+    "message": "Opsi di Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Bagian pop-up"
@@ -448,7 +475,7 @@
     "message": "Dijeda"
   },
   "popup_conn_update": {
-    "message": "Perbarui Chief Download Officer"
+    "message": "Perbarui Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Mengirim ke $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Ini adalah unduhan Chief Download Officer di $server$. Buka file-nya di sana.",
+    "message": "Ini adalah unduhan Mister Download Manager di $server$. Buka file-nya di sana.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "$shown$ terbaru dari $total$. Chief Download Officer mencantumkan semuanya.",
+    "message": "$shown$ terbaru dari $total$. Mister Download Manager mencantumkan semuanya.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Belum ada unduhan"
   },
   "popup_dl_none_text": {
-    "message": "Apa yang Anda unduh dengan Chief Download Officer akan muncul di sini."
+    "message": "Apa yang Anda unduh dengan Mister Download Manager akan muncul di sini."
   },
   "popup_dl_no_match": {
     "message": "Tidak ada yang cocok"
@@ -597,28 +624,28 @@
     "message": "Tampilkan semua unduhan"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer tidak berjalan"
+    "message": "Mister Download Manager tidak berjalan"
   },
   "popup_list_off_text": {
     "message": "Mulai untuk melihat unduhan Anda di sini."
   },
   "popup_list_start": {
-    "message": "Mulai Chief Download Officer"
+    "message": "Mulai Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Perbarui Chief Download Officer"
+    "message": "Perbarui Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Versi ini belum dapat mencantumkan unduhannya di sini."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer sedang sibuk. Mencoba lagi..."
+    "message": "Mister Download Manager sedang sibuk. Mencoba lagi..."
   },
   "popup_list_unreached": {
-    "message": "Tidak dapat menjangkau Chief Download Officer"
+    "message": "Tidak dapat menjangkau Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Tidak dapat menjangkau Chief Download Officer di $server$",
+    "message": "Tidak dapat menjangkau Mister Download Manager di $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Sistem ini tidak dapat melakukan itu."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer tidak berjalan."
+    "message": "Mister Download Manager tidak berjalan."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer tidak menjawab tepat waktu. Coba lagi."
+    "message": "Mister Download Manager tidak menjawab tepat waktu. Coba lagi."
   },
   "popup_act_failed": {
     "message": "Itu tidak berhasil. Coba lagi."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Audio saja"
+  },
+  "video_filter_silent": {
+    "message": "Video saja, tanpa suara"
   },
   "video_filter_kind": {
     "message": "Tampilkan"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Server tidak terjangkau"
+  },
+  "video_subs": {
+    "message": "Subtitel"
+  },
+  "video_sub_none": {
+    "message": "Tidak ada"
+  },
+  "popup_video_qualities": {
+    "message": "Video di halaman ini"
   }
 }

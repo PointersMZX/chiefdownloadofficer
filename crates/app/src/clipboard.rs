@@ -273,9 +273,34 @@ pub fn watch(on: bool) {
     });
 }
 
-/// The text copied since the last call, if any (the watch woke the window for it).
+/// The last text MDM itself put on the clipboard ([`own_copy`]): the watch doesn't offer it back
+/// as a newly copied link (copying a download's address from MDM's own read-only box offered it
+/// as a new download, "Duplicate download link").
+static OWN: Mutex<Option<String>> = Mutex::new(None);
+
+/// MDM itself is putting `text` on the clipboard (`crate::copy_text`, `crate::set_clipboard`).
+pub fn own_copy(text: &str) {
+    *OWN.lock().unwrap_or_else(PoisonError::into_inner) = Some(text.trim().to_owned());
+}
+
+/// The text copied since the last call, if any (the watch woke the window for it); not one MDM
+/// copied itself.
 pub fn copied() -> Option<String> {
-    COPIED.lock().unwrap_or_else(PoisonError::into_inner).take()
+    let text = COPIED
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .take()?;
+    not_own(
+        &mut OWN.lock().unwrap_or_else(PoisonError::into_inner),
+        text,
+    )
+}
+
+/// `text`, newly copied, unless it is MDM's own copy. Any new text ends the own copy: copied
+/// again later (from a browser), the same link is offered as usual.
+fn not_own(own: &mut Option<String>, text: String) -> Option<String> {
+    let mine = own.take().is_some_and(|o| o == text.trim());
+    (!mine).then_some(text)
 }
 
 /// The watch's thread: a look each second while it is on, through the reader (one read at a
@@ -370,6 +395,20 @@ mod tests {
     /// #418, #661: a clipboard owner that never answers holds up no frame: asking, looking for
     /// the answer, the last text and a dialog's prefill all return at once, the answer just
     /// isn't there. When the owner answers at last, the window is woken and the text taken.
+    /// MDM's own copy (a read-only box's Copy) is not offered back as a newly copied link;
+    /// the same link copied again afterwards, or another text, is.
+    #[test]
+    fn mdms_own_copy_is_not_offered_back() {
+        let link = "https://files.example/a.zip".to_owned();
+        let mut own = Some(link.clone());
+        assert_eq!(not_own(&mut own, format!("{link}\n")), None);
+        assert_eq!(not_own(&mut own, link.clone()), Some(link.clone()));
+        let mut own = Some(link.clone());
+        let other = "https://other.example/b.zip".to_owned();
+        assert_eq!(not_own(&mut own, other.clone()), Some(other));
+        assert_eq!(not_own(&mut own, link.clone()), Some(link));
+    }
+
     #[test]
     fn a_clipboard_owner_that_never_answers_holds_up_no_frame() {
         let (release, stuck) = std::sync::mpsc::channel::<()>();
@@ -482,7 +521,7 @@ mod tests {
     fn a_failed_read_offers_no_link_twice() {
         let text = |t: &'static str| move || Some(Read::Text(t.to_owned()));
         let failed = || Some(Read::Failed);
-        let url = "https://cdo.example/setup.exe";
+        let url = "https://mdm.example/setup.exe";
         let mut w = Watch::default();
         assert_eq!(w.look(Some(1), text(url)), None, "only noted");
         // The clipboard changes, but is held by another program as the watch reads.
@@ -494,17 +533,17 @@ mod tests {
         // A new link copied while the clipboard couldn't be read: offered once it is.
         assert_eq!(w.look(Some(5), failed), None);
         assert_eq!(
-            w.look(Some(5), text("https://cdo.example/new.zip"))
+            w.look(Some(5), text("https://mdm.example/new.zip"))
                 .as_deref(),
-            Some("https://cdo.example/new.zip")
+            Some("https://mdm.example/new.zip")
         );
         // Emptied (read: no text), then the same link copied: a new copy, offered.
         assert_eq!(w.look(Some(6), || Some(Read::NoText)), None);
         assert_eq!(w.look(Some(7), failed), None);
         assert_eq!(
-            w.look(Some(8), text("https://cdo.example/new.zip"))
+            w.look(Some(8), text("https://mdm.example/new.zip"))
                 .as_deref(),
-            Some("https://cdo.example/new.zip")
+            Some("https://mdm.example/new.zip")
         );
         // A failed read is read again at the next look, even with no new change number.
         let mut reads = 0;
@@ -518,7 +557,7 @@ mod tests {
         assert_eq!(reads, 2);
         // No answer in time (an owner that hung) is the same: nothing seen, read again.
         assert_eq!(w.look(Some(10), || None), None);
-        assert_eq!(w.look(Some(10), text("https://cdo.example/new.zip")), None);
+        assert_eq!(w.look(Some(10), text("https://mdm.example/new.zip")), None);
         // Failed first looks: the first read that succeeds only notes what is there.
         let mut w = Watch::default();
         assert_eq!(w.look(Some(1), failed), None);

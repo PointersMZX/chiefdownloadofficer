@@ -2,7 +2,7 @@
 //! every volume is in) is read back whole and checked before its download counts as done,
 //! with Options → Archives → "Test archives when their download completes" (on, up to a size
 //! there, 4 GB at first: a test reads the whole file); right-click → Test archive tests one by
-//! hand, whatever its size. One archive at a time, on a thread of its own (cdo-extract's `check`
+//! hand, whatever its size. One archive at a time, on a thread of its own (mdm-extract's `check`
 //! does the work, through the 7-Zip MDM extracts with, a ZIP in process without it); the row says
 //! "Checking 45%" meanwhile, its queue takes it as still running, and its Download complete, its
 //! sound and its extraction wait for the outcome.
@@ -10,14 +10,14 @@
 //! A damaged archive says so in its row ("Damaged") and its log, and a small window offers to
 //! download it again (Redownload). A ZIP in one file whose damaged entries MDM's reader places
 //! (`check::Damage::ranges`) has those bytes downloaded again instead, from the resume state its
-//! download just kept (`cdo_engine::repair`: the same validators, so never another version of
+//! download just kept (`mdm_engine::repair`: the same validators, so never another version of
 //! the file), and is tested once more; still damaged then, it is offered for Redownload. 7z and
 //! RAR (solid blocks, which 7-Zip's output doesn't place) and split archives are tested and told
 //! only.
 //!
 //! A split archive (`x.zip.001`, `x.z01`, `x.7z.001`, `x.part1.rar`, `x.r00`) is tested once,
 //! from its first volume, when the last of its volumes to finish is in: every volume on disk, the
-//! last saying it is the last (`cdo_extract::on_disk`), and none still a download running,
+//! last saying it is the last (`mdm_extract::on_disk`), and none still a download running,
 //! queued or stopped in the list. Its volumes often finish one after another (a queue taking one
 //! at a time, a host's wait between them), and the ones in so far read as an archive cut short:
 //! never damage. 7-Zip's own "missing volume" and "unexpected end" on a split archive say the
@@ -29,8 +29,8 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::SystemTime;
 
-use cdo_engine::state::ResumeState;
-use cdo_extract::{Error, Verdict, volume_key};
+use mdm_engine::state::ResumeState;
+use mdm_extract::{Error, Verdict, volume_key};
 
 use crate::dialogs::{Outcome, window};
 use crate::model::{Item, Status};
@@ -42,7 +42,7 @@ use crate::winui::{self, ButtonKind, LIGHT_BG, LIGHT_TEXT};
 pub fn tested_name(name: &str) -> bool {
     let lower = name.to_lowercase();
     volume_key(&lower).is_some()
-        || cdo_extract::spanned_part(&lower)
+        || mdm_extract::spanned_part(&lower)
         || [".zip", ".7z", ".rar"]
             .iter()
             .any(|e| lower.ends_with(e) && lower.len() > e.len())
@@ -94,7 +94,7 @@ pub enum Done {
     /// Download `id` counts as done now: its finishing goes on (Download complete, its sound, its
     /// extraction).
     Release(u64),
-    /// Download `ranges` of `id`'s file again from `state` (`cdo_engine::repair::reopen`), then
+    /// Download `ranges` of `id`'s file again from `state` (`mdm_engine::repair::reopen`), then
     /// test it once more. `modified`: the file as tested.
     Refetch {
         id: u64,
@@ -382,6 +382,22 @@ impl Tests {
         }
     }
 
+    /// The downloads whose completion waits for their archive's test: looked at on the disk,
+    /// queued or tested now (a "when done" waits for them, #2535). Not a test by hand: its
+    /// download was done already.
+    pub fn holding(&self) -> impl Iterator<Item = u64> + '_ {
+        self.looks
+            .iter()
+            .filter(|l| matches!(l.why, Why::Hold))
+            .map(|l| l.id)
+            .chain(
+                self.queue
+                    .iter()
+                    .chain(self.running.as_ref().map(|r| &r.job))
+                    .filter_map(|j| j.held),
+            )
+    }
+
     /// Closing: the test running stops (its download is tested again at the next start).
     pub fn stop(&mut self) {
         if let Some(r) = &self.running {
@@ -523,7 +539,7 @@ impl Tests {
             }
             // Its bytes are no ZIP, 7z or RAR, as its name says: it is damaged (a web page
             // saved in its place, cut short), nowhere to place it.
-            Err(Error::Unsupported) => cdo_extract::Damage {
+            Err(Error::Unsupported) => mdm_extract::Damage {
                 said: "not a ZIP, 7z or RAR archive".into(),
                 ..Default::default()
             },
@@ -622,10 +638,10 @@ struct Look {
     rx: std::sync::mpsc::Receiver<Looked>,
 }
 
-/// What the disk says of an archive: whether every volume is there ([`cdo_extract::on_disk`])
+/// What the disk says of an archive: whether every volume is there ([`mdm_extract::on_disk`])
 /// and, when it is, each volume's size (None where it didn't say).
 struct Looked {
-    disk: std::io::Result<cdo_extract::OnDisk>,
+    disk: std::io::Result<mdm_extract::OnDisk>,
     sizes: Vec<Option<u64>>,
 }
 
@@ -643,9 +659,9 @@ impl Looked {
 
 /// Look at the archive at `dest` (it opens the file: its end record, a split one's volumes).
 fn look_at(dest: &Path) -> Looked {
-    let disk = cdo_extract::on_disk(dest);
+    let disk = mdm_extract::on_disk(dest);
     let sizes = match &disk {
-        Ok(cdo_extract::OnDisk::Complete { files, .. }) => files
+        Ok(mdm_extract::OnDisk::Complete { files, .. }) => files
             .iter()
             .map(|f| std::fs::metadata(f).map(|m| m.len()).ok())
             .collect(),
@@ -674,23 +690,23 @@ enum Ready {
 
 /// Is `item`'s archive complete? The list and the disk both say: no volume of it is a download
 /// still to finish (same folder, a name of the same set), and every volume is on disk, the last
-/// saying it is the last (`cdo_extract::on_disk`). A split archive's volumes finish one after
+/// saying it is the last (`mdm_extract::on_disk`). A split archive's volumes finish one after
 /// another (a queue taking one at a time, a host's wait between them, some added later): the
 /// volumes finished so far are no complete archive, whatever the list holds yet.
 #[cfg(test)]
 fn ready(item: &Item, items: &[Item]) -> Ready {
-    ready_from(item, items, cdo_extract::on_disk(&item.dest))
+    ready_from(item, items, mdm_extract::on_disk(&item.dest))
 }
 
-/// [`ready`], with what the disk says of `item`'s archive (`cdo_extract::on_disk`).
-fn ready_from(item: &Item, items: &[Item], disk: std::io::Result<cdo_extract::OnDisk>) -> Ready {
+/// [`ready`], with what the disk says of `item`'s archive (`mdm_extract::on_disk`).
+fn ready_from(item: &Item, items: &[Item], disk: std::io::Result<mdm_extract::OnDisk>) -> Ready {
     let dir = item.dest.parent();
-    let set: Vec<&Item> = match cdo_extract::set_key(&item.file_name) {
+    let set: Vec<&Item> = match mdm_extract::set_key(&item.file_name) {
         Some(key) => items
             .iter()
             .filter(|i| {
                 i.dest.parent() == dir
-                    && cdo_extract::set_key(&i.file_name).as_deref() == Some(key.as_str())
+                    && mdm_extract::set_key(&i.file_name).as_deref() == Some(key.as_str())
             })
             .collect(),
         None => vec![item],
@@ -705,13 +721,13 @@ fn ready_from(item: &Item, items: &[Item], disk: std::io::Result<cdo_extract::On
     // A ZIP in one file is its own whole set: another download of the same name still to come
     // (the same file again, to be numbered) is none of its volumes.
     let one_zip = volume_key(&item.file_name).is_none()
-        && matches!(&disk, Ok(cdo_extract::OnDisk::Complete { files, .. }) if files.len() == 1);
+        && matches!(&disk, Ok(mdm_extract::OnDisk::Complete { files, .. }) if files.len() == 1);
     if !one_zip && set.iter().any(unfinished) {
         return Ready::Downloading;
     }
     let (archive, files) = match disk {
-        Ok(cdo_extract::OnDisk::Complete { open, files }) => (open, files),
-        Ok(cdo_extract::OnDisk::Incomplete(n)) => return Ready::Missing(n),
+        Ok(mdm_extract::OnDisk::Complete { open, files }) => (open, files),
+        Ok(mdm_extract::OnDisk::Incomplete(n)) => return Ready::Missing(n),
         Err(e) => return Ready::Unreadable(e),
     };
     // The downloads of its files, in volume order (a volume downloaded another way has none).
@@ -823,9 +839,9 @@ fn start(job: Job, progress: Arc<AtomicU32>, ctx: &egui::Context) -> Running {
             let modified = std::fs::metadata(&archive).and_then(|m| m.modified()).ok();
             let tool = crate::extractq::seven_zip();
             let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                cdo_extract::check::test(
+                mdm_extract::check::test(
                     &archive,
-                    &cdo_extract::check::Test {
+                    &mdm_extract::check::Test {
                         tool: tool.as_deref(),
                         cancel: Some(&stop),
                         progress: Some(&progress),
@@ -860,6 +876,9 @@ pub struct DamagedDialog {
 impl DamagedDialog {
     /// `Done(true)`: download it again; `Done(false)` or Closed: leave it.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<bool> {
+        if crate::app::phone::active(ctx) {
+            return self.phone(ctx);
+        }
         let split = self.ids.len() > 1;
         window(
             ctx,
@@ -926,6 +945,52 @@ impl DamagedDialog {
                 }
             },
         )
+    }
+}
+
+impl DamagedDialog {
+    /// The phone's "Damaged archive": a sheet (its row says Damaged too), Close and
+    /// Redownload; its "Download complete" notification says Damaged instead.
+    fn phone(&mut self, ctx: &egui::Context) -> Outcome<bool> {
+        use crate::phonekit::{self as kit, AskOut};
+        let told = egui::Id::unique(("damaged-told", self.ids.first().copied()));
+        if ctx.data(|d| d.get_temp::<bool>(told)).is_none() {
+            ctx.data_mut(|d| d.insert_temp(told, true));
+            #[cfg(target_os = "android")]
+            for id in &self.ids {
+                crate::android::notices::damaged(*id, &self.name);
+            }
+        }
+        let t = kit::tones();
+        let split = self.ids.len() > 1;
+        let line = crate::i18n::fmt(
+            if split {
+                crate::i18n::t("{name} is damaged: its test found errors in one of its volumes.")
+            } else {
+                crate::i18n::t("{name} is damaged: its test found errors in it.")
+            },
+            &[("name", &crate::i18n::isolate(&self.name))],
+        );
+        let how = if split {
+            crate::i18n::t("Redownload downloads every volume again from the start.")
+        } else {
+            crate::i18n::t("Redownload downloads it again from the start.")
+        };
+        match kit::ask_sheet(
+            ctx,
+            egui::Id::unique("damaged-archive-phone"),
+            crate::i18n::t("Damaged archive"),
+            &[(line.as_str(), t.on_surface), (how, t.on_surface_variant)],
+            &[],
+            &[
+                (crate::i18n::t("Close"), kit::Style::Outlined, true),
+                (crate::i18n::t("Redownload"), kit::Style::Go, true),
+            ],
+        ) {
+            AskOut::Button(1) => Outcome::Done(true),
+            AskOut::Button(_) | AskOut::Closed => Outcome::Done(false),
+            _ => Outcome::Open,
+        }
     }
 }
 
@@ -1243,8 +1308,8 @@ mod tests {
             1000,
             Default::default(),
         );
-        let mut snap = cdo_engine::Snapshot {
-            state: cdo_engine::download::State::Done,
+        let mut snap = mdm_engine::Snapshot {
+            state: mdm_engine::download::State::Done,
             url: item.url.clone(),
             file: Some(item.dest.clone()),
             size: Some(1000),
@@ -1260,13 +1325,14 @@ mod tests {
             finishing: None,
             kept: None,
             checksum_warning: None,
+            mirrors: Vec::new(),
         };
         snap.kept = Some(Arc::new(state));
         item.snap = Some(snap);
     }
 
     fn damaged(entries: &[&str], ranges: Option<Vec<(u64, u64)>>) -> Result<Verdict, Error> {
-        Ok(Verdict::Damaged(cdo_extract::Damage {
+        Ok(Verdict::Damaged(mdm_extract::Damage {
             entries: entries.iter().map(|s| s.to_string()).collect(),
             ranges,
             said: "ERROR: CRC Failed".into(),

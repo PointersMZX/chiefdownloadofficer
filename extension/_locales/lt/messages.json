@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Perduoda atsisiuntimus iš naršyklės į „Chief Download Officer“."
+    "message": "Perduoda atsisiuntimus iš naršyklės į „Mister Download Manager“."
   },
   "menu": {
-    "message": "Atsisiųsti naudojant „Chief Download Officer“"
+    "message": "Atsisiųsti naudojant „Mister Download Manager“"
   },
   "video_download": {
     "message": "Atsisiųsti vaizdo įrašą"
@@ -30,19 +30,19 @@
     "message": "Mygtuko parametrai..."
   },
   "video_sent": {
-    "message": "Išsiųsta į Chief Download Officer"
+    "message": "Išsiųsta į Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Atsisiųsti pasirinktas nuorodas su Chief Download Officer"
+    "message": "Atsisiųsti pasirinktas nuorodas su Mister Download Manager"
   },
   "menu_all": {
-    "message": "Atsisiųsti visas nuorodas su Chief Download Officer"
+    "message": "Atsisiųsti visas nuorodas su Mister Download Manager"
   },
   "status_connected": {
-    "message": "Prijungta prie Chief Download Officer"
+    "message": "Prijungta prie Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Prijungta prie Chief Download Officer $version$",
+    "message": "Prijungta prie Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Pristabdyta: atsisiuntimai lieka naršyklėje"
   },
+  "status_site_paused": {
+    "message": "Šioje svetainėje pristabdyta: jos atsisiuntimai lieka naršyklėje"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer neįdiegta arba jos naršyklės integracija nenustatyta"
+    "message": "Mister Download Manager neįdiegta arba jos naršyklės integracija nenustatyta"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer nepriima šios plėtinio kopijos"
+    "message": "Mister Download Manager nepriima šios plėtinio kopijos"
   },
   "status_not_running": {
-    "message": "Chief Download Officer nepasileido laiku"
+    "message": "Mister Download Manager nepasileido laiku"
   },
   "status_host_failed": {
-    "message": "Ryšys su Chief Download Officer nepavyko"
+    "message": "Ryšys su Mister Download Manager nepavyko"
   },
   "status_too_large": {
     "message": "Šio atsisiuntimo duomenys buvo per dideli, kad juos būtų galima perduoti"
   },
   "status_update_app": {
-    "message": "Atnaujinkite Chief Download Officer, kad galėtumėte naudotis visomis šio plėtinio funkcijomis"
+    "message": "Atnaujinkite Mister Download Manager, kad galėtumėte naudotis visomis šio plėtinio funkcijomis"
   },
   "popup_take": {
     "message": "Perimti atsisiuntimus iš šios naršyklės"
@@ -78,10 +81,10 @@
     "message": "Siųsti atsisiuntimus per šios naršyklės tarpinio serverio arba VPN plėtinį"
   },
   "popup_proxy_title": {
-    "message": "Tada „Chief Download Officer“ atsisiunčia per tą patį tarpinį serverį, kurį naudoja ši naršyklė. Naršyklė vieną kartą paprašys jūsų tai leisti; išjungus šią parinktį, leidimas atšaukiamas."
+    "message": "Tada „Mister Download Manager“ atsisiunčia per tą patį tarpinį serverį, kurį naudoja ši naršyklė. Naršyklė vieną kartą paprašys jūsų tai leisti; išjungus šią parinktį, leidimas atšaukiamas."
   },
   "popup_proxy_title_chromium": {
-    "message": "Tada Chief Download Officer atsisiunčia naudodama tą patį tarpinį serverį kaip ir ši naršyklė. Kai ši funkcija išjungta, plėtinys neskaito naršyklės tarpinio serverio."
+    "message": "Tada Mister Download Manager atsisiunčia naudodama tą patį tarpinį serverį kaip ir ši naršyklė. Kai ši funkcija išjungta, plėtinys neskaito naršyklės tarpinio serverio."
   },
   "popup_exclude_site": {
     "message": "Niekada nepaimti atsisiuntimų iš $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Pristabdyti svetainėje $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Jos atsisiuntimai atitenka naršyklei, kol tai išjungsite arba uždarysite naršyklę"
+  },
   "popup_open": {
-    "message": "Atidaryti Chief Download Officer"
+    "message": "Atidaryti Mister Download Manager"
   },
   "popup_options": {
     "message": "Parinktys..."
@@ -111,7 +126,7 @@
     "message": "Žinynas"
   },
   "popup_support": {
-    "message": "Palaikykite CDO"
+    "message": "Palaikykite MDM"
   },
   "popup_fix": {
     "message": "Kaip tai ištaisyti"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Pridėti iš „Chrome“ internetinės parduotuvės"
+  },
+  "popup_access": {
+    "message": "Ši naršyklė dar neleidžia Mister Download Manager skaityti svetainių, todėl jų atsisiuntimai lieka naršyklėje."
+  },
+  "popup_access_allow": {
+    "message": "Leisti visose svetainėse"
   },
   "popup_store_firefox": {
     "message": "Pridėti iš addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Parinktyse „Bendra“ išjungta „Naudoti išplėstinę naršyklės integraciją“."
   },
   "declined_torrents": {
-    "message": "Tai torrentas, o „Atidaryti magnetines nuorodas ir .torrent failus su Chief Download Officer“ yra išjungta torrentų nustatymuose."
+    "message": "Tai torrentas, o „Atidaryti magnetines nuorodas ir .torrent failus su Mister Download Manager“ yra išjungta torrentų nustatymuose."
   },
   "declined_site_access": {
     "message": "Plėtiniui neleidžiama skaityti šios svetainės (naršyklės prieiga prie svetainės)."
@@ -204,16 +225,16 @@
     "message": "Čia nėra vaizdo įrašo, kurį būtų galima atsisiųsti"
   },
   "video_playlist": {
-    "message": "Vaizdo įrašų sąrašas: pasirinkite juos programoje Chief Download Officer"
+    "message": "Vaizdo įrašų sąrašas: pasirinkite juos programoje Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer šiam vaizdo įrašui reikia yt-dlp"
+    "message": "Mister Download Manager šiam vaizdo įrašui reikia yt-dlp"
   },
   "video_too_long": {
     "message": "Paieška užtruko per ilgai"
   },
   "video_busy": {
-    "message": "Chief Download Officer užsiėmusi kitais vaizdo įrašais"
+    "message": "Mister Download Manager užsiėmusi kitais vaizdo įrašais"
   },
   "video_queued": {
     "message": "Pridėta į eilę"
@@ -237,7 +258,7 @@
     "message": "Šis kompiuteris"
   },
   "popup_send_remote": {
-    "message": "Kitas „Chief Download Officer“ (serveris)"
+    "message": "Kitas „Mister Download Manager“ (serveris)"
   },
   "popup_remote_code": {
     "message": "Susiejimo kodas"
@@ -249,7 +270,7 @@
     "message": "Susieti"
   },
   "popup_remote_help": {
-    "message": "Atidarykite jo adresą vieną kartą ir priimkite jo sertifikatą, tada įveskite kodą iš „Parinktys“, „Nuotolinis“, „Susieti įrenginį“ (arba „chiefdownloadofficer-cli pair“)."
+    "message": "Atidarykite jo adresą vieną kartą ir priimkite jo sertifikatą, tada įveskite kodą iš „Parinktys“, „Nuotolinis“, „Susieti įrenginį“ (arba „misterdownloadmanager-cli pair“)."
   },
   "status_remote": {
     "message": "Atsisiuntimai siunčiami į $address$",
@@ -364,19 +385,19 @@
     "message": "Atsisiųsti geriausią kokybę"
   },
   "video_sending": {
-    "message": "Siunčiama į CDO..."
+    "message": "Siunčiama į MDM..."
   },
   "video_added": {
-    "message": "Pridėta į CDO"
+    "message": "Pridėta į MDM"
   },
   "video_show": {
     "message": "Rodyti"
   },
   "video_no_answer": {
-    "message": "CDO neatsakė"
+    "message": "MDM neatsakė"
   },
   "video_get_mdm": {
-    "message": "Gauti CDO"
+    "message": "Gauti MDM"
   },
   "video_retry": {
     "message": "Bandyti dar kartą"
@@ -394,7 +415,7 @@
     "message": "Atsisiųsti dalį nuo čia..."
   },
   "video_failed": {
-    "message": "Chief Download Officer neįdiegta arba nepasileido"
+    "message": "Mister Download Manager neįdiegta arba nepasileido"
   },
   "video_download_best": {
     "message": "Atsisiųsti geriausią"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Labiausiai suderinamas"
   },
+  "video_choice_expired": {
+    "message": "Šis pasirinkimas baigėsi. Pasirinkite kokybę dar kartą."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Slėpti atsisiuntimo mygtuką viso ekrano režimu"
+  },
+  "popup_video_miniplayer": {
+    "message": "Rodyti atsisiuntimo mygtuką virš YouTube mini grotuvo"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Kai puslapis yra viso ekrano režimu, jo vaizdo įrašuose nerodomas mygtukas „Atsisiųsti vaizdo įrašą“"
@@ -415,7 +442,7 @@
     "message": "Pamiršti"
   },
   "popup_gear": {
-    "message": "Parinktys programoje Chief Download Officer"
+    "message": "Parinktys programoje Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Iššokančiojo lango sekcijos"
@@ -448,7 +475,7 @@
     "message": "Pristabdyta"
   },
   "popup_conn_update": {
-    "message": "Atnaujinti Chief Download Officer"
+    "message": "Atnaujinti Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Siunčiama į $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Tai yra Chief Download Officer atsisiuntimai iš $server$. Atidarykite jų failus ten.",
+    "message": "Tai yra Mister Download Manager atsisiuntimai iš $server$. Atidarykite jų failus ten.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Naujausi $shown$ iš $total$. Chief Download Officer pateikia visus.",
+    "message": "Naujausi $shown$ iš $total$. Mister Download Manager pateikia visus.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Kol kas nėra atsisiuntimų"
   },
   "popup_dl_none_text": {
-    "message": "Tai, ką atsisiunčiate su Chief Download Officer, rodoma čia."
+    "message": "Tai, ką atsisiunčiate su Mister Download Manager, rodoma čia."
   },
   "popup_dl_no_match": {
     "message": "Nieko nerasta"
@@ -597,28 +624,28 @@
     "message": "Rodyti visus atsisiuntimus"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer neveikia"
+    "message": "Mister Download Manager neveikia"
   },
   "popup_list_off_text": {
     "message": "Paleiskite, kad matytumėte atsisiuntimus čia."
   },
   "popup_list_start": {
-    "message": "Paleisti Chief Download Officer"
+    "message": "Paleisti Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Atnaujinti Chief Download Officer"
+    "message": "Atnaujinti Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Ši versija dar negali čia pateikti savo atsisiuntimų."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer užimta. Bandoma dar kartą..."
+    "message": "Mister Download Manager užimta. Bandoma dar kartą..."
   },
   "popup_list_unreached": {
-    "message": "Nepavyksta pasiekti Chief Download Officer"
+    "message": "Nepavyksta pasiekti Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Nepavyksta pasiekti Chief Download Officer serveryje $server$",
+    "message": "Nepavyksta pasiekti Mister Download Manager serveryje $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Ši sistema to negali padaryti."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer neveikia."
+    "message": "Mister Download Manager neveikia."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer neatsakė laiku. Bandykite dar kartą."
+    "message": "Mister Download Manager neatsakė laiku. Bandykite dar kartą."
   },
   "popup_act_failed": {
     "message": "Nepavyko. Bandykite dar kartą."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Tik garsas"
+  },
+  "video_filter_silent": {
+    "message": "Tik vaizdas, be garso"
   },
   "video_filter_kind": {
     "message": "Rodyti"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Serveris nepasiektas"
+  },
+  "video_subs": {
+    "message": "Subtitrai"
+  },
+  "video_sub_none": {
+    "message": "Nėra"
+  },
+  "popup_video_qualities": {
+    "message": "Vaizdo įrašas šiame puslapyje"
   }
 }

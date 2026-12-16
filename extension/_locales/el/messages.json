@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Παραδίδει λήψεις από το πρόγραμμα περιήγησης στο Chief Download Officer."
+    "message": "Παραδίδει λήψεις από το πρόγραμμα περιήγησης στο Mister Download Manager."
   },
   "menu": {
-    "message": "Λήψη με το Chief Download Officer"
+    "message": "Λήψη με το Mister Download Manager"
   },
   "video_download": {
     "message": "Λήψη βίντεο"
@@ -30,19 +30,19 @@
     "message": "Ρυθμίσεις κουμπιού..."
   },
   "video_sent": {
-    "message": "Στάλθηκε στο Chief Download Officer"
+    "message": "Στάλθηκε στο Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Λήψη επιλεγμένων συνδέσμων με το Chief Download Officer"
+    "message": "Λήψη επιλεγμένων συνδέσμων με το Mister Download Manager"
   },
   "menu_all": {
-    "message": "Λήψη όλων των συνδέσμων με το Chief Download Officer"
+    "message": "Λήψη όλων των συνδέσμων με το Mister Download Manager"
   },
   "status_connected": {
-    "message": "Συνδεδεμένο στο Chief Download Officer"
+    "message": "Συνδεδεμένο στο Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Συνδεδεμένο στο Chief Download Officer $version$",
+    "message": "Συνδεδεμένο στο Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Σε παύση: οι λήψεις παραμένουν στο πρόγραμμα περιήγησης"
   },
+  "status_site_paused": {
+    "message": "Σε παύση σε αυτόν τον ιστότοπο: οι λήψεις του παραμένουν στο πρόγραμμα περιήγησης"
+  },
   "status_not_installed": {
-    "message": "Το Chief Download Officer δεν είναι εγκατεστημένο ή η ενσωμάτωση του προγράμματος περιήγησης δεν έχει ρυθμιστεί"
+    "message": "Το Mister Download Manager δεν είναι εγκατεστημένο ή η ενσωμάτωση του προγράμματος περιήγησης δεν έχει ρυθμιστεί"
   },
   "status_forbidden": {
-    "message": "Το Chief Download Officer δεν δέχεται αυτό το αντίγραφο της επέκτασης"
+    "message": "Το Mister Download Manager δεν δέχεται αυτό το αντίγραφο της επέκτασης"
   },
   "status_not_running": {
-    "message": "Το Chief Download Officer δεν ξεκίνησε εγκαίρως"
+    "message": "Το Mister Download Manager δεν ξεκίνησε εγκαίρως"
   },
   "status_host_failed": {
-    "message": "Η σύνδεση με το Chief Download Officer απέτυχε"
+    "message": "Η σύνδεση με το Mister Download Manager απέτυχε"
   },
   "status_too_large": {
     "message": "Οι λεπτομέρειες αυτής της λήψης ήταν πολύ μεγάλες για να παραδοθούν"
   },
   "status_update_app": {
-    "message": "Ενημερώστε το Chief Download Officer για να χρησιμοποιήσετε όλα όσα προσφέρει αυτή η επέκταση"
+    "message": "Ενημερώστε το Mister Download Manager για να χρησιμοποιήσετε όλα όσα προσφέρει αυτή η επέκταση"
   },
   "popup_take": {
     "message": "Λήψη λήψεων από αυτό το πρόγραμμα περιήγησης"
@@ -78,10 +81,10 @@
     "message": "Αποστολή λήψεων μέσω του διακομιστή μεσολάβησης ή της επέκτασης VPN αυτού του προγράμματος περιήγησης"
   },
   "popup_proxy_title": {
-    "message": "Στη συνέχεια, το Chief Download Officer πραγματοποιεί λήψεις μέσω του ίδιου διακομιστή μεσολάβησης με αυτό το πρόγραμμα περιήγησης. Το πρόγραμμα περιήγησης θα σας ζητήσει μία φορά να το επιτρέψετε. Η απενεργοποίηση αυτής της ρύθμισης ανακαλεί την άδεια."
+    "message": "Στη συνέχεια, το Mister Download Manager πραγματοποιεί λήψεις μέσω του ίδιου διακομιστή μεσολάβησης με αυτό το πρόγραμμα περιήγησης. Το πρόγραμμα περιήγησης θα σας ζητήσει μία φορά να το επιτρέψετε. Η απενεργοποίηση αυτής της ρύθμισης ανακαλεί την άδεια."
   },
   "popup_proxy_title_chromium": {
-    "message": "Στη συνέχεια, το Chief Download Officer πραγματοποιεί λήψεις μέσω του ίδιου διακομιστή μεσολάβησης με αυτό το πρόγραμμα περιήγησης. Όταν αυτή η επιλογή είναι απενεργοποιημένη, η επέκταση δεν διαβάζει τον διακομιστή μεσολάβησης του προγράμματος περιήγησης."
+    "message": "Στη συνέχεια, το Mister Download Manager πραγματοποιεί λήψεις μέσω του ίδιου διακομιστή μεσολάβησης με αυτό το πρόγραμμα περιήγησης. Όταν αυτή η επιλογή είναι απενεργοποιημένη, η επέκταση δεν διαβάζει τον διακομιστή μεσολάβησης του προγράμματος περιήγησης."
   },
   "popup_exclude_site": {
     "message": "Να μην λαμβάνονται ποτέ λήψεις από το $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Παύση στο $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Οι λήψεις του πηγαίνουν στο πρόγραμμα περιήγησης μέχρι να το απενεργοποιήσετε ή να κλείσετε το πρόγραμμα περιήγησης"
+  },
   "popup_open": {
-    "message": "Άνοιγμα Chief Download Officer"
+    "message": "Άνοιγμα Mister Download Manager"
   },
   "popup_options": {
     "message": "Επιλογές..."
@@ -111,7 +126,7 @@
     "message": "Βοήθεια"
   },
   "popup_support": {
-    "message": "Υποστηρίξτε το CDO"
+    "message": "Υποστηρίξτε το MDM"
   },
   "popup_fix": {
     "message": "Πώς να το διορθώσετε"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Προσθήκη από το Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Αυτό το πρόγραμμα περιήγησης δεν επιτρέπει ακόμα στο Mister Download Manager να διαβάζει ιστότοπους, οπότε οι λήψεις τους μένουν στο πρόγραμμα περιήγησης."
+  },
+  "popup_access_allow": {
+    "message": "Να επιτρέπεται σε όλους τους ιστότοπους"
   },
   "popup_store_firefox": {
     "message": "Προσθήκη από το addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Η επιλογή «Χρήση προηγμένης ενσωμάτωσης προγράμματος περιήγησης» είναι απενεργοποιημένη στις Επιλογές → Γενικά."
   },
   "declined_torrents": {
-    "message": "Είναι ένα torrent και η επιλογή Άνοιγμα συνδέσμων magnet και αρχείων .torrent με Chief Download Officer είναι απενεργοποιημένη στις ρυθμίσεις Torrent."
+    "message": "Είναι ένα torrent και η επιλογή Άνοιγμα συνδέσμων magnet και αρχείων .torrent με Mister Download Manager είναι απενεργοποιημένη στις ρυθμίσεις Torrent."
   },
   "declined_site_access": {
     "message": "Η επέκταση δεν επιτρέπεται να διαβάσει αυτόν τον ιστότοπο (πρόσβαση στον ιστότοπο του προγράμματος περιήγησης)."
@@ -204,16 +225,16 @@
     "message": "Δεν υπάρχει βίντεο για λήψη εδώ"
   },
   "video_playlist": {
-    "message": "Μια λίστα βίντεο: επιλέξτε τα στο Chief Download Officer"
+    "message": "Μια λίστα βίντεο: επιλέξτε τα στο Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Το Chief Download Officer χρειάζεται το yt-dlp για αυτό το βίντεο"
+    "message": "Το Mister Download Manager χρειάζεται το yt-dlp για αυτό το βίντεο"
   },
   "video_too_long": {
     "message": "Η αναζήτηση άργησε υπερβολικά"
   },
   "video_busy": {
-    "message": "Το Chief Download Officer είναι απασχολημένο με άλλα βίντεο"
+    "message": "Το Mister Download Manager είναι απασχολημένο με άλλα βίντεο"
   },
   "video_queued": {
     "message": "Προστέθηκε στην ουρά"
@@ -237,7 +258,7 @@
     "message": "Αυτός ο υπολογιστής"
   },
   "popup_send_remote": {
-    "message": "Άλλο Chief Download Officer (διακομιστής)"
+    "message": "Άλλο Mister Download Manager (διακομιστής)"
   },
   "popup_remote_code": {
     "message": "Κωδικός σύζευξης"
@@ -249,7 +270,7 @@
     "message": "Σύζευξη"
   },
   "popup_remote_help": {
-    "message": "Ανοίξτε τη διεύθυνσή του μία φορά και αποδεχτείτε το πιστοποιητικό του, μετά εισαγάγετε έναν κωδικό από τις επιλογές του, Απομακρυσμένη, Σύζευξη συσκευής (ή chiefdownloadofficer-cli pair)."
+    "message": "Ανοίξτε τη διεύθυνσή του μία φορά και αποδεχτείτε το πιστοποιητικό του, μετά εισαγάγετε έναν κωδικό από τις επιλογές του, Απομακρυσμένη, Σύζευξη συσκευής (ή misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Οι λήψεις μεταβαίνουν στη διεύθυνση $address$",
@@ -364,19 +385,19 @@
     "message": "Λήψη της καλύτερης ποιότητας"
   },
   "video_sending": {
-    "message": "Αποστολή στο CDO..."
+    "message": "Αποστολή στο MDM..."
   },
   "video_added": {
-    "message": "Προστέθηκε στο CDO"
+    "message": "Προστέθηκε στο MDM"
   },
   "video_show": {
     "message": "Εμφάνιση"
   },
   "video_no_answer": {
-    "message": "Το CDO δεν απάντησε"
+    "message": "Το MDM δεν απάντησε"
   },
   "video_get_mdm": {
-    "message": "Λήψη CDO"
+    "message": "Λήψη MDM"
   },
   "video_retry": {
     "message": "Επανάληψη"
@@ -394,7 +415,7 @@
     "message": "Λήψη ενός τμήματος από εδώ..."
   },
   "video_failed": {
-    "message": "Το Chief Download Officer δεν είναι εγκατεστημένο ή δεν ξεκίνησε"
+    "message": "Το Mister Download Manager δεν είναι εγκατεστημένο ή δεν ξεκίνησε"
   },
   "video_download_best": {
     "message": "Λήψη καλύτερης"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Πιο συμβατό"
   },
+  "video_choice_expired": {
+    "message": "Αυτή η επιλογή έληξε. Επιλέξτε ξανά μια ποιότητα."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Απόκρυψη του κουμπιού λήψης σε πλήρη οθόνη"
+  },
+  "popup_video_miniplayer": {
+    "message": "Εμφάνιση του κουμπιού λήψης πάνω από το μίνι πρόγραμμα αναπαραγωγής του YouTube"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Όταν η σελίδα είναι σε πλήρη οθόνη, τα βίντεό της δεν εμφανίζουν το κουμπί «Λήψη βίντεο»"
@@ -415,7 +442,7 @@
     "message": "Ξεχάστε"
   },
   "popup_gear": {
-    "message": "Επιλογές στο Chief Download Officer"
+    "message": "Επιλογές στο Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Ενότητες αναδυόμενου παραθύρου"
@@ -448,7 +475,7 @@
     "message": "Σε παύση"
   },
   "popup_conn_update": {
-    "message": "Ενημέρωση Chief Download Officer"
+    "message": "Ενημέρωση Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Αποστολή σε $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Αυτές είναι οι λήψεις του Chief Download Officer στο $server$. Ανοίξτε τα αρχεία τους εκεί.",
+    "message": "Αυτές είναι οι λήψεις του Mister Download Manager στο $server$. Ανοίξτε τα αρχεία τους εκεί.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Οι νεότερες $shown$ από $total$. Το Chief Download Officer τις παραθέτει όλες.",
+    "message": "Οι νεότερες $shown$ από $total$. Το Mister Download Manager τις παραθέτει όλες.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Δεν υπάρχουν λήψεις ακόμα"
   },
   "popup_dl_none_text": {
-    "message": "Ό,τι κατεβάζετε με το Chief Download Officer εμφανίζεται εδώ."
+    "message": "Ό,τι κατεβάζετε με το Mister Download Manager εμφανίζεται εδώ."
   },
   "popup_dl_no_match": {
     "message": "Τίποτα δεν ταιριάζει"
@@ -597,28 +624,28 @@
     "message": "Εμφάνιση όλων των λήψεων"
   },
   "popup_list_off": {
-    "message": "Το Chief Download Officer δεν εκτελείται"
+    "message": "Το Mister Download Manager δεν εκτελείται"
   },
   "popup_list_off_text": {
     "message": "Εκκινήστε το για να δείτε τις λήψεις σας εδώ."
   },
   "popup_list_start": {
-    "message": "Εκκίνηση Chief Download Officer"
+    "message": "Εκκίνηση Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Ενημέρωση Chief Download Officer"
+    "message": "Ενημέρωση Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Αυτή η έκδοση δεν μπορεί να παραθέσει τις λήψεις της εδώ ακόμα."
   },
   "popup_list_busy": {
-    "message": "Το Chief Download Officer είναι απασχολημένο. Γίνεται νέα προσπάθεια..."
+    "message": "Το Mister Download Manager είναι απασχολημένο. Γίνεται νέα προσπάθεια..."
   },
   "popup_list_unreached": {
-    "message": "Δεν είναι δυνατή η σύνδεση με το Chief Download Officer"
+    "message": "Δεν είναι δυνατή η σύνδεση με το Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Δεν είναι δυνατή η σύνδεση με το Chief Download Officer στον διακομιστή $server$",
+    "message": "Δεν είναι δυνατή η σύνδεση με το Mister Download Manager στον διακομιστή $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Αυτό το σύστημα δεν μπορεί να το κάνει."
   },
   "popup_act_off": {
-    "message": "Το Chief Download Officer δεν εκτελείται."
+    "message": "Το Mister Download Manager δεν εκτελείται."
   },
   "popup_act_busy": {
-    "message": "Το Chief Download Officer δεν απάντησε εγκαίρως. Δοκιμάστε ξανά."
+    "message": "Το Mister Download Manager δεν απάντησε εγκαίρως. Δοκιμάστε ξανά."
   },
   "popup_act_failed": {
     "message": "Αυτό δεν λειτούργησε. Δοκιμάστε ξανά."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Μόνο ήχος"
+  },
+  "video_filter_silent": {
+    "message": "Μόνο βίντεο, χωρίς ήχο"
   },
   "video_filter_kind": {
     "message": "Εμφάνιση"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Ο διακομιστής δεν είναι προσβάσιμος"
+  },
+  "video_subs": {
+    "message": "Υπότιτλοι"
+  },
+  "video_sub_none": {
+    "message": "Καθόλου"
+  },
+  "popup_video_qualities": {
+    "message": "Βίντεο σε αυτήν τη σελίδα"
   }
 }

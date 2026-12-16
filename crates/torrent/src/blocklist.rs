@@ -10,7 +10,7 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 /// A list, converted.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Converted {
-    /// P2P lines (`cdo:start-end`), one per blocked range.
+    /// P2P lines (`mdm:start-end`), one per blocked range.
     pub text: String,
     pub ranges: usize,
     /// Lines that weren't a range MDM could read, and eMule ranges marked allowed (level > 127).
@@ -24,7 +24,7 @@ const MAX_UNPACKED: u64 = 256 << 20;
 pub fn convert(bytes: &[u8]) -> Option<Converted> {
     let mut unpacked = Vec::new();
     let raw: &[u8] = if bytes.starts_with(&[0x1f, 0x8b]) {
-        flate2::read::GzDecoder::new(bytes)
+        flate2::read::MultiGzDecoder::new(bytes)
             .take(MAX_UNPACKED)
             .read_to_end(&mut unpacked)
             .ok()?;
@@ -45,7 +45,7 @@ pub fn convert(bytes: &[u8]) -> Option<Converted> {
         }
         match range(line) {
             Some(Some((start, end))) => {
-                out.text.push_str(&format!("cdo:{start}-{end}\n"));
+                out.text.push_str(&format!("mdm:{start}-{end}\n"));
                 out.ranges += 1;
             }
             // eMule's "allowed": not blocked.
@@ -65,7 +65,7 @@ fn range(line: &str) -> Option<Option<(IpAddr, IpAddr)>> {
         span.split_once('-')
             .is_some_and(|(a, b)| ip(a).is_some() && ip(b).is_some())
     });
-    let span = if let Some((span, rest)) = emule {
+    let (start, end) = if let Some((span, rest)) = emule {
         let level: u32 = rest
             .split(',')
             .next()
@@ -74,15 +74,36 @@ fn range(line: &str) -> Option<Option<(IpAddr, IpAddr)>> {
         if level > 127 {
             return Some(None);
         }
-        span
-    } else if line.matches(':').count() > 2 {
-        // P2P with IPv6 addresses: the name ends at the first colon.
-        line.split_once(':')?.1
+        let (start, end) = span.split_once('-')?;
+        (ip(start)?, ip(end)?)
     } else {
-        line.rsplit_once(':')?.1
+        // P2P: "description:start-end", where description may contain colons or hyphens.
+        // Anchor on the final '-' to parse `end` first, then extract `start` of the same family.
+        let (left, end_str) = line.rsplit_once('-')?;
+        let end = ip(end_str)?;
+        let start = match end {
+            IpAddr::V4(_) => ip(left.rsplit_once(':')?.1)?,
+            IpAddr::V6(_) => left
+                .match_indices(':')
+                .find_map(|(i, _)| {
+                    left[i + 1..]
+                        .trim_end()
+                        .parse::<Ipv6Addr>()
+                        .ok()
+                        .map(IpAddr::V6)
+                })
+                .or_else(|| {
+                    left.match_indices(':').find_map(|(i, _)| {
+                        left[i + 1..]
+                            .trim()
+                            .parse::<Ipv6Addr>()
+                            .ok()
+                            .map(IpAddr::V6)
+                    })
+                })?,
+        };
+        (start, end)
     };
-    let (start, end) = span.split_once('-')?;
-    let (start, end) = (ip(start)?, ip(end)?);
     let ordered = match (start, end) {
         (IpAddr::V4(a), IpAddr::V4(b)) => a <= b,
         (IpAddr::V6(a), IpAddr::V6(b)) => a <= b,
@@ -119,12 +140,12 @@ mod tests {
                 .unwrap();
         assert_eq!(
             c.text,
-            "cdo:1.2.3.0-1.2.3.255\nmdm:2001:db8::-2001:db8::ffff\n"
+            "mdm:1.2.3.0-1.2.3.255\nmdm:2001:db8::-2001:db8::ffff\n"
         );
         assert_eq!((c.ranges, c.skipped), (2, 0));
         // A name with a comma is still P2P.
         let c = convert(b"Acme, Inc:4.4.4.0-4.4.4.255\n").unwrap();
-        assert_eq!(c.text, "cdo:4.4.4.0-4.4.4.255\n");
+        assert_eq!(c.text, "mdm:4.4.4.0-4.4.4.255\n");
     }
 
     /// eMule's format, zero-padded (librqbit refuses that), and its "allowed" levels.
@@ -135,7 +156,7 @@ mod tests {
               010.000.000.000 - 010.255.255.255 , 200 , Allowed\n",
         )
         .unwrap();
-        assert_eq!(c.text, "cdo:1.2.3.0-1.2.3.255\n");
+        assert_eq!(c.text, "mdm:1.2.3.0-1.2.3.255\n");
         assert_eq!((c.ranges, c.skipped), (1, 1));
     }
 
@@ -144,7 +165,7 @@ mod tests {
         let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
         gz.write_all(b"x:5.6.7.8-5.6.7.9\n").unwrap();
         let c = convert(&gz.finish().unwrap()).unwrap();
-        assert_eq!(c.text, "cdo:5.6.7.8-5.6.7.9\n");
+        assert_eq!(c.text, "mdm:5.6.7.8-5.6.7.9\n");
     }
 
     #[test]
@@ -155,5 +176,37 @@ mod tests {
         let c = convert(b"a:9.9.9.9-1.1.1.1\nb:1.1.1.1-::1\nc:1.2.3-1.2.4\nd:1.1.1.1-1.1.1.2\n")
             .unwrap();
         assert_eq!((c.ranges, c.skipped), (1, 3));
+    }
+
+    #[test]
+    fn p2p_descriptions_with_colons_and_multimember_gzip_are_kept() {
+        let input = concat!(
+            "Bogon: RFC 1918: Private:10.0.0.0-10.255.255.255\n",
+            "Bad-Host: http://example.com:80:1.2.3.0-1.2.3.255\n",
+            "Bogon: Docs:2001:db8::-2001:db8::ffff\n",
+            "Bogon: bad:2001:db8:1::-2001:db8:1::ffff\n",
+        );
+        let c = convert(input.as_bytes()).unwrap();
+        assert_eq!(
+            c.text,
+            "mdm:10.0.0.0-10.255.255.255\n\
+             mdm:1.2.3.0-1.2.3.255\n\
+             mdm:2001:db8::-2001:db8::ffff\n\
+             mdm:2001:db8:1::-2001:db8:1::ffff\n"
+        );
+        assert_eq!((c.ranges, c.skipped), (4, 0));
+
+        let mut stream = Vec::new();
+        for line in [
+            b"a:1.1.1.0-1.1.1.255\n".as_slice(),
+            b"b:2.2.2.0-2.2.2.255\n",
+        ] {
+            let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+            gz.write_all(line).unwrap();
+            stream.extend_from_slice(&gz.finish().unwrap());
+        }
+        let c = convert(&stream).unwrap();
+        assert_eq!(c.text, "mdm:1.1.1.0-1.1.1.255\nmdm:2.2.2.0-2.2.2.255\n");
+        assert_eq!((c.ranges, c.skipped), (2, 0));
     }
 }

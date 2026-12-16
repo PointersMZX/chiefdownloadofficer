@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Siirtää lataukset selaimesta Chief Download Officeriin."
+    "message": "Siirtää lataukset selaimesta Mister Download Manageriin."
   },
   "menu": {
-    "message": "Lataa Chief Download Officerilla"
+    "message": "Lataa Mister Download Managerilla"
   },
   "video_download": {
     "message": "Lataa video"
@@ -30,19 +30,19 @@
     "message": "Painikkeen asetukset..."
   },
   "video_sent": {
-    "message": "Lähetetty Chief Download Officer:lle"
+    "message": "Lähetetty Mister Download Manager:lle"
   },
   "menu_selected": {
-    "message": "Lataa valitut linkit sovelluksella Chief Download Officer"
+    "message": "Lataa valitut linkit sovelluksella Mister Download Manager"
   },
   "menu_all": {
-    "message": "Lataa kaikki linkit sovelluksella Chief Download Officer"
+    "message": "Lataa kaikki linkit sovelluksella Mister Download Manager"
   },
   "status_connected": {
-    "message": "Yhdistetty sovellukseen Chief Download Officer"
+    "message": "Yhdistetty sovellukseen Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Yhdistetty sovellukseen Chief Download Officer $version$",
+    "message": "Yhdistetty sovellukseen Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Ei käytössä: lataukset jäävät selaimeen"
   },
+  "status_site_paused": {
+    "message": "Keskeytetty tällä sivustolla: sen lataukset jäävät selaimeen"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer ei ole asennettu, tai sen selainintegrointia ei ole määritetty"
+    "message": "Mister Download Manager ei ole asennettu, tai sen selainintegrointia ei ole määritetty"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer ei hyväksy tätä laajennuksen kopiota"
+    "message": "Mister Download Manager ei hyväksy tätä laajennuksen kopiota"
   },
   "status_not_running": {
-    "message": "Chief Download Officer ei käynnistynyt ajoissa"
+    "message": "Mister Download Manager ei käynnistynyt ajoissa"
   },
   "status_host_failed": {
-    "message": "Yhteyden muodostaminen sovellukseen Chief Download Officer epäonnistui"
+    "message": "Yhteyden muodostaminen sovellukseen Mister Download Manager epäonnistui"
   },
   "status_too_large": {
     "message": "Tämän latauksen tiedot olivat liian suuria siirrettäviksi"
   },
   "status_update_app": {
-    "message": "Päivitä Chief Download Officer, jotta voit käyttää kaikkia tämän laajennuksen tarjoamia ominaisuuksia"
+    "message": "Päivitä Mister Download Manager, jotta voit käyttää kaikkia tämän laajennuksen tarjoamia ominaisuuksia"
   },
   "popup_take": {
     "message": "Latausten siirtäminen tästä selaimesta"
@@ -78,10 +81,10 @@
     "message": "Lähetä lataukset tämän selaimen välityspalvelimen tai VPN-laajennuksen kautta"
   },
   "popup_proxy_title": {
-    "message": "Tällöin Chief Download Officer lataa saman välityspalvelimen kautta kuin tämä selain. Selain pyytää kerran lupaa; tämän poistaminen käytöstä peruuttaa luvan."
+    "message": "Tällöin Mister Download Manager lataa saman välityspalvelimen kautta kuin tämä selain. Selain pyytää kerran lupaa; tämän poistaminen käytöstä peruuttaa luvan."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer lataa tiedostot sitten tämän selaimen käyttämän välityspalvelimen kautta. Kun tämä asetus on pois päältä, laajennus ei lue selaimen välityspalvelimen asetuksia."
+    "message": "Mister Download Manager lataa tiedostot sitten tämän selaimen käyttämän välityspalvelimen kautta. Kun tämä asetus on pois päältä, laajennus ei lue selaimen välityspalvelimen asetuksia."
   },
   "popup_exclude_site": {
     "message": "Älä koskaan ota latauksia sivustolta $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Keskeytä sivustolla $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Sen lataukset menevät selaimelle, kunnes poistat tämän käytöstä tai suljet selaimen"
+  },
   "popup_open": {
-    "message": "Avaa Chief Download Officer"
+    "message": "Avaa Mister Download Manager"
   },
   "popup_options": {
     "message": "Asetukset..."
@@ -111,7 +126,7 @@
     "message": "Ohje"
   },
   "popup_support": {
-    "message": "Tue CDO:ää"
+    "message": "Tue MDM:ää"
   },
   "popup_fix": {
     "message": "Miten korjata"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Lisää se Chrome Web Storesta"
+  },
+  "popup_access": {
+    "message": "Tämä selain ei vielä anna Mister Download Managerin lukea verkkosivustoja, joten niiden lataukset jäävät selaimelle."
+  },
+  "popup_access_allow": {
+    "message": "Salli kaikilla sivustoilla"
   },
   "popup_store_firefox": {
     "message": "Lisää se osoitteesta addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Käytä laajennettua selainintegraatiota on pois päältä kohdassa Asetukset → Yleiset."
   },
   "declined_torrents": {
-    "message": "Se on torrent, ja Avaa magnet-linkit ja .torrent-tiedostot sovelluksella Chief Download Officer on pois päältä Torrent-asetuksissa."
+    "message": "Se on torrent, ja Avaa magnet-linkit ja .torrent-tiedostot sovelluksella Mister Download Manager on pois päältä Torrent-asetuksissa."
   },
   "declined_site_access": {
     "message": "Laajennuksella ei ole lupaa lukea tätä sivustoa (selaimen sivustokäyttö)."
@@ -204,16 +225,16 @@
     "message": "Täällä ei ole ladattavaa videota"
   },
   "video_playlist": {
-    "message": "Videoluettelo: valitse videot sovelluksessa Chief Download Officer"
+    "message": "Videoluettelo: valitse videot sovelluksessa Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer tarvitsee yt-dlp:n tätä videota varten"
+    "message": "Mister Download Manager tarvitsee yt-dlp:n tätä videota varten"
   },
   "video_too_long": {
     "message": "Haku kesti liian kauan"
   },
   "video_busy": {
-    "message": "Chief Download Officer on varattu muiden videoiden takia"
+    "message": "Mister Download Manager on varattu muiden videoiden takia"
   },
   "video_queued": {
     "message": "Lisätty jonoon"
@@ -237,7 +258,7 @@
     "message": "Tämä tietokone"
   },
   "popup_send_remote": {
-    "message": "Toinen Chief Download Officer (palvelin)"
+    "message": "Toinen Mister Download Manager (palvelin)"
   },
   "popup_remote_code": {
     "message": "Pariliitoskoodi"
@@ -249,7 +270,7 @@
     "message": "Laita pariksi"
   },
   "popup_remote_help": {
-    "message": "Avaa sen osoite kerran ja hyväksy sen varmenne, anna sitten koodi sen Asetukset, Etä, Laita laite pariksi -kohdasta (tai chiefdownloadofficer-cli pair)."
+    "message": "Avaa sen osoite kerran ja hyväksy sen varmenne, anna sitten koodi sen Asetukset, Etä, Laita laite pariksi -kohdasta (tai misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Lataukset menevät osoitteeseen $address$",
@@ -364,19 +385,19 @@
     "message": "Lataa paras laatu"
   },
   "video_sending": {
-    "message": "Lähetetään CDO:ään..."
+    "message": "Lähetetään MDM:ään..."
   },
   "video_added": {
-    "message": "Lisätty CDO:ään"
+    "message": "Lisätty MDM:ään"
   },
   "video_show": {
     "message": "Näytä"
   },
   "video_no_answer": {
-    "message": "CDO ei vastannut"
+    "message": "MDM ei vastannut"
   },
   "video_get_mdm": {
-    "message": "Hanki CDO"
+    "message": "Hanki MDM"
   },
   "video_retry": {
     "message": "Yritä uudelleen"
@@ -394,7 +415,7 @@
     "message": "Lataa osa tästä..."
   },
   "video_failed": {
-    "message": "Chief Download Officer ei ole asennettu tai sitä ei käynnistetty"
+    "message": "Mister Download Manager ei ole asennettu tai sitä ei käynnistetty"
   },
   "video_download_best": {
     "message": "Lataa paras"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Yhteensopivin"
   },
+  "video_choice_expired": {
+    "message": "Tämä valinta vanheni. Valitse laatu uudelleen."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Piilota latauspainike koko näytön tilassa"
+  },
+  "popup_video_miniplayer": {
+    "message": "Näytä latauspainike YouTuben minisoittimen päällä"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Kun sivu on koko näytön tilassa, sen videoissa ei näy Lataa video -painiketta"
@@ -415,7 +442,7 @@
     "message": "Unohda"
   },
   "popup_gear": {
-    "message": "Asetukset ohjelmassa Chief Download Officer"
+    "message": "Asetukset ohjelmassa Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Ponnahdusikkunan osat"
@@ -448,7 +475,7 @@
     "message": "Keskeytetty"
   },
   "popup_conn_update": {
-    "message": "Päivitä Chief Download Officer"
+    "message": "Päivitä Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Lähetetään kohteeseen $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Nämä ovat Chief Download Officer-sovelluksen latauksia osoitteessa $server$. Avaa niiden tiedostot sieltä.",
+    "message": "Nämä ovat Mister Download Manager-sovelluksen latauksia osoitteessa $server$. Avaa niiden tiedostot sieltä.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Uusimmat $shown$/$total$ latausta. Chief Download Officer näyttää ne kaikki.",
+    "message": "Uusimmat $shown$/$total$ latausta. Mister Download Manager näyttää ne kaikki.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Ei latauksia vielä"
   },
   "popup_dl_none_text": {
-    "message": "Chief Download Officerilla (Chief Download Officer) lataamasi näkyvät täällä."
+    "message": "Mister Download Managerilla (Mister Download Manager) lataamasi näkyvät täällä."
   },
   "popup_dl_no_match": {
     "message": "Mikään ei vastaa"
@@ -597,28 +624,28 @@
     "message": "Näytä kaikki lataukset"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer ei ole käynnissä"
+    "message": "Mister Download Manager ei ole käynnissä"
   },
   "popup_list_off_text": {
     "message": "Käynnistä sovellus, niin näet latauksesi täällä."
   },
   "popup_list_start": {
-    "message": "Käynnistä Chief Download Officer"
+    "message": "Käynnistä Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Päivitä Chief Download Officer"
+    "message": "Päivitä Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Tämä versio ei voi vielä luetteloida latauksiaan täällä."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer on varattu. Yritetään uudelleen..."
+    "message": "Mister Download Manager on varattu. Yritetään uudelleen..."
   },
   "popup_list_unreached": {
-    "message": "Ei yhteyttä sovellukseen Chief Download Officer"
+    "message": "Ei yhteyttä sovellukseen Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Ei yhteyttä sovellukseen Chief Download Officer osoitteessa $server$",
+    "message": "Ei yhteyttä sovellukseen Mister Download Manager osoitteessa $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Tämä järjestelmä ei voi tehdä sitä."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer ei ole käynnissä."
+    "message": "Mister Download Manager ei ole käynnissä."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer ei vastannut ajoissa. Yritä uudelleen."
+    "message": "Mister Download Manager ei vastannut ajoissa. Yritä uudelleen."
   },
   "popup_act_failed": {
     "message": "Toiminto epäonnistui. Yritä uudelleen."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Vain ääni"
+  },
+  "video_filter_silent": {
+    "message": "Vain video, ei ääntä"
   },
   "video_filter_kind": {
     "message": "Näytä"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Palvelimeen ei saatu yhteyttä"
+  },
+  "video_subs": {
+    "message": "Tekstitykset"
+  },
+  "video_sub_none": {
+    "message": "Ei mitään"
+  },
+  "popup_video_qualities": {
+    "message": "Sivun video"
   }
 }

@@ -1,4 +1,5 @@
-// The site's live figures (GET /api/stats, src/stats.js) with GitHub, the Firefox add-ons API and
+// The site's live figures (GET /api/stats, src/stats.js) with GitHub (its releases and the
+// repository's stars), the Firefox add-ons API and
 // the Chrome Web Store's listing stood in for, and the Cache API with a Map.
 //
 //   npm test (node --test test/*.test.mjs)
@@ -8,20 +9,27 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { CWS_ID, FRESH_S, STATS_PATH, abbrev, countDownloads, forget, parseChromeUsers } from "../src/stats.js";
 import worker from "../src/worker.js";
 
-const SITE = "https://github.com/PointersMZX/chiefdownloadofficer";
+const SITE = "https://misterdownloadmanager.com";
 const realFetch = globalThis.fetch;
 const realCaches = globalThis.caches;
 const realNow = Date.now;
 
-// The names a release carries (Windows x64, the extension, the checksums): every one counts.
+// The names releases really carry (0.5.x, and the data release's): every one of them counts.
 const NAMES = [
-  "ChiefDownloadOfficer-0.5.3-setup.exe",
-  "ChiefDownloadOfficer-0.5.3-portable.zip",
-  "ChiefDownloadOfficer-0.5.3-x64.zip",
-  "ChiefDownloadOfficer-0.5.3-symbols-windows-x64.zip",
-  "ChiefDownloadOfficer-0.5.3-extension-chromium.zip",
-  "ChiefDownloadOfficer-0.5.3-extension-firefox.xpi",
-  "ChiefDownloadOfficer-0.5.3-chrome-web-store.zip",
+  "MisterDownloadManager-0.5.3-setup.exe",
+  "MisterDownloadManager-0.5.3-portable.zip",
+  "MisterDownloadManager-0.5.3-x64.zip",
+  "MisterDownloadManager-0.5.3-macos-arm64-experimental.dmg",
+  "MisterDownloadManager-0.5.3-linux-x86_64.AppImage",
+  "MisterDownloadManager-0.5.3-linux-x86_64.deb",
+  "MisterDownloadManager-0.5.3-linux-x86_64.rpm",
+  "MisterDownloadManager-0.5.3-linux-x86_64.tar.gz",
+  "MisterDownloadManager-0.5.3-symbols-windows-x64.zip",
+  "MisterDownloadManager-0.5.3-symbols-linux-x86_64.zip",
+  "MisterDownloadManager-0.5.3-extension-chromium.zip",
+  "MisterDownloadManager-0.5.3-extension-firefox.xpi",
+  "MisterDownloadManager-0.5.3-chrome-web-store.zip",
+  "MisterDownloadManager-0.5.3-linux-x86_64.AppImage.zsync",
   "SHA256SUMS.txt",
   "SHA256SUMS.txt.sig",
   "flags.png",
@@ -29,7 +37,7 @@ const NAMES = [
 ];
 
 const cwsPage = (users) =>
-  `<html><script>AF_initDataCallback({key: 'ds:0', hash: '2', data:[["${CWS_ID}","https://lh3/x","Chief Download Officer",4.94,72,"https://lh3/y","Hands downloads",null,null,null,null,null,null,null,${users},"extra"]], sideChannel: {}});</script>` +
+  `<html><script>AF_initDataCallback({key: 'ds:0', hash: '2', data:[["${CWS_ID}","https://lh3/x","Mister Download Manager",4.94,72,"https://lh3/y","Hands downloads",null,null,null,null,null,null,null,${users},"extra"]], sideChannel: {}});</script>` +
   `<div>Tools</a>${Number(users).toLocaleString("en-US")} users</div></html>`;
 
 let answers; // url prefix -> () => Response
@@ -58,23 +66,26 @@ beforeEach(() => {
   };
   const releases = [
     { assets: [
-      { name: "ChiefDownloadOfficer-0.5.3-setup.exe", download_count: 1000 },
-      { name: "ChiefDownloadOfficer-0.5.3-extension-chromium.zip", download_count: 500 },
+      { name: "MisterDownloadManager-0.5.3-setup.exe", download_count: 1000 },
+      { name: "MisterDownloadManager-0.5.3-linux-x86_64.deb", download_count: 20 },
+      { name: "MisterDownloadManager-0.5.3-extension-chromium.zip", download_count: 500 },
       { name: "SHA256SUMS.txt", download_count: 300 },
     ] },
-    { assets: [{ name: "ChiefDownloadOfficer-0.4.0-portable.zip", download_count: 5 }] },
+    { assets: [{ name: "MisterDownloadManager-0.4.0-portable.zip", download_count: 5 }] },
   ];
   answers = {
-    "https://api.github.com/repos/anefzaoui/chiefdownloadofficer/releases?per_page=100&page=1": () => Response.json(releases),
+    "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=1": () => Response.json(releases),
     "https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/": () => Response.json({ average_daily_users: 11286 }),
     "https://chromewebstore.google.com/detail/mister-download-manager/": () => new Response(cwsPage(300000)),
+    "https://api.github.com/repos/anefzaoui/misterdownloadmanager": () => Response.json({ stargazers_count: 21306 }),
   };
   globalThis.fetch = async (url, init) => {
     const u = String(url);
     asked.push(u);
-    assert.equal(init.headers["User-Agent"], "chiefdownloadofficer-stats");
+    assert.equal(init.headers["User-Agent"], "misterdownloadmanager-stats");
     assert.ok(init.signal, "every request has a timeout");
-    const key = Object.keys(answers).find((k) => u.startsWith(k));
+    // The longest key the address starts with (the repository's is the start of its releases').
+    const key = Object.keys(answers).filter((k) => u.startsWith(k)).sort((a, b) => b.length - a.length)[0];
     if (!key) throw new Error(`unexpected fetch ${u}`);
     return answers[key]();
   };
@@ -106,31 +117,32 @@ describe("the live figures", () => {
     const t = "2026-11-27T12:00:00.000Z";
     assert.deepEqual(await res.json(), {
       checked: t,
-      downloads: { value: 1805, ...at(t) },
+      downloads: { value: 1825, ...at(t) },
       chrome: { value: 300000, ...at(t) },
       firefox: { value: 11286, ...at(t) },
+      stars: { value: 21306, ...at(t) },
     });
   });
 
   it("reads GitHub's releases page after page", async () => {
-    const full = Array.from({ length: 100 }, () => ({ assets: [{ name: "ChiefDownloadOfficer-0.1.0-setup.exe", download_count: 1 }] }));
-    answers["https://api.github.com/repos/anefzaoui/chiefdownloadofficer/releases?per_page=100&page=1"] = () => Response.json(full);
-    answers["https://api.github.com/repos/anefzaoui/chiefdownloadofficer/releases?per_page=100&page=2"] = () =>
-      Response.json([{ assets: [{ name: "ChiefDownloadOfficer-0.0.1-x64.zip", download_count: 7 }] }]);
+    const full = Array.from({ length: 100 }, () => ({ assets: [{ name: "MisterDownloadManager-0.1.0-setup.exe", download_count: 1 }] }));
+    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=1"] = () => Response.json(full);
+    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=2"] = () =>
+      Response.json([{ assets: [{ name: "MisterDownloadManager-0.0.1-x64.zip", download_count: 7 }] }]);
     assert.equal((await (await call()).json()).downloads.value, 107);
     assert.equal(asked.filter((u) => u.includes("/releases?")).length, 2);
   });
 
   it("asks the sources at most once every 15 minutes, then answers the stale figures while it reads them again", async () => {
     await call();
-    assert.equal(asked.length, 3);
+    assert.equal(asked.length, 4);
     now += (FRESH_S - 1) * 1000;
     await call();
-    assert.equal(asked.length, 3, "fresh: nothing asked");
+    assert.equal(asked.length, 4, "fresh: nothing asked");
 
     forget(); // another isolate in the same location: the Cache API's copy
     await call();
-    assert.equal(asked.length, 3);
+    assert.equal(asked.length, 4);
 
     now += 2000;
     answers["https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/"] = () => Response.json({ average_daily_users: 12000 });
@@ -138,7 +150,7 @@ describe("the live figures", () => {
     assert.equal(stale.firefox.value, 11286, "the stale answer at once");
     assert.equal(pending.length, 1, "read again in the background");
     await settle();
-    assert.equal(asked.length, 6);
+    assert.equal(asked.length, 8);
     const fresh = await (await call()).json();
     assert.equal(fresh.firefox.value, 12000);
     assert.equal(fresh.firefox.fetched, new Date(now).toISOString());
@@ -149,12 +161,14 @@ describe("the live figures", () => {
     now += (FRESH_S + 1) * 1000;
     answers["https://chromewebstore.google.com/detail/mister-download-manager/"] = () => new Response("<html>a changed page</html>");
     answers["https://addons.mozilla.org/api/v5/addons/addon/mister-download-manager/"] = () => new Response("busy", { status: 503 });
-    answers["https://api.github.com/repos/anefzaoui/chiefdownloadofficer/releases?per_page=100&page=1"] = () => {
+    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases?per_page=100&page=1"] = () => {
       throw new TypeError("network");
     };
+    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager"] = () => new Response("rate limited", { status: 403 });
     await call();
     await settle();
     const later = await (await call()).json();
+    assert.deepEqual(later.stars, first.stars);
     assert.deepEqual(later.chrome, first.chrome);
     assert.deepEqual(later.firefox, first.firefox);
     assert.deepEqual(later.downloads, first.downloads);
@@ -168,6 +182,20 @@ describe("the live figures", () => {
     await call();
     await settle();
     assert.equal((await (await call()).json()).chrome.value, 300000);
+  });
+
+  it("reads the repository's stars, and keeps the last good count when it falls by half", async () => {
+    assert.equal((await (await call()).json()).stars.value, 21306);
+    now += (FRESH_S + 1) * 1000;
+    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager"] = () => Response.json({ stargazers_count: 21400 });
+    await call();
+    await settle();
+    assert.equal((await (await call()).json()).stars.value, 21400);
+    now += (FRESH_S + 1) * 1000;
+    answers["https://api.github.com/repos/anefzaoui/misterdownloadmanager"] = () => Response.json({ stargazers_count: 12 });
+    await call();
+    await settle();
+    assert.equal((await (await call()).json()).stars.value, 21400);
   });
 
   it("says null for a figure never read, and never makes one up", async () => {

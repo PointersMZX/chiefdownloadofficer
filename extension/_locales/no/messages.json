@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Sender nedlastinger fra nettleseren til Chief Download Officer."
+    "message": "Sender nedlastinger fra nettleseren til Mister Download Manager."
   },
   "menu": {
-    "message": "Last ned med Chief Download Officer"
+    "message": "Last ned med Mister Download Manager"
   },
   "video_download": {
     "message": "Last ned video"
@@ -30,19 +30,19 @@
     "message": "Knappeinnstillinger ..."
   },
   "video_sent": {
-    "message": "Sendt til Chief Download Officer"
+    "message": "Sendt til Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Last ned valgte koblinger med Chief Download Officer"
+    "message": "Last ned valgte koblinger med Mister Download Manager"
   },
   "menu_all": {
-    "message": "Last ned alle koblinger med Chief Download Officer"
+    "message": "Last ned alle koblinger med Mister Download Manager"
   },
   "status_connected": {
-    "message": "Tilkoblet Chief Download Officer"
+    "message": "Tilkoblet Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Tilkoblet Chief Download Officer $version$",
+    "message": "Tilkoblet Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Pauset: nedlastingene blir i nettleseren"
   },
+  "status_site_paused": {
+    "message": "Pauset på dette nettstedet: nedlastingene blir i nettleseren"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer er ikke installert, eller nettleserintegrasjonen er ikke konfigurert"
+    "message": "Mister Download Manager er ikke installert, eller nettleserintegrasjonen er ikke konfigurert"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer godtar ikke denne kopien av utvidelsen"
+    "message": "Mister Download Manager godtar ikke denne kopien av utvidelsen"
   },
   "status_not_running": {
-    "message": "Chief Download Officer startet ikke i tide"
+    "message": "Mister Download Manager startet ikke i tide"
   },
   "status_host_failed": {
-    "message": "Tilkoblingen til Chief Download Officer mislyktes"
+    "message": "Tilkoblingen til Mister Download Manager mislyktes"
   },
   "status_too_large": {
     "message": "Detaljene for denne nedlastingen var for store til å overføre"
   },
   "status_update_app": {
-    "message": "Oppdater Chief Download Officer for å bruke alt denne utvidelsen tilbyr"
+    "message": "Oppdater Mister Download Manager for å bruke alt denne utvidelsen tilbyr"
   },
   "popup_take": {
     "message": "Ta nedlastinger fra denne nettleseren"
@@ -78,10 +81,10 @@
     "message": "Send nedlastinger via denne nettleserens proxy- eller VPN-utvidelse"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer laster da ned via samme proxy som denne nettleseren. Nettleseren spør deg én gang om å tillate det; hvis du slår dette av, trekkes tillatelsen tilbake."
+    "message": "Mister Download Manager laster da ned via samme proxy som denne nettleseren. Nettleseren spør deg én gang om å tillate det; hvis du slår dette av, trekkes tillatelsen tilbake."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer laster da ned via samme proxy som denne nettleseren. Når dette er slått av, leser ikke utvidelsen nettleserens proxy."
+    "message": "Mister Download Manager laster da ned via samme proxy som denne nettleseren. Når dette er slått av, leser ikke utvidelsen nettleserens proxy."
   },
   "popup_exclude_site": {
     "message": "Aldri ta nedlastinger fra $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Pause på $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Nedlastingene går til nettleseren til du slår av dette eller lukker nettleseren"
+  },
   "popup_open": {
-    "message": "Åpne Chief Download Officer"
+    "message": "Åpne Mister Download Manager"
   },
   "popup_options": {
     "message": "Alternativer..."
@@ -111,7 +126,7 @@
     "message": "Hjelp"
   },
   "popup_support": {
-    "message": "Støtt CDO"
+    "message": "Støtt MDM"
   },
   "popup_fix": {
     "message": "Hvordan fikse det"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Legg den til fra Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Denne nettleseren lar ennå ikke Mister Download Manager lese nettsteder, så nedlastingene deres blir i nettleseren."
+  },
+  "popup_access_allow": {
+    "message": "Tillat på alle nettsteder"
   },
   "popup_store_firefox": {
     "message": "Legg den til fra addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Bruk avansert nettleserintegrasjon er deaktivert i Alternativer → Generelt."
   },
   "declined_torrents": {
-    "message": "Det er en torrent, og «Åpne magnetkoblinger og .torrent-filer med Chief Download Officer» er slått av i torrentinnstillingene."
+    "message": "Det er en torrent, og «Åpne magnetkoblinger og .torrent-filer med Mister Download Manager» er slått av i torrentinnstillingene."
   },
   "declined_site_access": {
     "message": "Utvidelsen har ikke tillatelse til å lese dette nettstedet (nettleserens nettstedstilgang)."
@@ -204,16 +225,16 @@
     "message": "Ingen video å laste ned her"
   },
   "video_playlist": {
-    "message": "En liste med videoer: velg dem i Chief Download Officer"
+    "message": "En liste med videoer: velg dem i Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Chief Download Officer trenger yt-dlp for denne videoen"
+    "message": "Mister Download Manager trenger yt-dlp for denne videoen"
   },
   "video_too_long": {
     "message": "Oppslaget tok for lang tid"
   },
   "video_busy": {
-    "message": "Chief Download Officer er opptatt med andre videoer"
+    "message": "Mister Download Manager er opptatt med andre videoer"
   },
   "video_queued": {
     "message": "Lagt til i køen"
@@ -237,7 +258,7 @@
     "message": "Denne datamaskinen"
   },
   "popup_send_remote": {
-    "message": "En annen Chief Download Officer (en server)"
+    "message": "En annen Mister Download Manager (en server)"
   },
   "popup_remote_code": {
     "message": "Paringskode"
@@ -249,7 +270,7 @@
     "message": "Par"
   },
   "popup_remote_help": {
-    "message": "Åpne adressen én gang og godta sertifikatet, og skriv deretter inn en kode fra Alternativer, Ekstern, Par en enhet (eller chiefdownloadofficer-cli pair)."
+    "message": "Åpne adressen én gang og godta sertifikatet, og skriv deretter inn en kode fra Alternativer, Ekstern, Par en enhet (eller misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Nedlastinger går til $address$",
@@ -364,19 +385,19 @@
     "message": "Last ned den beste kvaliteten"
   },
   "video_sending": {
-    "message": "Sender til CDO..."
+    "message": "Sender til MDM..."
   },
   "video_added": {
-    "message": "Lagt til i CDO"
+    "message": "Lagt til i MDM"
   },
   "video_show": {
     "message": "Vis"
   },
   "video_no_answer": {
-    "message": "CDO svarte ikke"
+    "message": "MDM svarte ikke"
   },
   "video_get_mdm": {
-    "message": "Skaff CDO"
+    "message": "Skaff MDM"
   },
   "video_retry": {
     "message": "Prøv på nytt"
@@ -394,7 +415,7 @@
     "message": "Last ned en del herfra ..."
   },
   "video_failed": {
-    "message": "Chief Download Officer er ikke installert eller startet ikke"
+    "message": "Mister Download Manager er ikke installert eller startet ikke"
   },
   "video_download_best": {
     "message": "Last ned beste kvalitet"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Mest kompatibel"
   },
+  "video_choice_expired": {
+    "message": "Dette valget er utløpt. Velg en kvalitet på nytt."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Skjul nedlastingsknappen i fullskjerm"
+  },
+  "popup_video_miniplayer": {
+    "message": "Vis nedlastingsknappen over YouTubes minispiller"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Mens siden er i fullskjerm, viser videoene ingen nedlastingsknapp"
@@ -415,7 +442,7 @@
     "message": "Glem"
   },
   "popup_gear": {
-    "message": "Alternativer i Chief Download Officer"
+    "message": "Alternativer i Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Seksjoner i hurtigmenyen"
@@ -448,7 +475,7 @@
     "message": "Pauset"
   },
   "popup_conn_update": {
-    "message": "Oppdater Chief Download Officer"
+    "message": "Oppdater Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Sender til $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Dette er nedlastingene til Chief Download Officer på $server$. Åpne filene der.",
+    "message": "Dette er nedlastingene til Mister Download Manager på $server$. Åpne filene der.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "De nyeste $shown$ av $total$. Chief Download Officer viser alle.",
+    "message": "De nyeste $shown$ av $total$. Mister Download Manager viser alle.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Ingen nedlastinger ennå"
   },
   "popup_dl_none_text": {
-    "message": "Det du laster ned med Chief Download Officer, vises her."
+    "message": "Det du laster ned med Mister Download Manager, vises her."
   },
   "popup_dl_no_match": {
     "message": "Ingen treff"
@@ -597,28 +624,28 @@
     "message": "Vis alle nedlastinger"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer kjører ikke"
+    "message": "Mister Download Manager kjører ikke"
   },
   "popup_list_off_text": {
     "message": "Start den for å se nedlastingene dine her."
   },
   "popup_list_start": {
-    "message": "Start Chief Download Officer"
+    "message": "Start Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Oppdater Chief Download Officer"
+    "message": "Oppdater Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Denne versjonen kan ikke vise nedlastingene sine her ennå."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer er opptatt. Prøver igjen..."
+    "message": "Mister Download Manager er opptatt. Prøver igjen..."
   },
   "popup_list_unreached": {
-    "message": "Kan ikke nå Chief Download Officer"
+    "message": "Kan ikke nå Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Kan ikke nå Chief Download Officer på $server$",
+    "message": "Kan ikke nå Mister Download Manager på $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Dette systemet kan ikke gjøre det."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer kjører ikke."
+    "message": "Mister Download Manager kjører ikke."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer svarte ikke i tide. Prøv igjen."
+    "message": "Mister Download Manager svarte ikke i tide. Prøv igjen."
   },
   "popup_act_failed": {
     "message": "Det fungerte ikke. Prøv igjen."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Bare lyd"
+  },
+  "video_filter_silent": {
+    "message": "Bare video, uten lyd"
   },
   "video_filter_kind": {
     "message": "Vis"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Fikk ikke kontakt med serveren"
+  },
+  "video_subs": {
+    "message": "Undertekster"
+  },
+  "video_sub_none": {
+    "message": "Ingen"
+  },
+  "popup_video_qualities": {
+    "message": "Video på denne siden"
   }
 }

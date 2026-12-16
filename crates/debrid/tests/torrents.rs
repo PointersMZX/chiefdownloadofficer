@@ -8,11 +8,11 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use cdo_debrid::torrents::{Order, RemoteTorrent};
-use cdo_debrid::{Account, Credential, Debrid, Http, ServiceKind, Services};
-use cdo_engine::download::State;
-use cdo_engine::{Options, ServiceFault};
-use cdo_labserver::{Config, LabServer, content, debrid::seed};
+use mdm_debrid::torrents::{Order, RemoteTorrent};
+use mdm_debrid::{Account, Credential, Debrid, Http, ServiceKind, Services};
+use mdm_engine::download::State;
+use mdm_engine::{Options, ServiceFault};
+use mdm_labserver::{Config, LabServer, content, debrid::seed};
 use url::Url;
 
 async fn setup(service: ServiceKind) -> (LabServer, Debrid) {
@@ -34,7 +34,7 @@ async fn setup(service: ServiceKind) -> (LabServer, Debrid) {
     (lab, d)
 }
 
-async fn run(d: &Debrid, hash: &str, folder: &Path) -> (RemoteTorrent, cdo_engine::Snapshot) {
+async fn run(d: &Debrid, hash: &str, folder: &Path) -> (RemoteTorrent, mdm_engine::Snapshot) {
     run_with(d, hash, folder, None).await
 }
 
@@ -44,7 +44,7 @@ async fn run_with(
     hash: &str,
     folder: &Path,
     files: Option<Vec<String>>,
-) -> (RemoteTorrent, cdo_engine::Snapshot) {
+) -> (RemoteTorrent, mdm_engine::Snapshot) {
     let order = Order {
         account: d.torrent_account().expect("an account").0,
         magnet: format!("magnet:?xt=urn:btih:{hash}&dn=Lab%20Show")
@@ -396,4 +396,54 @@ async fn a_stopped_torrent_continues_from_its_transfer() {
         "video.mkv"
     ));
     assert!(!held(&lab).await.contains(&id));
+}
+
+/// Each lab is a service of its own: Premiumize's `transfer/list` at one lab (another test,
+/// running beside this one) never moves on the transfers sent to another. It did, through the
+/// lab's process-wide store, and a torrent could be "finished" at its first status poll, so
+/// the event log never said the service was downloading it (a flaky test).
+#[tokio::test]
+async fn a_premiumize_list_at_one_lab_leaves_another_labs_transfers_as_they_were() {
+    async fn pm(lab: &LabServer, path: &str, form: Option<&str>) -> serde_json::Value {
+        let web = reqwest::Client::new();
+        let url = lab.url(&format!("/pm/api/{path}"));
+        let ask = match form {
+            Some(f) => web
+                .post(url)
+                .header("content-type", "application/x-www-form-urlencoded")
+                .body(f.to_owned()),
+            None => web.get(url),
+        };
+        let body = ask
+            .bearer_auth("good")
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap()
+            .bytes()
+            .await
+            .unwrap();
+        serde_json::from_slice(&body).unwrap()
+    }
+    fn listed(list: &serde_json::Value, id: &str) -> Option<serde_json::Value> {
+        list["transfers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|t| t["id"] == id)
+            .cloned()
+    }
+    let ours = LabServer::start(Config::default()).await.unwrap();
+    let theirs = LabServer::start(Config::default()).await.unwrap();
+    let magnet = "src=magnet%3A%3Fxt%3Durn%3Abtih%3A1234abcd%26dn%3DLab%2520Show";
+    let made = pm(&ours, "transfer/create", Some(magnet)).await;
+    let id = made["id"].as_str().expect("an id").to_owned();
+    for _ in 0..5 {
+        let other = pm(&theirs, "transfer/list", None).await;
+        assert_eq!(listed(&other, &id), None, "not listed at another lab");
+    }
+    let first = pm(&ours, "transfer/list", None).await;
+    let t = listed(&first, &id).expect("listed at its own lab");
+    assert_eq!(t["status"], "running", "the first poll: {first}");
 }

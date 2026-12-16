@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Átadja a letöltéseket a böngészőből a(z) Chief Download Officer alkalmazásnak."
+    "message": "Átadja a letöltéseket a böngészőből a(z) Mister Download Manager alkalmazásnak."
   },
   "menu": {
-    "message": "Letöltés a(z) Chief Download Officer alkalmazással"
+    "message": "Letöltés a(z) Mister Download Manager alkalmazással"
   },
   "video_download": {
     "message": "Videó letöltése"
@@ -30,19 +30,19 @@
     "message": "Gombbeállítások..."
   },
   "video_sent": {
-    "message": "Elküldve a következőnek: Chief Download Officer"
+    "message": "Elküldve a következőnek: Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Kijelölt hivatkozások letöltése az Chief Download Officer alkalmazással"
+    "message": "Kijelölt hivatkozások letöltése az Mister Download Manager alkalmazással"
   },
   "menu_all": {
-    "message": "Összes hivatkozás letöltése az Chief Download Officer alkalmazással"
+    "message": "Összes hivatkozás letöltése az Mister Download Manager alkalmazással"
   },
   "status_connected": {
-    "message": "Csatlakoztatva az Chief Download Officer alkalmazáshoz"
+    "message": "Csatlakoztatva az Mister Download Manager alkalmazáshoz"
   },
   "status_connected_version": {
-    "message": "Csatlakoztatva az Chief Download Officer $version$ alkalmazáshoz",
+    "message": "Csatlakoztatva az Mister Download Manager $version$ alkalmazáshoz",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Szüneteltetve: a letöltések a böngészőben maradnak"
   },
+  "status_site_paused": {
+    "message": "Ezen a webhelyen szüneteltetve: a letöltései a böngészőben maradnak"
+  },
   "status_not_installed": {
-    "message": "Az Chief Download Officer nincs telepítve, vagy a böngészőintegrációja nincs beállítva"
+    "message": "Az Mister Download Manager nincs telepítve, vagy a böngészőintegrációja nincs beállítva"
   },
   "status_forbidden": {
-    "message": "Az Chief Download Officer nem fogadja el a bővítmény ezen másolatát"
+    "message": "Az Mister Download Manager nem fogadja el a bővítmény ezen másolatát"
   },
   "status_not_running": {
-    "message": "Az Chief Download Officer nem indult el időben"
+    "message": "Az Mister Download Manager nem indult el időben"
   },
   "status_host_failed": {
-    "message": "Nem sikerült csatlakozni az Chief Download Officer alkalmazáshoz"
+    "message": "Nem sikerült csatlakozni az Mister Download Manager alkalmazáshoz"
   },
   "status_too_large": {
     "message": "A letöltés részletei túl nagyok voltak az átadáshoz"
   },
   "status_update_app": {
-    "message": "Frissítse a(z) Chief Download Officer alkalmazást, hogy használhassa a bővítmény összes funkcióját"
+    "message": "Frissítse a(z) Mister Download Manager alkalmazást, hogy használhassa a bővítmény összes funkcióját"
   },
   "popup_take": {
     "message": "Letöltések átvétele ebből a böngészőből"
@@ -78,10 +81,10 @@
     "message": "Letöltések küldése a böngésző proxy- vagy VPN-bővítményén keresztül"
   },
   "popup_proxy_title": {
-    "message": "Az Chief Download Officer ezután ugyanazon a proxyn keresztül tölt le, mint ez a böngésző. A böngésző egyszer engedélyt kér erre; ennek kikapcsolásával visszavonhatja az engedélyt."
+    "message": "Az Mister Download Manager ezután ugyanazon a proxyn keresztül tölt le, mint ez a böngésző. A böngésző egyszer engedélyt kér erre; ennek kikapcsolásával visszavonhatja az engedélyt."
   },
   "popup_proxy_title_chromium": {
-    "message": "Ekkor a(z) Chief Download Officer ugyanazon a proxyn keresztül tölt le, mint ez a böngésző. Ha ez ki van kapcsolva, a bővítmény nem olvassa be a böngésző proxyját."
+    "message": "Ekkor a(z) Mister Download Manager ugyanazon a proxyn keresztül tölt le, mint ez a böngésző. Ha ez ki van kapcsolva, a bővítmény nem olvassa be a böngésző proxyját."
   },
   "popup_exclude_site": {
     "message": "Soha ne töltsön le fájlokat a(z) $site$ webhelyről",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Szüneteltetés itt: $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "A letöltései a böngészőhöz kerülnek, amíg ki nem kapcsolja ezt, vagy be nem zárja a böngészőt"
+  },
   "popup_open": {
-    "message": "Megnyitás: Chief Download Officer"
+    "message": "Megnyitás: Mister Download Manager"
   },
   "popup_options": {
     "message": "Beállítások..."
@@ -111,7 +126,7 @@
     "message": "Súgó"
   },
   "popup_support": {
-    "message": "CDO támogatása"
+    "message": "MDM támogatása"
   },
   "popup_fix": {
     "message": "Hogyan javítható"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Hozzáadás a Chrome Web Store-ból"
+  },
+  "popup_access": {
+    "message": "Ez a böngésző még nem engedi, hogy a Mister Download Manager webhelyeket olvasson, ezért azok letöltései a böngészőnél maradnak."
+  },
+  "popup_access_allow": {
+    "message": "Engedélyezés minden webhelyen"
   },
   "popup_store_firefox": {
     "message": "Hozzáadás az addons.mozilla.org webhelyről"
@@ -159,7 +180,7 @@
     "message": "A Speciális böngészőintegráció használata ki van kapcsolva a Beállítások → Általános menüpontban."
   },
   "declined_torrents": {
-    "message": "Ez egy torrent, és a „Mágneshivatkozások és .torrent fájlok megnyitása a(z) Chief Download Officer alkalmazással” beállítás ki van kapcsolva a Torrent-beállításokban."
+    "message": "Ez egy torrent, és a „Mágneshivatkozások és .torrent fájlok megnyitása a(z) Mister Download Manager alkalmazással” beállítás ki van kapcsolva a Torrent-beállításokban."
   },
   "declined_site_access": {
     "message": "A bővítmény nem olvashatja ezt a webhelyet (a böngésző webhely-hozzáférése)."
@@ -204,16 +225,16 @@
     "message": "Itt nincs letölthető videó"
   },
   "video_playlist": {
-    "message": "Videók listája: válassza ki őket a Chief Download Officer alkalmazásban"
+    "message": "Videók listája: válassza ki őket a Mister Download Manager alkalmazásban"
   },
   "video_no_ytdlp": {
-    "message": "A Chief Download Officer alkalmazásnak szüksége van a yt-dlp eszközre ehhez a videóhoz"
+    "message": "A Mister Download Manager alkalmazásnak szüksége van a yt-dlp eszközre ehhez a videóhoz"
   },
   "video_too_long": {
     "message": "A keresés túl sokáig tartott"
   },
   "video_busy": {
-    "message": "A Chief Download Officer alkalmazás más videókkal van elfoglalva"
+    "message": "A Mister Download Manager alkalmazás más videókkal van elfoglalva"
   },
   "video_queued": {
     "message": "Hozzáadva a sorhoz"
@@ -237,7 +258,7 @@
     "message": "Ez a számítógép"
   },
   "popup_send_remote": {
-    "message": "Másik Chief Download Officer (kiszolgáló)"
+    "message": "Másik Mister Download Manager (kiszolgáló)"
   },
   "popup_remote_code": {
     "message": "Párosítási kód"
@@ -249,7 +270,7 @@
     "message": "Párosítás"
   },
   "popup_remote_help": {
-    "message": "Nyissa meg egyszer a címét, és fogadja el a tanúsítványát, majd adja meg a kódot a Beállítások, Távoli, Eszköz párosítása (vagy chiefdownloadofficer-cli pair) menüpontból."
+    "message": "Nyissa meg egyszer a címét, és fogadja el a tanúsítványát, majd adja meg a kódot a Beállítások, Távoli, Eszköz párosítása (vagy misterdownloadmanager-cli pair) menüpontból."
   },
   "status_remote": {
     "message": "A letöltések ide mennek: $address$",
@@ -364,19 +385,19 @@
     "message": "A legjobb minőség letöltése"
   },
   "video_sending": {
-    "message": "Küldés az CDO-nek..."
+    "message": "Küldés az MDM-nek..."
   },
   "video_added": {
-    "message": "Hozzáadva az CDO-hez"
+    "message": "Hozzáadva az MDM-hez"
   },
   "video_show": {
     "message": "Megjelenítés"
   },
   "video_no_answer": {
-    "message": "Az CDO nem válaszolt"
+    "message": "Az MDM nem válaszolt"
   },
   "video_get_mdm": {
-    "message": "CDO beszerzése"
+    "message": "MDM beszerzése"
   },
   "video_retry": {
     "message": "Újra"
@@ -394,7 +415,7 @@
     "message": "Rész letöltése innen..."
   },
   "video_failed": {
-    "message": "Az Chief Download Officer nincs telepítve, vagy nem indult el"
+    "message": "Az Mister Download Manager nincs telepítve, vagy nem indult el"
   },
   "video_download_best": {
     "message": "Legjobb letöltése"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Leginkább kompatibilis"
   },
+  "video_choice_expired": {
+    "message": "Ez a választás lejárt. Válasszon újra minőséget."
+  },
   "popup_video_hide_fullscreen": {
     "message": "A letöltés gomb elrejtése teljes képernyős módban"
+  },
+  "popup_video_miniplayer": {
+    "message": "A letöltés gomb megjelenítése a YouTube minilejátszója fölött"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Amíg az oldal teljes képernyős módban van, a videókon nem jelenik meg a Letöltés videó gomb"
@@ -415,7 +442,7 @@
     "message": "Elfelejtés"
   },
   "popup_gear": {
-    "message": "Beállítások – Chief Download Officer"
+    "message": "Beállítások – Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Előugró ablak szakaszai"
@@ -448,7 +475,7 @@
     "message": "Szünetel"
   },
   "popup_conn_update": {
-    "message": "Chief Download Officer frissítése"
+    "message": "Mister Download Manager frissítése"
   },
   "popup_conn_remote": {
     "message": "Küldés a(z) $server$ szerverre",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Ezek a(z) Chief Download Officer letöltései a(z) $server$ szerveren. Nyissa meg a fájlokat ott.",
+    "message": "Ezek a(z) Mister Download Manager letöltései a(z) $server$ szerveren. Nyissa meg a fájlokat ott.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "A(z) $total$ letöltésből a(z) $shown$ legújabb. A(z) Chief Download Officer az összeset listázza.",
+    "message": "A(z) $total$ letöltésből a(z) $shown$ legújabb. A(z) Mister Download Manager az összeset listázza.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Még nincsenek letöltések"
   },
   "popup_dl_none_text": {
-    "message": "A(z) Chief Download Officer alkalmazással letöltött fájlok itt jelennek meg."
+    "message": "A(z) Mister Download Manager alkalmazással letöltött fájlok itt jelennek meg."
   },
   "popup_dl_no_match": {
     "message": "Nincs egyezés"
@@ -597,28 +624,28 @@
     "message": "Összes letöltés megjelenítése"
   },
   "popup_list_off": {
-    "message": "A(z) Chief Download Officer nem fut"
+    "message": "A(z) Mister Download Manager nem fut"
   },
   "popup_list_off_text": {
     "message": "Indítsa el, hogy itt láthassa a letöltéseket."
   },
   "popup_list_start": {
-    "message": "Chief Download Officer indítása"
+    "message": "Mister Download Manager indítása"
   },
   "popup_list_old": {
-    "message": "Chief Download Officer frissítése"
+    "message": "Mister Download Manager frissítése"
   },
   "popup_list_old_text": {
     "message": "Ez a verzió még nem tudja listázni a letöltéseit."
   },
   "popup_list_busy": {
-    "message": "A(z) Chief Download Officer foglalt. Újrapróbálkozás..."
+    "message": "A(z) Mister Download Manager foglalt. Újrapróbálkozás..."
   },
   "popup_list_unreached": {
-    "message": "A(z) Chief Download Officer nem érhető el"
+    "message": "A(z) Mister Download Manager nem érhető el"
   },
   "popup_list_remote_unreachable": {
-    "message": "A(z) Chief Download Officer nem érhető el a(z) $server$ címen",
+    "message": "A(z) Mister Download Manager nem érhető el a(z) $server$ címen",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Ez a rendszer nem tudja ezt megtenni."
   },
   "popup_act_off": {
-    "message": "A(z) Chief Download Officer nem fut."
+    "message": "A(z) Mister Download Manager nem fut."
   },
   "popup_act_busy": {
-    "message": "A(z) Chief Download Officer nem válaszolt időben. Próbálja újra."
+    "message": "A(z) Mister Download Manager nem válaszolt időben. Próbálja újra."
   },
   "popup_act_failed": {
     "message": "Nem sikerült. Próbálja újra."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Csak hang"
+  },
+  "video_filter_silent": {
+    "message": "Csak videó, hang nélkül"
   },
   "video_filter_kind": {
     "message": "Megjelenítés"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "A kiszolgáló nem érhető el"
+  },
+  "video_subs": {
+    "message": "Feliratok"
+  },
+  "video_sub_none": {
+    "message": "Nincs"
+  },
+  "popup_video_qualities": {
+    "message": "Videó ezen az oldalon"
   }
 }

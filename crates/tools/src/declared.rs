@@ -2,7 +2,7 @@
 //! its own for, takes the player written in the page's HTML; a page whose script builds its
 //! player has none there but the ones it hides (a film site's welcome video, in a help box). The
 //! page says which video it is about itself, for search engines and link previews: its JSON-LD
-//! `VideoObject`, its `og:video`, its `twitter:player` ([`cdo_engine::DeclaredVideos`]). When
+//! `VideoObject`, its `og:video`, its `twitter:player` ([`mdm_engine::DeclaredVideos`]). When
 //! yt-dlp read a page generically (or found nothing there), MDM reads that declaration and, when
 //! it names one video clearly, looks that one up instead, with the page as its Referer, and
 //! names it as the page names it; that video's error is told rather than another video offered.
@@ -43,6 +43,8 @@ impl Declared {
             user_agent: from.user_agent.clone(),
             cookies: None,
             jar: from.jar.clone(),
+            google: from.google.clone(),
+            agent: from.agent.clone(),
         }
     }
 }
@@ -69,12 +71,19 @@ pub fn read_generically(first: &Result<(Looked, LookedUp), ProcError>) -> bool {
     }
 }
 
+fn direct_manifest(page: &str) -> bool {
+    Url::parse(page).ok().is_some_and(|url| {
+        let path = url.path().to_ascii_lowercase();
+        path.ends_with(".m3u8") || path.ends_with(".mpd")
+    })
+}
+
 /// The video `videos` (what the page at `page` declares) names clearly ([`DeclaredVideos::main`]),
 /// as MDM may follow it: an http(s) address, not the page itself, and on this computer or its
 /// network only when the page is too (a page on the web can't send MDM to a local address).
 ///
-/// [`DeclaredVideos::main`]: cdo_engine::DeclaredVideos::main
-pub fn chosen(videos: &cdo_engine::DeclaredVideos, page: &Url) -> Option<Declared> {
+/// [`DeclaredVideos::main`]: mdm_engine::DeclaredVideos::main
+pub fn chosen(videos: &mdm_engine::DeclaredVideos, page: &Url) -> Option<Declared> {
     let v = videos.main()?;
     let address = lookable(&v.address);
     let mut plain = page.clone();
@@ -112,6 +121,9 @@ pub fn look_up(
     reader: &crate::streams::Engine,
 ) -> Result<(Looked, LookedUp, Option<Declared>), ProcError> {
     let first = resolve::look_up_kept(exe, page, browser);
+    if direct_manifest(page) {
+        return first.map(|(l, o)| (l, o, None));
+    }
     let Some(url) = Url::parse(page)
         .ok()
         .filter(|u| matches!(u.scheme(), "http" | "https"))
@@ -128,7 +140,7 @@ pub fn look_up(
         Some(proxy) => {
             ruled = crate::streams::Engine {
                 handle: reader.handle.clone(),
-                opts: cdo_engine::Options {
+                opts: mdm_engine::Options {
                     proxy,
                     ..reader.opts.clone()
                 },
@@ -191,7 +203,7 @@ fn read(url: &Url, browser: &FromBrowser, reader: &crate::streams::Engine) -> Op
     {
         opts.speak_as(agent.to_owned());
     }
-    let read = cdo_engine::page_videos(url.clone(), headers, &opts);
+    let read = mdm_engine::page_videos(url.clone(), headers, &opts);
     // On the caller's thread (never a runtime's own), within `PAGE_TIMEOUT`.
     let (at, videos) = reader
         .handle
@@ -226,7 +238,7 @@ pub fn lookable(url: &Url) -> Url {
 
 /// An address on this computer or its local network: `localhost` and its names, or a loopback,
 /// private, link-local or unspecified IP address.
-fn local(url: &Url) -> bool {
+pub(crate) fn local(url: &Url) -> bool {
     let ip = match url.host() {
         Some(url::Host::Domain(d)) => {
             let d = d.trim_end_matches('.').to_ascii_lowercase();
@@ -410,9 +422,9 @@ mod tests {
         }
     }
 
-    fn declares(address: &str, name: Option<&str>) -> cdo_engine::DeclaredVideos {
-        cdo_engine::DeclaredVideos {
-            json_ld: vec![cdo_engine::DeclaredVideo {
+    fn declares(address: &str, name: Option<&str>) -> mdm_engine::DeclaredVideos {
+        mdm_engine::DeclaredVideos {
+            json_ld: vec![mdm_engine::DeclaredVideo {
                 address: url(address),
                 name: name.map(str::to_owned),
                 main: false,
@@ -442,6 +454,8 @@ mod tests {
             user_agent: Some("UA".into()),
             cookies: Some("session=1".into()),
             jar: Vec::new(),
+            google: None,
+            agent: Default::default(),
         };
         let asked = d.browser(&browser);
         assert!(asked.private);
@@ -568,5 +582,15 @@ mod tests {
         assert!(!read_generically(&failed(
             "ERROR: [youtube] x: Video unavailable"
         )));
+    }
+
+    #[test]
+    fn direct_manifests_are_recognized_without_query_or_case_sensitivity() {
+        assert!(direct_manifest("https://cdn.example/stream.m3u8?token=abc"));
+        assert!(direct_manifest("https://cdn.example/stream.MPD"));
+        assert!(!direct_manifest("https://cdn.example/video.mp4"));
+        assert!(!direct_manifest(
+            "https://cdn.example/page?stream=video.m3u8"
+        ));
     }
 }

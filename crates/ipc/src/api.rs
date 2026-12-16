@@ -1,7 +1,7 @@
 //! The automation API's answers, shared by the app (which writes them) and the programs that
 //! read them (the command line, the MCP server), so both sides keep one shape.
 //! `docs/automation-api.schema.json` is made from these types and [`crate::Command`]
-//! (`CDO_WRITE_SCHEMA=1 cargo test -p cdo-ipc schema`); a test fails while it is out of date.
+//! (`MDM_WRITE_SCHEMA=1 cargo test -p mdm-ipc schema`); a test fails while it is out of date.
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -420,6 +420,31 @@ pub struct PairAnswer {
     pub qr: String,
 }
 
+/// Send to device (#2141, `{"send_to": …}`): the paired MDMs and those found on the network.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema)]
+pub struct DevicesAnswer {
+    pub paired: Vec<DeviceInfo>,
+    /// Found on the local network, not paired (discovery only lists them).
+    pub found: Vec<DeviceInfo>,
+    /// The last pairing asked: `"pairing"` while it goes on, `"paired"`, or why it failed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pairing: Option<String>,
+    /// Downloads being sent now.
+    #[serde(default)]
+    pub sending: usize,
+}
+
+/// One MDM of [`DevicesAnswer`].
+#[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema)]
+pub struct DeviceInfo {
+    /// Its id here (paired) or its install's id (found).
+    pub id: String,
+    pub name: String,
+    pub url: String,
+    /// `full` or `play`.
+    pub edition: String,
+}
+
 /// `{"api": true}` / `{"api": false}`: the API's new state.
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 pub struct ApiAnswer {
@@ -469,6 +494,26 @@ pub struct VideoLookupAnswer {
     /// None from an app older than the field.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub notice: Option<VideoNotice>,
+    /// `ready`: subtitle tracks offered for this video (uploader, browser-captured external,
+    /// and automatic captions).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub subtitles: Vec<VideoSubtitle>,
+    /// `ready`: preselected subtitle code matching the user's previous choice, if present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default_sub: Option<String>,
+}
+
+/// One subtitle track offered by the browser's quality menu.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(default)]
+pub struct VideoSubtitle {
+    /// Language or synthetic external subtitle code (`en`, `tr`, `ext:0`).
+    pub code: String,
+    /// Human-readable label (`English`, `Türkçe (VTT)`).
+    pub label: String,
+    /// Site-generated automatic captions rather than uploader/external subtitles.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub automatic: bool,
 }
 
 /// A word in the browser's quality menu on what the look-up lacked (#852), in MDM's language.
@@ -531,6 +576,11 @@ pub struct VideoChoice {
     /// app older than the field.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
+    /// The picture alone, without its sound (#1735: "Video only, no sound"), in its own file
+    /// (`ext`). Sent only to a menu that asked for them ([`crate::VideoLookup::silent`]), after
+    /// every other choice.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub silent: bool,
 }
 
 /// [`VideoLookupAnswer::state`]'s values, and [`VideoLookupAnswer::reason`]'s.
@@ -624,6 +674,7 @@ pub fn schema() -> serde_json::Value {
     let _ = generator.subschema_for::<ApiAnswer>();
     let _ = generator.subschema_for::<AddAnswer>();
     let _ = generator.subschema_for::<PairAnswer>();
+    let _ = generator.subschema_for::<DevicesAnswer>();
     let _ = generator.subschema_for::<ErrorAnswer>();
     let _ = generator.subschema_for::<VideoLookupAnswer>();
     let _ = generator.subschema_for::<RecentAnswer>();
@@ -631,8 +682,8 @@ pub fn schema() -> serde_json::Value {
     let defs = generator.take_definitions(true);
     serde_json::json!({
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": "https://github.com/PointersMZX/chiefdownloadofficer/automation-api.schema.json",
-        "title": "Chief Download Officer automation API",
+        "$id": "https://misterdownloadmanager.com/automation-api.schema.json",
+        "title": "Mister Download Manager automation API",
         "description": "One JSON line to the port in ipc.json (on 127.0.0.1), one line back. \
             A request is `Request`. A command (an address to add, start_queue) is answered \
             `ok`; a question is answered with the JSON object for it (`ListAnswer`, \
@@ -641,7 +692,7 @@ pub fn schema() -> serde_json::Value {
             (`video_lookup`, `video_poll`, `video_pick`, sent by its native host) is answered \
             with a `VideoLookupAnswer`; the browser popup's list (`recent`, `recent_act`, \
             sent by its native host too, #1496) with a `RecentAnswer` or a `RecentActAnswer`. \
-            Guide: https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/command-line.md#the-automation-api",
+            Guide: https://misterdownloadmanager.com/help/command-line.html#the-automation-api",
         "$ref": request.get("$ref").cloned().unwrap_or(serde_json::Value::Null),
         "$defs": defs,
     })
@@ -656,7 +707,7 @@ mod tests {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../docs/automation-api.schema.json");
         let made = serde_json::to_string_pretty(&schema()).unwrap() + "\n";
-        if std::env::var_os("CDO_WRITE_SCHEMA").is_some() {
+        if std::env::var_os("MDM_WRITE_SCHEMA").is_some() {
             std::fs::write(&path, &made).unwrap();
         }
         let file = std::fs::read_to_string(&path)
@@ -664,7 +715,7 @@ mod tests {
             .replace("\r\n", "\n");
         assert!(
             file == made,
-            "docs/automation-api.schema.json is out of date: CDO_WRITE_SCHEMA=1 cargo test -p cdo-ipc schema"
+            "docs/automation-api.schema.json is out of date: MDM_WRITE_SCHEMA=1 cargo test -p mdm-ipc schema"
         );
     }
 

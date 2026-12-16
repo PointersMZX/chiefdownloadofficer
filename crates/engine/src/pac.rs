@@ -130,8 +130,8 @@ fn run(script: &str, url: &str, host: &str) -> Result<String, String> {
                 end.set((end.get() + start.elapsed()).min(last));
                 ip
             };
-            global.set("__cdoResolve", Function::new(ctx.clone(), lookup)?)?;
-            global.set("__cdoMyIp", Function::new(ctx.clone(), my_ip)?)?;
+            global.set("__mdmResolve", Function::new(ctx.clone(), lookup)?)?;
+            global.set("__mdmMyIp", Function::new(ctx.clone(), my_ip)?)?;
             ctx.eval::<(), _>(HELPERS)?;
             ctx.eval::<(), _>(script)?;
             global.get::<_, Value>("FindProxyForURL")
@@ -148,7 +148,7 @@ fn run(script: &str, url: &str, host: &str) -> Result<String, String> {
     })
 }
 
-/// `__cdoResolve(host)`: the host's first IPv4 address, or "".
+/// `__mdmResolve(host)`: the host's first IPv4 address, or "".
 fn resolve(host: &str) -> String {
     (host, 0)
         .to_socket_addrs()
@@ -158,7 +158,7 @@ fn resolve(host: &str) -> String {
         .unwrap_or_default()
 }
 
-/// `__cdoMyIp()`: this computer's address on its network (the one a connection out would use;
+/// `__mdmMyIp()`: this computer's address on its network (the one a connection out would use;
 /// nothing is sent), else 127.0.0.1.
 fn my_ip() -> String {
     crate::net::source_address(IpAddr::from([192, 0, 2, 1]))
@@ -177,11 +177,11 @@ function localHostOrDomainIs(host, hostdom) {
   host = String(host).toLowerCase(); hostdom = String(hostdom).toLowerCase();
   return host === hostdom || (host.indexOf('.') < 0 && hostdom.indexOf(host + '.') === 0);
 }
-function dnsResolve(host) { var a = __cdoResolve(String(host)); return a === '' ? null : a; }
+function dnsResolve(host) { var a = __mdmResolve(String(host)); return a === '' ? null : a; }
 function isResolvable(host) { return dnsResolve(host) !== null; }
-function myIpAddress() { return __cdoMyIp(); }
+function myIpAddress() { return __mdmMyIp(); }
 function dnsDomainLevels(host) { return String(host).split('.').length - 1; }
-function __cdoAddr(s) {
+function __mdmAddr(s) {
   var p = String(s).split('.');
   if (p.length !== 4) return null;
   var n = 0;
@@ -193,11 +193,11 @@ function __cdoAddr(s) {
   }
   return n;
 }
-function convert_addr(ipchars) { var n = __cdoAddr(ipchars); return n === null ? 0 : n; }
+function convert_addr(ipchars) { var n = __mdmAddr(ipchars); return n === null ? 0 : n; }
 function isInNet(host, pattern, mask) {
-  var ip = __cdoAddr(host) !== null ? host : dnsResolve(host);
+  var ip = __mdmAddr(host) !== null ? host : dnsResolve(host);
   if (ip === null) return false;
-  var a = __cdoAddr(ip), p = __cdoAddr(pattern), m = __cdoAddr(mask);
+  var a = __mdmAddr(ip), p = __mdmAddr(pattern), m = __mdmAddr(mask);
   if (a === null || p === null || m === null) return false;
   return ((a & m) >>> 0) === ((p & m) >>> 0);
 }
@@ -205,21 +205,21 @@ function shExpMatch(str, exp) {
   var re = String(exp).replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.');
   return new RegExp('^' + re + '$').test(String(str));
 }
-var __cdoDays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-var __cdoMonths = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-function __cdoGmt(args) { return args.length > 0 && String(args[args.length - 1]).toUpperCase() === 'GMT'; }
-function __cdoIn(v, lo, hi) { return lo <= hi ? (v >= lo && v <= hi) : (v >= lo || v <= hi); }
+var __mdmDays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+var __mdmMonths = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function __mdmGmt(args) { return args.length > 0 && String(args[args.length - 1]).toUpperCase() === 'GMT'; }
+function __mdmIn(v, lo, hi) { return lo <= hi ? (v >= lo && v <= hi) : (v >= lo || v <= hi); }
 function weekdayRange() {
-  var a = Array.prototype.slice.call(arguments), gmt = __cdoGmt(a);
+  var a = Array.prototype.slice.call(arguments), gmt = __mdmGmt(a);
   if (gmt) a.pop();
   var now = new Date(), d = gmt ? now.getUTCDay() : now.getDay();
-  var d1 = __cdoDays.indexOf(String(a[0]).toUpperCase());
-  var d2 = a.length > 1 ? __cdoDays.indexOf(String(a[1]).toUpperCase()) : d1;
+  var d1 = __mdmDays.indexOf(String(a[0]).toUpperCase());
+  var d2 = a.length > 1 ? __mdmDays.indexOf(String(a[1]).toUpperCase()) : d1;
   if (d1 < 0 || d2 < 0) return false;
-  return __cdoIn(d, d1, d2);
+  return __mdmIn(d, d1, d2);
 }
 function timeRange() {
-  var a = Array.prototype.slice.call(arguments), gmt = __cdoGmt(a);
+  var a = Array.prototype.slice.call(arguments), gmt = __mdmGmt(a);
   if (gmt) a.pop();
   a = a.map(function (x) { return parseInt(x, 10); });
   var now = new Date();
@@ -228,36 +228,53 @@ function timeRange() {
   var s = gmt ? now.getUTCSeconds() : now.getSeconds();
   var t = h * 3600 + m * 60 + s;
   if (a.length === 1) return h === a[0];
-  if (a.length === 2) return __cdoIn(h, a[0], a[1]);
-  if (a.length === 4) return __cdoIn(t, a[0] * 3600 + a[1] * 60, a[2] * 3600 + a[3] * 60 + 59);
-  if (a.length === 6) return __cdoIn(t, a[0] * 3600 + a[1] * 60 + a[2], a[3] * 3600 + a[4] * 60 + a[5]);
+  if (a.length === 2) return __mdmIn(h, a[0], a[1]);
+  if (a.length === 4) return __mdmIn(t, a[0] * 3600 + a[1] * 60, a[2] * 3600 + a[3] * 60 + 59);
+  if (a.length === 6) return __mdmIn(t, a[0] * 3600 + a[1] * 60 + a[2], a[3] * 3600 + a[4] * 60 + a[5]);
   return false;
 }
 function dateRange() {
-  var a = Array.prototype.slice.call(arguments), gmt = __cdoGmt(a);
+  var a = Array.prototype.slice.call(arguments), gmt = __mdmGmt(a);
   if (gmt) a.pop();
+  if (a.length === 0 || a.length > 6) return false;
   var now = new Date();
   var cur = { d: gmt ? now.getUTCDate() : now.getDate(), m: gmt ? now.getUTCMonth() : now.getMonth(),
               y: gmt ? now.getUTCFullYear() : now.getFullYear() };
-  // Each argument: a month name, a year (over 31) or a day.
-  var parts = a.map(function (x) {
-    var i = __cdoMonths.indexOf(String(x).toUpperCase());
-    if (i >= 0) return { k: 'm', v: i };
-    var n = parseInt(x, 10);
-    return n > 31 ? { k: 'y', v: n } : { k: 'd', v: n };
-  });
-  if (parts.length === 1) return cur[parts[0].k] === parts[0].v;
-  // The kinds given decide what is compared; each end is today with those parts set.
+  // Each argument: a month name, a year (over 31) or a day (1..31).
+  var parts = [];
+  for (var i = 0; i < a.length; i++) {
+    var x = a[i], m = __mdmMonths.indexOf(String(x).toUpperCase());
+    if (m >= 0) { parts.push({ k: 'm', v: m }); continue; }
+    var n = typeof x === 'number' ? x : (/^\d+$/.test(String(x).trim()) ? parseInt(x, 10) : NaN);
+    if (!isFinite(n) || Math.floor(n) !== n || n < 1) return false;
+    parts.push(n > 31 ? { k: 'y', v: n } : { k: 'd', v: n });
+  }
+  var unique = function (ps) {
+    var seen = {};
+    for (var j = 0; j < ps.length; j++) {
+      if (seen[ps[j].k]) return false;
+      seen[ps[j].k] = true;
+    }
+    return true;
+  };
+  // Single date (1, 2 or 3 distinct parts, e.g. dateRange(1, "JAN") or dateRange(1, "JAN", 2026)).
+  if (parts.length <= 3 && unique(parts)) {
+    return parts.every(function (p) { return cur[p.k] === p.v; });
+  }
+  if (parts.length % 2 !== 0) return false;
+  var half = parts.length / 2, loParts = parts.slice(0, half), hiParts = parts.slice(half);
+  if (!unique(loParts)) return false;
+  for (var k = 0; k < half; k++) if (loParts[k].k !== hiParts[k].k) return false;
   var kinds = {};
-  parts.forEach(function (p) { kinds[p.k] = true; });
+  loParts.forEach(function (p) { kinds[p.k] = true; });
   var key = function (x) { return (kinds.y ? x.y : 0) * 10000 + (kinds.m ? x.m : 0) * 100 + (kinds.d ? x.d : 0); };
   var end = function (ps) {
-    var x = { y: cur.y, m: cur.m, d: cur.d };
+    var x = { y: 0, m: 0, d: 0 };
     ps.forEach(function (p) { x[p.k] = p.v; });
     return x;
   };
-  var half = parts.length / 2;
-  return __cdoIn(key(cur), key(end(parts.slice(0, half))), key(end(parts.slice(half))));
+  var c = key(cur), lo = key(end(loParts)), hi = key(end(hiParts));
+  return kinds.y ? (c >= lo && c <= hi) : __mdmIn(c, lo, hi);
 }
 function alert() {}
 "#;
@@ -404,6 +421,66 @@ mod tests {
         ));
         assert!(check("weekdayRange('SUN', 'SAT') && timeRange(0, 23)"));
         assert!(check("dateRange('JAN', 'DEC')"));
+    }
+
+    #[test]
+    fn date_range_handles_single_dates_year_ranges_and_invalid_args() {
+        let check = |body: &str| {
+            let script = format!(
+                r#"
+                function FindProxyForURL(u, h) {{
+                    var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+                    var now = new Date();
+                    var d = now.getDate(), m = months[now.getMonth()], y = now.getFullYear();
+                    var otherD = d === 1 ? 2 : 1;
+                    var otherM = months[(now.getMonth() + 6) % 12];
+                    var prevM = months[(now.getMonth() + 11) % 12];
+                    var nextM = months[(now.getMonth() + 1) % 12];
+                    var farA = months[(now.getMonth() + 4) % 12];
+                    var farB = months[(now.getMonth() + 8) % 12];
+                    var ud = now.getUTCDate(), um = months[now.getUTCMonth()], uy = now.getUTCFullYear();
+                    return ({body}) ? 'DIRECT' : 'PROXY no:1';
+                }}"#
+            );
+            route(&script, "http://x.test/") == vec![Route::Direct]
+        };
+
+        // Single-date 2-arg and 3-arg forms must match every given component, not split into a range.
+        assert!(check("dateRange(d, m)"));
+        assert!(!check("dateRange(otherD, m)"));
+        assert!(!check("dateRange(d, otherM)"));
+        assert!(!check("dateRange(otherD, otherM)"));
+        assert!(check("dateRange(m, y)"));
+        assert!(!check("dateRange(m, y - 2)"));
+        assert!(!check("dateRange(otherM, y)"));
+        assert!(check("dateRange(d, m, y)"));
+        assert!(!check("dateRange(d, m, y - 2)"));
+        assert!(!check("dateRange(otherD, m, y)"));
+        assert!(!check("dateRange(d, otherM, y)"));
+        assert!(check("dateRange(ud, um, uy, 'GMT')"));
+
+        // Year-bearing ranges are linear: reversed endpoints never wrap around to match today.
+        assert!(check("dateRange(y - 1, y + 1)"));
+        assert!(!check("dateRange(y - 1, y - 2)"));
+        assert!(!check("dateRange(y + 2, y + 1)"));
+        assert!(check("dateRange(1, 'JAN', y - 1, 31, 'DEC', y + 1)"));
+        assert!(!check("dateRange(1, 'JAN', y - 1, 31, 'DEC', y - 2)"));
+        assert!(!check("dateRange('DEC', y - 1, 'JAN', y - 1)"));
+        assert!(!check("dateRange(1, 'JAN', y - 3, 31, 'DEC', y - 2)"));
+
+        // Year-less ranges stay cyclic across year boundaries.
+        assert!(check("dateRange(prevM, nextM)"));
+        assert!(!check("dateRange(farA, farB)"));
+        assert!(check("dateRange(1, prevM, 28, nextM)"));
+        assert!(!check("dateRange(1, farA, 28, farB)"));
+
+        // Empty, odd-range, mismatched, or malformed arguments fail closed.
+        assert!(!check("dateRange()"));
+        assert!(!check("dateRange('GMT')"));
+        assert!(!check("dateRange('BOGUS')"));
+        assert!(!check("dateRange(0)"));
+        assert!(!check("dateRange(1, 'JAN', y, 31, 'DEC')"));
+        assert!(!check("dateRange(1, 'JAN', 'FEB', y)"));
     }
 
     #[test]

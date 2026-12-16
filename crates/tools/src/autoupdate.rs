@@ -3,7 +3,7 @@
 //! gallery-dl) is usually what fixes a page that stopped working.
 //!
 //! - **When:** a check a few seconds after MDM starts, then again while it runs: yt-dlp and
-//!   gallery-dl at most every 6 hours, Node.js once a day, ffmpeg once a week (about 80 MB, and
+//!   gallery-dl at most every 6 hours, Node.js once a day, ffmpeg once a week (about 7 MB, and
 //!   only when MDM's signed list of the builds it checked names a newer one). When the next check is due is kept in
 //!   `<tools>/updates.json`, so starting MDM many times asks GitHub nothing more. A check that
 //!   failed is tried again an hour later; it is logged, never shown as an error.
@@ -509,6 +509,11 @@ pub struct State {
     /// "Keep MDM's helpers up to date automatically" (Helpers), on unless turned off.
     #[serde(default = "yes")]
     pub auto: bool,
+    /// "Also on a metered connection" (Helpers, #2486): off (the default), the automatic checks
+    /// wait while Windows says the connection is metered. Update, Check for updates and a
+    /// failing download's own check ([`heal`]) go on any connection.
+    #[serde(default)]
+    pub on_metered: bool,
     /// Each tool's, by its name.
     #[serde(default)]
     pub tools: BTreeMap<String, ToolState>,
@@ -522,6 +527,7 @@ impl Default for State {
     fn default() -> Self {
         State {
             auto: true,
+            on_metered: false,
             tools: BTreeMap::new(),
         }
     }
@@ -601,6 +607,11 @@ pub fn set_auto(dir: &Path, on: bool) {
     change(dir, |s| s.auto = on);
 }
 
+/// Turn the automatic checks on a metered connection on or off (#2486).
+pub fn set_on_metered(dir: &Path, on: bool) {
+    change(dir, |s| s.on_metered = on);
+}
+
 /// Whether an automatic check of a tool (`t`, checked at most `every` seconds apart) is due at
 /// `now`. A next check further away than `every` (the clock was turned back) is due too.
 pub fn due(t: &ToolState, every: i64, now: i64) -> bool {
@@ -623,11 +634,12 @@ pub fn unix_now() -> i64 {
 
 // ---- What is happening now, for the Helpers window ----------------------------------------------
 
-/// Changes to the state, the helpers' versions or the checks under way: the Helpers window reads
-/// the files again when it moves.
+/// Changes to the state, the helpers' versions, the programs chosen (`chosen`) or the checks under
+/// way: the Helpers window, and the app's status of the helpers, read the files again when it
+/// moves.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
-fn bump() {
+pub(crate) fn bump() {
     GENERATION.fetch_add(1, Ordering::Relaxed);
 }
 
@@ -722,7 +734,7 @@ pub struct Got {
 /// current version always counts), its download counted into `progress`.
 pub type Install = for<'a> fn(
     &'a Path,
-    &'a cdo_engine::Options,
+    &'a mdm_engine::Options,
     Option<&'a crate::update::Progress>,
     Option<&'a str>,
 ) -> std::pin::Pin<
@@ -744,7 +756,7 @@ fn install_of(tool: Tool) -> Install {
 pub async fn check(
     dir: &Path,
     tool: Tool,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     why: Why,
     now: i64,
 ) -> Result<Checked, Error> {
@@ -755,7 +767,7 @@ pub async fn check(
 pub async fn check_with(
     dir: &Path,
     tool: Tool,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     why: Why,
     now: i64,
     install: Install,
@@ -871,7 +883,7 @@ pub async fn check_with(
 pub async fn install_own(
     dir: &Path,
     tool: Tool,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     now: i64,
 ) -> Result<Installed, Error> {
     install_own_with(dir, tool, net, now, install_of(tool)).await
@@ -881,7 +893,7 @@ pub async fn install_own(
 pub async fn install_own_with(
     dir: &Path,
     tool: Tool,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     now: i64,
     install: Install,
 ) -> Result<Installed, Error> {
@@ -930,7 +942,7 @@ fn deno_to_replace(dir: &Path, tool: Tool) -> Option<Installed> {
 
 /// The automatic checks due at `now`, one tool after the other, and the versions waiting for runs
 /// that ended elsewhere. Nothing is said: each is logged.
-pub async fn run_due(dir: &Path, net: &cdo_engine::Options, now: i64) -> Vec<(Tool, Checked)> {
+pub async fn run_due(dir: &Path, net: &mdm_engine::Options, now: i64) -> Vec<(Tool, Checked)> {
     apply_all_staged(dir);
     // A Deno of MDM's own left by a run that used it as its Node.js came (#1570).
     crate::jsruntime::retire_deno(dir);
@@ -953,7 +965,7 @@ pub async fn heal(
     dir: &Path,
     tool: Tool,
     used: &str,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     now: i64,
 ) -> Result<Option<Installed>, Error> {
     let newer_ready = || ready(dir, tool).filter(|r| newer(&r.version, used));
@@ -988,7 +1000,8 @@ pub async fn heal(
 /// - `HTTP Error 403` on the streams or the player API;
 /// - YouTube's `n challenge solving failed`, `Signature solving failed`, `nsig extraction failed`,
 ///   `Failed to extract any player response`, `Requested format is not available`,
-///   `No video formats found`, and `The following content is not available on this app` (what an
+///   `No video formats found`, `The page needs to be reloaded` (#2973: an outdated release with
+///   signed-in cookies), and `The following content is not available on this app` (what an
 ///   old release is told: `tests/fixtures/ytdlp-refusals/outdated-client.stderr`).
 ///
 /// gallery-dl's: `An unexpected error occurred: … report this issue` (an extractor that broke),
@@ -1019,6 +1032,8 @@ pub fn outdated(tool: Tool, message: &str) -> bool {
                 "requested format is not available",
                 "no video formats found",
                 "is older than 90 days",
+                // YouTube to an outdated release with signed-in cookies (#2973; yt-dlp 2026.03.17, 2026-12-15).
+                "the page needs to be reloaded",
                 // YouTube to a player client it no longer serves (yt-dlp 2025.06.30, 2026-11-20).
                 "not available on this app",
             ]) && !any(&[
@@ -1044,6 +1059,20 @@ pub fn outdated(tool: Tool, message: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
+    /// #2486: a state written before the metered setting reads it off (the automatic checks
+    /// wait on a metered connection), and the setting is kept.
+    #[test]
+    fn the_metered_setting_is_off_unless_turned_on() {
+        let old: super::State = serde_json::from_str(r#"{"auto": true, "tools": {}}"#).unwrap();
+        assert!(old.auto && !old.on_metered);
+        assert!(!super::State::default().on_metered);
+        let dir = tempfile::tempdir().unwrap();
+        super::set_on_metered(dir.path(), true);
+        assert!(super::read(dir.path()).on_metered);
+        super::set_on_metered(dir.path(), false);
+        assert!(!super::read(dir.path()).on_metered);
+    }
+
     use super::*;
 
     const H: i64 = 3600;
@@ -1099,7 +1128,7 @@ mod tests {
         std::fs::write(&their_deno, b"theirs").unwrap();
         fn installs_node<'a>(
             d: &'a Path,
-            _: &'a cdo_engine::Options,
+            _: &'a mdm_engine::Options,
             _: Option<&'a crate::update::Progress>,
             _: Option<&'a str>,
         ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>>
@@ -1127,7 +1156,7 @@ mod tests {
                 })
             })
         }
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         // With a runtime the person chose: not MDM's to install.
         crate::chosen::choose_runtime(
             d,
@@ -1176,7 +1205,7 @@ mod tests {
         static ASKED: AtomicU64 = AtomicU64::new(0);
         fn counted<'a>(
             _: &'a Path,
-            _: &'a cdo_engine::Options,
+            _: &'a mdm_engine::Options,
             _: Option<&'a crate::update::Progress>,
             _: Option<&'a str>,
         ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>>
@@ -1189,7 +1218,7 @@ mod tests {
                 })
             })
         }
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         let t0 = 2_000_000_000;
         let run = |now| check_with(d, Tool::YtDlp, &net, Why::Auto, now, counted);
         assert!(matches!(run(t0).await.unwrap(), Checked::UpToDate { .. }));
@@ -1225,14 +1254,14 @@ mod tests {
         fake_current(d, Tool::GalleryDl, "1.30.0");
         fn failing<'a>(
             _: &'a Path,
-            _: &'a cdo_engine::Options,
+            _: &'a mdm_engine::Options,
             _: Option<&'a crate::update::Progress>,
             _: Option<&'a str>,
         ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>>
         {
             Box::pin(async { Err(Error::Missing("the release".into())) })
         }
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         let t0 = 2_000_000_000;
         assert!(
             check_with(d, Tool::GalleryDl, &net, Why::Auto, t0, failing)
@@ -1255,7 +1284,7 @@ mod tests {
     async fn chosen_programs_are_left_alone() {
         let dir = tempfile::tempdir().unwrap();
         let d = dir.path();
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         assert_eq!(
             check(d, Tool::YtDlp, &net, Why::Asked, 0).await.unwrap(),
             Checked::NotOurs
@@ -1289,7 +1318,7 @@ mod tests {
         let d = dir.path();
         fn installs<'a>(
             d: &'a Path,
-            n: &'a cdo_engine::Options,
+            n: &'a mdm_engine::Options,
             p: Option<&'a crate::update::Progress>,
             _: Option<&'a str>,
         ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>>
@@ -1319,7 +1348,7 @@ mod tests {
                 })
             })
         }
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         let t0 = 2_000_000_000;
         assert_eq!(own(d, Tool::GalleryDl), None);
         // Nothing of MDM's own: an update check has nothing to update.
@@ -1378,7 +1407,7 @@ mod tests {
         .unwrap();
         fn never<'a>(
             _: &'a Path,
-            _: &'a cdo_engine::Options,
+            _: &'a mdm_engine::Options,
             _: Option<&'a crate::update::Progress>,
             _: Option<&'a str>,
         ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>>
@@ -1400,14 +1429,14 @@ mod tests {
         let d = dir.path();
         fn failing<'a>(
             _: &'a Path,
-            _: &'a cdo_engine::Options,
+            _: &'a mdm_engine::Options,
             _: Option<&'a crate::update::Progress>,
             _: Option<&'a str>,
         ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>>
         {
             Box::pin(async { Err(Error::BadSignature) })
         }
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         assert!(matches!(
             install_own_with(d, Tool::YtDlp, &net, 0, failing).await,
             Err(Error::BadSignature)
@@ -1579,7 +1608,7 @@ mod tests {
     /// yt-dlp's install, from the fake GitHub on the lab server ([`LAB`]).
     fn from_lab<'a>(
         dir: &'a Path,
-        net: &'a cdo_engine::Options,
+        net: &'a mdm_engine::Options,
         progress: Option<&'a crate::update::Progress>,
         floor: Option<&'a str>,
     ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Got, Error>> + Send + 'a>> {
@@ -1606,6 +1635,9 @@ mod tests {
         let Some(asset) = crate::ytdlp_asset() else {
             return; // no yt-dlp build for this system
         };
+        if crate::update::WINDOWS_7 {
+            return; // Windows 7's comes from MDM's signed list (win7.rs's own test)
+        }
         let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/helper-update");
         let files = tempfile::tempdir().unwrap();
         let repo = files.path().join("gh/yt-dlp/yt-dlp");
@@ -1617,14 +1649,14 @@ mod tests {
         }
         let latest = |tag: &str| std::fs::write(repo.join("LATEST"), format!("{tag}\n")).unwrap();
         latest("2026.10.26");
-        let lab = cdo_labserver::LabServer::start(cdo_labserver::Config {
+        let lab = mdm_labserver::LabServer::start(mdm_labserver::Config {
             files: Some(files.path().to_owned()),
             ..Default::default()
         })
         .await
         .unwrap();
         LAB.set(lab.url("")).unwrap();
-        let net = crate::net(cdo_engine::Proxy::None);
+        let net = crate::net(mdm_engine::Proxy::None);
         let tools = tempfile::tempdir().unwrap();
         let d = tools.path();
         let root = Tool::YtDlp.root(d);
@@ -1747,6 +1779,7 @@ mod tests {
             "yt-dlp failed: [youtube] jNQXAC9IVRw: n challenge solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed.".to_owned(),
             "yt-dlp failed: [youtube] jNQXAC9IVRw: Signature solving failed: Some formats may be missing.".to_owned(),
             "yt-dlp failed: No video formats found!".to_owned(),
+            "yt-dlp failed: [youtube] aqz-KE-bpKQ: The page needs to be reloaded.".to_owned(),
             fixture("bot-check.stderr"),
             fixture("api-403.stderr"),
             fixture("stream-403.stderr"),

@@ -1,5 +1,5 @@
-# Website screenshots: runs a separate Chief Download Officer instance (its own data folder via
-# CDO_DATA_DIR, so the real download list is untouched), fills it from labserver with realistic
+# Website screenshots: runs a separate Mister Download Manager instance (its own data folder via
+# MDM_DATA_DIR, so the real download list is untouched), fills it from labserver with realistic
 # file names (some complete, one still downloading), and captures the main window in dark and
 # light mode plus the progress dialog. The user's own instance is stopped for the run (same
 # window title) and restarted afterwards.
@@ -9,7 +9,7 @@ Set-Location $root
 $work = Join-Path $root ".study\showcase"
 Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$work\data", "$work\dl" | Out-Null
-$exe = Join-Path $root "target\release\chiefdownloadofficer.exe"
+$exe = Join-Path $root "target\release\misterdownloadmanager.exe"
 Add-Type @"
 using System; using System.Text; using System.Runtime.InteropServices;
 public static class SC {
@@ -27,16 +27,16 @@ function Close-Titled([string]$like) {
     return $true }, [IntPtr]::Zero) | Out-Null
 }
 
-$hadUserInstance = [bool](Get-Process chiefdownloadofficer -ErrorAction SilentlyContinue)
-Get-Process chiefdownloadofficer -ErrorAction SilentlyContinue | Stop-Process
+$hadUserInstance = [bool](Get-Process misterdownloadmanager -ErrorAction SilentlyContinue)
+Get-Process misterdownloadmanager -ErrorAction SilentlyContinue | Stop-Process
 Get-Process labserver -ErrorAction SilentlyContinue | Stop-Process
 $srv = Start-Process -PassThru -WindowStyle Hidden "$root\target\release\labserver.exe" -ArgumentList "--bind 127.0.0.1:$Port"
-$env:CDO_DATA_DIR = "$work\data"
+$env:MDM_DATA_DIR = "$work\data"
 try {
   Start-Sleep -Milliseconds 800
   $app = Start-Process -PassThru $exe
   Start-Sleep 3
-  & "$PSScriptRoot\to-vscode-monitor.ps1" -Title "Chief Download Officer" -DX 185 -DY 570 -Width 929 -Height 465 | Out-Null
+  & "$PSScriptRoot\to-vscode-monitor.ps1" -Title "Mister Download Manager" -DX 185 -DY 570 -Width 929 -Height 465 | Out-Null
   $files = @(
     @("big-buck-bunny-1080p.mp4", "180M", ""), @("project-report-2026.pdf", "4M", ""),
     @("holiday-photos.zip", "64M", ""), @("podcast-episode-42.mp3", "38M", ""),
@@ -44,7 +44,9 @@ try {
     @("ubuntu-26.04-desktop-amd64.iso", "6G", "?rate=2M")
   )
   foreach ($f in $files) {
-    & $exe /d "http://127.0.0.1:$Port/gen/$($f[1])/$($f[0])$($f[2])" /p "$work\dl" /n
+    # A demo .zip comes from /zipgen (a valid stored ZIP of that size), not /gen (random bytes): MDM tests every finished archive and would show the random one Damaged.
+    $route = if ($f[0] -like "*.zip") { "zipgen" } else { "gen" }
+    & $exe /d "http://127.0.0.1:$Port/$route/$($f[1])/$($f[0])$($f[2])" /p "$work\dl" /n
     Start-Sleep -Milliseconds 400
   }
   # Let the small ones finish; close their "Download complete" dialogs.
@@ -65,8 +67,8 @@ try {
   Start-Sleep 2
   & "$PSScriptRoot\capwin.ps1" -Pid $app.Id -Title "*ubuntu-26.04*" -Out "$root\$OutDir\progress-light.png"
 } finally {
-  Get-Process chiefdownloadofficer -ErrorAction SilentlyContinue | Stop-Process
+  Get-Process misterdownloadmanager -ErrorAction SilentlyContinue | Stop-Process
   Stop-Process $srv.Id -ErrorAction SilentlyContinue
-  Remove-Item Env:CDO_DATA_DIR
-  if ($hadUserInstance) { Start-Process $exe; Start-Sleep 2; & "$PSScriptRoot\to-vscode-monitor.ps1" -Title "Chief Download Officer" -DX 185 -DY 570 -Width 929 -Height 465 | Out-Null }
+  Remove-Item Env:MDM_DATA_DIR
+  if ($hadUserInstance) { Start-Process $exe; Start-Sleep 2; & "$PSScriptRoot\to-vscode-monitor.ps1" -Title "Mister Download Manager" -DX 185 -DY 570 -Width 929 -Height 465 | Out-Null }
 }

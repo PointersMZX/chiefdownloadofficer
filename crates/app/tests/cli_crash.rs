@@ -4,12 +4,12 @@
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use cdo_engine::state::{ResumeState, state_path};
-use cdo_labserver::{Config, Faults, LabServer, content};
+use mdm_engine::state::{ResumeState, state_path};
+use mdm_labserver::{Config, Faults, LabServer, content};
 
-/// The app's program, which runs chiefdownloadofficer-cli's commands when its launcher
+/// The app's program, which runs misterdownloadmanager-cli's commands when its launcher
 /// (crates/cli) starts it with `--cli`.
-const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
+const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
 
 #[tokio::test(flavor = "multi_thread")]
 async fn killed_download_resumes_correctly() {
@@ -20,13 +20,16 @@ async fn killed_download_resumes_correctly() {
     .await
     .unwrap();
     let dir = tempfile::tempdir().unwrap();
+    // The program's own settings and list, never the user's.
+    let data = tempfile::tempdir().unwrap();
     let dest = dir.path().join("crash.bin");
     let size: u64 = 24 << 20;
 
     let mut child = Command::new(APP)
-        .arg(cdo_cli::FLAG)
+        .arg(mdm_cli::FLAG)
         .args(["get", &s.url("/gen/24M?seed=11"), "-o"])
         .arg(&dest)
+        .env("MDM_DATA_DIR", data.path())
         .stdout(Stdio::null())
         .spawn()
         .unwrap();
@@ -52,9 +55,10 @@ async fn killed_download_resumes_correctly() {
     assert!(!dest.exists(), "not complete yet");
 
     let status = Command::new(APP)
-        .arg(cdo_cli::FLAG)
+        .arg(mdm_cli::FLAG)
         .arg("resume")
         .arg(&state)
+        .env("MDM_DATA_DIR", data.path())
         .stdout(Stdio::null())
         .status()
         .unwrap();

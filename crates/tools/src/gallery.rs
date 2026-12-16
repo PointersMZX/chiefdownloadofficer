@@ -38,23 +38,26 @@ const RELEASES: &str = "https://codeberg.org/api/v1/repos/mikf/gallery-dl/releas
 /// MDM as sites see it: gallery-dl's own name is refused by some (Wikimedia's servers answer
 /// 429 to unnamed tools); this one says who asks and where to read about it.
 pub const USER_AGENT: &str = concat!(
-    "ChiefDownloadOfficer/",
+    "MisterDownloadManager/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/PointersMZX/chiefdownloadofficer) gallery-dl"
+    " (+https://misterdownloadmanager.com) gallery-dl"
 );
 
 /// gallery-dl's program for this system and processor in its releases: see [`asset_for`].
 pub fn asset() -> Option<&'static str> {
-    asset_for(std::env::consts::OS, std::env::consts::ARCH)
+    asset_for(crate::OS, std::env::consts::ARCH)
 }
 
 /// gallery-dl's program in its releases for a system and a processor, as Rust names them
 /// (`std::env::consts`). It builds for 64-bit and 32-bit Windows and for Linux on x86-64; Windows
 /// on ARM runs the x64 one (Windows 11 runs x64 programs on ARM). None on macOS (no build: Homebrew's
 /// `gallery-dl`, chosen in Helpers, works there) and on Linux on ARM (the same, from the system's
-/// packages or pip).
+/// packages or pip). Windows 7 (`windows7`, [`crate::OS`]): the 32-bit one on either processor,
+/// the only one still built with Python 3.8, the last Python that runs on Windows 7 (its
+/// `executables.yml`; the 64-bit one is built with a newer Python). Not yet tried on Windows 7.
 fn asset_for(os: &str, arch: &str) -> Option<&'static str> {
     match (os, arch) {
+        ("windows7", "x86_64" | "x86") => Some("gallery-dl_x86.exe"),
         ("windows", "x86_64" | "aarch64") => Some("gallery-dl.exe"),
         ("windows", "x86") => Some("gallery-dl_x86.exe"),
         ("linux", "x86_64") => Some("gallery-dl.bin"),
@@ -74,7 +77,7 @@ pub const OLDEST: &str = "1.20.0";
 
 /// What a gallery-dl release accepts of the options MDM passes, past those every release from
 /// [`OLDEST`] has (`--extractor-info`, `--sleep`, `--range`, `--limit-rate`, `--cookies`,
-/// `--proxy`, `--ignore-config`). Each release from 1.17 to 1.30 was asked in cdo-lab (#236):
+/// `--proxy`, `--ignore-config`). Each release from 1.17 to 1.30 was asked in mdm-lab (#236):
 /// argparse refuses an option it doesn't know, so one too many fails the whole download, as
 /// `--no-input` did with Ubuntu 24.04's 1.26.9.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -169,7 +172,7 @@ struct Asset {
 /// #571), which then wins ([`installed`]).
 pub async fn install_latest(
     dir: &Path,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
 ) -> Result<Installed, Error> {
     if let Some(mine) = chosen::chosen(dir, chosen::Helper::GalleryDl) {
@@ -184,7 +187,7 @@ pub async fn install_latest(
 /// the runs using gallery-dl end.
 pub(crate) async fn install_with(
     dir: &Path,
-    net: &cdo_engine::Options,
+    net: &mdm_engine::Options,
     progress: Option<&crate::update::Progress>,
     floor: Option<&str>,
 ) -> Result<crate::autoupdate::Got, Error> {
@@ -306,7 +309,7 @@ pub fn name_of(page: &url::Url) -> String {
         Some(l) => format!("{host} - {l}"),
         None => host.to_owned(),
     };
-    cdo_engine::naming::sanitize(&name)
+    mdm_engine::naming::sanitize(&name)
 }
 
 /// What a gallery download is asked for.
@@ -479,6 +482,7 @@ impl ByEngine<'_> {
                     server: None,
                     // A gallery's files each have their own: its page stands for them.
                     address: None,
+                    growing: None,
                 });
                 if sh.progress.state == State::Stopped && !cancelled {
                     cancelled = true;
@@ -565,7 +569,7 @@ impl GalleryJob {
         ask: &Ask,
         browser: &FromBrowser,
         engine: Option<crate::streams::Engine>,
-        saved: Option<cdo_engine::FileHook>,
+        saved: Option<mdm_engine::FileHook>,
     ) -> Result<GalleryJob, ProcError> {
         // gallery-dl runs in a folder of its own (#834) and prints absolute paths: compare and
         // download into the same absolute folder, or nothing it lists counts as inside it.
@@ -630,11 +634,12 @@ impl GalleryJob {
         let (sh, ch, folder) = (shared.clone(), child.clone(), folder);
         let (cur, helper) = (current.clone(), on_helper.clone());
         let (tool, url) = (tool.clone(), url.to_owned());
-        // MDM's own gallery-dl, held for the whole download (#1544).
-        let hold = crate::autoupdate::Hold::of([tool.exe.as_path()]);
         std::thread::spawn(move || {
             let _cookies = cookies;
-            let _hold = hold;
+            // MDM's own gallery-dl, held for the whole download (#1544): its lock file opened and
+            // locked here, before anything runs, never where the job is started (the window's
+            // thread, which a slow disk or an antivirus held meanwhile).
+            let _hold = crate::autoupdate::Hold::of([tool.exe.as_path()]);
             if let Some(engine) = engine {
                 let by_engine = ByEngine {
                     engine,
@@ -828,7 +833,7 @@ fn finish(
     shared: &Mutex<Shared>,
     child: &Mutex<Option<Spawned>>,
     folder: PathBuf,
-    saved: Option<&cdo_engine::FileHook>,
+    saved: Option<&mdm_engine::FileHook>,
 ) {
     // Polled with the lock free in between, so `stop` never waits on it.
     let (code, failure) = loop {
@@ -910,7 +915,7 @@ mod tests {
             }
             text.into_bytes()
         };
-        cdo_labserver::growth::assert_linear(2_000, lines, |text| {
+        mdm_labserver::growth::assert_linear(2_000, lines, |text| {
             let shared = Mutex::new(Shared::default());
             read_text(text, &shared);
             let sh = shared.into_inner().unwrap();
@@ -919,7 +924,7 @@ mod tests {
         });
         // Each path listed once, in the order reported, a file saved as well as there included.
         let shared = Mutex::new(Shared::default());
-        let saved = std::env::temp_dir().join("cdo-gallery-known-once.jpg");
+        let saved = std::env::temp_dir().join("mdm-gallery-known-once.jpg");
         let text = format!(
             "# /g/a.jpg
 # /g/b.jpg
@@ -943,7 +948,7 @@ mod tests {
     /// part of its path a name.
     #[test]
     fn a_listed_file_is_one_of_the_folders_own() {
-        let folder = std::env::temp_dir().join("cdo-gallery-listed");
+        let folder = std::env::temp_dir().join("mdm-gallery-listed");
         let line = |p: &Path| format!("MDMG https://img.test/a.jpg\t{}\n", p.display());
         for p in [folder.join("a.jpg"), folder.join("sub").join("a.jpg")] {
             let (url, path) = listed(&line(&p), &folder).expect("inside");
@@ -990,6 +995,8 @@ mod tests {
             ("windows", "x86_64", "gallery-dl.exe"),
             ("windows", "aarch64", "gallery-dl.exe"),
             ("windows", "x86", "gallery-dl_x86.exe"),
+            ("windows7", "x86_64", "gallery-dl_x86.exe"),
+            ("windows7", "x86", "gallery-dl_x86.exe"),
             ("linux", "x86_64", "gallery-dl.bin"),
         ] {
             assert_eq!(asset_for(os, arch), Some(want), "{os} {arch}");
@@ -1005,10 +1012,7 @@ mod tests {
         ] {
             assert_eq!(asset_for(os, arch), None, "{os} {arch}");
         }
-        assert_eq!(
-            asset(),
-            asset_for(std::env::consts::OS, std::env::consts::ARCH)
-        );
+        assert_eq!(asset(), asset_for(crate::OS, std::env::consts::ARCH));
     }
 
     /// #236: each release gets only the options it accepts, as found by asking every release
@@ -1208,5 +1212,69 @@ mod tests {
         .unwrap();
         assert_eq!(installed(dir.path()), Some(now));
         assert!(crate::own_ytdlp(dir.path()).is_none(), "not yt-dlp's");
+    }
+
+    /// As a video's (video.rs): a gallery's start (on the app's window thread) never opens or
+    /// locks gallery-dl's lock file; the job's own thread holds it before it runs anything. Here
+    /// a switch holds gallery-dl alone: the start returns all the same, the job runs nothing
+    /// until the switch is done, then goes on.
+    #[test]
+    fn a_start_leaves_the_helpers_lock_to_its_own_thread() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = crate::autoupdate::Tool::GalleryDl.root(&dir.path().join("tools"));
+        let folder = root.join("1.32.19");
+        std::fs::create_dir_all(&folder).unwrap();
+        // Not a program: its run fails at once, after the hold.
+        let exe = folder.join("gallery-dl.exe");
+        std::fs::write(&exe, b"not a program").unwrap();
+        let tool = crate::make_current(
+            &root,
+            Installed {
+                version: "1.32.19".into(),
+                exe,
+            },
+        )
+        .unwrap();
+        let switch = crate::autoupdate::alone(&root).expect("nothing holds it yet");
+        let out = dir.path().join("gallery");
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let ask = Ask {
+                limit: None,
+                rate: None,
+            };
+            let job = GalleryJob::start(
+                &tool,
+                "https://gallery.example/album",
+                &out,
+                &ask,
+                &FromBrowser::default(),
+                None,
+                None,
+            );
+            let _ = tx.send(job);
+        });
+        // A deadline for a failure only: the start returns at once. Before, it waited on the
+        // switch's lock for as long as the switch held it (here, for ever).
+        let job = match rx.recv_timeout(Duration::from_secs(120)) {
+            Ok(Ok(job)) => job,
+            Ok(Err(e)) => panic!("refused: {e}"),
+            Err(_) => {
+                drop(switch);
+                panic!("the start waited for the helper's lock");
+            }
+        };
+        assert_eq!(job.progress().state, State::Running, "nothing ran");
+        drop(switch);
+        let until = Instant::now() + Duration::from_secs(120);
+        while job.progress().state == State::Running {
+            assert!(Instant::now() < until, "the job never went on");
+            std::thread::sleep(Duration::from_millis(10)); // sleep-ok: polls the job's thread, with a deadline
+        }
+        assert!(
+            matches!(job.progress().state, State::Failed(_)),
+            "{:?}",
+            job.progress().state
+        );
     }
 }

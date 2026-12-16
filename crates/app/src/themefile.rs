@@ -44,9 +44,9 @@ pub struct Loaded {
 }
 
 /// Where theme files are: the data folder's `themes` (portable copies' next to the program,
-/// `CDO_DATA_DIR`'s in tests). None when there is no data folder (built-ins only).
+/// `MDM_DATA_DIR`'s in tests). None when there is no data folder (built-ins only).
 pub fn dir() -> Option<PathBuf> {
-    cdo_ipc::data_dir().map(|d| d.join("themes"))
+    mdm_ipc::data_dir().map(|d| d.join("themes"))
 }
 
 /// A theme the user can pick: a built-in, or a file in [`dir`].
@@ -180,6 +180,11 @@ pub type Followed = (PathBuf, Stamp);
 /// theme isn't made from it.
 static PYWAL_READ: std::sync::Mutex<Option<Followed>> = std::sync::Mutex::new(None);
 
+/// Held by the tests that set or clear [`PYWAL_READ`] (directly, or by picking a theme), so
+/// one never clears it while another is checking what it holds.
+#[cfg(test)]
+pub(crate) static PYWAL_TEST: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 /// A file's [`Stamp`] (a look at its details on the disk).
 pub fn stamp(path: &Path) -> Stamp {
     let meta = std::fs::metadata(path).ok();
@@ -189,59 +194,14 @@ pub fn stamp(path: &Path) -> Stamp {
     )
 }
 
-/// The tests share [`PYWAL_READ`]: `select`/`poll_pick` (`theme`) reset it while
-/// `themefile::tests::a_rewritten_pywal_file_is_seen` asserts on it, and the reset mid-assertion
-/// flakes the suite. A reentrant lock serializes them (tests only; production never locks):
-/// every mutation and the test's whole window hold it, one test at a time.
-#[cfg(test)]
-pub(crate) static PYWAL_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-
-#[cfg(test)]
-thread_local! {
-    /// How many reentrant holds of [`PYWAL_TEST_LOCK`] this thread has (the outermost locks).
-    static PYWAL_TEST_LOCK_DEPTH: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
-}
-
-/// A hold of [`PYWAL_TEST_LOCK`]: the outermost locks it, the nested ones pass through.
-/// The field is never read; it is held only so the outermost guard's `Drop` releases the lock.
-#[cfg(test)]
-#[allow(dead_code)]
-pub(crate) struct PywalTestGuard(Option<std::sync::MutexGuard<'static, ()>>);
-
-#[cfg(test)]
-impl Drop for PywalTestGuard {
-    fn drop(&mut self) {
-        PYWAL_TEST_LOCK_DEPTH.with(|d| d.set(d.get() - 1));
-        // The `Some(MutexGuard)`, held by the outermost guard, releases the lock here, once.
-    }
-}
-
-#[cfg(test)]
-pub(crate) fn pywal_test_lock() -> PywalTestGuard {
-    PYWAL_TEST_LOCK_DEPTH.with(|d| {
-        d.set(d.get() + 1);
-        if d.get() == 1 {
-            PywalTestGuard(Some(
-                PYWAL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner()),
-            ))
-        } else {
-            PywalTestGuard(None)
-        }
-    })
-}
-
 /// The active theme stops following pywal's file (a theme is being chosen).
 pub fn forget_pywal() {
-    #[cfg(test)]
-    let _g = pywal_test_lock();
     *PYWAL_READ.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 /// pywal's file taken as seen at `written`: a file that didn't read is read again only once it
 /// is written again.
 pub fn pywal_seen_as(written: Stamp) {
-    #[cfg(test)]
-    let _g = pywal_test_lock();
     if let Some((_, seen)) = PYWAL_READ
         .lock()
         .unwrap_or_else(|e| e.into_inner())
@@ -260,8 +220,6 @@ pub fn following_pywal() -> Option<Followed> {
 
 /// The active theme follows this pywal file from now on (None: none), as [`read`] found it.
 pub fn follow_pywal(followed: Option<Followed>) {
-    #[cfg(test)]
-    let _g = pywal_test_lock();
     *PYWAL_READ.lock().unwrap_or_else(|e| e.into_inner()) = followed;
 }
 
@@ -542,7 +500,8 @@ pub fn parse(
     }
     for (key, value) in top {
         match key.as_str() {
-            "name" | "inherits" | "seeds" | "contrast" | "icon-mono" => {}
+            // `chrome` after the rest: over the title bar `[controls]` names.
+            "name" | "inherits" | "seeds" | "contrast" | "icon-mono" | "chrome" => {}
             // A built-in icon set by name (a theme folder's own icons are read by `load_in`).
             "icon-set" => match value.as_str() {
                 Some(name) => theme.icon_set = Some(name.to_owned().into()),
@@ -572,6 +531,25 @@ pub fn parse(
             "dark" => colors(key, value, &mut theme.dark, &mut warnings),
             _ => warnings.push(format!("{key}: not a theme key")),
         }
+    }
+    // The window chrome (#2787): a file that names its title bar's look starts from that look's
+    // preset, not the chrome of the theme it inherits; `[chrome]` then changes what it names.
+    let names_caption = top
+        .get("controls")
+        .and_then(Value::as_object)
+        .is_some_and(|c| c.contains_key("caption"));
+    if names_caption {
+        theme.chrome = None;
+    }
+    if let Some(v) = top.get("chrome") {
+        let inherited = match &theme.chrome {
+            Some(c) => c.clone(),
+            None => std::sync::Arc::new(
+                crate::chromespec::Chrome::preset(theme.controls.caption).clone(),
+            ),
+        };
+        let chrome = crate::chromespec::Chrome::from_table(v, &inherited, &mut warnings);
+        theme.chrome = Some(std::sync::Arc::new(chrome));
     }
     Ok(Loaded { theme, warnings })
 }
@@ -858,7 +836,7 @@ mod tests {
 
     #[test]
     fn files_in_the_folder_inherit_one_another() {
-        let dir = std::env::temp_dir().join(format!("cdo-themes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mdm-themes-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("base.toml"), "[colors]\naccent = \"#112233\"\n").unwrap();
         std::fs::write(
@@ -879,7 +857,7 @@ mod tests {
     }
 
     fn temp_dir(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("cdo-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("mdm-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -978,9 +956,7 @@ mod tests {
 
     #[test]
     fn a_rewritten_pywal_file_is_seen() {
-        // Held across the whole window: the parallel theme tests' `select`/`poll_pick` can't
-        // reset `PYWAL_READ` between the follow and the asserts below.
-        let _g = pywal_test_lock();
+        let _one_at_a_time = PYWAL_TEST.lock().unwrap_or_else(|e| e.into_inner());
         let dir = temp_dir("wal-follow");
         let file = dir.join("colors.json");
         std::fs::write(&file, WAL).unwrap();

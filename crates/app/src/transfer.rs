@@ -53,7 +53,31 @@ fn read_list_within(path: &Path, limit: u64) -> ListRead {
     if bytes.len() as u64 > limit {
         return ListRead::TooBig(bytes.len() as u64);
     }
-    ListRead::Found(import(&String::from_utf8_lossy(&bytes)))
+    ListRead::Found(import(&list_text(&bytes)))
+}
+
+/// Windows text editors and Windows PowerShell can save lists in UTF-16, and Explorer a `.url`
+/// shortcut too. Only switch encodings when the file declares its byte order, after enforcing
+/// the same limit on bytes read.
+pub(crate) fn list_text(bytes: &[u8]) -> std::borrow::Cow<'_, str> {
+    let (data, little_endian) = match bytes {
+        [0xff, 0xfe, rest @ ..] => (rest, true),
+        [0xfe, 0xff, rest @ ..] => (rest, false),
+        _ => return String::from_utf8_lossy(bytes),
+    };
+    let read_unit = if little_endian {
+        u16::from_le_bytes
+    } else {
+        u16::from_be_bytes
+    };
+    let (pairs, tail) = data.as_chunks::<2>();
+    let mut text: String = char::decode_utf16(pairs.iter().copied().map(read_unit))
+        .map(|c| c.unwrap_or(char::REPLACEMENT_CHARACTER))
+        .collect();
+    if !tail.is_empty() {
+        text.push(char::REPLACEMENT_CHARACTER);
+    }
+    text.into()
 }
 
 /// How a list file is read: [`read_list`], or a test's slow one.
@@ -149,13 +173,33 @@ pub struct Imported {
     pub within: Vec<String>,
     /// The digest its site publishes for it (#1772: Hugging Face's SHA-256 of a large file,
     /// GitHub's of a release file): the finished file is checked against it.
-    pub checksum: Option<cdo_engine::verify::Hash>,
+    pub checksum: Option<mdm_engine::verify::Hash>,
     /// Comes unticked (#1772: a package's files, of which only those wanted are ticked).
     pub unticked: bool,
     /// A picture located on the browser's page (#1781: shown in it, not a link to it), sent by
     /// its "Download all links": Link grabber hides it while "Hide images located on this web
     /// page" is ticked.
     pub page_image: bool,
+    /// The server's login (user name, password), from Batch download's "Use authorization"
+    /// (#2676: its addresses added to Link grabber's list): used to look it up and to download it.
+    pub login: Option<Login>,
+}
+
+/// A server's user name and password, as a download carries it. Its `Debug` leaves both out, so
+/// no log line shows them.
+#[derive(Clone, Default, PartialEq)]
+pub struct Login(pub String, pub String);
+
+impl std::fmt::Debug for Login {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Login(..)")
+    }
+}
+
+impl Login {
+    pub fn pair(&self) -> (String, String) {
+        (self.0.clone(), self.1.clone())
+    }
 }
 
 /// One address per line.
@@ -224,7 +268,7 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
                         "referer" => d.referer = Some(v),
                         "cookie" => d.cookies = Some(v),
                         "user-agent" => d.user_agent = Some(v),
-                        "filename" => d.name = cdo_engine::naming::single_file_name(&v),
+                        "filename" => d.name = mdm_engine::naming::single_file_name(&v),
                         _ => {}
                     }
                 }
@@ -235,7 +279,7 @@ fn ef2_blocks(text: &str) -> Vec<Imported> {
 }
 
 fn downloadable(url: &str) -> bool {
-    url::Url::parse(url).is_ok_and(|u| cdo_engine::supported(&u))
+    url::Url::parse(url).is_ok_and(|u| mdm_engine::supported(&u))
 }
 
 /// Every download address in free text (a page saved as text, a list, a mail, a forum post):
@@ -367,14 +411,14 @@ fn web_address(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
     url::Url::parse(&cand)
         .ok()
-        .filter(|u| cdo_engine::supported(u) && u.host_str().is_some_and(|h| !h.is_empty()))
+        .filter(|u| mdm_engine::supported(u) && u.host_str().is_some_and(|h| !h.is_empty()))
         .map(String::from)
 }
 
 /// A magnet link to a torrent (one with its BitTorrent hash, `xt=urn:btih:` or `urn:btmh:`).
 fn magnet_link(cand: &str) -> Option<String> {
     let cand = cand.replace("&amp;", "&");
-    (cdo_torrent::Source::magnet(&cand).is_some() && magnet_hash(&cand).is_some()).then_some(cand)
+    (mdm_torrent::Source::magnet(&cand).is_some() && magnet_hash(&cand).is_some()).then_some(cand)
 }
 
 /// What [`unwrapped`] made of a link.
@@ -452,7 +496,7 @@ pub fn magnet_hash(magnet: &str) -> Option<String> {
 
 /// What makes two found addresses one download: the same torrent for magnet links, else the
 /// same address but for a `#fragment`.
-fn same_key(address: &str) -> String {
+pub fn same_key(address: &str) -> String {
     if let Some(hash) = magnet_hash(address) {
         return format!("magnet:{hash}");
     }
@@ -683,7 +727,7 @@ mod tests {
     /// #1782: a wrapper with nothing MDM downloads inside is not a download, and is not read
     /// as some other address either.
     #[test]
-    fn a_wrapped_link_cdo_cannot_download_is_not_supported() {
+    fn a_wrapped_link_mdm_cannot_download_is_not_supported() {
         let address = "https://dl.example.org/pack/a.zip";
         let mut not: Vec<String> = Vec::new();
         // Another kind of address inside.
@@ -764,10 +808,40 @@ mod tests {
     }
 
     fn temp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("cdo-transfer-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("mdm-transfer-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn utf16_lists_use_the_declared_byte_order_before_parsing() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("links.ef2");
+        let text = "<\r\nhttps://example.org/one.zip\r\nfilename: 音楽🎵.zip\r\n>\r\n";
+        for little in [true, false] {
+            let encode = if little {
+                u16::to_le_bytes
+            } else {
+                u16::to_be_bytes
+            };
+            let bytes: Vec<_> = std::iter::once(0xfeff)
+                .chain(text.encode_utf16())
+                .flat_map(encode)
+                .collect();
+            std::fs::write(&path, &bytes).unwrap();
+            let ListRead::Found(got) = read_list(&path) else {
+                panic!("list unreadable")
+            };
+            assert_eq!(got.len(), 1);
+            assert_eq!(got[0].name.as_deref(), Some("音楽🎵.zip"));
+            assert_eq!(got[0].url, "https://example.org/one.zip");
+            assert_eq!(
+                read_list_within(&path, bytes.len() as u64 - 1),
+                ListRead::TooBig(bytes.len() as u64)
+            );
+        }
+        assert_eq!(list_text(&[0xff, 0xfe, 0x61, 0x00, 0x7f]), "a�");
     }
 
     #[test]
@@ -870,6 +944,6 @@ mod tests {
             text
         };
         assert_eq!(import(&list(1_000)).len(), 1_000);
-        cdo_labserver::growth::assert_linear(2_500, list, |text| import(&text));
+        mdm_labserver::growth::assert_linear(2_500, list, |text| import(&text));
     }
 }

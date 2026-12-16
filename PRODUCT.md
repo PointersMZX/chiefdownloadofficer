@@ -14,12 +14,12 @@ that works the same way. Many are not technical. Many arrive by searching "IDM a
 their own language: the site is published in 21 languages, Arabic and Persian right to left.
 
 Secondary visitors: Linux users (supported, tested on GNOME, KDE Plasma, Xfce and Cinnamon), Mac
-users (experimental builds), people reading the help pages
+users, people reading the help pages
 while using the app, and contributors (code, translations, bug reports) arriving from GitHub.
 
 ## Product Purpose
 
-Chief Download Officer (CDO) is a free, open-source (GPL-3.0) download manager for Windows and Linux,
+Mister Download Manager (MDM) is a free, open-source (GPL-3.0) download manager for Windows and Linux,
 laid out the way IDM users expect: same windows, menus and workflow, rebuilt from scratch in
 Rust. The website's job is to get the right visitor to download it with confidence, then to
 help them use it (help pages, FAQ, tutorials).
@@ -34,14 +34,14 @@ is measured, not claimed (a public, reproducible benchmark against IDM 6.42); th
 nothing, with no ads, no trial and no sign-up. Torrents and video downloads are built in, and
 the app speaks 87 languages.
 
-CDO is a separate program, written from scratch. It is never presented as IDM, as made by IDM's
+MDM is a separate program, written from scratch. It is never presented as IDM, as made by IDM's
 maker (Tonec), or as a crack or copy of it.
 
 ## Operating Context
 
 - Visitors compare against IDM, often with IDM installed or remembered.
 - Download is from GitHub Releases: a Windows installer, a portable zip, a plain zip; Linux
-  packages (.deb, .rpm, AppImage, tar.gz); macOS builds marked experimental. The browser extension ships for Chrome, Edge, Brave, Opera,
+  packages (.deb, .rpm, AppImage, tar.gz); macOS builds (.dmg) for Apple Silicon and Intel. The browser extension ships for Chrome, Edge, Brave, Opera,
   Vivaldi and Firefox.
 - Help pages are read alongside the running app, often to find a menu or setting.
 - Contact and support happen on GitHub only (issues, discussions); there is no email or form.
@@ -49,13 +49,13 @@ maker (Tonec), or as a crack or copy of it.
 ## Capabilities and Constraints
 
 - Static site: `tools/website/build.py` builds `website/`, `docs/` (help) and `CHANGELOG.md`
-  (news) into `target/site`; GitHub Pages serves it at chiefdownloadofficer.com. Plain HTML,
+  (news) into `target/site`; GitHub Pages serves it at misterdownloadmanager.com. Plain HTML,
   CSS and JavaScript, no framework, no external scripts except the Statcounter visit counter and,
   once a visitor reaches for the rating stars, Cloudflare Turnstile. The site's own star ratings
   are a small Cloudflare Worker over D1 (`website/ratings/`); without it the site shows none.
 - Every page exists in 21 languages (`tools/website/sitei18n.py`, catalogs in `i18n/site/`);
   layout must hold for long German words, CJK, Thai, Bengali and right-to-left Arabic/Persian.
-  Text in scripts is translated through `window.CDO_I18N`.
+  Text in scripts is translated through `window.MDM_I18N`.
 - Light and dark themes; the visitor's system choice is the default.
 - Clean room: nothing from IDM (code, artwork, icons, text) appears; IDM is named only to
   compare.
@@ -65,7 +65,7 @@ maker (Tonec), or as a crack or copy of it.
 - Real, unretouched screenshots of the app: `website/assets/screens/` (light and dark) and
   `docs/images/`.
 - Benchmark results, final, 2026-10-29: `website/bench/results.json` (seven scenarios, alternating
-  runs, IDM 6.42 vs CDO at defaults); the methodology is on the benchmark page.
+  runs, IDM 6.42 vs MDM at defaults); the methodology is on the benchmark page.
 - The app's logo (`website/assets/logo-*`), its 72 flag icons (`crates/app/assets/flags/`, lipis
   flag-icons, MIT), browser logos for the extension (`website/assets/browsers/`).
 - Real third-party words and figures, checked by hand: `website/content/quotes.tsv` (reviews and
@@ -88,7 +88,7 @@ maker (Tonec), or as a crack or copy of it.
 3. Free means free: no dark patterns, no upsell, no data collection beyond the visit counter and
    the stars a visitor chooses to give (kept without their IP address).
 4. Every language is first-class: no page reads as a translation of an English layout.
-5. Honest about limits: experimental builds (macOS), what Linux lacks yet, missing features and IDM's own strengths are stated
+5. Honest about limits: builds not yet tried on real hardware (macOS), what Linux lacks yet, missing features and IDM's own strengths are stated
    plainly.
 
 ## Accessibility & Inclusion

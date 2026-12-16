@@ -4,7 +4,7 @@
 
 use std::net::IpAddr;
 
-use cdo_engine::net::Adapter;
+use mdm_engine::net::Adapter;
 
 /// [`chosen`]'s choice for this computer only: other devices can't reach it (tests, a reverse
 /// proxy on the same computer).
@@ -88,6 +88,22 @@ pub fn host_name() -> Option<String> {
         .or_else(|| std::fs::read_to_string("/etc/hostname").ok())?;
     let name = name.trim().to_ascii_lowercase();
     (!name.is_empty() && name.len() <= 63).then_some(name)
+}
+
+/// The computer's name as people know it (`OFFICE-PC`, `nas`), for the other MDMs (#2141): the
+/// name it pairs under and announces. "Mister Download Manager" when the system names none.
+pub fn display_name() -> String {
+    let name = std::env::var("COMPUTERNAME")
+        .ok()
+        .or_else(|| std::fs::read_to_string("/proc/sys/kernel/hostname").ok())
+        .or_else(|| std::fs::read_to_string("/etc/hostname").ok())
+        .map(|n| crate::devices::clean_name(&n))
+        .unwrap_or_default();
+    if name.is_empty() {
+        "Mister Download Manager".to_owned()
+    } else {
+        name
+    }
 }
 
 /// Is `host` (a request's `Host` without its port) a name this server answers to? Any address

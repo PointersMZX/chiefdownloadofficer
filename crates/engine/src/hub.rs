@@ -934,10 +934,11 @@ fn exported_name(name: String, doc: gdrive::DocKind) -> String {
 async fn ask_drive(url: &Url, headers: &HeaderMap, opts: &Options) -> Result<Answer, HubError> {
     let site = Site::GoogleDrive;
     let client = http_client(opts, url)?;
-    let mut resp = crate::download::build(&client, url.clone(), None, headers, opts.site_agent())
-        .send()
-        .await
-        .map_err(Error::from)?;
+    let mut resp =
+        crate::download::build(&client, url.clone(), None, headers, opts.site_agent(), None)
+            .send()
+            .await
+            .map_err(Error::from)?;
     if gdrive::is_sign_in(resp.url()) {
         return Err(HubError::SignIn(site));
     }
@@ -1156,20 +1157,20 @@ mod tests {
     fn github_addresses() {
         let of = |s: &str| Source::of(&url(s));
         let gh = |tag: Option<&str>| Source::GitHub {
-            owner: "PointersMZX".into(),
-            repo: "chiefdownloadofficer".into(),
+            owner: "anefzaoui".into(),
+            repo: "misterdownloadmanager".into(),
             tag: tag.map(str::to_owned),
         };
         assert_eq!(
-            of("https://github.com/PointersMZX/chiefdownloadofficer/releases/tag/v0.5.2"),
+            of("https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2"),
             Some(gh(Some("v0.5.2")))
         );
         assert_eq!(
-            of("https://github.com/PointersMZX/chiefdownloadofficer/releases/latest"),
+            of("https://github.com/anefzaoui/misterdownloadmanager/releases/latest"),
             Some(gh(None))
         );
         assert_eq!(
-            of("https://github.com/PointersMZX/chiefdownloadofficer/releases/tag/app/v1"),
+            of("https://github.com/anefzaoui/misterdownloadmanager/releases/tag/app/v1"),
             Some(gh(Some("app/v1")))
         );
         for s in [

@@ -1,12 +1,12 @@
 {
   "name": {
-    "message": "Chief Download Officer"
+    "message": "Mister Download Manager"
   },
   "description": {
-    "message": "Nodod lejupielādes no pārlūkprogrammas uz Chief Download Officer."
+    "message": "Nodod lejupielādes no pārlūkprogrammas uz Mister Download Manager."
   },
   "menu": {
-    "message": "Lejupielādēt ar Chief Download Officer"
+    "message": "Lejupielādēt ar Mister Download Manager"
   },
   "video_download": {
     "message": "Lejupielādēt video"
@@ -30,19 +30,19 @@
     "message": "Pogas iestatījumi..."
   },
   "video_sent": {
-    "message": "Nosūtīts uz Chief Download Officer"
+    "message": "Nosūtīts uz Mister Download Manager"
   },
   "menu_selected": {
-    "message": "Lejupielādēt atlasītās saites ar Chief Download Officer"
+    "message": "Lejupielādēt atlasītās saites ar Mister Download Manager"
   },
   "menu_all": {
-    "message": "Lejupielādēt visas saites ar Chief Download Officer"
+    "message": "Lejupielādēt visas saites ar Mister Download Manager"
   },
   "status_connected": {
-    "message": "Savienots ar Chief Download Officer"
+    "message": "Savienots ar Mister Download Manager"
   },
   "status_connected_version": {
-    "message": "Savienots ar Chief Download Officer $version$",
+    "message": "Savienots ar Mister Download Manager $version$",
     "placeholders": {
       "version": {
         "content": "$1",
@@ -53,23 +53,26 @@
   "status_paused": {
     "message": "Apturēts: lejupielādes paliek pārlūkprogrammā"
   },
+  "status_site_paused": {
+    "message": "Šajā vietnē apturēts: tās lejupielādes paliek pārlūkprogrammā"
+  },
   "status_not_installed": {
-    "message": "Chief Download Officer nav instalēts vai tā pārlūkprogrammas integrācija nav iestatīta"
+    "message": "Mister Download Manager nav instalēts vai tā pārlūkprogrammas integrācija nav iestatīta"
   },
   "status_forbidden": {
-    "message": "Chief Download Officer nepieņem šo paplašinājuma kopiju"
+    "message": "Mister Download Manager nepieņem šo paplašinājuma kopiju"
   },
   "status_not_running": {
-    "message": "Chief Download Officer nesāka darboties laikā"
+    "message": "Mister Download Manager nesāka darboties laikā"
   },
   "status_host_failed": {
-    "message": "Savienojums ar Chief Download Officer neizdevās"
+    "message": "Savienojums ar Mister Download Manager neizdevās"
   },
   "status_too_large": {
     "message": "Šīs lejupielādes detaļas bija pārāk lielas, lai tās nodotu"
   },
   "status_update_app": {
-    "message": "Atjauniniet Chief Download Officer, lai izmantotu visu, ko piedāvā šis paplašinājums"
+    "message": "Atjauniniet Mister Download Manager, lai izmantotu visu, ko piedāvā šis paplašinājums"
   },
   "popup_take": {
     "message": "Pārņemt lejupielādes no šīs pārlūkprogrammas"
@@ -78,10 +81,10 @@
     "message": "Sūtīt lejupielādes, izmantojot šīs pārlūkprogrammas starpniekservera vai VPN paplašinājumu"
   },
   "popup_proxy_title": {
-    "message": "Chief Download Officer pēc tam lejupielādē, izmantojot to pašu starpniekserveri, ko izmanto šī pārlūkprogramma. Pārlūkprogramma vienreiz lūgs jums to atļaut; izslēdzot šo opciju, atļauja tiks atsaukta."
+    "message": "Mister Download Manager pēc tam lejupielādē, izmantojot to pašu starpniekserveri, ko izmanto šī pārlūkprogramma. Pārlūkprogramma vienreiz lūgs jums to atļaut; izslēdzot šo opciju, atļauja tiks atsaukta."
   },
   "popup_proxy_title_chromium": {
-    "message": "Chief Download Officer pēc tam lejupielādē, izmantojot to pašu starpniekserveri, ko izmanto šī pārlūkprogramma. Kad šī opcija ir izslēgta, paplašinājums nenolasa pārlūkprogrammas starpniekservera iestatījumus."
+    "message": "Mister Download Manager pēc tam lejupielādē, izmantojot to pašu starpniekserveri, ko izmanto šī pārlūkprogramma. Kad šī opcija ir izslēgta, paplašinājums nenolasa pārlūkprogrammas starpniekservera iestatījumus."
   },
   "popup_exclude_site": {
     "message": "Nekad nepārņemt lejupielādes no $site$",
@@ -101,8 +104,20 @@
       }
     }
   },
+  "popup_site_pause": {
+    "message": "Apturēt vietnē $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popup_site_pause_sub": {
+    "message": "Tās lejupielādes nonāk pārlūkprogrammā, līdz to izslēgsiet vai aizvērsiet pārlūkprogrammu"
+  },
   "popup_open": {
-    "message": "Atvērt Chief Download Officer"
+    "message": "Atvērt Mister Download Manager"
   },
   "popup_options": {
     "message": "Opcijas..."
@@ -111,7 +126,7 @@
     "message": "Palīdzība"
   },
   "popup_support": {
-    "message": "Atbalstīt CDO"
+    "message": "Atbalstīt MDM"
   },
   "popup_fix": {
     "message": "Kā to labot"
@@ -124,6 +139,12 @@
   },
   "popup_store_chrome": {
     "message": "Pievienot no Chrome Web Store"
+  },
+  "popup_access": {
+    "message": "Šī pārlūkprogramma vēl neļauj Mister Download Manager lasīt tīmekļa vietnes, tāpēc to lejupielādes paliek pārlūkprogrammā."
+  },
+  "popup_access_allow": {
+    "message": "Atļaut visās vietnēs"
   },
   "popup_store_firefox": {
     "message": "Pievienot no addons.mozilla.org"
@@ -159,7 +180,7 @@
     "message": "Opcijās → Vispārīgi ir izslēgta opcija Izmantot uzlabotu pārlūkprogrammas integrāciju."
   },
   "declined_torrents": {
-    "message": "Tas ir torrents, un opcija „Atvērt magnētsaites un .torrent failus ar Chief Download Officer“ ir izslēgta torrentu iestatījumos."
+    "message": "Tas ir torrents, un opcija „Atvērt magnētsaites un .torrent failus ar Mister Download Manager“ ir izslēgta torrentu iestatījumos."
   },
   "declined_site_access": {
     "message": "Paplašinājumam nav atļauts lasīt šo vietni (pārlūkprogrammas vietnes piekļuve)."
@@ -204,16 +225,16 @@
     "message": "Šeit nav lejupielādējama video"
   },
   "video_playlist": {
-    "message": "Video saraksts: izvēlieties tos programmā Chief Download Officer"
+    "message": "Video saraksts: izvēlieties tos programmā Mister Download Manager"
   },
   "video_no_ytdlp": {
-    "message": "Programmai Chief Download Officer šim video ir nepieciešams yt-dlp"
+    "message": "Programmai Mister Download Manager šim video ir nepieciešams yt-dlp"
   },
   "video_too_long": {
     "message": "Meklēšana ilga pārāk ilgi"
   },
   "video_busy": {
-    "message": "Chief Download Officer ir aizņemts ar citiem video"
+    "message": "Mister Download Manager ir aizņemts ar citiem video"
   },
   "video_queued": {
     "message": "Pievienots rindai"
@@ -237,7 +258,7 @@
     "message": "Šis dators"
   },
   "popup_send_remote": {
-    "message": "Cits Chief Download Officer (serveris)"
+    "message": "Cits Mister Download Manager (serveris)"
   },
   "popup_remote_code": {
     "message": "Savienošanas kods"
@@ -249,7 +270,7 @@
     "message": "Savienot"
   },
   "popup_remote_help": {
-    "message": "Vienreiz atveriet tā adresi un pieņemiet tā sertifikātu, pēc tam ievadiet kodu no tā Iespējas, Attālināti, Savienot ierīci (vai chiefdownloadofficer-cli pair)."
+    "message": "Vienreiz atveriet tā adresi un pieņemiet tā sertifikātu, pēc tam ievadiet kodu no tā Iespējas, Attālināti, Savienot ierīci (vai misterdownloadmanager-cli pair)."
   },
   "status_remote": {
     "message": "Lejupielādes tiek sūtītas uz $address$",
@@ -364,19 +385,19 @@
     "message": "Lejupielādēt labāko kvalitāti"
   },
   "video_sending": {
-    "message": "Sūta uz CDO..."
+    "message": "Sūta uz MDM..."
   },
   "video_added": {
-    "message": "Pievienots CDO"
+    "message": "Pievienots MDM"
   },
   "video_show": {
     "message": "Rādīt"
   },
   "video_no_answer": {
-    "message": "CDO neatbildēja"
+    "message": "MDM neatbildēja"
   },
   "video_get_mdm": {
-    "message": "Iegūt CDO"
+    "message": "Iegūt MDM"
   },
   "video_retry": {
     "message": "Mēģināt vēlreiz"
@@ -394,7 +415,7 @@
     "message": "Lejupielādēt daļu, sākot no šejienes..."
   },
   "video_failed": {
-    "message": "Chief Download Officer nav instalēts vai nav palaists"
+    "message": "Mister Download Manager nav instalēts vai nav palaists"
   },
   "video_download_best": {
     "message": "Lejupielādēt labāko kvalitāti"
@@ -405,8 +426,14 @@
   "video_compatible": {
     "message": "Vislabākā saderība"
   },
+  "video_choice_expired": {
+    "message": "Šī izvēle ir beigusies. Izvēlieties kvalitāti vēlreiz."
+  },
   "popup_video_hide_fullscreen": {
     "message": "Paslēpt lejupielādes pogu pilnekrāna režīmā"
+  },
+  "popup_video_miniplayer": {
+    "message": "Rādīt lejupielādes pogu virs YouTube miniatskaņotāja"
   },
   "popup_video_hide_fullscreen_title": {
     "message": "Kamēr lapa ir pilnekrāna režīmā, tās videoklipiem netiek rādīta lejupielādes poga"
@@ -415,7 +442,7 @@
     "message": "Aizmirst"
   },
   "popup_gear": {
-    "message": "Opcijas programmā Chief Download Officer"
+    "message": "Opcijas programmā Mister Download Manager"
   },
   "popup_tabs": {
     "message": "Uznirstošā loga sadaļas"
@@ -448,7 +475,7 @@
     "message": "Pauzēta"
   },
   "popup_conn_update": {
-    "message": "Atjaunināt Chief Download Officer"
+    "message": "Atjaunināt Mister Download Manager"
   },
   "popup_conn_remote": {
     "message": "Sūta uz $server$",
@@ -499,7 +526,7 @@
     }
   },
   "popup_dl_remote": {
-    "message": "Šīs ir Chief Download Officer lejupielādes serverī $server$. Atveriet to failus tur.",
+    "message": "Šīs ir Mister Download Manager lejupielādes serverī $server$. Atveriet to failus tur.",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -508,7 +535,7 @@
     }
   },
   "popup_dl_more": {
-    "message": "Jaunākās $shown$ no $total$. Chief Download Officer uzskaita tās visas.",
+    "message": "Jaunākās $shown$ no $total$. Mister Download Manager uzskaita tās visas.",
     "placeholders": {
       "shown": {
         "content": "$1",
@@ -579,7 +606,7 @@
     "message": "Vēl nav lejupielāžu"
   },
   "popup_dl_none_text": {
-    "message": "Šeit parādās tas, ko lejupielādējat ar Chief Download Officer."
+    "message": "Šeit parādās tas, ko lejupielādējat ar Mister Download Manager."
   },
   "popup_dl_no_match": {
     "message": "Nekas neatbilst"
@@ -597,28 +624,28 @@
     "message": "Rādīt visas lejupielādes"
   },
   "popup_list_off": {
-    "message": "Chief Download Officer nedarbojas"
+    "message": "Mister Download Manager nedarbojas"
   },
   "popup_list_off_text": {
     "message": "Palaidiet to, lai šeit redzētu savas lejupielādes."
   },
   "popup_list_start": {
-    "message": "Palaist Chief Download Officer"
+    "message": "Palaist Mister Download Manager"
   },
   "popup_list_old": {
-    "message": "Atjaunināt Chief Download Officer"
+    "message": "Atjaunināt Mister Download Manager"
   },
   "popup_list_old_text": {
     "message": "Šī versija vēl nevar uzskaitīt savas lejupielādes šeit."
   },
   "popup_list_busy": {
-    "message": "Chief Download Officer ir aizņemts. Mēģina vēlreiz..."
+    "message": "Mister Download Manager ir aizņemts. Mēģina vēlreiz..."
   },
   "popup_list_unreached": {
-    "message": "Nevar sasniegt Chief Download Officer"
+    "message": "Nevar sasniegt Mister Download Manager"
   },
   "popup_list_remote_unreachable": {
-    "message": "Nevar sasniegt Chief Download Officer serverī $server$",
+    "message": "Nevar sasniegt Mister Download Manager serverī $server$",
     "placeholders": {
       "server": {
         "content": "$1",
@@ -801,10 +828,10 @@
     "message": "Šī sistēma to nevar izdarīt."
   },
   "popup_act_off": {
-    "message": "Chief Download Officer nedarbojas."
+    "message": "Mister Download Manager nedarbojas."
   },
   "popup_act_busy": {
-    "message": "Chief Download Officer neatbildēja laikā. Mēģiniet vēlreiz."
+    "message": "Mister Download Manager neatbildēja laikā. Mēģiniet vēlreiz."
   },
   "popup_act_failed": {
     "message": "Neizdevās. Mēģiniet vēlreiz."
@@ -829,6 +856,9 @@
   },
   "video_filter_audio": {
     "message": "Tikai audio"
+  },
+  "video_filter_silent": {
+    "message": "Tikai video, bez skaņas"
   },
   "video_filter_kind": {
     "message": "Rādīt"
@@ -923,5 +953,14 @@
   },
   "status_unreachable": {
     "message": "Serveris nav sasniedzams"
+  },
+  "video_subs": {
+    "message": "Subtitri"
+  },
+  "video_sub_none": {
+    "message": "Nav"
+  },
+  "popup_video_qualities": {
+    "message": "Video šajā lapā"
   }
 }

@@ -4,7 +4,7 @@ title: Download manager in 87 languages, right to left included
 headline: Your language, from the first window.
 line: Every display language Windows 11 offers, picked by flag, with Arabic, Hebrew and Persian right to left.
 lede: MDM speaks 87 languages, every display language Windows 11 offers, from Afrikaans to Vietnamese. In Arabic, Hebrew, Persian, Urdu and Uyghur the whole window runs from right to left.
-description: Chief Download Officer in 87 languages: picked by flag, switched at once, right to left for Arabic, Hebrew, Persian, Urdu and Uyghur.
+description: Mister Download Manager in 87 languages: picked by flag, switched at once, right to left for Arabic, Hebrew, Persian, Urdu and Uyghur.
 group: app
 order: 330
 since: 0.1.0
@@ -30,6 +30,8 @@ speaks your browser's.
 **View → Language...** opens the same list. Type in **Search** to narrow it, then double-click a
 language. The window switches at once. **Windows' language**, at the top, follows Windows'
 display language, and falls back to English when MDM doesn't have it.
+
+<!-- slot languages/F86: shot languages-list.webp, light and dark (View → Language). Alt: "The Language window: a search box, and every language with its flag, its own name and its English name" -->
 
 ## Right to left, done properly
 
@@ -57,3 +59,10 @@ Counts, sizes, speeds and percentages will be written the way the chosen languag
 same language keeps its own way. English stays as it is. Buttons will grow to fit their
 translated text in every window, so a longer German or Russian label is no longer cut short.
 Dates keep following your region, or your own choice in **Options → Regional**.
+
+<!--@coming 0.6.0-->
+
+## Sinhala, and checked translations
+
+Sinhala is new, the 87th language. It is machine translated for now, and the browser add-on stays
+in English for it. Russian, Chinese and Bangla have been read over by native speakers.

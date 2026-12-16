@@ -2,7 +2,7 @@
 //! commands and the clock run in the app's `logic`, which egui calls every frame (and alone while
 //! the main window is minimized); the freeze watchdog timed only `ui`, so a command that hung
 //! never opened the crash report window nor wrote a freeze report. The real app, off the screens
-//! (CDO_OFFSCREEN), with a data folder of its own: CDO_CRASH_TEST=1, then `/show crash-test:…`
+//! (MDM_OFFSCREEN), with a data folder of its own: MDM_CRASH_TEST=1, then `/show crash-test:…`
 //! (a deadlock, or 12 s of a busy window thread) with the main window visible or minimized. The
 //! crash monitor must open its window and write the freeze report, which names the kind of freeze.
 //! #1126: with every window hidden in the notification area, a stall whose thread runs nothing
@@ -10,13 +10,13 @@
 //! goes on once a window is asked for.
 //!
 //! It opens windows, which needs OpenGL or Direct3D, so it runs on request:
-//! `cargo test -p cdo-app --test freeze_report -- --ignored`.
+//! `cargo test -p mdm-app --test freeze_report -- --ignored`.
 
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, Instant};
 
-const APP: &str = env!("CARGO_BIN_EXE_chiefdownloadofficer");
+const APP: &str = env!("CARGO_BIN_EXE_misterdownloadmanager");
 
 /// The app's and its monitor's logs so far (every file of `logs/`).
 fn log(data: &Path) -> String {
@@ -61,9 +61,9 @@ fn wait_until(app: &mut Child, data: &Path, what: &str, wait: Duration, done: im
 fn second_launch(data: &Path, args: &[&str]) {
     let status = Command::new(APP)
         .args(args)
-        .env("CDO_DATA_DIR", data)
-        .env("CDO_OFFSCREEN", "1")
-        .env("CDO_CRASH_TEST", "1")
+        .env("MDM_DATA_DIR", data)
+        .env("MDM_OFFSCREEN", "1")
+        .env("MDM_CRASH_TEST", "1")
         .status()
         .unwrap();
     assert!(status.success(), "second launch {args:?}: {status}");
@@ -110,9 +110,9 @@ fn start(data: &Path) -> Child {
     )
     .unwrap();
     Command::new(APP)
-        .env("CDO_DATA_DIR", data)
-        .env("CDO_OFFSCREEN", "1")
-        .env("CDO_CRASH_TEST", "1")
+        .env("MDM_DATA_DIR", data)
+        .env("MDM_OFFSCREEN", "1")
+        .env("MDM_CRASH_TEST", "1")
         .spawn()
         .unwrap()
 }
@@ -193,6 +193,63 @@ fn freeze_while(state: &str, what: &str, kind: &str, recovers: bool) {
 #[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]
 fn a_command_that_deadlocks_is_reported() {
     freeze_while("visible", "freeze", "Its thread was waiting", false);
+}
+
+/// #2537: the window thread stuck as the computer goes to sleep is the computer's: the app's
+/// own test says 3 s into a 16 s stall that the computer is going to sleep, 10 s later that it
+/// woke (as Windows' power notifications do). No report: logged (8 s after the sleep was said),
+/// and it answers again.
+#[test]
+#[ignore = "opens the app's windows (off-screen): needs OpenGL or Direct3D; run with --ignored"]
+fn a_stall_as_the_computer_goes_to_sleep_is_not_reported() {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path();
+    let mut app = start(data);
+    let wait = Duration::from_secs(60);
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        wait_until(&mut app, data, "main window", wait, || {
+            let l = log(data);
+            l.contains("window opened: main") && l.contains("crash reports on")
+        });
+        second_launch(data, &["/show", "crash-test:sleep"]);
+        wait_until(&mut app, data, "the window answering again", wait, || {
+            log(data).contains("the window answers again")
+        });
+        // The watchdog had 8 s past the stall's start, and more, to report it.
+        std::thread::sleep(Duration::from_secs(2));
+        let text = log(data);
+        for line in text
+            .lines()
+            .filter(|l| l.contains("sleep") || l.contains("woke") || l.contains("answer"))
+        {
+            println!("{line}");
+        }
+        #[cfg(windows)]
+        assert!(
+            text.contains("the system tells MDM when the computer sleeps and wakes"),
+            "Windows' power notifications weren't asked for:
+{text}"
+        );
+        assert!(text.contains("the computer is going to sleep"), "{text}");
+        assert!(
+            !text.contains("the window stopped responding"),
+            "reported as a freeze:\n{text}"
+        );
+        assert!(freeze_report(data).is_none(), "a freeze report was written");
+        assert!(
+            text.contains("as the computer goes to sleep")
+                && text.contains("the window answers again (the computer was going to sleep)"),
+            "{text}"
+        );
+    }));
+    if let Some(pid) = monitor_pid(data) {
+        end(pid);
+    }
+    let _ = app.kill();
+    let _ = app.wait();
+    if let Err(e) = result {
+        std::panic::resume_unwind(e);
+    }
 }
 
 #[test]
@@ -280,8 +337,8 @@ fn out_of_sight_stall(test: &str, ask: Option<Duration>) -> (Option<Duration>, O
         // It answers: asked to quit as File → Exit does.
         let _ = Command::new(APP)
             .arg("/exit")
-            .env("CDO_DATA_DIR", data)
-            .env("CDO_OFFSCREEN", "1")
+            .env("MDM_DATA_DIR", data)
+            .env("MDM_OFFSCREEN", "1")
             .status();
         let until = Instant::now() + Duration::from_secs(30);
         while app.try_wait().unwrap().is_none() && Instant::now() < until {

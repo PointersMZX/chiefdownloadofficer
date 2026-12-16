@@ -13,8 +13,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::Once;
 
-use cdo_torrent::Meta;
 use egui::{Painter, Pos2, Ui};
+use mdm_torrent::Meta;
 
 use crate::winui::{self, r, text};
 
@@ -53,7 +53,7 @@ impl TorrentRenamePlugin {
     }
 
     pub fn on_meta_loaded(&mut self, meta: &Meta) {
-        let non_padding: Vec<(usize, &cdo_torrent::FileEntry)> = meta
+        let non_padding: Vec<(usize, &mdm_torrent::FileEntry)> = meta
             .files
             .iter()
             .enumerate()
@@ -121,15 +121,15 @@ impl TorrentRenamePlugin {
         }
     }
 
-    fn stem_unsafe(&self) -> Option<cdo_torrent::UnsafeName> {
+    fn stem_unsafe(&self) -> Option<mdm_torrent::UnsafeName> {
         let stem = self.stem.trim();
         if stem.is_empty() {
             return None;
         }
-        cdo_torrent::check_single_name(stem, self.is_dir).err()
+        mdm_torrent::check_single_name(stem, self.is_dir).err()
     }
 
-    fn ext_unsafe(&self) -> Option<cdo_torrent::UnsafeName> {
+    fn ext_unsafe(&self) -> Option<mdm_torrent::UnsafeName> {
         if self.is_dir {
             return None;
         }
@@ -137,10 +137,10 @@ impl TorrentRenamePlugin {
         if ext.is_empty() {
             return None;
         }
-        cdo_torrent::check_single_name(ext, false).err()
+        mdm_torrent::check_single_name(ext, false).err()
     }
 
-    fn candidate_unsafe(&self) -> Option<cdo_torrent::UnsafeName> {
+    fn candidate_unsafe(&self) -> Option<mdm_torrent::UnsafeName> {
         if let Some(u) = self.stem_unsafe() {
             return Some(u);
         }
@@ -151,22 +151,22 @@ impl TorrentRenamePlugin {
         if candidate.is_empty() {
             return None;
         }
-        if let Err(u) = cdo_torrent::check_single_name(&candidate, self.is_dir) {
+        if let Err(u) = mdm_torrent::check_single_name(&candidate, self.is_dir) {
             return Some(u);
         }
         if !self.is_dir
             && let Some(parent) = &self.orig_parent
         {
-            return cdo_torrent::check_relative_path(&parent.join(&candidate)).err();
+            return mdm_torrent::check_relative_path(&parent.join(&candidate)).err();
         }
         None
     }
 
-    /// Check the uncleaned name directly against `cdo_torrent`'s safety rules (`names::check`),
+    /// Check the uncleaned name directly against `mdm_torrent`'s safety rules (`names::check`),
     /// returning the translated refusal message if any part isn't safe to write as typed.
     pub fn candidate_error(&self) -> Option<String> {
         self.candidate_unsafe()
-            .map(|u| crate::errors::torrent(&cdo_torrent::TorrentError::UnsafeName(u)))
+            .map(|u| crate::errors::torrent(&mdm_torrent::TorrentError::UnsafeName(u)))
     }
 
     /// Compute the effective target name and apply it to `Meta`.
@@ -206,7 +206,8 @@ impl TorrentRenamePlugin {
         }
     }
 
-    /// Render the `Rename` row at vertical position `y`.
+    /// Render the `Rename` row at vertical position `y`, its fields from `fx` to `right` (the
+    /// window's right edge, less its margin).
     /// Returns `true` if the user edited either the main name or the extension.
     #[allow(clippy::too_many_arguments)]
     pub fn draw(
@@ -215,6 +216,7 @@ impl TorrentRenamePlugin {
         p: &Painter,
         o: Pos2,
         fx: f32,
+        right: f32,
         y: f32,
         has: bool,
         busy: bool,
@@ -226,8 +228,8 @@ impl TorrentRenamePlugin {
         let stem_enabled = has && !busy;
         let ext_enabled = has && !busy && !self.is_dir;
 
-        let stem_rc = r(o, fx, y, 468.0 - fx, 21.0);
-        let ext_rc = r(o, 480.0, y, 589.0 - 480.0, 21.0);
+        let stem_rc = r(o, fx, y, right - 121.0 - fx, 21.0);
+        let ext_rc = r(o, right - 109.0, y, 109.0, 21.0);
 
         // Main name (stem) input box
         let stem_changed = winui::edit(ui, stem_rc, &mut self.stem, stem_enabled, false).changed();
@@ -238,7 +240,7 @@ impl TorrentRenamePlugin {
         } else {
             winui::LIGHT_DISABLED()
         };
-        text(p, o.x + 472.0, o.y + y + 14.0, ".", dot_color); // not translated: file extension dot
+        text(p, o.x + right - 117.0, o.y + y + 14.0, ".", dot_color); // not translated: file extension dot
 
         // Extension input box (greyed out / disabled when downloading a directory)
         let ext_changed = winui::edit(ui, ext_rc, &mut self.ext, ext_enabled, false).changed();
@@ -272,7 +274,7 @@ pub fn ensure_loaded() {
     static INIT: Once = Once::new();
     INIT.call_once(|| {
         if let Some(dir) = session_dir() {
-            cdo_torrent::rename_plugin::load_into_memory(&dir);
+            mdm_torrent::rename_plugin::load_into_memory(&dir);
         }
     });
 }
@@ -280,10 +282,10 @@ pub fn ensure_loaded() {
 /// Return the custom file or folder name chosen in Add torrent when it differs from the
 /// torrent's original name.
 pub fn renamed_target(meta: &Meta) -> Option<String> {
-    let non_padding: Vec<&cdo_torrent::FileEntry> =
+    let non_padding: Vec<&mdm_torrent::FileEntry> =
         meta.files.iter().filter(|f| !f.padding).collect();
     if let [single] = non_padding.as_slice() {
-        let changed = cdo_torrent::rename_plugin::original_single_file_path(&meta.torrent)
+        let changed = mdm_torrent::rename_plugin::original_single_file_path(&meta.torrent)
             .is_none_or(|orig| orig != single.path);
         changed
             .then(|| {
@@ -295,7 +297,7 @@ pub fn renamed_target(meta: &Meta) -> Option<String> {
             .flatten()
             .filter(|n| !n.is_empty())
     } else {
-        let changed = cdo_torrent::rename_plugin::original_torrent_name(&meta.torrent)
+        let changed = mdm_torrent::rename_plugin::original_torrent_name(&meta.torrent)
             .is_none_or(|orig| orig != meta.name);
         changed.then(|| meta.name.clone()).filter(|n| !n.is_empty())
     }
@@ -312,15 +314,15 @@ pub fn on_add_torrent(meta: &Meta) {
 /// A queued single-file row follows both its new directory and its chosen filename.
 pub fn on_single_move(hash: &str, target: &Path) {
     if let (Some(dir), Some(name)) = (session_dir(), target.file_name().and_then(|n| n.to_str())) {
-        cdo_torrent::rename_plugin::set_renamed_file(&dir, hash, name);
+        mdm_torrent::rename_plugin::set_renamed_file(&dir, hash, name);
     }
 }
 
 pub fn on_add_torrent_in(session_dir: &Path, meta: &Meta) {
-    let non_padding: Vec<&cdo_torrent::FileEntry> =
+    let non_padding: Vec<&mdm_torrent::FileEntry> =
         meta.files.iter().filter(|f| !f.padding).collect();
     if let [single] = non_padding.as_slice() {
-        cdo_torrent::rename_plugin::sync_renamed_file(
+        mdm_torrent::rename_plugin::sync_renamed_file(
             session_dir,
             &meta.info_hash,
             &meta.torrent,
@@ -332,7 +334,7 @@ pub fn on_add_torrent_in(session_dir: &Path, meta: &Meta) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use cdo_torrent::FileEntry;
+    use mdm_torrent::FileEntry;
 
     fn sample_meta(name: &str, files: &[(&str, u64)]) -> Meta {
         Meta {

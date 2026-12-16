@@ -34,11 +34,12 @@ pub enum Browser {
     Floorp,
     Waterfox,
     Safari,
+    Cra,
     /// Unknown, or no artwork to show (Arc): the neutral globe.
     Other,
 }
 
-/// The names each browser goes by in MDM: cdo_ipc::browsers' table (the extension's window),
+/// The names each browser goes by in MDM: mdm_ipc::browsers' table (the extension's window),
 /// Options' list (settings::BROWSERS, capture::browser_named), and what Windows' registry calls
 /// one MDM finds by its Start menu entry only ("Opera GX Stable", "Yandex"). Matched whole,
 /// ignoring case, or followed by " stable" or " browser" only: "Google Chrome Beta" is another
@@ -65,6 +66,7 @@ const NAMES: &[(&str, Browser)] = &[
     ("waterfox", Browser::Waterfox),
     ("apple safari", Browser::Safari),
     ("safari", Browser::Safari),
+    ("cra", Browser::Cra),
 ];
 
 impl Browser {
@@ -82,7 +84,7 @@ impl Browser {
     }
 
     /// The browser named `name` whose program is `program`: Windows names every `opera.exe`
-    /// "Opera" (cdo_ipc::browsers::windows_named), and Opera GX's is in a folder of its own.
+    /// "Opera" (mdm_ipc::browsers::windows_named), and Opera GX's is in a folder of its own.
     pub fn of(name: &str, program: Option<&Path>) -> Browser {
         let named = Browser::named(name);
         let gx = program.is_some_and(|p| {
@@ -98,7 +100,7 @@ impl Browser {
         }
     }
 
-    /// The browser yt-dlp names `id` (`cdo_tools::proc::COOKIE_BROWSERS`: "edge", "chrome"...),
+    /// The browser yt-dlp names `id` (`mdm_tools::proc::COOKIE_BROWSERS`: "edge", "chrome"...),
     /// for Options → Sites Logins' "Cookies for video sites" (#2008). Whale, whose artwork MDM
     /// has no source for, gets the globe.
     pub fn of_cookie_id(id: &str) -> Browser {
@@ -143,7 +145,7 @@ impl Browser {
             Browser::Floorp => svg!("floorp"),
             Browser::Waterfox => svg!("waterfox"),
             Browser::Safari => svg!("safari"),
-            Browser::Yandex | Browser::Other => None,
+            Browser::Cra | Browser::Yandex | Browser::Other => None,
         }
     }
 }
@@ -193,14 +195,41 @@ pub fn paint(ui: &Ui, painter: &Painter, browser: Browser, rc: Rect, ink: Color3
 fn source(browser: Browser, px: u32, ink: Color32) -> ImageSource<'static> {
     if let Some((name, bytes)) = browser.svg() {
         return ImageSource::Bytes {
-            uri: format!("bytes://cdo/browser/{name}.svg").into(),
+            uri: format!("bytes://mdm/browser/{name}.svg").into(),
             bytes: egui::load::Bytes::Static(bytes),
         };
     }
     match browser {
         Browser::Yandex => yandex(px),
+        Browser::Cra => cra(px).unwrap_or_else(|| globe(ink)),
         _ => globe(ink),
     }
+}
+
+/// Cra has no published logo asset here: use the icon macOS associates with Cra.app.
+#[cfg(target_os = "macos")]
+fn cra(px: u32) -> Option<ImageSource<'static>> {
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+    thread_local! {
+        static MADE: RefCell<HashMap<u32, Option<ImageSource<'static>>>> = RefCell::default();
+    }
+    MADE.with(|made| {
+        made.borrow_mut()
+            .entry(px)
+            .or_insert_with(|| {
+                crate::unix::cra_icon(px).map(|png| ImageSource::Bytes {
+                    uri: format!("bytes://mdm/browser/cra-{px}.png").into(),
+                    bytes: egui::load::Bytes::Shared(png.into()),
+                })
+            })
+            .clone()
+    })
+}
+
+#[cfg(not(target_os = "macos"))]
+fn cra(_px: u32) -> Option<ImageSource<'static>> {
+    None
 }
 
 /// Yandex's PNG at `px`: its own when it has that size, else the next larger one resampled
@@ -213,7 +242,7 @@ fn yandex(px: u32) -> ImageSource<'static> {
     }
     if let Some((_, bytes)) = YANDEX.iter().find(|(side, _)| *side == px) {
         return ImageSource::Bytes {
-            uri: format!("bytes://cdo/browser/yandex-{px}.png").into(),
+            uri: format!("bytes://mdm/browser/yandex-{px}.png").into(),
             bytes: egui::load::Bytes::Static(bytes),
         };
     }
@@ -226,7 +255,7 @@ fn yandex(px: u32) -> ImageSource<'static> {
                     .find(|(side, _)| *side >= px)
                     .unwrap_or(&YANDEX[YANDEX.len() - 1]);
                 ImageSource::Bytes {
-                    uri: format!("bytes://cdo/browser/yandex-{px}-made.png").into(),
+                    uri: format!("bytes://mdm/browser/yandex-{px}-made.png").into(),
                     bytes: egui::load::Bytes::Shared(resampled(from, px).into()),
                 }
             })
@@ -264,7 +293,7 @@ fn globe(ink: Color32) -> ImageSource<'static> {
                 let hex = crate::palette::to_hex(ink);
                 ImageSource::Bytes {
                     uri: format!(
-                        "bytes://cdo/browser/globe-{}.svg",
+                        "bytes://mdm/browser/globe-{}.svg",
                         hex.trim_start_matches('#')
                     )
                     .into(),
@@ -300,15 +329,17 @@ mod tests {
         Browser::Floorp,
         Browser::Waterfox,
         Browser::Safari,
+        Browser::Cra,
         Browser::Other,
     ];
 
     #[test]
-    fn every_browser_cdo_names_has_its_logo() {
-        // The extension window's rows (Arc excepted: no artwork to show, the globe).
-        for b in cdo_ipc::browsers::BROWSERS {
+    fn every_browser_mdm_names_has_its_logo() {
+        // The extension window's rows (Arc and Dia have no artwork, the globe; Cra uses its macOS app
+        // icon).
+        for b in mdm_ipc::browsers::BROWSERS {
             let got = Browser::named(b.name);
-            if b.name == "Arc" {
+            if b.name == "Arc" || b.name == "Dia" {
                 assert_eq!(got, Browser::Other);
             } else {
                 assert_ne!(got, Browser::Other, "{}", b.name);
@@ -341,6 +372,7 @@ mod tests {
             "",
             "Your browser",
             "Arc",
+            "Dia",
             "Google Chrome Beta",
             "Google Chrome Canary",
             "Microsoft Edge Dev",
@@ -360,7 +392,7 @@ mod tests {
     /// artwork) excepted.
     #[test]
     fn every_cookie_browser_has_its_logo() {
-        for id in cdo_tools::proc::COOKIE_BROWSERS {
+        for id in mdm_tools::proc::COOKIE_BROWSERS {
             let got = Browser::of_cookie_id(id);
             if id == "whale" {
                 assert_eq!(got, Browser::Other);

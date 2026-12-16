@@ -5,7 +5,7 @@
 //!
 //! One program, three roles (no test harness, `harness = false`):
 //! - run as `fake-ytdlp[.exe]` (a copy of itself): it is yt-dlp;
-//! - run with `CDO_SUBS_RETRY_SECS` set (the retry's pause, shortened): it runs the checks;
+//! - run with `MDM_SUBS_RETRY_SECS` set (the retry's pause, shortened): it runs the checks;
 //! - run plainly (`cargo test`): it runs itself again with that variable, the way to set it
 //!   without touching its own environment.
 //!
@@ -23,7 +23,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::{Duration, Instant};
 
-use cdo_tools::video::{State, SubReason, Subs, VideoJob};
+use mdm_tools::video::{State, SubReason, Subs, VideoJob};
 
 fn main() -> ExitCode {
     let me = std::env::current_exe().expect("own path");
@@ -37,13 +37,15 @@ fn main() -> ExitCode {
     if name.as_deref() == Some("fake-ffprobe") {
         return fake_ffprobe();
     }
-    if std::env::var_os("CDO_SUBS_RETRY_SECS").is_some() {
+    if std::env::var_os("MDM_SUBS_RETRY_SECS").is_some() {
         private_cookie_checks(&me);
         proxy_checks(&me);
         held_output_checks(&me);
         checks(&me);
+        subs_only_checks(&me);
         job_checks(&me);
         merge_checks(&me);
+        container_checks(&me);
         list_checks(&me);
         preloaded_checks(&me);
         engine_checks(&me);
@@ -57,7 +59,7 @@ fn main() -> ExitCode {
         return ExitCode::SUCCESS;
     }
     let status = Command::new(&me)
-        .env("CDO_SUBS_RETRY_SECS", "1")
+        .env("MDM_SUBS_RETRY_SECS", "1")
         .status()
         .expect("run the checks");
     if status.success() {
@@ -201,6 +203,10 @@ fn fake_ytdlp() -> ExitCode {
     // #686: YouTube's bot check refusing a signed-in look-up, and a channel members' video,
     // refused with the cookies and without them; in yt-dlp's real words.
     let video = args.last().map(String::as_str).unwrap_or_default();
+    if has("-J") && has("--cookies-from-browser") && video.ends_with("/store-unreadable") {
+        eprintln!("ERROR: could not find chrome cookies database");
+        return ExitCode::FAILURE;
+    }
     if has("-J") && video.ends_with("v=botcheck000") && has("--cookies") {
         eprint!(
             "{}",
@@ -847,13 +853,13 @@ fn fake_part(
 /// at the cuts and the encoders the ffmpeg has. No subtitles, no chapters. Stopped, it starts
 /// again and ends whole; under a speed limit it takes as long as the limit makes it.
 fn part_checks(me: &Path) {
-    use cdo_labserver::{Config, LabServer, content};
-    use cdo_tools::part::Part;
+    use mdm_labserver::{Config, LabServer, content};
+    use mdm_tools::part::Part;
     let rt = tokio::runtime::Runtime::new().unwrap();
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
-    let engine = |limit: Option<u64>| cdo_tools::streams::Engine {
+    let engine = |limit: Option<u64>| mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
-        opts: cdo_engine::Options {
+        opts: mdm_engine::Options {
             max_connections: 4,
             retry_delay: Duration::from_millis(50),
             speed_limit: limit,
@@ -891,7 +897,7 @@ fn part_checks(me: &Path) {
     };
     let start = |tools: &Path,
                  out: &Path,
-                 engine: Option<cdo_tools::streams::Engine>,
+                 engine: Option<mdm_tools::streams::Engine>,
                  part: Part,
                  ffmpeg: Option<&Path>| {
         // Started again in the same folder: the fake there already (a stopped one's program may
@@ -918,10 +924,12 @@ fn part_checks(me: &Path) {
                 automatic: false,
                 embed: false,
             },
+            Vec::new(),
             None,
             engine,
             None,
             Some(part),
+            mdm_tools::video::Container::Mp4,
         )
         .expect("started")
     };
@@ -1414,7 +1422,7 @@ fn fake_in(me: &Path, dir: &Path) -> PathBuf {
 /// Options' browser store is on: inspect arguments received by an actual child process for
 /// look-ups and downloads, both private (empty, own header, own jar) and ordinary requests.
 fn private_cookie_checks(me: &Path) {
-    use cdo_tools::proc::{BrowserCookies, FromBrowser, set_browser_cookies};
+    use mdm_tools::proc::{BrowserCookies, FromBrowser, set_browser_cookies};
     set_browser_cookies(BrowserCookies::new("firefox", "normal-profile"));
     let private = FromBrowser {
         private: true,
@@ -1425,7 +1433,7 @@ fn private_cookie_checks(me: &Path) {
         ..private.clone()
     };
     let jar = FromBrowser {
-        jar: vec![cdo_ipc::BrowserCookie {
+        jar: vec![mdm_ipc::BrowserCookie {
             name: "sid".into(),
             value: "private".into(),
             domain: "video.example".into(),
@@ -1440,7 +1448,7 @@ fn private_cookie_checks(me: &Path) {
         let exe = fake_in(me, tools.path());
         std::fs::write(tools.path().join("record-cookie-args"), "").unwrap();
         let url = "https://video.example/talk";
-        cdo_tools::resolve::look_up(&exe, url, &browser).unwrap();
+        mdm_tools::resolve::look_up(&exe, url, &browser).unwrap();
         let job = VideoJob::start(
             &exe,
             url,
@@ -1507,7 +1515,7 @@ fn private_cookie_checks(me: &Path) {
     let tools = tempfile::tempdir().unwrap();
     let exe = fake_in(me, tools.path());
     std::fs::write(tools.path().join("record-cookie-args"), "").unwrap();
-    let error = cdo_tools::resolve::look_up(
+    let error = mdm_tools::resolve::look_up(
         &exe,
         "https://www.youtube.com/watch?v=members0000",
         &private,
@@ -1517,7 +1525,25 @@ fn private_cookie_checks(me: &Path) {
     let log = std::fs::read_to_string(tools.path().join("cookie-args.jsonl")).unwrap();
     assert_eq!(log.lines().count(), 1, "no cookie retry: {log}");
     assert!(!log.contains("\"--cookies-from-browser\""), "{log}");
+
+    // An unreadable configured store must not stop a public video's look-up (#2254).
+    let tools = tempfile::tempdir().unwrap();
+    let exe = fake_in(me, tools.path());
+    std::fs::write(tools.path().join("record-cookie-args"), "").unwrap();
+    set_browser_cookies(BrowserCookies::new("chrome", "unreadable"));
+    let found = mdm_tools::proc::look_up(
+        &exe,
+        &["-J".to_owned()],
+        "https://video.example/store-unreadable",
+        Duration::from_secs(30),
+    );
     set_browser_cookies(None);
+    assert!(found.unwrap().without_cookies);
+    let log = std::fs::read_to_string(tools.path().join("cookie-args.jsonl")).unwrap();
+    let runs: Vec<_> = log.lines().collect();
+    assert_eq!(runs.len(), 2, "{log}");
+    assert!(runs[0].contains("\"--cookies-from-browser\""), "{log}");
+    assert!(runs[1].contains("\"--no-cookies-from-browser\""), "{log}");
 }
 
 /// #1448: Options' automatic configuration script reaches every run of yt-dlp for a video, the
@@ -1528,7 +1554,7 @@ fn proxy_checks(me: &Path) {
     let out = tempfile::tempdir().unwrap();
     let exe = fake_in(me, tools.path());
     std::fs::write(tools.path().join("record-cookie-args"), "").unwrap();
-    cdo_tools::proc::set_proxy(cdo_engine::Proxy::Pac {
+    mdm_tools::proc::set_proxy(mdm_engine::Proxy::Pac {
         script: std::sync::Arc::from(
             "function FindProxyForURL(u,h){return h=='video.example'?'PROXY 127.0.0.1:3128':'DIRECT';}",
         ),
@@ -1556,7 +1582,7 @@ fn proxy_checks(me: &Path) {
         assert!(Instant::now() < until, "still running: {progress:?}");
         std::thread::sleep(Duration::from_millis(20));
     };
-    cdo_tools::proc::set_proxy(cdo_engine::Proxy::None);
+    mdm_tools::proc::set_proxy(mdm_engine::Proxy::None);
     assert!(matches!(progress.state, State::Done(_)), "{progress:?}");
     let runs: Vec<Vec<String>> = std::fs::read_to_string(tools.path().join("cookie-args.jsonl"))
         .unwrap()
@@ -1598,7 +1624,7 @@ fn held_output_checks(me: &Path) {
     std::fs::write(tools.path().join("hold-output"), "").unwrap();
     let started = Instant::now();
     let looked =
-        cdo_tools::resolve::look_up(&exe, "https://video.example/talk", &Default::default());
+        mdm_tools::resolve::look_up(&exe, "https://video.example/talk", &Default::default());
     let took = started.elapsed();
     assert!(looked.is_ok(), "look-up: {:?}", looked.err());
     assert!(
@@ -1627,7 +1653,7 @@ fn held_output_checks(me: &Path) {
 }
 
 /// Download with `subs` while the fake behaves as `mode`; the end state, its log and folder.
-fn download(me: &Path, mode: &str, subs: &Subs) -> (cdo_tools::video::Progress, Vec<String>) {
+fn download(me: &Path, mode: &str, subs: &Subs) -> (mdm_tools::video::Progress, Vec<String>) {
     let (p, files, _out) = download_as(me, mode, subs, "b", "Talk");
     (p, files)
 }
@@ -1639,7 +1665,7 @@ fn download_as(
     subs: &Subs,
     selector: &str,
     stem: &str,
-) -> (cdo_tools::video::Progress, Vec<String>, tempfile::TempDir) {
+) -> (mdm_tools::video::Progress, Vec<String>, tempfile::TempDir) {
     let tools = tempfile::tempdir().unwrap();
     let out = tempfile::tempdir().unwrap();
     std::fs::write(out.path().join("mode.txt"), mode).unwrap();
@@ -1690,7 +1716,7 @@ fn saved_checks(me: &Path) {
     let shown: Arc<Mutex<Vec<(PathBuf, Instant)>>> = Arc::default();
     let hook = {
         let shown = shown.clone();
-        cdo_engine::FileHook::new(move |p: &Path| {
+        mdm_engine::FileHook::new(move |p: &Path| {
             std::thread::sleep(Duration::from_secs(2));
             shown.lock().unwrap().push((p.to_owned(), Instant::now()));
         })
@@ -1706,10 +1732,12 @@ fn saved_checks(me: &Path) {
         None,
         &Default::default(),
         &Subs::default(),
+        Vec::new(),
         None,
         None,
         Some(hook),
         None,
+        mdm_tools::video::Container::Mp4,
     )
     .expect("started");
     let end = Instant::now() + Duration::from_secs(120);
@@ -1741,7 +1769,7 @@ fn saved_checks(me: &Path) {
     println!("saved_checks: marked before done; the slowest look at the progress took {slowest:?}");
 }
 
-fn log_of(p: &cdo_tools::video::Progress) -> Vec<String> {
+fn log_of(p: &mdm_tools::video::Progress) -> Vec<String> {
     p.events.iter().map(|(_, t)| t.clone()).collect()
 }
 
@@ -1819,8 +1847,152 @@ fn merge_checks(me: &Path) {
     );
 }
 
+/// #2667: a video asked for as an MKV is merged into one (`--merge-output-format mkv`) and a
+/// single file moved into one (`--remux-video mkv`), on the choice's run and the download's alike;
+/// a sound alone keeps its own file (an MP4 merge as before, no remux), and so does an MP4 video.
+fn container_checks(me: &Path) {
+    use mdm_tools::video::Container;
+    let runs_of = |selector: &str, container: Container| -> Vec<Vec<String>> {
+        let tools = tempfile::tempdir().unwrap();
+        let out = tempfile::tempdir().unwrap();
+        let exe = fake_in(me, tools.path());
+        let ffmpeg = tools
+            .path()
+            .join(format!("fake-ffmpeg{}", std::env::consts::EXE_SUFFIX));
+        std::fs::copy(me, &ffmpeg).unwrap();
+        std::fs::write(tools.path().join("record-cookie-args"), "").unwrap();
+        let job = VideoJob::start_with(
+            &exe,
+            "https://video.example/talk",
+            selector,
+            out.path(),
+            "Talk",
+            None,
+            Some(&ffmpeg),
+            None,
+            &Default::default(),
+            &Subs::default(),
+            Vec::new(),
+            None,
+            None,
+            None,
+            None,
+            container,
+        )
+        .expect("started");
+        let until = Instant::now() + Duration::from_secs(60);
+        let p = loop {
+            let p = job.progress();
+            if p.state != State::Running {
+                break p;
+            }
+            assert!(Instant::now() < until, "still running: {p:?}");
+            // sleep-ok: the pause between polls of the job, under the deadline above
+            std::thread::sleep(Duration::from_millis(20));
+        };
+        assert!(matches!(p.state, State::Done(_)), "{selector}: {p:?}");
+        std::fs::read_to_string(tools.path().join("cookie-args.jsonl"))
+            .unwrap()
+            .lines()
+            .map(|s| serde_json::from_str(s).unwrap())
+            .collect()
+    };
+    let after = |args: &[String], flag: &str| {
+        args.iter()
+            .position(|a| a == flag)
+            .and_then(|i| args.get(i + 1))
+            .cloned()
+    };
+    let downloads = |runs: &[Vec<String>]| -> Vec<Vec<String>> {
+        runs.iter()
+            .filter(|a| !a.iter().any(|x| x == "-J"))
+            .cloned()
+            .collect()
+    };
+    for selector in ["bv*+ba/b", "b"] {
+        let runs = downloads(&runs_of(selector, Container::Mkv));
+        assert!(!runs.is_empty(), "{selector}: a download ran");
+        for args in &runs {
+            assert_eq!(
+                after(args, "--merge-output-format").as_deref(),
+                Some("mkv"),
+                "{selector}: {args:?}"
+            );
+            assert_eq!(
+                after(args, "--remux-video").as_deref(),
+                Some("mkv"),
+                "{selector}: {args:?}"
+            );
+        }
+        for args in downloads(&runs_of(selector, Container::Mp4)) {
+            assert_eq!(
+                after(&args, "--merge-output-format").as_deref(),
+                Some("mp4"),
+                "{args:?}"
+            );
+            assert!(!args.iter().any(|a| a == "--remux-video"), "{args:?}");
+        }
+    }
+    // The sound alone, as the site has it: never moved into an MKV.
+    for args in downloads(&runs_of("ba", Container::Mkv)) {
+        assert_eq!(
+            after(&args, "--merge-output-format").as_deref(),
+            Some("mp4"),
+            "{args:?}"
+        );
+        assert!(!args.iter().any(|a| a == "--remux-video"), "{args:?}");
+    }
+}
+
 /// #79 and #94: the job never gives up while yt-dlp works, never leaves it running when it does
 /// give up, and mends what a new look-up or a nearby quality can mend.
+/// #2542: Subtitles only saves the subtitles chosen and nothing else: yt-dlp is asked for no
+/// format and skips the download, the first subtitle file is the download's, the others beside
+/// it; refused ones are asked again as beside a video; none saved fails it, said so.
+fn subs_only_checks(me: &Path) {
+    use mdm_tools::resolve::SUBS_ONLY;
+    let subs = |langs: &[&str]| Subs {
+        langs: langs.iter().map(|l| l.to_string()).collect(),
+        automatic: true,
+        // Asked into the video: there is none, so beside it.
+        embed: true,
+    };
+    let (p, files, out) = download_as(me, "", &subs(&["en", "ru"]), SUBS_ONLY, "Talk");
+    match &p.state {
+        State::Done(f) => assert_eq!(f.file_name().unwrap().to_string_lossy(), "Talk.en.srt"),
+        other => panic!("subtitles only: {other:?}"),
+    }
+    assert_eq!(
+        files,
+        ["Talk.en.srt", "Talk.ru.srt"],
+        "no video, only subtitles"
+    );
+    assert_eq!(
+        std::fs::read_to_string(out.path().join("format.txt")).unwrap(),
+        "",
+        "no format asked for"
+    );
+    let side: Vec<String> = p
+        .side_files
+        .iter()
+        .map(|f| f.file_name().unwrap().to_string_lossy().into_owned())
+        .collect();
+    assert_eq!(side, ["Talk.ru.srt"]);
+
+    // Refused once: asked again after the pause, as beside a video.
+    let (p, files, _o) = download_as(me, "refuse-once", &subs(&["en"]), SUBS_ONLY, "Talk");
+    assert!(matches!(p.state, State::Done(_)), "{:?}", p.state);
+    assert_eq!(files, ["Talk.en.srt"]);
+
+    // Refused every time, and nothing else chosen: nothing saved, said so.
+    let (p, files, _o) = download_as(me, "refuse-always", &subs(&["en"]), SUBS_ONLY, "Talk");
+    match &p.state {
+        State::Failed(e) => assert!(e.starts_with("No subtitles were saved"), "{e}"),
+        other => panic!("nothing saved: {other:?}"),
+    }
+    assert!(files.is_empty(), "{files:?}");
+}
+
 fn job_checks(me: &Path) {
     let none = Subs::default();
 
@@ -1918,7 +2090,7 @@ fn job_checks(me: &Path) {
 /// when that look-up had to leave the cookies out. A look-up that doesn't offer the choice made,
 /// a failed one, and every run after the first read the page afresh.
 fn preloaded_checks(me: &Path) {
-    use cdo_tools::video::{InfoSlot, Preloaded};
+    use mdm_tools::video::{InfoSlot, Preloaded};
     let run = |mode: &str, preloaded: Option<Preloaded>| {
         let tools = tempfile::tempdir().unwrap();
         let out = tempfile::tempdir().unwrap();
@@ -1935,10 +2107,12 @@ fn preloaded_checks(me: &Path) {
             None,
             &Default::default(),
             &Subs::default(),
+            Vec::new(),
             preloaded,
             None,
             None,
             None,
+            mdm_tools::video::Container::Mp4,
         )
         .expect("started");
         let end = Instant::now() + Duration::from_secs(120);
@@ -2002,7 +2176,7 @@ fn preloaded_checks(me: &Path) {
     // moved to the alternative the site lists, as a fresh look-up's would be, and yt-dlp
     // downloads from that list without reading the page again. The servers are the test's
     // (`check_servers_with`): none is ever asked.
-    cdo_tools::video::check_servers_with(
+    mdm_tools::video::check_servers_with(
         |host| host.contains("sn-alive"),
         |link| link.contains("sn-alive"),
     );
@@ -2030,8 +2204,8 @@ fn preloaded_checks(me: &Path) {
 /// #69: a list is told from a video, listed whole as it comes (thousands, in order), a channel a
 /// page at a time, and a listing stops when asked, ending yt-dlp.
 fn list_checks(me: &Path) {
-    use cdo_tools::playlist::{Listing, PAGE};
-    use cdo_tools::resolve::{Looked, look_up};
+    use mdm_tools::playlist::{Listing, PAGE};
+    use mdm_tools::resolve::{Looked, look_up};
     let tools = tempfile::tempdir().unwrap();
     let exe = fake_in(me, tools.path());
     let none = Default::default();
@@ -2062,7 +2236,7 @@ fn list_checks(me: &Path) {
 
     // #352: cookies that leave yt-dlp nothing to offer: the same page without them.
     let page = "https://cookies.example/none";
-    let cookies = cdo_tools::proc::FromBrowser {
+    let cookies = mdm_tools::proc::FromBrowser {
         cookies: Some("LOGIN_INFO=l; SAPISID=s".into()),
         ..Default::default()
     };
@@ -2072,13 +2246,13 @@ fn list_checks(me: &Path) {
     ));
     let (args, _file) = cookies.args(page).unwrap();
     let out =
-        cdo_tools::proc::look_up(&exe, &["-J".to_owned()], page, Duration::from_secs(30)).unwrap();
+        mdm_tools::proc::look_up(&exe, &["-J".to_owned()], page, Duration::from_secs(30)).unwrap();
     assert!(!out.without_cookies, "no cookies, so nothing to retry");
     let first = ["-J".to_owned()]
         .into_iter()
         .chain(args)
         .collect::<Vec<_>>();
-    let out = cdo_tools::proc::look_up(&exe, &first, page, Duration::from_secs(30)).unwrap();
+    let out = mdm_tools::proc::look_up(&exe, &first, page, Duration::from_secs(30)).unwrap();
     assert!(out.without_cookies, "the second look-up, without them");
 
     // Six thousand, whole: all of them, in order, the private ones marked.
@@ -2185,12 +2359,12 @@ fn checks(me: &Path) {
 /// one goes on from where it stopped; an address that expires is asked of yt-dlp again; a new
 /// speed limit applies at once; and a stream in pieces stays yt-dlp's to download, said so.
 fn engine_checks(me: &Path) {
-    use cdo_labserver::{Config, LabServer, content};
+    use mdm_labserver::{Config, LabServer, content};
     let rt = tokio::runtime::Runtime::new().unwrap();
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
-    let engine = |connections: u32| cdo_tools::streams::Engine {
+    let engine = |connections: u32| mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
-        opts: cdo_engine::Options {
+        opts: mdm_engine::Options {
             max_connections: connections,
             retry_delay: Duration::from_millis(50),
             ..Default::default()
@@ -2311,7 +2485,7 @@ fn engine_checks(me: &Path) {
         std::fs::read_dir(out.path())
             .unwrap()
             .filter_map(Result::ok)
-            .all(|e| !e.file_name().to_string_lossy().contains(".cdo.")),
+            .all(|e| !e.file_name().to_string_lossy().contains(".mdm.")),
         "no part file or state left"
     );
 
@@ -2421,7 +2595,7 @@ fn engine_checks(me: &Path) {
     job.stop();
     let (p, _) = wait(&job);
     assert_eq!(p.state, State::Stopped);
-    let state = cdo_engine::state::state_path(&out.path().join("Talk.f137.mp4"));
+    let state = mdm_engine::state::state_path(&out.path().join("Talk.f137.mp4"));
     assert!(state.exists(), "the resume state is kept");
     let job = start(tools.path(), out.path(), 2);
     job.set_speed_limit(None);
@@ -2475,7 +2649,7 @@ fn engine_checks(me: &Path) {
     assert!(matches!(p.state, State::Done(_)), "{:?}: {log:?}", p.state);
     assert_eq!(
         p.helper,
-        Some(cdo_tools::streams::Helper::Protocol("rtmp".into()))
+        Some(mdm_tools::streams::Helper::Protocol("rtmp".into()))
     );
     assert!(
         log.iter()
@@ -2493,11 +2667,11 @@ fn engine_checks(me: &Path) {
 /// as it grows; saved, it is a video and nothing else is left; whatever fails, nothing recorded
 /// is lost, and yt-dlp never starts again once saving.
 fn recording_checks(me: &Path) {
-    use cdo_tools::video::LiveState;
+    use mdm_tools::video::LiveState;
     let rt = tokio::runtime::Runtime::new().unwrap();
-    let engine = || cdo_tools::streams::Engine {
+    let engine = || mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
-        opts: cdo_engine::Options::default(),
+        opts: mdm_engine::Options::default(),
     };
     const LIVE: &str = r#"{"id": "live", "title": "Live", "is_live": true, "ext": "mp4",
         "formats": [{"format_id": "96", "ext": "mp4", "protocol": "m3u8"}]}"#;
@@ -2617,7 +2791,7 @@ fn recording_checks(me: &Path) {
     until(&job, "recording", &recording);
     let first = job.progress().recorded;
     until(&job, "grows", &|j: &VideoJob| j.progress().recorded > first);
-    assert_eq!(job.helper(), Some(cdo_tools::streams::Helper::Live));
+    assert_eq!(job.helper(), Some(mdm_tools::streams::Helper::Live));
     job.save();
     assert_eq!(job.live_state(), Some(LiveState::Saving));
     assert_eq!(job.progress().state, State::Running, "saving: not over yet");
@@ -2887,9 +3061,9 @@ fn recording_checks(me: &Path) {
     // Another download of the same name, numbered by MDM (`Talk (2)`), in the same folder:
     // none of these are its files, nor this download's own.
     std::fs::write(out.path().join("Talk (2).mp4"), b"another").unwrap();
-    let theirs = cdo_tools::video::own_files(out.path(), "Talk (2)", true);
+    let theirs = mdm_tools::video::own_files(out.path(), "Talk (2)", true);
     assert_eq!(theirs, [out.path().join("Talk (2).mp4")]);
-    let ours = cdo_tools::video::own_files(out.path(), "Talk", true);
+    let ours = mdm_tools::video::own_files(out.path(), "Talk", true);
     assert!(
         ours.iter()
             .all(|f| !f.to_string_lossy().contains("(recording")),
@@ -2916,7 +3090,7 @@ fn recording_checks(me: &Path) {
             == "The MP4 doesn't hold all of the recording (it plays shorter, or one of its streams starts later or ends sooner), so the recording is kept beside it too: Talk (recording 1).ts"),
         "{log:?}"
     );
-    assert!(!cdo_tools::video::own_files(out.path(), "Talk", true).contains(&kept));
+    assert!(!mdm_tools::video::own_files(out.path(), "Talk", true).contains(&kept));
 
     // The MP4 plays to the end but its sound doesn't: not all of it.
     // No ffprobe (or one that can't tell, or only estimated): whole when the MP4 is nine tenths
@@ -2979,7 +3153,7 @@ fn recording_checks(me: &Path) {
         out.path().join("Talk.f1.mp4.part"),
         out.path().join("Talk.f2.m4a.part"),
     );
-    let mut own = cdo_tools::video::own_files(out.path(), "Talk", false);
+    let mut own = mdm_tools::video::own_files(out.path(), "Talk", false);
     own.sort();
     assert_eq!(own, [video.clone(), audio.clone()], "yt-dlp's own files");
     job.save();
@@ -3339,11 +3513,11 @@ fn recording_checks(me: &Path) {
 /// left as MPEG-TS under an MP4's name is made an MP4 with that check before any run, never
 /// fixed up in its place by yt-dlp (the fake does it as yt-dlp would, and says so).
 fn live_ends_checks(me: &Path) {
-    use cdo_tools::video::LiveState;
+    use mdm_tools::video::LiveState;
     let rt = tokio::runtime::Runtime::new().unwrap();
-    let engine = || cdo_tools::streams::Engine {
+    let engine = || mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
-        opts: cdo_engine::Options::default(),
+        opts: mdm_engine::Options::default(),
     };
     const LIVE: &str = r#"{"id": "live", "title": "Live", "is_live": true, "ext": "mp4",
         "formats": [{"format_id": "96", "ext": "mp4", "protocol": "m3u8"}]}"#;
@@ -3501,11 +3675,11 @@ fn live_ends_checks(me: &Path) {
 
     // The person's own yt-dlp config read: what it could put into the file is turned off too,
     // and MDM's `--fixup never` comes after the config's own.
-    cdo_tools::proc::set_user_config(true);
+    mdm_tools::proc::set_user_config(true);
     let (tools, out, exe, ffmpeg) = folders(LIVE, "live-ends", "", "");
     let job = start(&exe, out.path(), Some(&ffmpeg), &Subs::default(), true);
     let p = ended(&job);
-    cdo_tools::proc::set_user_config(false);
+    mdm_tools::proc::set_user_config(false);
     assert_eq!(
         p.state,
         State::Done(out.path().join("Talk.mp4")),
@@ -4014,13 +4188,13 @@ fn live_ends_checks(me: &Path) {
 /// `.ytdl`). A name not shortened is refused at once, and a path yt-dlp couldn't make is named
 /// as too long, not as a missing folder.
 fn long_name_checks(me: &Path) {
-    use cdo_labserver::{Config, LabServer};
+    use mdm_labserver::{Config, LabServer};
     const TITLE: &str = "Kira on X: \"This is f*cking insane. Nvidia CEO Jensen Huang on what he expects from an engineer he pays $500,000 a year: \"If that $500,000 engineer did not consume at least $250,000 worth of tokens\" He'd be deeply alarmed";
     let rt = tokio::runtime::Runtime::new().unwrap();
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
-    let engine = cdo_tools::streams::Engine {
+    let engine = mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
-        opts: cdo_engine::Options {
+        opts: mdm_engine::Options {
             max_connections: 2,
             retry_delay: Duration::from_millis(50),
             ..Default::default()
@@ -4051,7 +4225,7 @@ fn long_name_checks(me: &Path) {
         .max(1);
     let folder = base.path().join("d".repeat(pad));
     std::fs::create_dir_all(&folder).unwrap();
-    let name = format!("{}.mp4", cdo_engine::naming::sanitize(TITLE));
+    let name = format!("{}.mp4", mdm_engine::naming::sanitize(TITLE));
     let units = |p: &Path| {
         let s = p.to_string_lossy();
         if cfg!(windows) {
@@ -4084,11 +4258,11 @@ fn long_name_checks(me: &Path) {
             page(protocol, "audio-128000-Audio"),
         )
         .unwrap();
-        let dest = cdo_engine::naming::stem_destination(&dir, &name, |_| false);
+        let dest = mdm_engine::naming::stem_destination(&dir, &name, |_| false);
         let stem = dest.file_stem().unwrap().to_string_lossy().into_owned();
         assert!(stem.len() < 221, "shortened: {stem}");
         assert!(
-            cdo_engine::naming::sanitize(TITLE).starts_with(&stem),
+            mdm_engine::naming::sanitize(TITLE).starts_with(&stem),
             "{stem}"
         );
         let exe = fake_in(me, tools.path());
@@ -4137,7 +4311,7 @@ fn long_name_checks(me: &Path) {
 
     // The title's name, not shortened: refused before yt-dlp is asked anything.
     let dir = tempfile::tempdir_in(&folder).unwrap();
-    let whole = cdo_engine::naming::sanitize(TITLE);
+    let whole = mdm_engine::naming::sanitize(TITLE);
     let refused = VideoJob::start(
         Path::new("not-run"),
         "https://x.example/kira/status/1",
@@ -4152,7 +4326,7 @@ fn long_name_checks(me: &Path) {
         None,
     );
     assert!(
-        matches!(refused, Err(cdo_tools::proc::ProcError::PathTooLong(_))),
+        matches!(refused, Err(mdm_tools::proc::ProcError::PathTooLong(_))),
         "refused at once"
     );
 
@@ -4168,7 +4342,7 @@ fn long_name_checks(me: &Path) {
             page("rtmp", &"long-id-".repeat(10)),
         )
         .unwrap();
-        let dest = cdo_engine::naming::stem_destination(out.path(), &name, |_| false);
+        let dest = mdm_engine::naming::stem_destination(out.path(), &name, |_| false);
         let stem = dest.file_stem().unwrap().to_string_lossy().into_owned();
         let exe = fake_in(me, tools.path());
         let job = VideoJob::start(
@@ -4198,7 +4372,7 @@ fn long_name_checks(me: &Path) {
             panic!("{:?}", p.state);
         };
         assert!(error.contains("[Errno 2]"), "{error}");
-        let path = cdo_tools::video::too_long(error).expect("named as too long");
+        let path = mdm_tools::video::too_long(error).expect("named as too long");
         assert!(units(&path) > 259, "{}", path.display());
         assert!(path.starts_with(out.path()), "{}", path.display());
     }
@@ -4208,7 +4382,7 @@ fn long_name_checks(me: &Path) {
 /// The sound every page of the engine's checks has (format 140, the lab's `/gen/1M/a.m4a`).
 fn expected_audio() -> Vec<u8> {
     let mut a = vec![0; 1 << 20];
-    cdo_labserver::content::fill(2, 0, &mut a);
+    mdm_labserver::content::fill(2, 0, &mut a);
     a
 }
 
@@ -4219,8 +4393,8 @@ fn expected_audio() -> Vec<u8> {
 fn pieces_checks(
     me: &Path,
     rt: &tokio::runtime::Runtime,
-    lab: &cdo_labserver::LabServer,
-    engine: &dyn Fn(u32) -> cdo_tools::streams::Engine,
+    lab: &mdm_labserver::LabServer,
+    engine: &dyn Fn(u32) -> mdm_tools::streams::Engine,
     audio: &[u8],
 ) {
     let get = |path: &str| -> Vec<u8> {
@@ -4363,7 +4537,7 @@ fn pieces_checks(
     let want: Vec<u8> = (1..=4u64)
         .flat_map(|i| {
             let mut b = vec![0; 256 * 1024];
-            cdo_labserver::content::fill(20 + i, 0, &mut b);
+            mdm_labserver::content::fill(20 + i, 0, &mut b);
             b
         })
         .chain(audio.iter().copied())
@@ -4392,10 +4566,10 @@ fn pieces_checks(
 /// video's isn't.
 fn signed_in_checks(
     me: &Path,
-    lab: &cdo_labserver::LabServer,
-    engine: &dyn Fn(u32) -> cdo_tools::streams::Engine,
+    lab: &mdm_labserver::LabServer,
+    engine: &dyn Fn(u32) -> mdm_tools::streams::Engine,
 ) {
-    use cdo_tools::resolve::{Looked, look_up};
+    use mdm_tools::resolve::{Looked, look_up};
     let page = |video: &str, availability: &str| {
         format!(
             r#"{{"id": "jNQXAC9IVRw", "title": "Talk", "ext": "mp4", "availability": "{availability}",
@@ -4405,7 +4579,7 @@ fn signed_in_checks(
             lab.url(video)
         )
     };
-    let browser = cdo_tools::proc::FromBrowser {
+    let browser = mdm_tools::proc::FromBrowser {
         cookies: Some("SAPISID=made-up; LOGIN_INFO=made-up".into()),
         ..Default::default()
     };
@@ -4460,7 +4634,7 @@ fn signed_in_checks(
         (p, runs, saved)
     };
     let mut want = vec![0u8; 1 << 20];
-    cdo_labserver::content::fill(5, 0, &mut want);
+    mdm_labserver::content::fill(5, 0, &mut want);
 
     // A public YouTube video: refused with the cookies, downloaded without them, as a private
     // window gets it; every run after the refusal goes without them.
@@ -4532,7 +4706,7 @@ fn signed_in_checks(
     let bot = "https://www.youtube.com/watch?v=botcheck000";
     let (args, _file) = browser.args(bot).unwrap();
     let ours: Vec<String> = ["-J".to_owned()].into_iter().chain(args).collect();
-    let out = cdo_tools::proc::look_up(&exe, &ours, bot, Duration::from_secs(30)).unwrap();
+    let out = mdm_tools::proc::look_up(&exe, &ours, bot, Duration::from_secs(30)).unwrap();
     assert!(out.without_cookies, "the second look-up, without them");
     assert!(matches!(
         look_up(&exe, bot, &browser).unwrap(),
@@ -4548,10 +4722,10 @@ fn signed_in_checks(
     println!("fake_ytdlp: #686 checks ok");
 }
 
-/// #686, live, only with `CDO_LIVE_YTDLP=<yt-dlp>` (and `CDO_LIVE_PAGE=<a public YouTube video>`,
+/// #686, live, only with `MDM_LIVE_YTDLP=<yt-dlp>` (and `MDM_LIVE_PAGE=<a public YouTube video>`,
 /// a short one: its 360p format 18 is downloaded, then deleted):
 ///
-///   CDO_LIVE_YTDLP=…\yt-dlp.exe CDO_LIVE_PAGE=https://www.youtube.com/watch?v=jNQXAC9IVRw cargo test -p cdo-tools --test fake_ytdlp
+///   MDM_LIVE_YTDLP=…\yt-dlp.exe MDM_LIVE_PAGE=https://www.youtube.com/watch?v=jNQXAC9IVRw cargo test -p mdm-tools --test fake_ytdlp
 ///
 /// The real yt-dlp looks the video up without cookies, as MDM does (no account, signed in
 /// nowhere). The fake then stands in for it with that answer: as is for a look-up without the
@@ -4560,16 +4734,16 @@ fn signed_in_checks(
 /// cookies go to the fake only. MDM's engine downloads the video from YouTube's servers once the
 /// download has gone without the cookies.
 fn live_checks(me: &Path) {
-    let Some(real) = std::env::var_os("CDO_LIVE_YTDLP").map(PathBuf::from) else {
+    let Some(real) = std::env::var_os("MDM_LIVE_YTDLP").map(PathBuf::from) else {
         return;
     };
-    let page = std::env::var("CDO_LIVE_PAGE")
+    let page = std::env::var("MDM_LIVE_PAGE")
         .unwrap_or("https://www.youtube.com/watch?v=jNQXAC9IVRw".into());
     let t = Instant::now();
     let (looked, out) =
-        cdo_tools::resolve::look_up_kept(&real, &page, &Default::default()).expect("looked up");
+        mdm_tools::resolve::look_up_kept(&real, &page, &Default::default()).expect("looked up");
     assert!(!out.without_cookies);
-    let cdo_tools::resolve::Looked::Video(v) = looked else {
+    let mdm_tools::resolve::Looked::Video(v) = looked else {
         panic!("a list")
     };
     println!(
@@ -4616,7 +4790,7 @@ fn live_checks(me: &Path) {
     let exe = fake_in(me, tools.path());
     let out = tempfile::tempdir().unwrap();
     let rt = tokio::runtime::Runtime::new().unwrap();
-    let browser = cdo_tools::proc::FromBrowser {
+    let browser = mdm_tools::proc::FromBrowser {
         cookies: Some("SAPISID=made-up; LOGIN_INFO=made-up".into()),
         ..Default::default()
     };
@@ -4631,7 +4805,7 @@ fn live_checks(me: &Path) {
         None,
         &browser,
         &Subs::default(),
-        Some(cdo_tools::streams::Engine {
+        Some(mdm_tools::streams::Engine {
             handle: rt.handle().clone(),
             opts: Default::default(),
         }),

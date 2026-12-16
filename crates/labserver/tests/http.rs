@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use cdo_labserver::{Config, Faults, LabServer, LogEntry, content};
+use mdm_labserver::{Config, Faults, LabServer, LogEntry, content};
 
 async fn server(faults: &str) -> LabServer {
     LabServer::start(Config {
@@ -173,7 +173,7 @@ async fn a_refusal_shows_how_far_the_slots_responses_were_sent() {
         "{response:?}, {got} bytes received"
     );
     assert!(
-        r.held.contains(&cdo_labserver::Held::default()),
+        r.held.contains(&mdm_labserver::Held::default()),
         "the test's slot"
     );
     // Other entries have none.
@@ -205,6 +205,42 @@ async fn max_conns_and_fail_every() {
     }))
     .await;
     assert_eq!(codes.iter().filter(|c| **c == 503).count(), 2);
+}
+
+/// #2730: `retry_after` puts a Retry-After on the busy answers (503) of `max_conns`,
+/// `fail_first` and `fail_every`: seconds, or an HTTP date that many seconds ahead.
+#[tokio::test]
+async fn busy_answers_say_when_to_ask_again() {
+    let s = server("max_conns=1&rate=20K&retry_after=7").await;
+    let c = reqwest::Client::new();
+    let first = c.get(s.url("/gen/1M")).send().await.unwrap();
+    let second = c.get(s.url("/gen/1M")).send().await.unwrap();
+    assert_eq!(
+        (first.status().as_u16(), second.status().as_u16()),
+        (200, 503)
+    );
+    assert_eq!(second.headers()["retry-after"], "7");
+    assert!(first.headers().get("retry-after").is_none());
+    drop(first);
+
+    let s = server("fail_first=1&retry_after=date:30").await;
+    let busy = reqwest::get(s.url("/gen/10")).await.unwrap();
+    assert_eq!(busy.status(), 503);
+    let when = busy.headers()["retry-after"].to_str().unwrap().to_owned();
+    let when = httpdate::parse_http_date(&when).unwrap_or_else(|e| panic!("{when:?}: {e}"));
+    let ahead = when
+        .duration_since(std::time::SystemTime::now())
+        .unwrap_or_default();
+    assert!(
+        (Duration::from_secs(25)..=Duration::from_secs(31)).contains(&ahead),
+        "{ahead:?}"
+    );
+    assert_eq!(reqwest::get(s.url("/gen/10")).await.unwrap().status(), 200);
+
+    let s = server("fail_first=1").await;
+    let busy = reqwest::get(s.url("/gen/10")).await.unwrap();
+    assert_eq!(busy.status(), 503);
+    assert!(busy.headers().get("retry-after").is_none());
 }
 
 #[tokio::test]
@@ -708,10 +744,18 @@ async fn hls_and_dash() {
             seen.push(b);
         }
     }
-    for missing in ["/hls/720p/seg3.ts", "/hls/1080p/index.m3u8"] {
+    for missing in ["/hls/720p/seg75.ts", "/hls/1080p/index.m3u8"] {
         let r = reqwest::get(s.url(missing)).await.unwrap();
         assert_eq!(r.status(), 404, "{missing}");
     }
+    // #2541: the long stream, five minutes of the same track, the last segment there.
+    let (_, long) = text(&s, "/hls/720p/long.m3u8").await;
+    assert_eq!(long.matches(".ts\n").count(), 75, "{long}");
+    assert!(long.contains("seg74.ts\n#EXT-X-ENDLIST"), "{long}");
+    let r = reqwest::get(s.url("/hls/720p/seg74.ts")).await.unwrap();
+    assert_eq!(r.status(), 200);
+    let (_, longenc) = text(&s, "/hls/720p/longenc.m3u8").await;
+    assert_eq!(longenc.matches(".ts\n").count(), 75, "{longenc}");
 
     let (h, mpd) = text(&s, "/dash/manifest.mpd").await;
     assert_eq!(h["content-type"], "application/dash+xml");
@@ -804,14 +848,14 @@ async fn hls_and_dash_without_their_endings_or_types() {
 /// The HLS video tracks and the audio track merge as yt-dlp merges a site's (its `[Merger]`:
 /// `-map 0:v:0 -map 1:a:0`, copied into MP4), and the result decodes: a video track that held
 /// only sound failed with "Error opening output files: Invalid argument". Ignored: it needs
-/// `CDO_TEST_FFMPEG` (ffmpeg's program).
+/// `MDM_TEST_FFMPEG` (ffmpeg's program).
 ///
-///   CDO_TEST_FFMPEG=…\ffmpeg.exe cargo test -p cdo-labserver --test http -- --ignored hls_tracks
+///   MDM_TEST_FFMPEG=…\ffmpeg.exe cargo test -p mdm-labserver --test http -- --ignored hls_tracks
 #[tokio::test]
 #[ignore]
 async fn hls_tracks_merge_as_yt_dlp_merges_them() {
     use std::process::Command;
-    let ffmpeg = std::env::var("CDO_TEST_FFMPEG").expect("set CDO_TEST_FFMPEG");
+    let ffmpeg = std::env::var("MDM_TEST_FFMPEG").expect("set MDM_TEST_FFMPEG");
     let s = server("").await;
     let dir = tempfile::tempdir().unwrap();
     let joined = |track: &str| dir.path().join(format!("{track}.ts"));

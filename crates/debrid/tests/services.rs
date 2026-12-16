@@ -5,9 +5,9 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use cdo_debrid::{Account, Credential, Debrid, Http, ServiceKind, Services, check, signin};
-use cdo_engine::{Destination, Download, Error, Options, Refusal, Request, ServiceFault};
-use cdo_labserver::{Config, LabServer, content, debrid::seed};
+use mdm_debrid::{Account, Credential, Debrid, Http, ServiceKind, Services, check, signin};
+use mdm_engine::{Destination, Download, Error, Options, Refusal, Request, ServiceFault};
+use mdm_labserver::{Config, LabServer, content, debrid::seed};
 use url::Url;
 
 async fn lab() -> (LabServer, Arc<Http>) {
@@ -36,7 +36,7 @@ async fn account(http: &Arc<Http>, service: ServiceKind, token: &str) -> Debrid 
 async fn download(d: &Debrid, link: &str) -> Result<std::path::PathBuf, Error> {
     let url: Url = link.parse().unwrap();
     let dir = std::env::temp_dir().join(format!(
-        "cdo-debrid-svc-{}-{}",
+        "mdm-debrid-svc-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -199,7 +199,7 @@ async fn premiumize_links_come_through_the_account() {
             }
         )
         .await,
-        Err(cdo_debrid::Fault::Service(ServiceFault::SignIn))
+        Err(mdm_debrid::Fault::Service(ServiceFault::SignIn))
     ));
     // Premiumize signs in by its API key only.
     assert!(signin::start(&http, ServiceKind::Premiumize).await.is_err());
@@ -223,7 +223,7 @@ async fn torbox_links_come_through_the_account_once_it_has_the_file() {
     assert_eq!(free.premium, Some(false));
     assert!(matches!(
         check(&http, ServiceKind::TorBox, key("bad")).await,
-        Err(cdo_debrid::Fault::Service(ServiceFault::SignIn))
+        Err(mdm_debrid::Fault::Service(ServiceFault::SignIn))
     ));
     // Or by its device code: the code shown, TorBox's page, then the key once allowed there.
     let code = signin::start(&http, ServiceKind::TorBox).await.unwrap();
@@ -267,7 +267,7 @@ async fn torbox_links_come_through_the_account_once_it_has_the_file() {
     for _ in 0..300 {
         seen = seen.or(dl.snapshot().at_service);
         tokio::time::sleep(Duration::from_millis(50)).await;
-        if dl.snapshot().state == cdo_engine::download::State::Done {
+        if dl.snapshot().state == mdm_engine::download::State::Done {
             break;
         }
     }
@@ -425,7 +425,7 @@ async fn megadebrid_links_come_through_the_account_by_key_or_password() {
             }
         )
         .await,
-        Err(cdo_debrid::Fault::Service(ServiceFault::SignIn))
+        Err(mdm_debrid::Fault::Service(ServiceFault::SignIn))
     ));
     assert!(matches!(
         check(
@@ -436,7 +436,7 @@ async fn megadebrid_links_come_through_the_account_by_key_or_password() {
             }
         )
         .await,
-        Err(cdo_debrid::Fault::Service(ServiceFault::SignIn))
+        Err(mdm_debrid::Fault::Service(ServiceFault::SignIn))
     ));
     // No torrents through Mega-Debrid yet: they go to an account that takes them.
     assert_eq!(d.torrent_account(), None);
@@ -476,4 +476,18 @@ async fn accounts_are_asked_in_their_order() {
         d.account_for(&"http://hoster2.test/x".parse().unwrap()),
         Some((2, ServiceKind::AllDebrid))
     );
+}
+
+/// The app's accounts all removed (#2640): every account and host list let go at once, without
+/// a client (the app makes none then: making one reads the system's certificates).
+#[tokio::test]
+async fn clearing_the_accounts_lets_every_host_go() {
+    let (_lab, http) = lab().await;
+    let d = account(&http, ServiceKind::AllDebrid, "good").await;
+    let link: Url = "http://hoster.test/file/1M/a.bin".parse().unwrap();
+    assert!(d.account_for(&link).is_some());
+    assert!(d.unlocker_for(&link).is_some());
+    d.clear();
+    assert!(d.account_for(&link).is_none());
+    assert!(d.unlocker_for(&link).is_none());
 }

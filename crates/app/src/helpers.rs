@@ -3,7 +3,7 @@
 //! sound, and, only where the computer has no JavaScript runtime, Node.js solves YouTube's
 //! challenges (#1570; YairDies' idea, #1541). Each is explained, says whether it is there, and has
 //! its own Install button and progress; nothing is downloaded until one is pressed (through MDM's
-//! own engine, checked against its publisher's signed checksums: see cdo_tools). Next leaves them
+//! own engine, checked against its publisher's signed checksums: see mdm_tools). Next leaves them
 //! to Tasks → Download video from a page, which offers them again.
 
 use std::sync::Arc;
@@ -50,14 +50,14 @@ struct Found {
 impl Found {
     /// Read it from the tools folder `dir` (and the system: the PATH, the runtimes' folders).
     fn read(dir: Option<&std::path::Path>) -> Found {
-        let node = if !cdo_tools::jsruntime::available() {
+        let node = if !mdm_tools::jsruntime::available() {
             Some(false)
         } else {
             match dir {
                 None => Some(false),
                 Some(d) => {
-                    let ytdlp = cdo_tools::installed(d).map(|i| i.exe);
-                    cdo_tools::jsruntime::current_now(Some(d), ytdlp.as_deref())
+                    let ytdlp = mdm_tools::installed(d).map(|i| i.exe);
+                    mdm_tools::jsruntime::current_now(Some(d), ytdlp.as_deref())
                         .map(|found| found.is_none())
                 }
             }
@@ -101,9 +101,9 @@ impl Have {
     /// What the tools folder `dir` (and the system) has.
     fn read(dir: &std::path::Path) -> Have {
         Have {
-            ytdlp: cdo_tools::installed(dir).is_some(),
-            ffmpeg: cdo_tools::ffmpeg::installed(dir).is_some(),
-            node: cdo_tools::node::installed(dir).is_some(),
+            ytdlp: mdm_tools::installed(dir).is_some(),
+            ffmpeg: mdm_tools::ffmpeg::installed(dir).is_some(),
+            node: mdm_tools::node::installed(dir).is_some(),
         }
     }
 
@@ -125,7 +125,7 @@ struct RuntimeProbe {
     /// It needs doing.
     wanted: bool,
     /// Its answer, once there.
-    slot: Option<Arc<Mutex<Option<Option<cdo_tools::jsruntime::Runtime>>>>>,
+    slot: Option<Arc<Mutex<Option<Option<mdm_tools::jsruntime::Runtime>>>>>,
 }
 
 impl RuntimeProbe {
@@ -144,7 +144,7 @@ impl RuntimeProbe {
         let (out, wake) = (slot.clone(), ctx.clone());
         std::thread::spawn(move || {
             let ytdlp = ytdlp();
-            let found = cdo_tools::jsruntime::current(dir.as_deref(), ytdlp.as_deref());
+            let found = mdm_tools::jsruntime::current(dir.as_deref(), ytdlp.as_deref());
             *out.lock().unwrap() = Some(found);
             wake.request_repaint();
         });
@@ -152,7 +152,7 @@ impl RuntimeProbe {
     }
 
     /// Its answer, once (then it is done).
-    fn answer(&mut self) -> Option<Option<cdo_tools::jsruntime::Runtime>> {
+    fn answer(&mut self) -> Option<Option<mdm_tools::jsruntime::Runtime>> {
         let found = self.slot.as_ref()?.lock().unwrap().take()?;
         self.wanted = false;
         self.slot = None;
@@ -160,14 +160,34 @@ impl RuntimeProbe {
     }
 }
 
-/// Whether to offer the helpers at this start: never asked, and one of them is missing (ffmpeg
-/// counts only where MDM can install one, Windows; elsewhere the system's is used).
-pub fn worth_asking() -> bool {
-    let Some(dir) = cdo_tools::tools_dir() else {
+/// Whether MDM downloads a copy of its own of `t` on this system and processor: yt-dlp almost
+/// everywhere (in Windows 7's build, where yt-dlp's own Windows builds no longer start, the
+/// maintainer's builds for Windows 7 that MDM's signed list names, mdm_tools' `win7`), gallery-dl
+/// not on macOS nor Linux on ARM, ffmpeg (MDM's own build, #2316, for x64, ARM64 and 32-bit
+/// Windows, and for Linux and macOS on x64 and ARM64, #2737; not in a Flatpak), Node.js where nodejs.org has a build (not Windows 7, whose yt-dlp comes with
+/// QuickJS). Where it doesn't, the person's own program (Helpers' "Use another program") or the
+/// system's is used (docs/windows-7.md).
+fn has_own(t: Tool) -> bool {
+    match t {
+        Tool::YtDlp => mdm_tools::ytdlp_asset().is_some(),
+        Tool::Ffmpeg => mdm_tools::ffmpeg::available(),
+        Tool::GalleryDl => mdm_tools::gallery::asset().is_some(),
+        Tool::Node => mdm_tools::jsruntime::available(),
+    }
+}
+
+/// Whether to offer the helpers at this start: never asked, and one of them is missing that MDM
+/// can install here ([`has_own`]: ffmpeg wherever MDM has its own build, the system's counting
+/// as there).
+/// What is there comes from the shared status (`status`, read beside the window).
+pub fn worth_asking(status: &crate::helperstatus::Status) -> bool {
+    // Android: ffmpeg, Python and QuickJS come in the app (mdm-tools' android.rs), and yt-dlp is
+    // offered the first time a video is downloaded: nothing to ask at the first start.
+    if cfg!(target_os = "android") || status.dir.is_none() {
         return false;
-    };
-    cdo_tools::installed(&dir).is_none()
-        || (cfg!(windows) && cdo_tools::ffmpeg::installed(&dir).is_none())
+    }
+    (has_own(Tool::YtDlp) && status.found.ytdlp.is_none())
+        || (has_own(Tool::Ffmpeg) && status.found.ffmpeg.is_none())
 }
 
 /// The first row of the page's rows: where they start under the window's banner and steps.
@@ -179,7 +199,7 @@ impl Offer {
     /// Runs no program: a runtime that must be asked is asked from `page`, off its thread. What
     /// is there is read beside the window's thread (#1292).
     pub fn new() -> Self {
-        let dir = cdo_tools::tools_dir();
+        let dir = mdm_tools::tools_dir();
         let looking = dir.clone();
         match read_beside("helpers: what is there", move || {
             Found::read(looking.as_deref())
@@ -265,16 +285,17 @@ impl Offer {
     }
 
     /// Whether `t` can be installed from here now: missing, not under way, and MDM has a copy of
-    /// it for this system (ffmpeg only on Windows: elsewhere the system's is used).
+    /// it for this system ([`has_own`]: ffmpeg only on Windows).
     fn installable(&self, t: Tool) -> bool {
         self.dir.is_some()
             && self.reading.is_none()
             && !self.have.of(t)
             && !self.installing(t)
-            && (t != Tool::Ffmpeg || cfg!(windows))
+            && has_own(t)
+            && !(t == Tool::YtDlp && crate::winupdate::needed())
     }
 
-    /// Install MDM's own copy of `t` in the background (`cdo_tools::autoupdate::install_own`:
+    /// Install MDM's own copy of `t` in the background (`mdm_tools::autoupdate::install_own`:
     /// checked against its publisher's signed checksums, then kept up to date as Helpers' own
     /// copies are). It goes on when the window closes.
     fn install(&mut self, t: Tool, rt: &tokio::runtime::Handle, ctx: &egui::Context) {
@@ -285,8 +306,8 @@ impl Offer {
         let (out, wake) = (slot.clone(), ctx.clone());
         let net = crate::settings::own_net();
         rt.spawn(async move {
-            let now = cdo_tools::autoupdate::unix_now();
-            let res = cdo_tools::autoupdate::install_own(&dir, t, &net, now).await;
+            let now = mdm_tools::autoupdate::unix_now();
+            let res = mdm_tools::autoupdate::install_own(&dir, t, &net, now).await;
             if let Err(e) = &res {
                 tracing::warn!("helper download failed: {}: {e}", t.name());
             }
@@ -363,12 +384,12 @@ impl Offer {
         // The computer's runtime, asked off this thread: Node.js offered if none will do (only
         // before an install starts, so the rows stay as they were when it was pressed).
         let dir = self.dir.clone();
-        let ytdlp = move || dir.as_deref().and_then(cdo_tools::installed).map(|i| i.exe);
+        let ytdlp = move || dir.as_deref().and_then(mdm_tools::installed).map(|i| i.exe);
         self.probe.start(self.dir.clone(), ytdlp, ui.ctx());
         if let Some(found) = self.probe.answer()
             && self.installs.is_empty()
         {
-            self.node = cdo_tools::jsruntime::available() && found.is_none();
+            self.node = mdm_tools::jsruntime::available() && found.is_none();
         }
         self.follow();
         let running = self.rows().into_iter().any(|t| self.installing(t));
@@ -381,7 +402,16 @@ impl Offer {
         // The column of the rows' buttons and states, as wide as the widest Install in this
         // language (#192).
         let rows = self.rows();
-        let labels: Vec<&str> = rows.iter().map(|t| install_label(*t)).collect();
+        let mut labels: Vec<&str> = rows.iter().map(|t| install_label(*t)).collect();
+        // Windows 7 without the update its yt-dlp needs: yt-dlp's row offers that instead.
+        let update_row = crate::winupdate::needed();
+        if update_row {
+            labels.push(crate::winupdate::button_label());
+            if crate::winupdate::busy() {
+                ui.ctx()
+                    .request_repaint_after(std::time::Duration::from_millis(250));
+            }
+        }
         let trail = labels
             .iter()
             .map(|l| winui::button_fit_width(&p, l, 110.0, 200.0))
@@ -390,7 +420,18 @@ impl Offer {
         let mut pressed = None;
         let mut y = ROWS_TOP;
         for (k, t) in rows.iter().copied().enumerate() {
-            let (icon, name, what) = row_text(t, self.dir.as_deref());
+            let (icon, name, what) = row_text(t, self.have.ffmpeg);
+            let update_here = update_row && t == Tool::YtDlp && !self.installing(t);
+            let (what, what_color) = if update_here {
+                let color = if crate::winupdate::failed() {
+                    winui::ERROR()
+                } else {
+                    muted
+                };
+                (crate::winupdate::status(), color)
+            } else {
+                (what, muted)
+            };
             icon.image(true)
                 .paint_at(ui, r(o, 22.0, y + 2.0, 32.0, 32.0));
             let name_rc = winui::text_font(
@@ -409,13 +450,30 @@ impl Offer {
                 o.x + 68.0,
                 o.y + y + 29.0,
                 &what,
-                muted,
+                what_color,
                 o.x + trail_x - 12.0,
                 14.0,
                 ("helpers-what", k),
             );
-            // Its state, at the row's end: there, downloading, or its Install button.
-            if self.have.of(t) {
+            // Its state, at the row's end: the Windows update yt-dlp needs first (Windows 7),
+            // there, downloading, or its Install button.
+            if update_here {
+                let b = winui::button(
+                    ui,
+                    r(o, trail_x, y + 2.0, trail, 25.0),
+                    crate::winupdate::button_label(),
+                    if crate::winupdate::offerable() {
+                        ButtonKind::Normal
+                    } else {
+                        ButtonKind::Disabled
+                    },
+                    false,
+                    None,
+                );
+                if b.clicked() {
+                    crate::winupdate::start(rt, ui.ctx());
+                }
+            } else if self.have.of(t) {
                 // i18n: the first start's video helpers: beside a helper that is there already (MDM's own copy or the system's)
                 let there = crate::i18n::t("Installed");
                 // A drawn check before it (#2008), the same on every system.
@@ -433,7 +491,7 @@ impl Offer {
                 let progress = self
                     .dir
                     .as_deref()
-                    .and_then(|d| cdo_tools::autoupdate::checking(d, t));
+                    .and_then(|d| mdm_tools::autoupdate::checking(d, t));
                 let f = progress.as_ref().and_then(|p| p.fraction());
                 winui::meter(&p, r(o, trail_x, y + 8.0, trail, 8.0), f.unwrap_or(0.0));
                 let line = match f {
@@ -633,7 +691,7 @@ fn install_label(t: Tool) -> &'static str {
 
 /// A helper row's icon, name (translated where shown) and what it does, in the interface
 /// language.
-fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, String) {
+fn row_text(t: Tool, ffmpeg_here: bool) -> (Icon, &'static str, String) {
     match t {
         Tool::YtDlp => (
             Icon::HelperVideo,
@@ -645,12 +703,14 @@ fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, Stri
             .to_owned(),
         ),
         Tool::Ffmpeg => {
-            let ffmpeg_here = dir.and_then(cdo_tools::ffmpeg::installed).is_some();
+            // Whether ffmpeg is there was read with the rest, beside the window (#2728).
             (
                 Icon::HelperMerge,
                 // i18n: helper name and what it does (ffmpeg is a program's name)
                 "ffmpeg: joins picture and sound",
-                if cfg!(windows) || ffmpeg_here {
+                // MDM's own on Windows, Linux and macOS (#2737); a Flatpak's comes with its
+                // runtime, and a processor MDM has no build for takes the system's.
+                if cfg!(windows) || ffmpeg_here || mdm_tools::ffmpeg::available() {
                     crate::i18n::t(
                         "Sites send their best quality as separate video and audio. ffmpeg puts them together into one file that plays anywhere.",
                     )
@@ -675,8 +735,21 @@ fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, Stri
     }
 }
 
-/// The promise under the helpers: free, official and checked; three of them with Node.js.
+/// The promise under the helpers: free, official and checked; three of them with Node.js. In
+/// Windows 7's build, whose yt-dlp is the maintainer's build for Windows 7 (not yt-dlp's own
+/// release), checked against MDM's signed list as its ffmpeg is: said as it is.
 fn promise(node: bool) -> (Icon, &'static str, &'static str) {
+    if mdm_tools::update::WINDOWS_7 {
+        return (
+            Icon::HelperChecked,
+            // i18n: a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+            "Free, open source and checked",
+            crate::i18n::t(
+                // i18n: the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+                "Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.",
+            ),
+        );
+    }
     (
         Icon::HelperChecked,
         // i18n: a promise in the helpers window: the helpers are free, official and checked
@@ -695,30 +768,32 @@ fn promise(node: bool) -> (Icon, &'static str, &'static str) {
 
 // ---- Video helpers: MDM's own copies or the person's (#51) ------------------------------------
 
-use cdo_tools::autoupdate::{Settled, Tool};
-use cdo_tools::chosen::Helper;
+use mdm_tools::autoupdate::{Settled, Tool};
+use mdm_tools::chosen::Helper;
 
 /// Helpers (Download video from a page or a gallery → Helpers...): for yt-dlp, ffmpeg and
 /// gallery-dl (#58), where MDM takes it from (its own copy, or a program of the person's), and the
 /// way to choose another: one copy of each for every program that uses them (#51). Then the
 /// JavaScript runtime yt-dlp needs for YouTube (#1448, #1470, #1570): one the person chose, else
 /// the computer's own (Deno, Node.js, QuickJS, Bun), else Node.js, MDM's own copy, downloaded and
-/// checked here (`cdo_tools::jsruntime`). MDM's own copies are kept up to date
-/// (#1544, `cdo_tools::autoupdate`): each row says how its copy stands, with Update and Go back to
+/// checked here (`mdm_tools::jsruntime`). MDM's own copies are kept up to date
+/// (#1544, `mdm_tools::autoupdate`): each row says how its copy stands, with Update and Go back to
 /// the previous version; Check for updates checks them all, and the switch below turns the
 /// automatic updates off.
 pub struct Programs {
     dir: Option<std::path::PathBuf>,
     /// The helpers as found (read again after each change, not every frame: it reads files).
-    found: [Option<cdo_tools::Installed>; 3],
+    found: [Option<mdm_tools::Installed>; 3],
+    /// The program the person chose for each row (read with `found`).
+    chosen: [Option<mdm_tools::Installed>; 3],
     /// The JavaScript runtime yt-dlp uses (`jsruntime::current`), read with `found`: at once when
     /// that runs nothing (`current_now`), else from `probe`, off the window's thread.
-    runtime: Option<cdo_tools::jsruntime::Runtime>,
+    runtime: Option<mdm_tools::jsruntime::Runtime>,
     probe: RuntimeProbe,
     /// MDM's own copy of each tool (`Tool::ALL`'s order) as its updates stand, read with `found`.
     own: [Own; 4],
     /// The update state (`<tools>/updates.json`), read with `found`.
-    updates: cdo_tools::autoupdate::State,
+    updates: mdm_tools::autoupdate::State,
     /// `autoupdate::generation()` when they were read: read again when it moves.
     seen: u64,
     /// A chosen program being checked (`--version`), and what it answered.
@@ -737,39 +812,47 @@ pub struct Programs {
     beside: bool,
     /// That read, on its way: the rows show what was read before until it is in.
     reading: Option<std::sync::mpsc::Receiver<ProgramsRead>>,
+    /// On a phone (helpersphone.rs): a row's dialog.
+    phone: phonepage::PhoneUi,
 }
+
+// The phone's Helpers page, built from phonekit's parts.
+#[path = "helpersphone.rs"]
+mod phonepage;
 
 /// What the Helpers window reads from the disk ([`Programs::look`]).
 struct ProgramsRead {
-    found: [Option<cdo_tools::Installed>; 3],
+    found: [Option<mdm_tools::Installed>; 3],
+    /// The program the person chose for each row, if any (chosen::chosen).
+    chosen: [Option<mdm_tools::Installed>; 3],
     /// The runtime, when it could be told without running anything (`jsruntime::current_now`).
-    runtime: Option<Option<cdo_tools::jsruntime::Runtime>>,
+    runtime: Option<Option<mdm_tools::jsruntime::Runtime>>,
     own: [Own; 4],
-    updates: cdo_tools::autoupdate::State,
+    updates: mdm_tools::autoupdate::State,
 }
 
 impl ProgramsRead {
     /// Read it from the tools folder `dir` (and the system's PATH).
     fn read(dir: &std::path::Path) -> ProgramsRead {
         let found = [
-            cdo_tools::installed(dir),
-            cdo_tools::ffmpeg::installed(dir),
-            cdo_tools::gallery::installed(dir),
+            mdm_tools::installed(dir),
+            mdm_tools::ffmpeg::installed(dir),
+            mdm_tools::gallery::installed(dir),
         ];
         let ytdlp = found[0].as_ref().map(|i| i.exe.as_path());
-        let runtime = cdo_tools::jsruntime::current_now(Some(dir), ytdlp);
-        let updates = cdo_tools::autoupdate::read(dir);
+        let runtime = mdm_tools::jsruntime::current_now(Some(dir), ytdlp);
+        let updates = mdm_tools::autoupdate::read(dir);
         let mut own: [Own; 4] = Default::default();
         for t in Tool::ALL {
-            use cdo_tools::autoupdate as au;
+            use mdm_tools::autoupdate as au;
             let root = t.root(dir);
             let current = au::own(dir, t);
-            let newer_than_current = |i: &cdo_tools::Installed, older: bool| {
+            let newer_than_current = |i: &mdm_tools::Installed, older: bool| {
                 current.as_ref().is_some_and(|c| {
                     if older {
-                        cdo_tools::autoupdate::is_newer(&c.version, &i.version)
+                        mdm_tools::autoupdate::is_newer(&c.version, &i.version)
                     } else {
-                        cdo_tools::autoupdate::is_newer(&i.version, &c.version)
+                        mdm_tools::autoupdate::is_newer(&i.version, &c.version)
                     }
                 })
             };
@@ -781,6 +864,7 @@ impl ProgramsRead {
         }
         ProgramsRead {
             found,
+            chosen: HELPERS.map(|h| mdm_tools::chosen::chosen(dir, h)),
             runtime,
             own,
             updates,
@@ -793,9 +877,9 @@ impl ProgramsRead {
 struct Own {
     /// The version in use, the one kept to go back to (older), and a newer one waiting for the
     /// downloads using the tool to end.
-    current: Option<cdo_tools::Installed>,
-    previous: Option<cdo_tools::Installed>,
-    staged: Option<cdo_tools::Installed>,
+    current: Option<mdm_tools::Installed>,
+    previous: Option<mdm_tools::Installed>,
+    staged: Option<mdm_tools::Installed>,
 }
 
 const HELPERS: [Helper; 3] = [Helper::YtDlp, Helper::Ffmpeg, Helper::GalleryDl];
@@ -884,7 +968,7 @@ impl OwnButton {
 fn downloading_own(dir: Option<&std::path::Path>, tool: Tool) -> String {
     use crate::i18n::{fmt, t};
     match dir
-        .and_then(|d| cdo_tools::autoupdate::checking(d, tool))
+        .and_then(|d| mdm_tools::autoupdate::checking(d, tool))
         .and_then(|p| p.fraction())
     {
         Some(f) => fmt(
@@ -907,7 +991,7 @@ impl Programs {
     /// What is there is read beside the window's thread (#1292); the window waits for it at most
     /// [`FIRST_WAIT`] the first time.
     pub fn new() -> Self {
-        let mut p = Self::made(cdo_tools::tools_dir(), true);
+        let mut p = Self::made(mdm_tools::tools_dir(), true);
         if let Some(rx) = p.reading.take() {
             match rx.recv_timeout(FIRST_WAIT) {
                 Ok(read) => p.take(read),
@@ -929,6 +1013,7 @@ impl Programs {
         let mut p = Programs {
             dir,
             found: [None, None, None],
+            chosen: [None, None, None],
             runtime: None,
             own: Default::default(),
             updates: Default::default(),
@@ -942,6 +1027,7 @@ impl Programs {
             probe: RuntimeProbe::default(),
             beside,
             reading: None,
+            phone: Default::default(),
         };
         p.look();
         p
@@ -952,7 +1038,7 @@ impl Programs {
         let Some(dir) = self.dir.clone() else {
             return;
         };
-        self.seen = cdo_tools::autoupdate::generation();
+        self.seen = mdm_tools::autoupdate::generation();
         if !self.beside {
             self.take(ProgramsRead::read(&dir));
             return;
@@ -983,6 +1069,7 @@ impl Programs {
     /// What was read ([`ProgramsRead`]), in use.
     fn take(&mut self, read: ProgramsRead) {
         self.found = read.found;
+        self.chosen = read.chosen;
         match read.runtime {
             Some(found) => {
                 self.runtime = found;
@@ -1001,7 +1088,7 @@ impl Programs {
     }
 
     /// MDM's own Node.js (#1570): downloaded and checked against its release's signed checksums,
-    /// from then on the runtime yt-dlp is told of when the computer has none (`cdo_tools::jsruntime`).
+    /// from then on the runtime yt-dlp is told of when the computer has none (`mdm_tools::jsruntime`).
     /// It goes on if the window is closed.
     fn install_runtime(
         &mut self,
@@ -1015,7 +1102,7 @@ impl Programs {
 
     /// MDM's own yt-dlp, ffmpeg or gallery-dl, where there is none yet (#1801) or in place of
     /// the system's (#452, #571): downloaded and checked as usual, from then on the one used
-    /// (`cdo_tools::installed` and the like) and kept up to date. It goes on if the window is
+    /// (`mdm_tools::installed` and the like) and kept up to date. It goes on if the window is
     /// closed.
     fn install_own(
         &mut self,
@@ -1029,7 +1116,7 @@ impl Programs {
     }
 
     /// Every row's install of MDM's own copy of `t`, in the background
-    /// (`cdo_tools::autoupdate::install_own`: its progress shown as an update's, and the
+    /// (`mdm_tools::autoupdate::install_own`: its progress shown as an update's, and the
     /// automatic checks going on from it).
     fn start_install(
         t: Tool,
@@ -1041,8 +1128,8 @@ impl Programs {
         let (out, wake) = (slot.clone(), ctx.clone());
         let net = crate::settings::own_net();
         rt.spawn(async move {
-            let now = cdo_tools::autoupdate::unix_now();
-            let res = cdo_tools::autoupdate::install_own(&dir, t, &net, now).await;
+            let now = mdm_tools::autoupdate::unix_now();
+            let res = mdm_tools::autoupdate::install_own(&dir, t, &net, now).await;
             *out.lock().unwrap() = Some(res.map(|_| ()).map_err(|e| crate::errors::tools(&e)));
             wake.request_repaint();
         });
@@ -1064,12 +1151,12 @@ impl Programs {
         rt.spawn(async move {
             let mut failed = None;
             for t in tools {
-                let now = cdo_tools::autoupdate::unix_now();
-                let res = cdo_tools::autoupdate::check(
+                let now = mdm_tools::autoupdate::unix_now();
+                let res = mdm_tools::autoupdate::check(
                     &dir,
                     t,
                     &net,
-                    cdo_tools::autoupdate::Why::Asked,
+                    mdm_tools::autoupdate::Why::Asked,
                     now,
                 )
                 .await;
@@ -1097,7 +1184,7 @@ impl Programs {
         let slot: Answer = Arc::new(Mutex::new(None));
         let (out, wake) = (slot.clone(), ctx.clone());
         std::thread::spawn(move || {
-            let res = cdo_tools::autoupdate::go_back(&dir, t);
+            let res = mdm_tools::autoupdate::go_back(&dir, t);
             match &res {
                 Ok(Settled::Switched(i)) => tracing::info!("{} back to {}", t.name(), i.version),
                 Ok(Settled::Staged(i)) => {
@@ -1157,7 +1244,7 @@ impl Programs {
             let slot: Answer = Arc::new(Mutex::new(None));
             let (out, wake) = (slot.clone(), ctx.clone());
             std::thread::spawn(move || {
-                let res = cdo_tools::jsruntime::choose(&dir, &path)
+                let res = mdm_tools::jsruntime::choose(&dir, &path)
                     .map(|_| ())
                     .map_err(|e| crate::errors::tools(&e));
                 *out.lock().unwrap() = Some(res);
@@ -1176,7 +1263,7 @@ impl Programs {
             self.look();
         }
         // An update under way (here or by itself), or done since: the rows follow it.
-        if cdo_tools::autoupdate::generation() != self.seen {
+        if mdm_tools::autoupdate::generation() != self.seen {
             self.look();
         }
         if self.any_update_running() || self.updating.is_some() {
@@ -1189,7 +1276,7 @@ impl Programs {
                 let slot = Arc::new(Mutex::new(None));
                 let (out, wake) = (slot.clone(), ctx.clone());
                 std::thread::spawn(move || {
-                    let res = cdo_tools::chosen::choose(&dir, h, &path)
+                    let res = mdm_tools::chosen::choose(&dir, h, &path)
                         .map(|_| ())
                         .map_err(|e| crate::errors::tools(&e));
                     *out.lock().unwrap() = Some(res);
@@ -1199,12 +1286,18 @@ impl Programs {
                 self.error = None;
             }
         }
+        if crate::app::phone::active(ctx) {
+            return self.phone_page(ctx, rt);
+        }
         window(
             ctx,
             "video-helpers",
             // i18n: window title: where MDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
             "Helpers",
-            [500.0, 402.0],
+            [
+                500.0,
+                402.0 + crate::app::phone::phone_buttons_extra(ctx, 1),
+            ],
             false,
             winui::BG(),
             |ui, o| self.body(ui, o, rt),
@@ -1220,7 +1313,7 @@ impl Programs {
         if let Some(p) = self
             .dir
             .as_deref()
-            .and_then(|d| cdo_tools::autoupdate::checking(d, tool))
+            .and_then(|d| mdm_tools::autoupdate::checking(d, tool))
         {
             return Some(match p.fraction() {
                 Some(f) => fmt(
@@ -1240,7 +1333,7 @@ impl Programs {
             ));
         }
         let state = self.updates.of(tool);
-        let now = cdo_tools::autoupdate::unix_now();
+        let now = mdm_tools::autoupdate::unix_now();
         if let Some(u) = &state.updated
             && u.to == current.version
             && (0..UPDATED_SHOWN).contains(&(now - u.at))
@@ -1256,7 +1349,7 @@ impl Programs {
             return Some(t("Couldn't check for updates: MDM tries again later").to_owned());
         }
         match &state.latest {
-            Some(latest) if cdo_tools::autoupdate::is_newer(latest, &current.version) => {
+            Some(latest) if mdm_tools::autoupdate::is_newer(latest, &current.version) => {
                 Some(fmt(
                     // i18n: Helpers: a newer version of a helper exists ("Update" downloads it); {version} = its version
                     t("Version {version} available"),
@@ -1285,31 +1378,35 @@ impl Programs {
             // Painted text a screen reader couldn't see before (#1407).
             winui::readable(ui, name_rc, ("helper-name", k), h.name());
             let found = self.found[k].as_ref();
-            let chosen = self
-                .dir
-                .as_deref()
-                .and_then(|d| cdo_tools::chosen::chosen(d, h));
+            let chosen = self.chosen[k].clone();
             // One of the person's, maybe passed over (a gallery-dl too old, #236).
             let mine = chosen.is_some();
             let too_old = chosen
                 .as_ref()
-                .filter(|c| h == Helper::GalleryDl && cdo_tools::gallery::too_old(&c.version));
+                .filter(|c| h == Helper::GalleryDl && mdm_tools::gallery::too_old(&c.version));
             let checking = self.checking.as_ref().is_some_and(|(c, _)| *c == h);
             let downloading = self.installing.as_ref().is_some_and(|(i, _)| *i == h);
-            // Whether MDM downloads a copy of its own on this system and processor: yt-dlp
-            // almost everywhere, gallery-dl not on macOS nor Linux on ARM, ffmpeg on 64-bit
-            // Windows only (BtbN builds none for 32-bit Windows).
-            let has_own = match h {
-                Helper::YtDlp => cdo_tools::ytdlp_asset().is_some(),
-                Helper::GalleryDl => cdo_tools::gallery::asset().is_some(),
-                Helper::Ffmpeg => cdo_tools::ffmpeg::available(),
-            };
+            // Whether MDM downloads a copy of its own on this system and processor: where it
+            // doesn't, the row says so and offers "Use another program" (docs/windows-7.md).
+            let has_own = has_own(tool_of(h));
             // MDM's own copy, where MDM has one for this system and processor: back from the
             // person's own program, in place of the system's (which may be the person's to keep
             // up to date, #452, #571), or installed where there is none yet (#1801).
             let own_button =
-                OwnButton::of(mine, found.map(cdo_tools::Installed::is_system), has_own);
+                OwnButton::of(mine, found.map(mdm_tools::Installed::is_system), has_own);
+            // Windows 7 without the update its yt-dlp needs: yt-dlp's row says so and offers it
+            // in place of MDM's own copy, unless another program is the one in use.
+            let update_here = h == Helper::YtDlp
+                && crate::winupdate::needed()
+                && !mine
+                && !found.is_some_and(mdm_tools::Installed::is_system)
+                && !downloading;
+            if update_here && crate::winupdate::busy() {
+                ui.ctx()
+                    .request_repaint_after(std::time::Duration::from_millis(250));
+            }
             let status = match (too_old, found) {
+                _ if update_here => crate::winupdate::status_short(),
                 _ if downloading => downloading_own(self.dir.as_deref(), tool_of(h)),
                 _ if checking => {
                     // i18n: Video helpers: a program just chosen is being checked
@@ -1322,7 +1419,7 @@ impl Programs {
                     ),
                     &[
                         ("version", &old.version),
-                        ("oldest", cdo_tools::gallery::OLDEST),
+                        ("oldest", mdm_tools::gallery::OLDEST),
                     ],
                 ),
                 (None, Some(i)) if mine => crate::i18n::fmt(
@@ -1340,7 +1437,7 @@ impl Programs {
                 ),
                 (None, Some(i)) => crate::i18n::fmt(
                     // i18n: Video helpers: {version} = the version of MDM's own copy
-                    crate::i18n::t("Chief Download Officer's own copy, version {version}"),
+                    crate::i18n::t("Mister Download Manager's own copy, version {version}"),
                     &[("version", &i.version)],
                 ),
                 // Linux and macOS as before: there the system's package manager (or Homebrew)
@@ -1355,17 +1452,23 @@ impl Programs {
                 )
                 .to_owned(),
             };
-            let status_rc = winui::fit(
+            // Its version and where it is, selected and copied (D2527): to a screen reader a
+            // read-only text box named by its helper, which says the status.
+            winui::select_fit_named(
                 ui,
-                &p,
                 o.x + INSET,
                 y + 36.0,
                 &status,
-                winui::MUTED(),
+                if update_here && crate::winupdate::failed() {
+                    winui::ERROR()
+                } else {
+                    winui::MUTED()
+                },
                 o.x + 486.0,
+                false,
+                Some(h.name()),
                 ("helper", k),
             );
-            winui::readable(ui, status_rc, ("helper-status", k), &status);
             // Its updates: MDM's own copy's, or the person's to make (#1544).
             let name_end =
                 o.x + INSET + winui::text_width_font(&p, winui::tahoma_bold(), h.name()) + 10.0;
@@ -1377,7 +1480,11 @@ impl Programs {
             };
             self.update_row(ui, &p, o, y, name_end, tool_of(h), updates, rt);
             let busy = self.busy();
-            let own_label = own_button.label(tool_of(h));
+            let own_label = if update_here {
+                crate::winupdate::button_label()
+            } else {
+                own_button.label(tool_of(h))
+            };
             // As wide as their labels in this language (#192), side by side from the left.
             let [other_at, own_at] = winui::button_row_from_left(
                 &p,
@@ -1393,30 +1500,41 @@ impl Programs {
             };
             // i18n: file picker title; {name} = yt-dlp or ffmpeg
             let choose = crate::i18n::fmt(crate::i18n::t("Choose {name}"), &[("name", h.name())]);
-            let other = winui::button(
-                ui,
-                r(o, other_at.0, y - o.y + 46.0, other_at.1, 21.0),
-                // i18n: Video helpers: button: pick a program (yt-dlp or ffmpeg) already on the computer
-                "Use another program...",
-                if busy {
-                    ButtonKind::Disabled
-                } else {
-                    ButtonKind::Normal
-                },
-                false,
-                None,
-            );
+            // Not on Android: it runs no program an app saved itself, only the APK's own and
+            // what MDM installs for its Python (MDM's own copy, beside it).
+            let (other_at, own_at) = if cfg!(target_os = "android") {
+                ((other_at.0, 0.0), (other_at.0, own_at.1))
+            } else {
+                (other_at, own_at)
+            };
+            let other = (!cfg!(target_os = "android")).then(|| {
+                winui::button(
+                    ui,
+                    r(o, other_at.0, y - o.y + 46.0, other_at.1, 21.0),
+                    // i18n: Video helpers: button: pick a program (yt-dlp or ffmpeg) already on the computer
+                    "Use another program...",
+                    if busy {
+                        ButtonKind::Disabled
+                    } else {
+                        ButtonKind::Normal
+                    },
+                    false,
+                    None,
+                )
+            });
             // The same label on every row: said with its helper's name (#1407), the visible
             // label first so voice control finds it by what it shows.
-            winui::name(
-                &other,
-                &crate::i18n::fmt(
-                    // i18n: Helpers: the "Use another program..." button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
-                    crate::i18n::t("Use another program for {name}..."),
-                    &[("name", h.name())],
-                ),
-            );
-            if other.clicked() {
+            if let Some(other) = &other {
+                winui::name(
+                    other,
+                    &crate::i18n::fmt(
+                        // i18n: Helpers: the "Use another program..." button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl)
+                        crate::i18n::t("Use another program for {name}..."),
+                        &[("name", h.name())],
+                    ),
+                );
+            }
+            if other.as_ref().is_some_and(|b| b.clicked()) {
                 winui::start_pick(ui.ctx(), &format!("helper-{}", h.name()), move || {
                     crate::winui::file_dialog(&choose).pick_file()
                 });
@@ -1425,7 +1543,13 @@ impl Programs {
                 ui,
                 r(o, own_at.0, y - o.y + 46.0, own_at.1, 21.0),
                 own_label,
-                if own_button != OwnButton::Off && !busy {
+                if update_here {
+                    if crate::winupdate::offerable() {
+                        ButtonKind::Normal
+                    } else {
+                        ButtonKind::Disabled
+                    }
+                } else if own_button != OwnButton::Off && !busy {
                     ButtonKind::Normal
                 } else {
                     ButtonKind::Disabled
@@ -1445,12 +1569,14 @@ impl Programs {
                     ),
                 );
             }
-            if own_b.clicked()
+            if update_here && own_b.clicked() {
+                crate::winupdate::start(rt, ui.ctx());
+            } else if own_b.clicked()
                 && let Some(dir) = self.dir.clone()
             {
                 match own_button {
                     OwnButton::Forget => {
-                        self.error = cdo_tools::chosen::forget(&dir, h)
+                        self.error = mdm_tools::chosen::forget(&dir, h)
                             .err()
                             .map(|e| crate::errors::tools(&e));
                         self.look();
@@ -1483,8 +1609,27 @@ impl Programs {
         if auto != self.updates.auto
             && let Some(dir) = self.dir.as_deref()
         {
-            cdo_tools::autoupdate::set_auto(dir, auto);
+            mdm_tools::autoupdate::set_auto(dir, auto);
             self.updates.auto = auto;
+        }
+        // On a metered connection too (#2486): unticked, the automatic checks wait for another
+        // network. The system says which connections are metered (`crate::metered`).
+        {
+            let mut on_metered = self.updates.on_metered;
+            winui::checkbox(
+                ui,
+                o + egui::vec2(32.0, 350.0),
+                &mut on_metered,
+                // i18n: Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+                "Also on a metered connection",
+                enabled && auto,
+            );
+            if on_metered != self.updates.on_metered
+                && let Some(dir) = self.dir.as_deref()
+            {
+                mdm_tools::autoupdate::set_on_metered(dir, on_metered);
+                self.updates.on_metered = on_metered;
+            }
         }
         let [check_at, close_at] = winui::button_row(
             &p,
@@ -1497,8 +1642,8 @@ impl Programs {
         };
         // MDM's earlier Deno counts as its runtime's own copy: its update brings Node.js (#1570).
         let earlier_deno = self.runtime.as_ref().is_some_and(|r| {
-            r.from == cdo_tools::jsruntime::Origin::Own
-                && r.kind == cdo_tools::jsruntime::Kind::Deno
+            r.from == mdm_tools::jsruntime::Origin::Own
+                && r.kind == mdm_tools::jsruntime::Kind::Deno
         });
         let own: Vec<Tool> = Tool::ALL
             .into_iter()
@@ -1507,6 +1652,15 @@ impl Programs {
             })
             .collect();
         let y = 370.0;
+        // A phone: the two big across the page.
+        let (check_r, close_r) = crate::app::phone::pair_or(
+            ui.ctx(),
+            o,
+            y,
+            500.0,
+            r(o, check_at.0, y, check_at.1, 21.0),
+            r(o, close_at.0, y, close_at.1, 21.0),
+        );
         // What failed, left of the buttons.
         if let Some(e) = &self.error {
             let x = winui::note_mark(
@@ -1516,21 +1670,22 @@ impl Programs {
                 o.y + y + 15.0,
                 Some(crate::icons::Mark::Fail),
             );
-            let rc = winui::fit(
+            // A read-only text box that says the error (no name: it says what it is).
+            winui::select_fit_named(
                 ui,
-                &p,
                 x,
                 o.y + y + 15.0,
                 e,
                 winui::ERROR(),
                 o.x + check_at.0 - 8.0,
+                false,
+                None,
                 "helper-error",
             );
-            winui::readable(ui, rc, ("helpers", "error"), e);
         }
         if winui::button(
             ui,
-            r(o, check_at.0, y, check_at.1, 21.0),
+            check_r,
             // i18n: Helpers: button: look for newer versions of MDM's own helpers now, and install them
             "Check for updates",
             if own.is_empty() || self.busy() || self.any_update_running() {
@@ -1546,14 +1701,7 @@ impl Programs {
         {
             self.update(own, dir, rt, ui.ctx());
         }
-        let close = winui::button(
-            ui,
-            r(o, close_at.0, y, close_at.1, 21.0),
-            "Close",
-            ButtonKind::Default,
-            false,
-            None,
-        );
+        let close = winui::button(ui, close_r, "Close", ButtonKind::Default, false, None);
         if close.clicked() || winui::escape_pressed(ui) || winui::enter_pressed(ui) {
             Outcome::Done(())
         } else {
@@ -1591,7 +1739,7 @@ impl Programs {
             // "Update" and "Go back to ..." repeat on every row: a screen reader says each
             // with its helper's name (#1407); the runtime's is "Node.js", not "node".
             let for_tool = match t {
-                Tool::Node => cdo_tools::jsruntime::Kind::Node.label(),
+                Tool::Node => mdm_tools::jsruntime::Kind::Node.label(),
                 _ => t.name(),
             };
             let mut row: Vec<(&str, f32, f32)> = Vec::new();
@@ -1604,7 +1752,7 @@ impl Programs {
                 || self
                     .dir
                     .as_deref()
-                    .is_some_and(|d| cdo_tools::autoupdate::checking(d, t).is_some());
+                    .is_some_and(|d| mdm_tools::autoupdate::checking(d, t).is_some());
             let kind = if busy {
                 ButtonKind::Disabled
             } else {
@@ -1687,7 +1835,7 @@ impl Programs {
         self.dir.as_deref().is_some_and(|d| {
             Tool::ALL
                 .iter()
-                .any(|t| cdo_tools::autoupdate::checking(d, *t).is_some())
+                .any(|t| mdm_tools::autoupdate::checking(d, *t).is_some())
         })
     }
 
@@ -1705,7 +1853,7 @@ impl Programs {
         k: usize,
         rt: &tokio::runtime::Handle,
     ) {
-        use cdo_tools::jsruntime::{Kind, Origin};
+        use mdm_tools::jsruntime::{Kind, Origin};
         let y = o.y + 8.0 + k as f32 * 78.0;
         // i18n: Video helpers: the row of the JavaScript runtime (Node.js, Deno...) yt-dlp needs for YouTube's videos
         let title = crate::i18n::t("JavaScript runtime (for YouTube)");
@@ -1747,10 +1895,10 @@ impl Programs {
             );
             winui::readable(ui, what_rc, ("helper-what", k), what);
         }
-        let available = cdo_tools::jsruntime::available();
+        let available = mdm_tools::jsruntime::available();
         let path_of =
-            |r: &cdo_tools::jsruntime::Runtime| crate::i18n::ltr(&r.exe.display().to_string());
-        let named = |r: &cdo_tools::jsruntime::Runtime| match &r.version {
+            |r: &mdm_tools::jsruntime::Runtime| crate::i18n::ltr(&r.exe.display().to_string());
+        let named = |r: &mdm_tools::jsruntime::Runtime| match &r.version {
             Some(v) => format!("{} {v}", r.kind.label()),
             None => r.kind.label().to_owned(),
         };
@@ -1777,7 +1925,7 @@ impl Programs {
                 (Origin::Own, Kind::Node) => {
                     let own = crate::i18n::fmt(
                         // i18n: Video helpers: MDM's own Node.js is the JavaScript runtime; {runtime} = "Node.js" and its version
-                        crate::i18n::t("{runtime}, Chief Download Officer's own copy"),
+                        crate::i18n::t("{runtime}, Mister Download Manager's own copy"),
                         &[("runtime", &named(r))],
                     );
                     match &updates {
@@ -1785,6 +1933,11 @@ impl Programs {
                         None => own,
                     }
                 }
+                // Windows 7's build: the QuickJS that came with its yt-dlp, updated with it.
+                (Origin::Own, Kind::QuickJs) => crate::i18n::fmt(
+                    crate::i18n::t("{runtime}, Mister Download Manager's own copy"),
+                    &[("runtime", &named(r))],
+                ),
                 (Origin::Own, _) => crate::i18n::fmt(
                     // i18n: Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
                     crate::i18n::t(
@@ -1795,6 +1948,9 @@ impl Programs {
             }
         } else if available {
             crate::i18n::t("Not installed yet").to_owned()
+        } else if mdm_tools::update::WINDOWS_7 {
+            // i18n: Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+            crate::i18n::t("QuickJS comes with MDM's yt-dlp for Windows 7").to_owned()
         } else {
             // i18n: Video helpers: MDM can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
             crate::i18n::t(
@@ -1802,22 +1958,24 @@ impl Programs {
             )
             .to_owned()
         };
-        let status_rc = winui::fit(
+        winui::select_fit_named(
             ui,
-            p,
             o.x + INSET,
             y + 36.0,
             &status,
             winui::MUTED(),
             o.x + 486.0,
+            false,
+            Some(title),
             ("helper", k),
         );
-        winui::readable(ui, status_rc, ("helper-status", k), &status);
         let chosen = runtime.as_ref().is_some_and(|r| r.from == Origin::Chosen);
         // MDM's own copy, as the helpers' rows bring it: back from a chosen runtime, or
         // downloaded where the computer has none ("Install Node.js") or only MDM's earlier Deno
         // (which it replaces, as the system's copy of a helper); never in place of the
         // computer's own runtime.
+        // (Windows 7's QuickJS, MDM's own, comes with its yt-dlp: nothing to install, `available`
+        // is false there.)
         let own_button = OwnButton::of(
             chosen,
             runtime
@@ -1844,26 +2002,36 @@ impl Programs {
         // i18n: file picker title: choose a JavaScript runtime's program (node.exe, deno.exe, qjs.exe, bun.exe)
         let choose = crate::i18n::t("Choose a JavaScript runtime (Node.js, Deno, QuickJS or Bun)")
             .to_owned();
-        let other = winui::button(
-            ui,
-            r(o, other_at.0, y - o.y + 46.0, other_at.1, 21.0),
-            "Use another program...",
-            if busy {
-                ButtonKind::Disabled
-            } else {
-                ButtonKind::Normal
-            },
-            false,
-            None,
-        );
+        // Not on Android (as the helpers' rows): the APK's QuickJS is its runtime.
+        let (other_at, own_at) = if cfg!(target_os = "android") {
+            ((other_at.0, 0.0), (other_at.0, own_at.1))
+        } else {
+            (other_at, own_at)
+        };
+        let other = (!cfg!(target_os = "android")).then(|| {
+            winui::button(
+                ui,
+                r(o, other_at.0, y - o.y + 46.0, other_at.1, 21.0),
+                "Use another program...",
+                if busy {
+                    ButtonKind::Disabled
+                } else {
+                    ButtonKind::Normal
+                },
+                false,
+                None,
+            )
+        });
         // The same label on every row: said with what it chooses (#1407), the visible label
         // first so voice control finds it by what it shows.
-        winui::name(
-            &other,
-            // i18n: Helpers: the "Use another program..." button's name for a screen reader, on the JavaScript runtime's row (Node.js, Deno, QuickJS or Bun)
-            crate::i18n::t("Use another program as the JavaScript runtime..."),
-        );
-        if other.clicked() {
+        if let Some(other) = &other {
+            winui::name(
+                other,
+                // i18n: Helpers: the "Use another program..." button's name for a screen reader, on the JavaScript runtime's row (Node.js, Deno, QuickJS or Bun)
+                crate::i18n::t("Use another program as the JavaScript runtime..."),
+            );
+        }
+        if other.as_ref().is_some_and(|b| b.clicked()) {
             winui::start_pick(ui.ctx(), "helper-js-runtime", move || {
                 crate::winui::file_dialog(&choose).pick_file()
             });
@@ -1888,7 +2056,15 @@ impl Programs {
                 &crate::i18n::fmt(
                     // i18n: Helpers: the "Use MDM's own copy" button's name for a screen reader; {name} = the helper (Node.js)
                     crate::i18n::t("Use MDM's own copy of {name}"),
-                    &[("name", Kind::Node.label())],
+                    // Windows 7's own: the QuickJS that comes with its yt-dlp.
+                    &[(
+                        "name",
+                        if mdm_tools::update::WINDOWS_7 {
+                            Kind::QuickJs.label()
+                        } else {
+                            Kind::Node.label()
+                        },
+                    )],
                 ),
             );
         }
@@ -1896,7 +2072,7 @@ impl Programs {
             && let Some(dir) = self.dir.clone()
         {
             if chosen {
-                self.error = cdo_tools::jsruntime::forget(&dir)
+                self.error = mdm_tools::jsruntime::forget(&dir)
                     .err()
                     .map(|e| crate::errors::tools(&e));
                 self.look();
@@ -1914,7 +2090,7 @@ impl Programs {
 }
 
 /// MDM's own helpers kept up to date while it runs (#1544): a few seconds after the start, then
-/// every [`Keeper::EVERY`], the checks that are due (`cdo_tools::autoupdate::run_due`: each tool
+/// every [`Keeper::EVERY`], the checks that are due (`mdm_tools::autoupdate::run_due`: each tool
 /// at most as often as its own interval, remembered across starts), off the window's thread.
 #[derive(Default)]
 pub struct Keeper {
@@ -1929,7 +2105,7 @@ impl Keeper {
     pub const EVERY: std::time::Duration = std::time::Duration::from_secs(15 * 60);
 
     /// Start a round when one is due: `started` is when MDM started. Off-screen test runs (and
-    /// tests) only when CDO_HELPER_UPDATES=1 says so: their tools folder is a test's.
+    /// tests) only when MDM_HELPER_UPDATES=1 says so: their tools folder is a test's.
     pub fn tick(
         &mut self,
         rt: &tokio::runtime::Handle,
@@ -1937,7 +2113,7 @@ impl Keeper {
         ctx: Option<&egui::Context>,
     ) {
         use std::sync::atomic::Ordering;
-        let asked = std::env::var_os("CDO_HELPER_UPDATES").is_some_and(|v| v == "1");
+        let asked = std::env::var_os("MDM_HELPER_UPDATES").is_some_and(|v| v == "1");
         if (cfg!(test) || crate::offscreen()) && !asked {
             return;
         }
@@ -1954,7 +2130,7 @@ impl Keeper {
             }
             return;
         }
-        let Some(dir) = cdo_tools::tools_dir() else {
+        let Some(dir) = mdm_tools::tools_dir() else {
             return;
         };
         self.last = Some(std::time::Instant::now());
@@ -1962,8 +2138,16 @@ impl Keeper {
         let running = self.running.clone();
         let net = crate::settings::own_net();
         rt.spawn(async move {
-            let now = cdo_tools::autoupdate::unix_now();
-            for (tool, found) in cdo_tools::autoupdate::run_due(&dir, &net, now).await {
+            // A metered connection (a phone's hotspot, a capped plan): the automatic round waits
+            // for the next look, unless Helpers says "Also on a metered connection" (#2486).
+            // Asked here, off the window's thread, as `metered::Watch` asks.
+            if !mdm_tools::autoupdate::read(&dir).on_metered && metered() {
+                tracing::info!("helper update check: the connection is metered: it waits");
+                running.store(false, Ordering::Release);
+                return;
+            }
+            let now = mdm_tools::autoupdate::unix_now();
+            for (tool, found) in mdm_tools::autoupdate::run_due(&dir, &net, now).await {
                 tracing::info!("helper update check: {}: {found:?}", tool.name());
             }
             running.store(false, Ordering::Release);
@@ -1971,9 +2155,37 @@ impl Keeper {
     }
 }
 
+/// Whether the connection is metered for the automatic helper checks (#2486), as the system says
+/// (`metered::System`, #2577, which an off-screen test run can set with `MDM_LAB_METERED`). Not
+/// told: on Windows 8 and later that means no internet connection or no answer, and the checks
+/// wait; elsewhere nothing is ever told, and they go: macOS, Linux without NetworkManager, and
+/// Windows 7's build (Windows 7 tells programs nothing about metered connections, so waiting
+/// there would stop the automatic updates for good).
+fn metered() -> bool {
+    use crate::metered::Probe as _;
+    metered_when(
+        crate::metered::System.read().map(|s| s.metered),
+        cfg!(all(windows, not(target_vendor = "win7"))),
+    )
+}
+
+/// [`metered`]'s rule: the system's answer, else `windows` (not told counts as metered there).
+fn metered_when(told: Option<bool>, windows: bool) -> bool {
+    told.unwrap_or(windows)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// #2486: the system's answer decides; not told, Windows waits and the others go.
+    #[test]
+    fn helper_checks_wait_on_a_metered_connection() {
+        assert!(metered_when(Some(true), false));
+        assert!(!metered_when(Some(false), true));
+        assert!(metered_when(None, true));
+        assert!(!metered_when(None, false));
+    }
 
     /// Opening the first start's page or Helpers runs no program on the window's thread: a
     /// runtime on the computer that must be asked for its version is asked from `show`, on a
@@ -1984,10 +2196,10 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let tools = dir.path().join("tools");
         std::fs::create_dir_all(&tools).unwrap();
-        let before = cdo_tools::jsruntime::probes();
+        let before = mdm_tools::jsruntime::probes();
         let first = Offer::with_dir(Some(tools.clone()));
         let helpers = Programs::with_dir(Some(tools.clone()));
-        assert_eq!(cdo_tools::jsruntime::probes(), before);
+        assert_eq!(mdm_tools::jsruntime::probes(), before);
         // Whatever this computer has, it is either known now or left to the probe.
         assert!(first.probe.slot.is_none() && helpers.probe.slot.is_none());
         if helpers.probe.wanted {
@@ -2030,8 +2242,8 @@ mod tests {
     }
 
     /// #1839: the page downloads nothing by itself: made and read, every missing helper only
-    /// offers its Install button, and an empty tools folder has yt-dlp to install (ffmpeg too on
-    /// Windows, where MDM has its own).
+    /// offers its Install button, and an empty tools folder has yt-dlp to install (ffmpeg too,
+    /// where MDM has its own and the system has none).
     #[test]
     fn the_helpers_page_downloads_nothing_unasked() {
         let dir = tempfile::tempdir().unwrap();
@@ -2043,12 +2255,14 @@ mod tests {
         for t in offer.rows() {
             assert!(!offer.installing(t));
         }
+        // yt-dlp: to install wherever MDM has its own copy (not in Windows 7's build, #2657).
         if !offer.have.ytdlp {
-            assert!(offer.installable(Tool::YtDlp));
+            assert_eq!(offer.installable(Tool::YtDlp), has_own(Tool::YtDlp));
         }
+        // ffmpeg: wherever MDM has its own build (Windows, Linux and macOS, #2737).
         assert_eq!(
             offer.installable(Tool::Ffmpeg),
-            cfg!(windows) && !offer.have.ffmpeg
+            has_own(Tool::Ffmpeg) && !offer.have.ffmpeg
         );
         // Nothing was written in the tools folder.
         assert_eq!(std::fs::read_dir(&tools).unwrap().count(), 0);
