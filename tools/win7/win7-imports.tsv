@@ -204,6 +204,7 @@ kernel32.dll	HeapReAlloc	5.1	docs: sdk-api-src/content/heapapi/nf-heapapi-heapre
 kernel32.dll	HeapSize	5.1	docs: sdk-api-src/content/heapapi/nf-heapapi-heapsize.md (Windows XP [desktop apps | UWP apps])
 kernel32.dll	InitializeConditionVariable	6.0	docs: sdk-api-src/content/synchapi/nf-synchapi-initializeconditionvariable.md (Windows Vista [desktop apps | UWP apps])
 kernel32.dll	InitializeCriticalSection	5.1	docs: sdk-api-src/content/synchapi/nf-synchapi-initializecriticalsection.md (Windows XP [desktop apps | UWP apps])
+kernel32.dll	InitializeCriticalSectionAndSpinCount	5.1	docs: sdk-api-src/content/synchapi/nf-synchapi-initializecriticalsectionandspincount.md (Windows XP [desktop apps | UWP apps])
 kernel32.dll	InitializeCriticalSectionEx	6.0	docs: sdk-api-src/content/synchapi/nf-synchapi-initializecriticalsectionex.md (Windows Vista [desktop apps | UWP apps])
 kernel32.dll	InitializeSListHead	5.1	docs: sdk-api-src/content/interlockedapi/nf-interlockedapi-initializeslisthead.md (Windows XP [desktop apps | UWP apps])
 kernel32.dll	InitializeSRWLock	6.0	docs: sdk-api-src/content/synchapi/nf-synchapi-initializesrwlock.md (Windows Vista [desktop apps | UWP apps])
