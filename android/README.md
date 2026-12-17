@@ -1,7 +1,7 @@
 # Chief Download Officer for Android
 
 The Android app: CDO's own engine and interface (crates/app) in a GameActivity, laid out for a
-phone. `crates/android` is the native library the activity loads (`libmdm.so`); this folder is
+phone. `crates/android` is the native library the activity loads (`libcdo.so`); this folder is
 the Gradle project around it: the activity, what keeps downloads going in the background and
 their notifications (`Transfers.kt`), Android's keystore, alarms, clipboard, pickers and intents
 for the app (`Platform.kt`, `Picker.kt`), and the helper programs the APK carries.
@@ -41,7 +41,7 @@ Everything else is the same: files, torrents, queues, the Scheduler, the phone l
   NDK): on Linux and macOS the build makes it itself the first time (with `nasm`, `meson`,
   `ninja`, `pkg-config`, `perl` and `zip`; some 20 minutes per ABI, then kept in
   `app/build/ffmpeg`); on Windows, or to skip that, give it CI's zips:
-  `-Pmdm.ffmpeg=<folder>` (or `CDO_ANDROID_FFMPEG`) with the `ffmpeg-android-<abi>` artifacts of
+  `-Pcdo.ffmpeg=<folder>` (or `CDO_ANDROID_FFMPEG`) with the `ffmpeg-android-<abi>` artifacts of
   the *ffmpeg for Android* workflow's run for your commit
   (`gh run download <run> -p 'ffmpeg-android-*' -D <folder>`). A zip from another recipe than the
   checkout's is refused (its `recipe.sha256`)
@@ -58,8 +58,8 @@ type: it runs no batch file).
 ```sh
 cd android
 gradle assembleFullDebug                               # arm64-v8a, the phones most people have
-gradle assemblePlayDebug -Pmdm.abis=x86_64             # the Play edition, for the emulator
-gradle assembleFullDebug -Pmdm.abis=arm64-v8a,armeabi-v7a,x86_64
+gradle assemblePlayDebug -Pcdo.abis=x86_64             # the Play edition, for the emulator
+gradle assembleFullDebug -Pcdo.abis=arm64-v8a,armeabi-v7a,x86_64
 ```
 
 Or from the repository's root, with the JDK, the SDK and Gradle found for you (the same on
@@ -72,10 +72,10 @@ profile, installed with adb): `node tools/android/build-android.mjs dev --instal
 signed with the debug key.
 
 The APKs are `app/build/outputs/apk/<edition>/debug/app-<edition>-debug.apk`; install one with
-`adb install -r`. Other properties: `-Pmdm.cargoProfile=dev` (a quicker, larger `libmdm.so`;
+`adb install -r`. Other properties: `-Pcdo.cargoProfile=dev` (a quicker, larger `libcdo.so`;
 CI uses `android-ci`, the release's optimisation without its whole-program pass),
-`-Pmdm.skipCargo=true` (use the `libmdm.so` an earlier build left), `-Pmdm.sevenZipRar=false`
-(7-Zip without its RAR code), `-Pmdm.versionName=<X.Y.Z…>` (another versionName of the workspace's release, for exceptions:
+`-Pcdo.skipCargo=true` (use the `libcdo.so` an earlier build left), `-Pcdo.sevenZipRar=false`
+(7-Zip without its RAR code), `-Pcdo.versionName=<X.Y.Z…>` (another versionName of the workspace's release, for exceptions:
 the workspace's own already says `0.6.0-pre.1` between releases). Each edition's Rust build has its own target folder (`android-<edition>` under
 `CARGO_TARGET_DIR`, else under the repository's `target/`). The versionCode comes from git:
 the minutes from 2026-01-01 to the commit's time ([RELEASING.md](RELEASING.md#the-version)).
@@ -139,7 +139,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
       user set is reached. No other foreground service type fits: it is not a data sync, a media
       playback or a user-initiated transfer, and it lasts as long as the user keeps sharing."*
 - [ ] **Native libraries read-only** (Android 17, API 37, for what an app loads itself):
-      `libmdm.so`, the helpers' programs and the Play edition's yt-dlp are installed by the
+      `libcdo.so`, the helpers' programs and the Play edition's yt-dlp are installed by the
       system from the APK (`nativeLibraryDir`, read-only), ffmpeg's libraries with them; what CDO
       unpacks itself (Python's standard library and its extension modules) is made read-only
       once unpacked (`crates/tools/src/android.rs`). The APK keeps `extractNativeLibs`
@@ -199,7 +199,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   with no time limit), on older ones by a data sync foreground service. Its notification says
   how they go ("2 downloading, 1.25 MB/sec") and has **Stop All**; each download has its own
   (a progress bar, its figures, **Stop**), and one that completes says so, with **Open**. The
-  notifications are told once a second by a thread of their own in `libmdm.so`
+  notifications are told once a second by a thread of their own in `libcdo.so`
   (`crates/app/src/android/notices.rs`), which reads the downloads themselves: they keep moving
   with the app in the background, when the interface draws nothing. **Stop** and **Stop All**
   stop the downloads at once there too. What the window does besides drawing (a queue's next

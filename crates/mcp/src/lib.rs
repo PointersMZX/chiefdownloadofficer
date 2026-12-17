@@ -363,9 +363,7 @@ fn explain(answer: Result<String, String>) -> Result<String, String> {
             );
         }
         "gone" => {
-            return Err(
-                "Chief Download Officer is closing; try again once it has started.".into(),
-            );
+            return Err("Chief Download Officer is closing; try again once it has started.".into());
         }
         // The channel itself, not an answer: more connections than it takes at once, or a
         // request over its line limit. Neither is a success.

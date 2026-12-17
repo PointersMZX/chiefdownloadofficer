@@ -52,6 +52,8 @@ pub struct Payload {
     /// `crash`, `freeze` or `panic`.
     pub kind: String,
     pub signature: String,
+    /// The app's own version: the relay's schema names it by upstream's word, as the report's
+    /// other on-wire identifiers do (the same reason MDMGEO and MDMCRSH are left as they are).
     pub mdm: Cdo,
     pub os: Os,
     #[serde(default, skip_serializing_if = "String::is_empty")]

@@ -3,8 +3,8 @@
 //! browser-like connection" and the proxy's login, #1960) and for one download (its Properties →
 //! Connection...), and applied to the engine's request.
 
-use egui::{Pos2, Ui, vec2};
 use cdo_ipc::siterules::{self, HeaderError};
+use egui::{Pos2, Ui, vec2};
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
 
 use crate::model::OwnRequest;

@@ -1670,9 +1670,8 @@ mod tests {
     fn a_32_bit_entry_read_first_is_found_in_the_way() {
         let ours = Holder::Alive(PathBuf::from(r"I:\CDO\chiefdownloadofficer-nmhost.exe"));
         let other = Holder::Alive(PathBuf::from(r"C:\Old\chiefdownloadofficer-nmhost.exe"));
-        let gone = Holder::ManifestGone(PathBuf::from(
-            r"C:\Gone\com.chiefdownloadofficer.host.json",
-        ));
+        let gone =
+            Holder::ManifestGone(PathBuf::from(r"C:\Gone\com.chiefdownloadofficer.host.json"));
         let entries =
             |user: Option<&Holder>, m32: Option<&Holder>, m64: Option<&Holder>| HostEntries {
                 user: user.cloned(),

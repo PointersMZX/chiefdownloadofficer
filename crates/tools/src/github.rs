@@ -368,8 +368,8 @@ mod tests {
     }
 
     const CDO: &str = "PointersMZX/chiefdownloadofficer";
-    const ZIP: &str = "ChiefDownloadOfficer-9.9.9-x64.zip";
-    const SETUP: &str = "ChiefDownloadOfficer-9.9.9-setup.exe";
+    const ZIP: &str = "MisterDownloadManager-9.9.9-x64.zip";
+    const SETUP: &str = "MisterDownloadManager-9.9.9-setup.exe";
 
     /// A release on the fake GitHub: its repository, its tag, its files as (name, fixture).
     type FakeRelease<'a> = (&'a str, &'a str, &'a [(&'a str, &'a str)]);

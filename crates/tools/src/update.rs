@@ -563,8 +563,8 @@ Connection: close
 
     #[tokio::test]
     async fn a_release_file_is_taken_only_from_a_list_signed_by_mdm() {
-        let zip = "ChiefDownloadOfficer-9.9.9-x64.zip";
-        let setup = "ChiefDownloadOfficer-9.9.9-setup.exe";
+        let zip = "MisterDownloadManager-9.9.9-x64.zip";
+        let setup = "MisterDownloadManager-9.9.9-setup.exe";
         let assets = |base: &str| -> Vec<(String, String)> {
             ["SHA256SUMS.txt", "SHA256SUMS.txt.sig", zip, setup]
                 .iter()
@@ -591,7 +591,7 @@ Connection: close
         let out = dir.path().join("out");
         unzip(&file, &out).unwrap();
         assert_eq!(
-            std::fs::read(single_folder(&out).join("chiefdownloadofficer.exe")).unwrap(),
+            std::fs::read(single_folder(&out).join("misterdownloadmanager.exe")).unwrap(),
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
@@ -827,7 +827,6 @@ Connection: close
         }
     }
 
-
     /// Linux: the package manager that owns the program decides; the plain programs elsewhere.
     #[test]
     fn a_linux_copy_knows_its_package_manager() {
@@ -872,10 +871,7 @@ Connection: close
             app_bundle(exe).as_deref(),
             Some(Path::new("/Applications/Chief Download Officer.app"))
         );
-        assert_eq!(
-            app_bundle(Path::new("/usr/bin/chiefdownloadofficer")),
-            None
-        );
+        assert_eq!(app_bundle(Path::new("/usr/bin/chiefdownloadofficer")), None);
     }
 
     fn write(root: &Path, files: &[(&str, &str)]) {
@@ -944,7 +940,7 @@ Connection: close
         let updated = [("extension/manifest.json", "new"), ("cdo.exe", "new")];
         let aside = [
             (".cdo-replaced/extension/manifest.json", "old"),
-            (".cdo-replaced/mdm.exe", "old"),
+            (".cdo-replaced/cdo.exe", "old"),
         ];
         assert_eq!(
             files(&target),
@@ -1010,6 +1006,7 @@ Connection: close
             expect(&[
                 ("extension/background.js", "old"),
                 ("cdo-nmhost.exe", "old"),
+                ("mdm.exe", "old"),
                 ("cdo.exe", "new"),
             ])
         );
@@ -1116,7 +1113,7 @@ Connection: close
         let zip_path = root.path().join("r.zip");
         let mut w = zip::ZipWriter::new(std::fs::File::create(&zip_path).unwrap());
         let opts = zip::write::SimpleFileOptions::default();
-        w.start_file("ChiefDownloadOfficer-9.9.9-x64/mdm.exe", opts)
+        w.start_file("ChiefDownloadOfficer-9.9.9-x64/cdo.exe", opts)
             .unwrap();
         w.write_all(b"exe").unwrap();
         w.start_file("../escape.txt", opts).unwrap();

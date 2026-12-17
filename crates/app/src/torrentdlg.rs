@@ -8,8 +8,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use egui::{Color32, Pos2, Rect, Stroke, Ui, pos2};
 use cdo_torrent::{Lookup, LookupStatus, Meta, Source};
+use egui::{Color32, Pos2, Rect, Stroke, Ui, pos2};
 
 use crate::dialogs::{Outcome, window};
 use crate::model::{Category, category_folder};
@@ -3120,8 +3120,8 @@ fn file_tree(
 mod tests {
     use super::*;
     use crate::phonefiletree::Tri;
-    use egui::vec2;
     use cdo_torrent::FileEntry;
+    use egui::vec2;
 
     /// #92: a magnet's wait says what is happening and where the peers came from; after
     /// `HINT_AFTER` without an answer, what may be wrong.

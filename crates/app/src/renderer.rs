@@ -3632,10 +3632,7 @@ mod tests {
             assert!(failed.ends_with("llvmpipe-failed.txt"));
         }
         // Mesa's own DLLs count as OpenGL's driver in a freeze's or a crash's stack.
-        let stack = [
-            Some("libgallium_wgl.dll"),
-            Some("chiefdownloadofficer.exe"),
-        ];
+        let stack = [Some("libgallium_wgl.dll"), Some("chiefdownloadofficer.exe")];
         assert_eq!(
             gl_driver_frame(stack, None).as_deref(),
             Some("libgallium_wgl.dll")

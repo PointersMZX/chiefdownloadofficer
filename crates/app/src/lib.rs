@@ -1439,5 +1439,4 @@ mod tests {
         }
         assert!(found.is_empty(), "windows without the app id: {found:?}");
     }
-
 }

@@ -2056,9 +2056,8 @@ mod tests {
             docs.push(cdo_ipc::extension::help_doc(why));
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
-        let site =
-            regex::Regex::new(r"https://chiefdownloadofficer\.com/help/([\w.-]*)(#[\w-]+)?")
-                .unwrap();
+        let site = regex::Regex::new(r"https://chiefdownloadofficer\.com/help/([\w.-]*)(#[\w-]+)?")
+            .unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];
         while let Some(dir) = dirs.pop() {

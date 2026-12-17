@@ -191,7 +191,7 @@ fn a_real_freeze_sends_only_its_fields() {
             "freeze",
             "id",
             "kind",
-            "cdo",
+            "mdm",
             "os",
             "renderer",
             "schema",

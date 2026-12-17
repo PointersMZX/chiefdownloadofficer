@@ -95,7 +95,7 @@
 // takes, 100 at most, the toolbar button's tip, a server stopped ending the batch, #1596),
 // byhand (the copy loaded here by hand says so in its popup, with its browser's store, #1613),
 // access (no access to web sites yet, Firefox before 127: the popup says so and its button asks),
-// version (the popup says the app's version as people read it, 0.6.0-pre.1 between releases, from
+// version (the popup says the app's version as people read it, 0.6.0-beta.1 between releases, from
 // either manifest; the app of that version isn't called older, #2471),
 // part (the button's menu's "Download a part from here...": the Download video window, its part
 // starting where the player is, #1662), calm (the button round in a feed and whole over a big
@@ -4485,7 +4485,7 @@ const CASES = {
     const log = path.join(data, "logs", "cdo.log");
     const from = fs.existsSync(log) ? fs.statSync(log).size : 0;
     const label = "Download all links with Chief Download Officer";
-    const help = "https://chiefdownloadofficer.com/help/browser-help.html";
+    const help = "https://github.com/PointersMZX/chiefdownloadofficer/blob/main/docs/browser-help.md";
     // The tabs open now (the help page's, when the extension explains a failure).
     const tabs = () =>
       t.kind === "chromium"
@@ -5533,7 +5533,7 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     }
   },
 
-  // #2471: the add-on says the app's version as people read it (0.6.0-pre.1 between releases),
+  // #2471: the add-on says the app's version as people read it (0.6.0-beta.1 between releases),
   // whatever number the browser took (tools/release/version.py: Firefox's has no version_name and
   // is decoded), and the app, of the same version, isn't called older (no update-app).
   async version(t) {

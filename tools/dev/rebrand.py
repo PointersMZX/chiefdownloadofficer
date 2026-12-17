@@ -52,30 +52,36 @@ SKIP_FILES = {"CHANGELOG.md", "ROADMAP.md"}
 
 # Whole-word acronym: MDMGEO, MDMCRSH, MDMP, MDMH, MDMOpenEvents, MDMDragOut
 # are on-disk formats or IPC names and must not change.
-ACRONYM = re.compile(r"(?<![A-Za-z0-9])CDO(?![A-Za-z0-9])")
-ACRONYM_POSSESSIVE = re.compile(r"(?<![A-Za-z0-9])CDO's(?![A-Za-z0-9])")
-ACRONYM_PLURAL = re.compile(r"(?<![A-Za-z0-9])CDOs(?![A-Za-z0-9])")
+ACRONYM = re.compile(r"(?<![A-Za-z0-9])MDM(?![A-Za-z0-9])")
+ACRONYM_POSSESSIVE = re.compile(r"(?<![A-Za-z0-9])MDM's(?![A-Za-z0-9])")
+ACRONYM_PLURAL = re.compile(r"(?<![A-Za-z0-9])MDMs(?![A-Za-z0-9])")
 # Package references: "cdo-app", cdo_engine, [dependencies.cdo-ipc], "cdo".
 PACKAGE = re.compile(r'(?<![A-Za-z0-9_-])mdm(?=[-"\]\s/,])')
-LIB = re.compile(r'(?<![A-Za-z0-9_])cdo_')
+LIB = re.compile(r'(?<![A-Za-z0-9_])mdm_')
 # Type names: Cdo, PeerMdm, but not CDO and not "Mdms".
-TYPE = re.compile(r"(?<![A-Za-z0-9_])Cdo(?![a-z])")
+TYPE = re.compile(r"(?<![A-Za-z0-9_])Mdm(?![a-z])")
 # File names: cdo.json, cdo.part, cdo.iss, cdo/pieces.
 FILENAME = re.compile(r'(?<![A-Za-z0-9_./-])mdm(?=[./\\])')
 
 TEXT_RULES = [
-    # Full names first, so the lowercase rule never sees them.
-    ("Chief Download Officer", "Chief Download Officer"),
-    ("ChiefDownloadOfficer", "ChiefDownloadOfficer"),
-    ("chiefdownloadofficer.com", "chiefdownloadofficer.com"),
-    ("chiefdownloadofficer", "chiefdownloadofficer"),
-    # Identity: bundle id, GitHub owner and author. Only the app's own repo
-    # moves: the upstream owner also hosts dependency forks (anefzaoui/egui,
-    # anefzaoui/windows-link) that the build still fetches, and CDO kept the
-    # sponsor page as it was.
-    ("cc.cd.chiefdownloadofficer.pointers-box", "cc.cd.chiefdownloadofficer.pointers-box"),
-    ("PointersMZX/chiefdownloadofficer", "PointersMZX/chiefdownloadofficer"),
-    ("Pointers", "Pointers"),
+    # Full names first, so the shorter rules never see them. The spaced lower
+    # and upper case forms are here too: upstream's own docs and tests name the
+    # install dir as "mister download manager" and a firewall rule's path as
+    # "MISTER DOWNLOAD MANAGER", and the rebrand must reach them (the first
+    # import missed them, and its tests still said MDM).
+    ("Mister Download Manager", "Chief Download Officer"),
+    ("MISTER DOWNLOAD MANAGER", "CHIEF DOWNLOAD OFFICER"),
+    ("mister download manager", "chief download officer"),
+    ("MisterDownloadManager", "ChiefDownloadOfficer"),
+    ("misterdownloadmanager.com", "chiefdownloadofficer.com"),
+    ("misterdownloadmanager", "chiefdownloadofficer"),
+    # Identity: the bundle id, the GitHub owner and the author. Only the app's
+    # own repo moves: the upstream owner also hosts dependency forks
+    # (anefzaoui/egui, anefzaoui/windows-link) that the build still fetches,
+    # and CDO kept the sponsor page as it was.
+    ("com.misterdownloadmanager", "com.chiefdownloadofficer"),
+    ("anefzaoui/chiefdownloadofficer", "PointersMZX/chiefdownloadofficer"),
+    ("Ahmed Nefzaoui", "Pointers"),
 ]
 
 # Files renamed by content-independent rules (path suffix match).

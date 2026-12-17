@@ -7,7 +7,7 @@
 // <dir> is what `build-android.mjs release` wrote. For the Google Play edition's AAB:
 // bundletool validates it; its manifest (as bundletool reads it) targets API 36, asks for no
 // REQUEST_INSTALL_PACKAGES (nor INSTALL_PACKAGES) and locks no orientation nor resizing; its
-// code calls no package installer (no updater); every ABI carries libmdm.so and the frozen
+// code calls no package installer (no updater); every ABI carries libcdo.so and the frozen
 // yt-dlp. For the full edition's APKs: each ABI's carries its libraries only, the universal one
 // all of them, none a frozen yt-dlp; aapt2 reads API 36 and the same version as the AAB's.
 // Signed (the default), every file's signature verifies and all carry one certificate
@@ -94,7 +94,7 @@ for (const name of aabs) {
   pass(`version ${version.name} (${version.code}), package ${manifest.match(/package="([^"]+)"/)?.[1]}`);
   const entries = entriesOf(aab);
   for (const abi of abiList) {
-    check(entries.includes(`base/lib/${abi}/libmdm.so`), `${abi}: libmdm.so`);
+    check(entries.includes(`base/lib/${abi}/libcdo.so`), `${abi}: libcdo.so`);
     check(entries.includes(`base/lib/${abi}/libytdlp.zip.so`), `${abi}: the frozen yt-dlp (libytdlp.zip.so)`);
   }
   const dex = dexStrings(aab, "base/dex/");
@@ -116,7 +116,7 @@ for (const name of apks) {
   const want = abi ? [abi] : abiList;
   check(want.every((a) => libs.has(a)) && libs.size === want.length, `libraries for ${[...libs].sort().join(", ")}`);
   const entries = entriesOf(apk);
-  check(want.every((a) => entries.includes(`lib/${a}/libmdm.so`)), "libmdm.so");
+  check(want.every((a) => entries.includes(`lib/${a}/libcdo.so`)), "libcdo.so");
   check(!entries.some((e) => e.endsWith("/libytdlp.zip.so")), "no frozen yt-dlp (the full edition updates its own)");
   const badging = run(aapt2, ["dump", "badging", apk], { maxBuffer: 1 << 26 }).out;
   const target = badging.match(/targetSdkVersion:'(\d+)'/)?.[1];

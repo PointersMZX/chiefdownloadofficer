@@ -7,9 +7,9 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use base64::Engine as _;
-use egui::{Pos2, Ui, pos2};
 use cdo_engine::state::state_path;
 use cdo_engine::{Destination, Download, Options, Request};
+use egui::{Pos2, Ui, pos2};
 use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 use crate::chrome::{
@@ -15028,8 +15028,8 @@ impl App {
 
     /// A download that failed because its folder can't be written (no permission, a read-only
     /// drive; moved.rs `unwritable`), before it got any data: started again in the first of the
-    /// usual places that a test write proves (cdo_ipc::writable: Downloads\Mister Download
-    /// Manager, then Documents), once, and said calmly (moved.rs) with what to do next time.
+    /// usual places that a test write proves (cdo_ipc::writable: Downloads\Chief Download
+    /// Officer, then Documents), once, and said calmly (moved.rs) with what to do next time.
     /// Every place failed, or data already there: it fails as it did. The folders are asked on a
     /// thread of their own (a share may take its time; no frame waits for a disk), the download
     /// waiting as running meanwhile ([`App::relocated`] goes on). Returns whether it waits.

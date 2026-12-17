@@ -1075,8 +1075,8 @@ mod tests {
         // A resolver keeps only the hosts it was given, whatever their case.
         let r = Resolver::new(&[], 80, &DnsChoice::default(), &[], &Route::Any, None)
             .kept_to(&[("Kept.CDO.test".into(), true)]);
-        assert_eq!(r.family.get("kept.mdm.test"), Some(&true));
-        assert_eq!(r.family.get("other.mdm.test"), None);
+        assert_eq!(r.family.get("kept.cdo.test"), Some(&true));
+        assert_eq!(r.family.get("other.cdo.test"), None);
     }
 
     /// #1660: the other family is asked only of a host the refusing address is one of, that

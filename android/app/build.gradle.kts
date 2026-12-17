@@ -15,7 +15,7 @@ val repoRoot: File = rootProject.projectDir.parentFile
  * The app's versionName: the workspace's version, Cargo.toml's first `version = ` line (its
  * `[workspace.package]` one: `0.6.0-pre.1` on main between releases, `0.6.0` for the release;
  * tools/release/version.py checks its format, and its display form is the line as it is).
- * `-Pmdm.versionName` (tools/android/build-android.mjs `--version-name`) is for exceptions only,
+ * `-Pcdo.versionName` (tools/android/build-android.mjs `--version-name`) is for exceptions only,
  * and must name the same release (X.Y.Z): no build claims another version.
  */
 val cargoVersion: String = repoRoot.resolve("Cargo.toml").readLines()
@@ -25,7 +25,7 @@ val mdmVersion: String = (findProperty("cdo.versionName") as String?)?.takeIf { 
     ?.also {
         if (it.substringBefore('-') != cargoVersion.substringBefore('-')) {
             throw GradleException(
-                "-Pmdm.versionName=$it isn't a build of $cargoVersion (Cargo.toml): its X.Y.Z must be " +
+                "-Pcdo.versionName=$it isn't a build of $cargoVersion (Cargo.toml): its X.Y.Z must be " +
                     cargoVersion.substringBefore('-'),
             )
         }
@@ -41,7 +41,7 @@ val releasing: Boolean = gradle.startParameter.taskNames.any { it.contains("Rele
  * and in CI, with nothing to bump; a later commit gives a higher one. Not the commit count: a
  * pull request's branch counts all its commits and its squash merge on main counts one, so a
  * build from a branch could outnumber main's next ones, and Google Play refuses a code lower
- * than one it has. tools/android/build-android.mjs reads git and passes `-Pmdm.versionCode`; a
+ * than one it has. tools/android/build-android.mjs reads git and passes `-Pcdo.versionCode`; a
  * build without it (Android Studio) asks git itself. A release build without git won't guess.
  */
 val mdmVersionCode: Int = run {
@@ -58,7 +58,7 @@ val mdmVersionCode: Int = run {
         committed != null -> ((committed - epoch) / 60).toInt()
         releasing -> throw GradleException(
             "versionCode: git's history isn't there (git log failed), and a release build won't " +
-                "guess one. Build from a git checkout, or pass -Pmdm.versionCode=<n>.",
+                "guess one. Build from a git checkout, or pass -Pcdo.versionCode=<n>.",
         )
         else -> 1
     }.also { check(it in 1..2_100_000_000) { "versionCode $it is outside Android's range" } }
@@ -68,7 +68,7 @@ val mdmVersionCode: Int = run {
  * Release signing: the properties file `CDO_ANDROID_KEYSTORE_PROPS` names (storeFile,
  * storePassword, keyAlias, keyPassword), kept outside the repository beside the key it points
  * to (android/RELEASING.md). Without it a release build is unsigned (CI's), never signed with
- * the debug key; `-Pmdm.requireSigning=true` (the release script's) makes that an error.
+ * the debug key; `-Pcdo.requireSigning=true` (the release script's) makes that an error.
  */
 val releaseKeystore: Properties? = System.getenv("CDO_ANDROID_KEYSTORE_PROPS")
     ?.takeIf { it.isNotBlank() }
@@ -90,7 +90,7 @@ if (releasing && releaseKeystore == null && (findProperty("cdo.requireSigning") 
     throw GradleException("cdo.requireSigning: CDO_ANDROID_KEYSTORE_PROPS isn't set (android/RELEASING.md)")
 }
 
-/** The ABIs libmdm.so is built for: `-Pmdm.abis=arm64-v8a,armeabi-v7a,x86_64` (arm64 alone by default). */
+/** The ABIs libcdo.so is built for: `-Pcdo.abis=arm64-v8a,armeabi-v7a,x86_64` (arm64 alone by default). */
 val abis: List<String> = (findProperty("cdo.abis") as String? ?: "arm64-v8a").split(',').map(String::trim)
 
 /** Rust's target for each ABI. */
@@ -111,7 +111,7 @@ val verifierVersion: String = repoRoot.resolve("Cargo.lock").readLines().let { l
  * The app's two editions, and the one place they differ here (the Rust side's is
  * crates/app/src/edition.rs):
  * - `full`, for GitHub and F-Droid: everything; CDO installs and updates yt-dlp itself;
- * - `play`, for Google Play: libmdm.so built with the `play` feature (no YouTube, no updating
+ * - `play`, for Google Play: libcdo.so built with the `play` feature (no YouTube, no updating
  *   itself or its helpers from outside Play), with yt-dlp in the APK, frozen at the version
  *   pinned below (`bundleYtDlp`) and updated only with the app.
  * Both carry the helper programs (Python, QuickJS, CDO's own ffmpeg). Part 3's self-updater goes in
@@ -127,7 +127,7 @@ val editions = mapOf(
 android {
     namespace = "com.chiefdownloadofficer.android"
     compileSdk = 36
-    // The NDK cargo-ndk builds libmdm.so with; AGP strips the libraries with its tools.
+    // The NDK cargo-ndk builds libcdo.so with; AGP strips the libraries with its tools.
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
@@ -215,7 +215,7 @@ android {
         }
         editions.forEach { (name, edition) ->
             getByName(name) {
-                // libmdm.so as this edition builds it (cargoBuild<Edition>, below).
+                // libcdo.so as this edition builds it (cargoBuild<Edition>, below).
                 jniLibs.srcDir(layout.buildDirectory.dir("generated/rust/$name"))
                 // The frozen yt-dlp (bundleYtDlp, below).
                 if (edition.bundledYtDlp) jniLibs.srcDir(layout.buildDirectory.dir("generated/ytdlpJniLibs"))
@@ -256,17 +256,17 @@ dependencies {
 /** `full` → `Full`, as AGP names a flavor's tasks. */
 fun String.cap() = replaceFirstChar(Char::uppercase)
 
-// libmdm.so from crates/android, built with cargo-ndk for each edition with its features, before
-// its native libraries are merged. `-Pmdm.cargoProfile=dev` builds a quicker, larger one;
-// `-Pmdm.skipCargo=true` uses what an earlier build left in build/generated/rust/<edition>.
+// libcdo.so from crates/android, built with cargo-ndk for each edition with its features, before
+// its native libraries are merged. `-Pcdo.cargoProfile=dev` builds a quicker, larger one;
+// `-Pcdo.skipCargo=true` uses what an earlier build left in build/generated/rust/<edition>.
 val cargoProfile: String = findProperty("cdo.cargoProfile") as String? ?: "release"
 editions.forEach { (name, edition) ->
     val cargo = tasks.register<Exec>("cargoBuild${name.cap()}") {
         group = "build"
-        description = "Builds libmdm.so (crates/android, the $name edition) for ${abis.joinToString()} with cargo-ndk"
+        description = "Builds libcdo.so (crates/android, the $name edition) for ${abis.joinToString()} with cargo-ndk"
         workingDir = repoRoot
         val out = layout.buildDirectory.dir("generated/rust/$name").get().asFile
-        // libmdm.so needs libc++_shared.so (BoringSSL is C++): copied beside it.
+        // libcdo.so needs libc++_shared.so (BoringSSL is C++): copied beside it.
         val args = mutableListOf("cargo", "ndk", "--platform", "26", "--link-libcxx-shared")
         abis.forEach { args += listOf("-t", it) }
         args += listOf("-o", out.path, "build", "-p", "cdo-android")
@@ -296,7 +296,7 @@ editions.forEach { (name, edition) ->
             }
         }
         // Each edition in its own target folder: their features differ, and one build mustn't
-        // leave its libmdm.so for the other. Under CARGO_TARGET_DIR when it is set (a build
+        // leave its libcdo.so for the other. Under CARGO_TARGET_DIR when it is set (a build
         // folder outside the checkout), else under the repository's target/.
         val targetBase = System.getenv("CARGO_TARGET_DIR")?.takeIf { it.isNotBlank() }?.let(::File)
             ?: repoRoot.resolve("target")
@@ -333,7 +333,7 @@ val unpackHelpers by tasks.registering(Sync::class) {
 // holds lib/<abi>/: the programs as libffmpeg.so and libffprobe.so (Android installs them into
 // nativeLibraryDir, where it lets them run) and their libraries (libavcodec.so...), with no zip
 // inside to unpack again on the phone; and licenses/, carried in the APK's assets. The zips come
-// from the folder `-Pmdm.ffmpeg=<dir>` or CDO_ANDROID_FFMPEG names (CI's, from
+// from the folder `-Pcdo.ffmpeg=<dir>` or CDO_ANDROID_FFMPEG names (CI's, from
 // .github/actions/ffmpeg-android: `<dir>/<abi>/cdo-ffmpeg-*-android-<abi>.zip`, any depth), else
 // are built here (Linux and macOS, with build.sh's tools). Each must be this checkout's recipe:
 // its recipe.sha256 is checked against tools/ffmpeg's own files.
@@ -385,7 +385,7 @@ val slimFfmpeg by tasks.registering {
                     if (os.startsWith("Windows")) {
                         throw GradleException(
                             "CDO's ffmpeg for Android is built on Linux or macOS (tools/ffmpeg/build.sh " +
-                                "android-$abi): pass its zips' folder with -Pmdm.ffmpeg=<dir> (or " +
+                                "android-$abi): pass its zips' folder with -Pcdo.ffmpeg=<dir> (or " +
                                 "CDO_ANDROID_FFMPEG), e.g. CI's ffmpeg-android-$abi artifact of this commit " +
                                 "(android/README.md)",
                         )
@@ -480,7 +480,7 @@ val sevenZipTarget = mapOf(
     "x86_64" to "x86_64-linux-android26",
 )
 val ndkDir = androidComponents.sdkComponents.ndkDirectory
-// `-Pmdm.sevenZipRar=false` builds 7-Zip without its RAR code (7-Zip's DISABLE_RAR): no unRAR
+// `-Pcdo.sevenZipRar=false` builds 7-Zip without its RAR code (7-Zip's DISABLE_RAR): no unRAR
 // code in the APK, and no RAR archives extracted.
 val sevenZipRar = (findProperty("cdo.sevenZipRar") as String?) != "false"
 val build7zip by tasks.registering {

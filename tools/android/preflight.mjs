@@ -38,7 +38,7 @@ import {
 const WIN = process.platform === "win32";
 
 /** Runs the checks; returns { ok, jdk, sdk, gradle } and prints each line. */
-/** rust: false when libmdm.so comes prebuilt (build-android.mjs release --native): no Rust checks. */
+/** rust: false when libcdo.so comes prebuilt (build-android.mjs release --native): no Rust checks. */
 export async function preflight({ release = false, fix = false, abis = Object.keys(ABIS), rust = true } = {}) {
   const fails = [];
   const ok = (m) => console.log(`  ok    ${m}`);
@@ -106,7 +106,7 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
 
   const targets = rust ? rustTargets() : [];
   if (!rust) {
-    ok("Rust: not needed (libmdm.so prebuilt)");
+    ok("Rust: not needed (libcdo.so prebuilt)");
   } else if (!targets) {
     bad("no rustup", "Rust through rustup (https://rustup.rs)");
   } else {
@@ -116,7 +116,7 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
   }
   const ndkTool = rust ? cargoNdkVersion() : null;
   if (!rust) {
-    // nothing: cargo-ndk builds libmdm.so, which came prebuilt
+    // nothing: cargo-ndk builds libcdo.so, which came prebuilt
   } else if (ndkTool?.major === CARGO_NDK_MAJOR) ok(`cargo-ndk ${ndkTool.text}`);
   else bad(ndkTool ? `cargo-ndk ${ndkTool.text}, not ${CARGO_NDK_MAJOR}.x` : "no cargo-ndk", "cargo install cargo-ndk --version 4.1.2 --locked");
 

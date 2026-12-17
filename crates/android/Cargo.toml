@@ -1,6 +1,6 @@
 [package]
 name = "cdo-android"
-description = "Chief Download Officer for Android: libmdm.so, the app the Android project (android/) runs"
+description = "Chief Download Officer for Android: libcdo.so, the app the Android project (android/) runs"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

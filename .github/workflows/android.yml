@@ -319,7 +319,7 @@ jobs:
       # Rust's, run in `host`.)
       - name: Kotlin unit tests
         if: matrix.edition == 'full'
-        run: gradle -p android testFullDebugUnitTest -Pmdm.abis=x86_64 -Pmdm.cargoProfile=android-ci -Pmdm.skipCargo=true --no-daemon
+        run: gradle -p android testFullDebugUnitTest -Pcdo.abis=x86_64 -Pcdo.cargoProfile=android-ci -Pcdo.skipCargo=true --no-daemon
 
       # The compiled-code cache, as in `host` (Gradle's cargo-ndk runs take RUSTC_WRAPPER). Not in
       # the release job: main's unsigned release builds its libraries without it (a pull request's
@@ -338,7 +338,7 @@ jobs:
       - name: Debug APK
         env:
           VARIANT: ${{ matrix.variant }}
-        run: gradle -p android "assemble$VARIANT" -Pmdm.abis=x86_64 -Pmdm.cargoProfile=android-ci --no-daemon
+        run: gradle -p android "assemble$VARIANT" -Pcdo.abis=x86_64 -Pcdo.cargoProfile=android-ci --no-daemon
 
       - name: The compiled-code cache's hits
         if: always() && steps.sccache.outputs.enabled == 'true'
@@ -351,7 +351,7 @@ jobs:
           unzip -l "$apk" | grep -E 'lib/|AndroidManifest' | sort -k4
           # Both editions carry the helpers, CDO's own ffmpeg among them (no zip of it, nor its
           # licences missing); only the Play edition carries its frozen yt-dlp.
-          unzip -l "$apk" | grep -q "/libmdm.so" || { echo "$apk lacks libmdm.so" >&2; exit 1; }
+          unzip -l "$apk" | grep -q "/libcdo.so" || { echo "$apk lacks libcdo.so" >&2; exit 1; }
           for lib in libpython.so libqjs.so lib7zz.so; do
             unzip -l "$apk" | grep -q "/$lib" || echo "::warning::$apk lacks $lib"
           done
@@ -388,7 +388,7 @@ jobs:
           path: android/app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
 
-      # The edition's libmdm.so (and libc++_shared.so) as cargo-ndk left them for Gradle
+      # The edition's libcdo.so (and libc++_shared.so) as cargo-ndk left them for Gradle
       # (build/generated/rust/<edition>/x86_64): a pull request's release job packs these instead
       # of compiling the same again.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -572,8 +572,8 @@ jobs:
   # secret holds it. Both with the android-ci profile (no whole-program optimisation): the
   # release's own is the maintainer's signed build.
   #
-  # Main and a manual run build all three ABIs here, libmdm.so included. A pull request builds the
-  # emulator's ABI only, and its libmdm.so is the `apk` job's (`--native`): the same cargo-ndk
+  # Main and a manual run build all three ABIs here, libcdo.so included. A pull request builds the
+  # emulator's ABI only, and its libcdo.so is the `apk` job's (`--native`): the same cargo-ndk
   # build (crates/android, each edition's features, the android-ci profile, x86_64, API 26) that
   # job's Gradle run made for the debug APKs, so it is compiled once. Everything after it (the
   # Gradle release runs, the AAB, the APKs, their checks) is as before.
@@ -586,7 +586,7 @@ jobs:
     timeout-minutes: 180
     env:
       ABIS: ${{ github.event_name == 'pull_request' && 'x86_64' || 'arm64-v8a,armeabi-v7a,x86_64' }}
-      # The apk job's libmdm.so (pull requests), else built here.
+      # The apk job's libcdo.so (pull requests), else built here.
       NATIVE: ${{ github.event_name == 'pull_request' && 'prebuilt' || '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -638,7 +638,7 @@ jobs:
           key: android-cargo-${{ hashFiles('Cargo.lock') }}
           restore-keys: android-cargo-
 
-      # <edition>/x86_64/{libmdm.so,libc++_shared.so}, as build-android.mjs --native takes them
+      # <edition>/x86_64/{libcdo.so,libc++_shared.so}, as build-android.mjs --native takes them
       # (the editions' artifacts merged).
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: env.NATIVE != ''

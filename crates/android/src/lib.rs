@@ -1,4 +1,4 @@
-//! `libmdm.so`: Chief Download Officer on Android. The Android project (android/) runs it in a
+//! `libcdo.so`: Chief Download Officer on Android. The Android project (android/) runs it in a
 //! GameActivity (`MainActivity`), whose native thread starts here, in [`android_main`]: the app's
 //! folders are set, HTTPS is given Android's certificate checks, the helper programs the APK
 //! carries are unpacked, and then the app runs as on the desktop (`cdo_app::android::run`).

@@ -35,8 +35,7 @@ use crate::{Error, Installed, mark_downloaded, newer};
 
 /// CDO's signed list of the ffmpeg builds it installs, a file of its latest release; its
 /// signature is the same address with `.sig`.
-const LIST: &str =
-    "https://github.com/PointersMZX/chiefdownloadofficer/releases/latest/download/ffmpeg-builds.txt";
+const LIST: &str = "https://github.com/PointersMZX/chiefdownloadofficer/releases/latest/download/ffmpeg-builds.txt";
 /// The list's first line: what it is, and its format.
 const FORMAT: &str = "cdo-ffmpeg-builds 1";
 /// The newest list's sequence number this copy of CDO has seen, in `tools/ffmpeg/`.
@@ -1042,7 +1041,7 @@ mod tests {
             let build = list.build_for("windows", arch).unwrap();
             assert!(list.own.contains(build), "{arch}: not CDO's own");
             let (repo, tag) = release(build);
-            assert_eq!(repo, "anefzaoui/cdo-ffmpeg");
+            assert_eq!(repo, "PointersMZX/cdo-ffmpeg");
             assert_eq!(
                 build.name,
                 format!(

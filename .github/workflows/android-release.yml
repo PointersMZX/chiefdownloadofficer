@@ -1,5 +1,5 @@
 # The Android release, built by GitHub's runners instead of the maintainer's computer, unsigned:
-# libmdm.so with the release profile (fat LTO) for each edition and ABI in parallel (six jobs),
+# libcdo.so with the release profile (fat LTO) for each edition and ABI in parallel (six jobs),
 # then one job makes the Google Play edition's AAB and the full edition's APKs from them with the
 # same script a release built locally uses (tools/android/build-android.mjs release --unsigned
 # --native), checks them (tools/android/verify-release.mjs) and records their build provenance.
@@ -52,12 +52,12 @@ jobs:
       - name: One version, and never a pre-release tag
         run: python3 tools/release/version.py check
 
-  # libmdm.so for one edition and one ABI, as the Gradle build's own Rust step makes it
+  # libcdo.so for one edition and one ABI, as the Gradle build's own Rust step makes it
   # (cargoBuild<Edition>, the release profile). Its dependencies' build is cached per ABI (both
   # editions read it; runs on main write it, a tag's run reads main's): CDO's own crates are left
   # out of the cache, as they change with every commit and fat LTO builds them again anyway.
   native:
-    name: libmdm.so (${{ matrix.edition }}, ${{ matrix.abi }})
+    name: libcdo.so (${{ matrix.edition }}, ${{ matrix.abi }})
     needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -138,11 +138,11 @@ jobs:
           key: android-release-${{ matrix.abi }}-${{ hashFiles('Cargo.lock', 'Cargo.toml', 'rust-toolchain.toml') }}
           restore-keys: android-release-${{ matrix.abi }}-
 
-      - name: libmdm.so
+      - name: libcdo.so
         run: |
           start=$(date +%s)
-          node tools/android/build-android.mjs ${{ matrix.task }} -Pmdm.abis=${{ matrix.abi }} -Pmdm.cargoProfile=release --no-daemon --console=plain
-          so=android/app/build/generated/rust/${{ matrix.edition }}/${{ matrix.abi }}/libmdm.so
+          node tools/android/build-android.mjs ${{ matrix.task }} -Pcdo.abis=${{ matrix.abi }} -Pcdo.cargoProfile=release --no-daemon --console=plain
+          so=android/app/build/generated/rust/${{ matrix.edition }}/${{ matrix.abi }}/libcdo.so
           ls -l "$(dirname "$so")"
           echo "| ${{ matrix.edition }} | ${{ matrix.abi }} | $(( ($(date +%s) - start) / 60 )) min | $(stat -c %s "$so") bytes | ${{ steps.rust-cache.outputs.cache-matched-key || 'none' }} |" >> "$GITHUB_STEP_SUMMARY"
 
@@ -279,7 +279,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  # The lab server the emulator's smoke test downloads from (below), built while libmdm.so is.
+  # The lab server the emulator's smoke test downloads from (below), built while libcdo.so is.
   labserver:
     name: Lab server
     runs-on: ubuntu-latest

@@ -3794,9 +3794,7 @@ impl Parts {
             r,
             Ico::Download,
             tr("No downloads yet"),
-            tr(
-                "Share a link to Chief Download Officer from any app, or copy it and tap Add link.",
-            ),
+            tr("Share a link to Chief Download Officer from any app, or copy it and tap Add link."),
             Some(tr("Add link")),
         );
         let (r, _) = ui.allocate_exact_size(vec2(w, 88.0), Sense::hover());

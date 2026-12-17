@@ -4,13 +4,13 @@
 // runs it in android/.
 //
 //   node tools/android/build-android.mjs <gradle tasks and -P options...>
-//       e.g. assembleFullDebug -Pmdm.abis=x86_64
+//       e.g. assembleFullDebug -Pcdo.abis=x86_64
 //
 //   node tools/android/build-android.mjs dev [--edition play|full] [--abi arm64-v8a]
 //       [--install] [--device <adb serial>] [--out <dir>] [--cargo-profile android-dev]
 //       [--daemon] [--fix] [-- <more Gradle options>]
 //       A test build for a phone, as fast as it gets: one edition (play by default), one ABI
-//       (arm64-v8a), libmdm.so with the android-dev profile (no whole-program optimisation,
+//       (arm64-v8a), libcdo.so with the android-dev profile (no whole-program optimisation,
 //       incremental), the debug build type (signed with this computer's debug key, the app id
 //       ending in .debug, so it installs beside a release). Copied to --out
 //       (target/android-dev) as ChiefDownloadOfficer-<version>-android-<edition>-<abi>-dev.apk;
@@ -25,7 +25,7 @@
 //       (target/android-release by default). Signed, each file's signature is checked, and all
 //       must carry the same certificate. Unsigned, build-info.json says what it was built from
 //       (tools/android/sign-release.mjs signs such a folder). --native takes each edition's
-//       libmdm.so already built (<dir>/<edition>/<abi>/, as CI's per-ABI jobs leave them)
+//       libcdo.so already built (<dir>/<edition>/<abi>/, as CI's per-ABI jobs leave them)
 //       instead of building it.
 import fs from "node:fs";
 import path from "node:path";
@@ -73,13 +73,13 @@ const EDITIONS = ["full", "play"];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 /**
- * --native <dir>: each edition's libmdm.so (and the libc++_shared.so beside it) already built,
+ * --native <dir>: each edition's libcdo.so (and the libc++_shared.so beside it) already built,
  * as <dir>/<edition>/<abi>/, put where the Gradle build's own Rust step leaves them
  * (android/app/build/generated/rust/<edition>/<abi>/): every edition and ABI, or nothing.
  */
 function takeNative(dir, abis) {
   const generated = path.join(ANDROID, "app", "build", "generated", "rust");
-  const libs = ["libmdm.so", "libc++_shared.so"];
+  const libs = ["libcdo.so", "libc++_shared.so"];
   for (const edition of EDITIONS) {
     for (const abi of abis) {
       for (const lib of libs) {
@@ -94,7 +94,7 @@ function takeNative(dir, abis) {
       const to = path.join(generated, edition, abi);
       fs.mkdirSync(to, { recursive: true });
       for (const lib of libs) fs.copyFileSync(path.join(dir, edition, abi, lib), path.join(to, lib));
-      console.log(`native  ${edition} ${abi}: libmdm.so ${fs.statSync(path.join(to, "libmdm.so")).size} bytes`);
+      console.log(`native  ${edition} ${abi}: libcdo.so ${fs.statSync(path.join(to, "libcdo.so")).size} bytes`);
     }
   }
 }
@@ -125,12 +125,12 @@ async function release(argv) {
   for (const task of ["bundlePlayRelease", "assembleFullRelease"]) {
     const status = gradle(tools, [
       task,
-      `-Pmdm.abis=${abis.join(",")}`,
-      `-Pmdm.versionName=${versionName}`,
-      `-Pmdm.versionCode=${versionCode}`,
-      `-Pmdm.cargoProfile=${cargoProfile}`,
-      ...(native ? ["-Pmdm.skipCargo=true"] : []),
-      ...(unsigned ? [] : ["-Pmdm.requireSigning=true"]),
+      `-Pcdo.abis=${abis.join(",")}`,
+      `-Pcdo.versionName=${versionName}`,
+      `-Pcdo.versionCode=${versionCode}`,
+      `-Pcdo.cargoProfile=${cargoProfile}`,
+      ...(native ? ["-Pcdo.skipCargo=true"] : []),
+      ...(unsigned ? [] : ["-Pcdo.requireSigning=true"]),
       "--no-daemon",
       "--console=plain",
       ...gradleExtra(argv),
@@ -210,9 +210,9 @@ async function dev(argv) {
   const started = Date.now();
   const status = gradle(tools, [
     `assemble${cap(edition)}Debug`,
-    `-Pmdm.abis=${abi}`,
-    `-Pmdm.cargoProfile=${cargoProfile}`,
-    `-Pmdm.versionCode=${versionCode}`,
+    `-Pcdo.abis=${abi}`,
+    `-Pcdo.cargoProfile=${cargoProfile}`,
+    `-Pcdo.versionCode=${versionCode}`,
     // A Gradle daemon stays in memory for hours after the build: only when asked for.
     flag(argv, "--daemon") ? "--daemon" : "--no-daemon",
     "--console=plain",
@@ -250,14 +250,14 @@ async function main() {
   if (!tools.ok) return 1;
   const args = argv.filter((a) => a !== "--fix");
   const code = gitVersionCode();
-  if (code && !args.some((a) => a.startsWith("-Pmdm.versionCode="))) args.push(`-Pmdm.versionCode=${code}`);
+  if (code && !args.some((a) => a.startsWith("-Pcdo.versionCode="))) args.push(`-Pcdo.versionCode=${code}`);
   return gradle(tools, args);
 }
 
-/** The ABIs a Gradle command line builds (-Pmdm.abis=...; arm64-v8a by default, as the build's). */
+/** The ABIs a Gradle command line builds (-Pcdo.abis=...; arm64-v8a by default, as the build's). */
 function abisOf(argv) {
-  const p = argv.find((a) => a.startsWith("-Pmdm.abis="));
-  return p ? p.slice("-Pmdm.abis=".length).split(",") : ["arm64-v8a"];
+  const p = argv.find((a) => a.startsWith("-Pcdo.abis="));
+  return p ? p.slice("-Pcdo.abis=".length).split(",") : ["arm64-v8a"];
 }
 
 main().then(

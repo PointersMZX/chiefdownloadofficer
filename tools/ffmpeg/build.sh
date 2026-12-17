@@ -91,7 +91,12 @@ if [ -n "$ANDROID" ]; then
   NDK=$(cd "$NDK" && pwd)
   rev=$(sed -n 's/^Pkg\.Revision *= *//p' "$NDK/source.properties" | tr -d '\r')
   [ "$rev" = "$NDK_REVISION" ] || { echo "the NDK in $NDK is $rev, not $NDK_REVISION" >&2; exit 1; }
-  case "$(uname -s)" in Darwin) TC=$NDK/toolchains/llvm/prebuilt/darwin-x86_64 ;; *) TC=$NDK/toolchains/llvm/prebuilt/linux-x86_64 ;; esac
+  case "$(uname -s)" in
+    Darwin) TC=$NDK/toolchains/llvm/prebuilt/darwin-x86_64 ;;
+    # A Windows host (MSYS2, Git's own bash): the NDK's Windows toolchain and make.
+    MINGW*|MSYS*|CYGWIN*) TC=$NDK/toolchains/llvm/prebuilt/windows-x86_64 ;;
+    *) TC=$NDK/toolchains/llvm/prebuilt/linux-x86_64 ;;
+  esac
 fi
 
 mkdir -p "$WORK/dl" "$WORK/src"
@@ -112,11 +117,32 @@ for s in "${SOURCES[@]}"; do
 done
 
 if [ -n "$ANDROID" ]; then
-  export PATH="$TC/bin:$PATH"
+  # The host's own compiler, by its path; and the NDK's bin last on PATH, not first: a Windows
+  # host's gcc (MSYS2) would otherwise load the NDK's libwinpthread-1.dll and crash, and nothing
+  # here needs the NDK's tools by a name the host's own PATH would answer first.
+  HOST_CC=$(command -v gcc || command -v cc || echo gcc)
+  export PATH="$PATH:$TC/bin"
   export CC=$CLANG$ANDROID_API-clang CXX=$CLANG$ANDROID_API-clang++ AR=llvm-ar RANLIB=llvm-ranlib NM=llvm-nm STRIP=llvm-strip
   export CFLAGS="-O2 -fPIC -I$PREFIX/include" CXXFLAGS="-O2 -fPIC -I$PREFIX/include" LDFLAGS="-L$PREFIX/lib"
   SYSROOT="$TC/sysroot/usr/lib/$LIBS"
   TRIPLE=$HOST
+  # dav1d's meson: which names to write in the cross file (see the step below). A Windows host
+  # (MSYS2) runs meson and ninja as Windows programs: the NDK's compilers are there as .cmd
+  # wrappers and its tools as .exe, meson looks for Visual Studio unless a `cc` answers on PATH
+  # (the NDK's bin has none, so a stand-in does), and it reads the android host as a POSIX
+  # system: the prefix must be POSIX-absolute, with no argument converted on the way in.
+  case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+      WINDOWS_HOST=1
+      MESON_CC="$CC.cmd" MESON_CXX="$CXX.cmd" MESON_AR=llvm-ar.exe MESON_STRIP=llvm-strip.exe
+      READELF="$TC/bin/llvm-readelf.exe"
+      mkdir -p "$WORK/bin"
+      printf '@echo off\r\nexit /b 0\r\n' >"$WORK/bin/cc.CMD"
+      export PATH="$WORK/bin:$PATH"
+      ;;
+    *) WINDOWS_HOST=; MESON_CC=$CC MESON_CXX=$CXX MESON_AR=llvm-ar MESON_STRIP=llvm-strip
+       READELF="$TC/bin/llvm-readelf" ;;
+  esac
 else
   export PATH="$WORK/src/llvm-mingw/bin:$PATH"
   export CC=$TRIPLE-clang CXX=$TRIPLE-clang++ AR=llvm-ar RANLIB=llvm-ranlib NM=llvm-nm STRIP=llvm-strip
@@ -176,10 +202,10 @@ cross="$WORK/cross-$TARGET.ini"
 if [ -n "$ANDROID" ]; then
   cat >"$cross" <<EOF
 [binaries]
-c = '$CC'
-cpp = '$CXX'
-ar = 'llvm-ar'
-strip = 'llvm-strip'
+c = '$MESON_CC'
+cpp = '$MESON_CXX'
+ar = '$MESON_AR'
+strip = '$MESON_STRIP'
 nasm = 'nasm'
 [host_machine]
 system = 'android'
@@ -204,9 +230,24 @@ endian = 'little'
 EOF
 fi
 ( cd "$WORK/src/dav1d"
-  meson setup build --cross-file "$cross" --prefix="$PREFIX" --libdir=lib --buildtype=release \
-    --default-library=static -Denable_tools=false -Denable_tests=false >/dev/null
-  ninja -C build install >/dev/null )
+  if [ -n "$WINDOWS_HOST" ]; then
+    # The cross file is a Windows path (meson opens it), the prefix a POSIX one (meson checks
+    # it), and nothing converted on the way in. meson's own install would write the POSIX
+    # prefix as C:\c\..., so the files go to the prefix beside the other libraries instead, the
+    # .pc as meson wrote it (its prefix is this same POSIX path, as the others' are).
+    MSYS2_ARG_CONV_EXCL='*' meson setup build --cross-file "$(cygpath -m "$cross")" \
+      --prefix="$PREFIX" --libdir=lib --buildtype=release --default-library=static \
+      -Denable_tools=false -Denable_tests=false >/dev/null
+    ninja -C build >/dev/null
+    install -d "$PREFIX/lib" "$PREFIX/include/dav1d" "$PREFIX/lib/pkgconfig"
+    install -m 644 build/src/libdav1d.a "$PREFIX/lib/"
+    install -m 644 include/dav1d/*.h "$PREFIX/include/dav1d/"
+    install -m 644 build/meson-private/dav1d.pc "$PREFIX/lib/pkgconfig/"
+  else
+    meson setup build --cross-file "$cross" --prefix="$PREFIX" --libdir=lib --buildtype=release \
+      --default-library=static -Denable_tools=false -Denable_tests=false >/dev/null
+    ninja -C build install >/dev/null
+  fi )
 
 # OpenSSL (Android): TLS for HTTPS, static, without its programs, engines or legacy ciphers. Its
 # own Android targets find the NDK's clang on the PATH themselves.
@@ -252,8 +293,9 @@ fi
 
 build="$WORK/src/ffmpeg/build"
 mkdir -p "$build"
+hostcc=(); [ -n "${HOST_CC:-}" ] && hostcc=(--host-cc="$HOST_CC")
 ( cd "$build"
-  ../configure --prefix="$WORK/ffmpeg" --enable-cross-compile "${system[@]}" --ar=llvm-ar \
+  ../configure --prefix="$WORK/ffmpeg" --enable-cross-compile "${system[@]}" "${hostcc[@]}" --ar=llvm-ar \
     --ranlib=llvm-ranlib --nm=llvm-nm --strip=llvm-strip --pkg-config=pkg-config \
     --pkg-config-flags=--static --extra-cflags="-I$PREFIX/include" \
     --disable-everything --disable-autodetect --disable-debug --disable-doc --disable-static \
@@ -337,7 +379,7 @@ cp "$src/dav1d/COPYING" "$notes/LICENSE-dav1d.txt"
 if [ -n "$ANDROID" ]; then
   # Nothing but Android's own libraries (its stable NDK API) and these; every segment aligned to
   # 16 KB; no text relocations (Android refuses them).
-  python3 - "$bin" "$TC/bin/llvm-readelf" <<'EOF'
+  python3 - "$bin" "$READELF" <<'EOF'
 import pathlib, re, subprocess, sys
 folder, readelf = pathlib.Path(sys.argv[1]), sys.argv[2]
 own = {p.name for p in folder.glob("*.so")}

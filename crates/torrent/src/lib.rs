@@ -3779,7 +3779,7 @@ mod tests {
         ];
         if cfg!(windows) {
             cases.extend([
-                ("Q:cdo-test.bin", "Q_mdm-test.bin"),
+                ("Q:cdo-test.bin", "Q_cdo-test.bin"),
                 ("x.bin:hidden", "x.bin_hidden"),
                 ("NUL.txt", "_NUL.txt"),
                 ("trailing. ", "trailing"),

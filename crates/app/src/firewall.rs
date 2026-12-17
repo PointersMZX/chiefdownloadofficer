@@ -5,8 +5,8 @@
 //! silently: torrents find fewer peers.
 //!
 //! - Allow: one administrator prompt (Windows' UAC) starts this program elevated with [`ALLOW`],
-//!   which adds two inbound rules to Windows Firewall, TCP and UDP, named "Mister Download
-//!   Manager", for this very program file and nothing else, and turns off the inbound rules that
+//!   which adds two inbound rules to Windows Firewall, TCP and UDP, named "Chief Download
+//!   Officer", for this very program file and nothing else, and turns off the inbound rules that
 //!   block it (`win32::netcheck::allow_inbound`); a portable copy's rules name its own path. No
 //!   service, nothing that stays elevated.
 //! - Not now: remembered (`Settings::torrent_firewall_asked`), never asked again.

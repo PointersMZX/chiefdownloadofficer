@@ -43,9 +43,7 @@ pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativ
 
 /// `BrowserNative.nativeEngines()`: the search engines to choose from (JSON).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeEngines<
-    'local,
->(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeEngines<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
 ) -> JString<'local> {
@@ -55,9 +53,7 @@ pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativ
 
 /// `BrowserNative.nativeRefused(url)`: why this edition doesn't offer `url` (null: it does).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeRefused<
-    'local,
->(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeRefused<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     url: JString<'local>,
@@ -103,9 +99,7 @@ pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativ
 
 /// `BrowserNative.nativeAddLink(url)`: a page's address to CDO's Add link.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeAddLink<
-    'local,
->(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeAddLink<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     url: JString<'local>,
@@ -121,9 +115,7 @@ pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativ
 /// `BrowserNative.nativeShowTab(name)`: the browser's bottom bar asked for another of CDO's
 /// pages (`downloads`, `queues`, `settings`): CDO's screen shows it when it comes to the front.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeShowTab<
-    'local,
->(
+pub extern "system" fn Java_com_chiefdownloadofficer_android_BrowserNative_nativeShowTab<'local>(
     mut env: jni::EnvUnowned<'local>,
     _this: JObject<'local>,
     name: JString<'local>,
