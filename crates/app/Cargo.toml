@@ -114,7 +114,7 @@ windows-collections = { version = "0.3.2", default-features = false, features = 
 # The Recycle Bin's progress sink (win32.rs `recycle`, #2661): a COM object of CDO's own, made
 # with windows-rs's `implement` macro, which names this crate (already in the tree through it).
 windows-core = { version = "0.62", default-features = false, features = ["std"] }
-windows-future = { version = "0.3.2", default-features = false, features = ["std"] }
+windows-future = { version = "0.101.0", default-features = false, features = ["std"] }
 
 # Windows 10 and 11 can draw with Direct3D 12 instead of OpenGL (#89, renderer.rs): eframe's wgpu
 # renderer with wgpu's Direct3D 12 backend only (no Vulkan, no GL: OpenGL stays eframe's glow).
