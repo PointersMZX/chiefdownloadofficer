@@ -1,5 +1,5 @@
 ### Changed
-- **CDO 0.10.0 takes upstream Mister Download Manager 0.6.0 as its base**: the whole app, its
+- **CDO 0.9.0-beta.1 takes upstream Mister Download Manager 0.6.0 as its base**: the whole app, its
   engine and its browser extension are now the 0.6.0 line (released 2026-12-14), rebranded as
   Chief Download Officer. Everything 0.6.0 added comes with it: torrent file priorities, share
   limits and editable trackers; mirrors for a download (each checked to be the very same file);
