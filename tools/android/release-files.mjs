@@ -9,7 +9,7 @@ import { run } from "./toolchain.mjs";
 const WIN = process.platform === "win32";
 
 /** The certificate every release is signed with (android/RELEASING.md, "The certificate"). */
-export const RELEASE_CERT_SHA256 = "c6e30c28ef5af75f9bde5b734376937c6965155eece7b5ad0f49c63b6e91c362";
+export const RELEASE_CERT_SHA256 = "002ba6c509ff40361f5e65e67b5707c3639d0e70af12808f81a9eb13365b7aa5";
 
 /** The unsigned release's record of what it was built from (CI's; the signing step reads it). */
 export const BUILD_INFO = "build-info.json";
