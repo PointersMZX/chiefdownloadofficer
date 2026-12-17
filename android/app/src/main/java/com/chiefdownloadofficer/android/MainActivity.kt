@@ -64,7 +64,7 @@ class MainActivity : GameActivity() {
         // The launch screen's theme (the manifest's, Theme.Cdo.Starting) gives way to the app's,
         // whose window background is the app's own page colour too: no grey between the launch
         // screen and the first frame.
-        setTheme(R.style.Theme_Mdm)
+        setTheme(R.style.Theme_Cdo)
         // The launch, watched from before libmdm.so is loaded (Startup): the launch screen may
         // never be the last thing a person sees. A throw from GameActivity's onCreate below is
         // logged; one before it called Activity's own onCreate (a libmdm.so that won't load)

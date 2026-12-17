@@ -31,7 +31,11 @@ dependencyResolutionManagement {
         exclusiveContent {
             forRepository {
                 maven {
-                    url = uri("https://raw.githubusercontent.com/rustls/rustls-platform-verifier/maven-archive/android-release-support/maven/")
+                    // CDO_RUSTLS_MAVEN points it at a proxy in front of the same repository,
+                    // for a network that can't reach raw.githubusercontent.com: the same files,
+                    // the same checksums (gradle/verification-metadata.xml).
+                    url = uri(System.getenv("CDO_RUSTLS_MAVEN")
+                        ?: "https://raw.githubusercontent.com/rustls/rustls-platform-verifier/maven-archive/android-release-support/maven/")
                 }
             }
             filter { includeGroup("org.rustls") }
