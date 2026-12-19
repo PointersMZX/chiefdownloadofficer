@@ -1,10 +1,9 @@
-"""Builds every app icon size from art/Chief Download Officer.png (made with ChatGPT).
+"""Builds every app icon size from art/Chief Download Officer.png.
 
-- 48 px and up: the full artwork (globe, hat, moustache, arrow and pixel trail).
-- 16-32 px: a tighter crop on the globe, hat and moustache; the fine trail and thin arrow
-  tail turn to noise at small sizes.
-- The source's solid areas are ~1 % transparent (alpha 252-253); they are made opaque so
-  the taskbar never shows through.
+- Every size is the whole artwork: the violet tile with the gold crown over the three
+  download arrows and their tray (the source is already the tight square).
+- The source's edges are near-opaque (alpha 218-255); solid areas are made opaque so the
+  taskbar never shows through.
 
 Writes crates/app/assets/icons/app/cdo-<size>.png, CDO.ico (all sizes) and the
 browser extension's icons. Run from the repository root: python -I tools/icon/build_icon.py
@@ -19,8 +18,8 @@ SRC = ROOT / "art" / "Chief Download Officer.png"
 APP = ROOT / "crates" / "app" / "assets" / "icons" / "app"
 EXT = ROOT / "extension" / "icons"
 SIZES = [16, 20, 24, 32, 48, 64, 128, 256]
-# The globe + hat + moustache, in source pixels (left, top, right, bottom).
-TIGHT = (330, 60, 1160, 1110)
+# The tile is already the tight square: no crop, the whole artwork at every size.
+TIGHT = (0, 0, 1024, 1024)
 
 
 def opaque(im: Image.Image) -> Image.Image:
