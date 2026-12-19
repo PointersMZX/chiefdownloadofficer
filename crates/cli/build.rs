@@ -1,6 +1,6 @@
 // CDO's icon and version info in the program (Explorer, the taskbar, Task Manager, its Properties),
 // as the app's (cdo-version's winres): the app's icon, from its folder.
-const ICON: &str = "../app/assets/icons/app/mdm.ico";
+const ICON: &str = "../app/assets/icons/app/cdo.ico";
 
 fn main() {
     #[cfg(windows)]

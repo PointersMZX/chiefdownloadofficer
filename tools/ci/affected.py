@@ -91,7 +91,7 @@ RULES = [
     # crates/crash/tests/in_frame.rs reads the app's unix.rs; remote serves the app's icon.
     Rule("crates/app/src/unix.rs", crates=("cdo-crash",), why="read by cdo-crash's tests"),
     Rule("crates/app/assets/icons/app/cdo-256.png", crates=("cdo-remote",), why="cdo-remote serves it"),
-    Rule("crates/app/assets/icons/app/mdm.ico", crates=("cdo-cli", "cdo-mcp", "cdo-nmhost"),
+    Rule("crates/app/assets/icons/app/cdo.ico", crates=("cdo-cli", "cdo-mcp", "cdo-nmhost"),
          why="the helper programs' build scripts embed it"),
     # The app's catalogs (build.rs packs them; theme.rs' tests read them; the extension's
     # locale files are made from them; the translations guard reads them).
