@@ -208,10 +208,6 @@ android {
             jniLibs.srcDir(layout.buildDirectory.dir("generated/helperJniLibs"))
             // CDO's own ffmpeg (slimFfmpeg, below), in both editions.
             jniLibs.srcDir(layout.buildDirectory.dir("generated/ffmpegJniLibs"))
-            // The licences the app carries (noticeAssets, build7zip and slimFfmpeg, below).
-            assets.srcDir(layout.buildDirectory.dir("generated/noticeAssets"))
-            assets.srcDir(layout.buildDirectory.dir("generated/sevenZipAssets"))
-            assets.srcDir(layout.buildDirectory.dir("generated/ffmpegAssets"))
         }
         editions.forEach { (name, edition) ->
             getByName(name) {
@@ -332,7 +328,7 @@ val unpackHelpers by tasks.registering(Sync::class) {
 // Windows' (tools/ffmpeg/build.sh android-<abi>, tools/ffmpeg/components.txt). Each ABI's zip
 // holds lib/<abi>/: the programs as libffmpeg.so and libffprobe.so (Android installs them into
 // nativeLibraryDir, where it lets them run) and their libraries (libavcodec.so...), with no zip
-// inside to unpack again on the phone; and licenses/, carried in the APK's assets. The zips come
+// inside to unpack again on the phone. The zips come
 // from the folder `-Pcdo.ffmpeg=<dir>` or CDO_ANDROID_FFMPEG names (CI's, from
 // .github/actions/ffmpeg-android: `<dir>/<abi>/cdo-ffmpeg-*-android-<abi>.zip`, any depth), else
 // are built here (Linux and macOS, with build.sh's tools). Each must be this checkout's recipe:
@@ -349,11 +345,9 @@ val ffmpegZips: File? = ((findProperty("cdo.ffmpeg") as String?)?.takeIf { it.is
 val slimFfmpeg by tasks.registering {
     description = "Puts CDO's own ffmpeg (tools/ffmpeg/build.sh) in each ABI's libraries"
     val out = layout.buildDirectory.dir("generated/ffmpegJniLibs")
-    val notices = layout.buildDirectory.dir("generated/ffmpegAssets/licenses/ffmpeg")
     val built = layout.buildDirectory.dir("ffmpeg")
     val recipe = repoRoot.resolve("tools/ffmpeg")
     outputs.dir(out)
-    outputs.dir(notices)
     inputs.property("abis", abis)
     inputs.property("recipe", ffmpegRecipe)
     inputs.property("zips", ffmpegZips?.path ?: "")
@@ -367,7 +361,6 @@ val slimFfmpeg by tasks.registering {
             .filter { it.isFile && it.name.startsWith("cdo-ffmpeg-") && it.name.endsWith("-android-$abi.zip") }
             .toList()
         val jni = out.get().asFile.apply { deleteRecursively(); mkdirs() }
-        val notes = notices.get().asFile.apply { deleteRecursively(); mkdirs() }
         val os = System.getProperty("os.name")
         abis.forEach { abi ->
             val given = ffmpegZips?.let { dir ->
@@ -414,7 +407,6 @@ val slimFfmpeg by tasks.registering {
                     val into = when {
                         parts.size == 4 && parts[1] == "lib" && parts[2] == abi && parts[3].endsWith(".so") ->
                             File(jni, "$abi/${parts[3]}")
-                        parts.size == 3 && parts[1] == "licenses" -> File(notes, parts[2])
                         else -> null
                     } ?: return@forEach
                     into.parentFile.mkdirs()
@@ -486,10 +478,8 @@ val sevenZipRar = (findProperty("cdo.sevenZipRar") as String?) != "false"
 val build7zip by tasks.registering {
     description = "Builds 7-Zip's 7zz from source with the NDK as lib7zz.so for each ABI"
     val out = layout.buildDirectory.dir("generated/sevenZipJniLibs")
-    val licence = layout.buildDirectory.file("generated/sevenZipAssets/licenses/7-Zip.txt")
     val work = layout.buildDirectory.dir("7zip")
     outputs.dir(out)
-    outputs.file(licence)
     inputs.property("abis", abis)
     inputs.property("source", sevenZipSource)
     inputs.property("rar", sevenZipRar)
@@ -561,28 +551,16 @@ val build7zip by tasks.registering {
             val dir = out.get().dir(abi).asFile.apply { mkdirs() }
             bundle.resolve("b/$abi/7zz").copyTo(File(dir, "lib7zz.so"), overwrite = true)
         }
-        // Its licence, carried in the APK.
-        src.resolve("DOC/License.txt").copyTo(licence.get().asFile, overwrite = true)
     }
 }
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
     dependsOn(build7zip)
 }
 
-// The licences the APK carries: CDO's own; 7-Zip's comes from its source (build7zip), ffmpeg's
-// and its libraries' with its build (slimFfmpeg); the bundled programs' and libraries' texts are
-// kept in android/licenses, with a README saying which component each one covers.
-val noticeAssets by tasks.registering(Copy::class) {
-    from(repoRoot.resolve("LICENSE")) { rename { "GPL-3.0.txt" } }
-    from(repoRoot.resolve("android/licenses")) {
-        exclude("README.md")
-    }
-    into(layout.buildDirectory.dir("generated/noticeAssets/licenses"))
-}
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
-    dependsOn(noticeAssets, build7zip, slimFfmpeg)
+    dependsOn(build7zip, unpackHelpers, slimFfmpeg)
 }
 // Lint reads every source folder too, generated ones included.
 tasks.matching { it.name.contains("Lint") || it.name.startsWith("lint") }.configureEach {
-    dependsOn(noticeAssets, build7zip, unpackHelpers, slimFfmpeg)
+    dependsOn(build7zip, unpackHelpers, slimFfmpeg)
 }

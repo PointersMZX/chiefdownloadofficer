@@ -201,8 +201,6 @@ function New-Zip([string]$name, [bool]$portable) {
   New-Item -ItemType Directory -Force (Join-Path $stage "extension") | Out-Null
   Copy-Item (Join-Path $root "target\extension\chromium") (Join-Path $stage "extension\chromium") -Recurse
   Copy-Item (Join-Path $root "target\extension\cdo-firefox.xpi") (Join-Path $stage "extension")
-  Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE.txt")
-  Copy-Item (Join-Path $root "ATTRIBUTION.md") (Join-Path $stage "ATTRIBUTION.txt")
   New-Item -ItemType Directory -Force (Join-Path $stage "ffmpeg") | Out-Null
   Copy-Item -LiteralPath $ffmpeg (Join-Path $stage "ffmpeg\ffmpeg.zip")
   if ($portable) {

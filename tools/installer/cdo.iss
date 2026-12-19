@@ -174,8 +174,6 @@ Source: "{#Bin}\chiefdownloadofficer-mcp.exe"; DestDir: "{app}"; Flags: ignoreve
 ; the stores.
 Source: "{#Root}\target\extension\chromium\*"; DestDir: "{app}\extension\chromium"; Flags: ignoreversion recursesubdirs
 Source: "{#Root}\target\extension\cdo-firefox.xpi"; DestDir: "{app}\extension"; Flags: ignoreversion
-Source: "{#Root}\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
-Source: "{#Root}\ATTRIBUTION.md"; DestDir: "{app}"; DestName: "ATTRIBUTION.txt"; Flags: ignoreversion
 ; Not signed here: cdo-ffmpeg's file, byte for byte the one the signed list names.
 Source: "{#Ffmpeg}"; DestDir: "{app}\ffmpeg"; DestName: "ffmpeg.zip"; Flags: ignoreversion
 
