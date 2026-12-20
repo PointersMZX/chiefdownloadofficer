@@ -414,6 +414,9 @@
   "video_part": {
     "message": "Unduh sebagian dari sini..."
   },
+  "video_subs_only": {
+    "message": "Hanya subtitel"
+  },
   "video_failed": {
     "message": "Chief Download Officer tidak terinstal atau tidak dimulai"
   },

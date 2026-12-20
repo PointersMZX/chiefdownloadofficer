@@ -414,6 +414,9 @@
   "video_part": {
     "message": "הורד חלק מכאן..."
   },
+  "video_subs_only": {
+    "message": "כתוביות בלבד"
+  },
   "video_failed": {
     "message": "Chief Download Officer אינו מותקן או לא הופעל"
   },

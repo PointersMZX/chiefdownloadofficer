@@ -414,6 +414,9 @@
   "video_part": {
     "message": "Lejupielādēt daļu, sākot no šejienes..."
   },
+  "video_subs_only": {
+    "message": "Tikai subtitri"
+  },
   "video_failed": {
     "message": "Chief Download Officer nav instalēts vai nav palaists"
   },

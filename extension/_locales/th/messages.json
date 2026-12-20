@@ -414,6 +414,9 @@
   "video_part": {
     "message": "ดาวน์โหลดบางส่วนจากที่นี่..."
   },
+  "video_subs_only": {
+    "message": "เฉพาะคำบรรยาย"
+  },
   "video_failed": {
     "message": "Chief Download Officer ไม่ได้ติดตั้งหรือไม่ได้เริ่มทำงาน"
   },

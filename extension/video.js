@@ -42,7 +42,7 @@
   const GAP = 6;
   const DRAG_PX = 4;
   // Our app icon (extension/icons/icon-48.png, as data: no extension file is exposed to pages).
-  const LOGO = "data:image/png;base64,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";
+  const LOGO = "data:image/png;base64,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";
 
   const t = (key, ...subs) =>
     ext.i18n.getMessage(key, subs) || (FALLBACK[key] || key).replace(/\$(\d)/g, (_, n) => subs[n - 1] ?? "");
@@ -74,6 +74,7 @@
     video_download_best: "Download best",
     video_all_qualities: "All qualities and subtitles...",
     video_part: "Download a part from here...",
+    video_subs_only: "Subtitles only",
     video_looking: "Looking up the qualities…",
     video_no_choices: "No video to download here",
     video_playlist: "A list of videos: choose them in Chief Download Officer",
@@ -1554,6 +1555,8 @@ button:focus-visible { outline: none; }
 .filters[hidden] { display: none; }
 .fg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .fg .fl { font: 600 10.5px/1 var(--font); color: var(--tx2); margin-inline-end: 2px; min-width: 0; }
+/* The video's subtitles: up to 32 chips; three lines at most, the rest scrolled, so the qualities keep their room. */
+.fg.subs { max-height: 80px; overflow-y: auto; overscroll-behavior: contain; }
 .menu .fc { width: auto; height: 22px; padding-inline: 8px; gap: 4px; border: 1px solid var(--bd); border-radius: 11px;
   font: 600 11px/1 var(--font); color: var(--tx2); background: var(--bg); cursor: pointer; }
 .menu .fc:hover { background: var(--hov); color: var(--tx); }
@@ -1617,6 +1620,7 @@ button:focus-visible { outline: none; }
   <div class="hr"></div>
   <button role="menuitem" data-act="window"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg></span><span></span></button>
   <button role="menuitem" data-act="part"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><path d="M3.5 2.5v11M12.5 2.5v11M3.5 8h9M6 6l-2.5 2L6 10M10 6l2.5 2L10 10"/></svg></span><span></span></button>
+  <button role="menuitem" data-act="subs" hidden><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M4.5 8h3M9 8h2.5M4.5 10.5h7"/></svg></span><span></span></button>
   <div class="hr"></div>
   <button role="menuitem" data-act="home" hidden><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M9 5.5h1.5v1.5"/></svg></span><span></span></button>
   <button role="menuitem" data-act="hide"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8l7.6-7.6"/></svg></span><span></span><span class="k">Esc</span></button>
@@ -1653,6 +1657,7 @@ button:focus-visible { outline: none; }
   menu.setAttribute("aria-label", idleLabel);
   item("window").lastElementChild.textContent = t("video_all_qualities");
   item("part").lastElementChild.textContent = t("video_part");
+  item("subs").lastElementChild.textContent = t("video_subs_only");
   item("home").lastElementChild.textContent = t("video_home");
   item("hide").children[1].textContent = t("video_hide_here");
   item("fullscreen").children[1].textContent = t("popup_video_hide_fullscreen");
@@ -3100,6 +3105,12 @@ button:focus-visible { outline: none; }
       // the post is the user's step ("Open post"; the menu's "All qualities…" still has the window).
       if (a.act !== "offer" && l.post && l.state === "failed") return showFlash({ kind: "warn", text: t("video_open_post") }, l);
       if (a.act !== "offer") return await useWindow(playedJob(j, l));
+      // Subtitles only (#2731): the video's subtitles alone, as the window's choice saves them;
+      // only from a look-up whose app said it can (an older CDO's never does).
+      if (row && row.subsOnly) {
+        if (!subsOnlyOffered(l)) return setStatus({ state: "warn", text: t("video_choice_expired") }, 9000);
+        return await pick(j, l, SUBS_ONLY_CHOICE, true);
+      }
       const choices = l.choices;
       const i = row ? row.choice : choices.indexOf(bestOf(l));
       if (!Number.isInteger(i) || i < 0 || i >= Math.min(choices.length, 100)) return setStatus({ state: "err", text: t("video_no_answer") });
@@ -3116,12 +3127,29 @@ button:focus-visible { outline: none; }
     return { ...j, asked: { ...j.asked, ...(l.file ? { src: l.played } : {}), played: l.played } };
   }
 
+  // The place a Subtitles only pick names (#2731, cdo_ipc::SUBS_ONLY_CHOICE): beyond every menu's
+  // list, so an CDO that doesn't know `subsOnly` refuses it rather than download a quality.
+  const SUBS_ONLY_CHOICE = 1048576;
+
+  // The menu's "Subtitles only" (#2731): once the look-up found subtitles to save alone, as the
+  // app says (`subs_only`; an older app never says so, and before the look-up ends it isn't
+  // known), never for a plain file the tab played.
+  function subsOnlyOffered(look) {
+    return Boolean(look && look.state === "ready" && look.subs_only === true && look.token && !look.file);
+  }
+
   // A quality the look-up offered: CDO downloads it without opening the browser's window.
-  async function pick(j, l, i) {
-    if (!l.token || l.picked || !(i >= 0 && i < Math.min(l.choices.length, 100))) return;
+  // `subsOnly` (#2731): the video's subtitles alone instead, in the language picked among the
+  // menu's subtitles, else the one CDO picks (the interface's, the video's own, the first).
+  async function pick(j, l, i, subsOnly = false) {
+    if (subsOnly ? !subsOnlyOffered(l) : !l.token || l.picked || !(i >= 0 && i < Math.min(l.choices.length, 100))) return;
+    if (l.picked) return;
     l.picked = true;
-    const subMsg =
-      Array.isArray(l.subtitles) && l.subtitles.length && subPick !== undefined
+    // A chip's choice only to an app that showed them (`subs_only`, fillFilters).
+    const subs = l.subs_only === true && Array.isArray(l.subtitles) && l.subtitles.length;
+    const subMsg = subsOnly
+      ? { type: "video-pick", token: l.token, choice: i, subsOnly: true, ...(subs && subPick ? { subLang: subPick, ...(subPickAuto ? { subAuto: true } : {}) } : {}) }
+      : subs && subPick !== undefined
         ? { type: "video-pick", token: l.token, choice: i, subLang: subPick, ...(subPick && subPickAuto ? { subAuto: true } : {}) }
         : { type: "video-pick", token: l.token, choice: i };
     const reply = await within(send(subMsg), LOOKUP_MS);
@@ -3138,7 +3166,7 @@ button:focus-visible { outline: none; }
     const a = lookupAction(s, t, true);
     if (a.act === "flash") {
       if (s.state === "busy") l.picked = false;
-      return showFlash(a, l, qualityName(l.choices[i], t));
+      return showFlash(a, l, subsOnly ? t("video_subs_only") : qualityName(l.choices[i], t));
     }
     if (s.state === "busy") {
       l.picked = false;
@@ -3229,6 +3257,7 @@ button:focus-visible { outline: none; }
       subPickAuto = false;
     }
     const look = lookOf(c);
+    item("subs").hidden = !subsOnlyOffered(look);
     const site = host.replace(/^www\./, "");
     $(".mh .t").textContent = String((look && look.title) || document.title || "").slice(0, 200);
     $(".mh .s").textContent = headerLine("", video && mediaOf(video).duration, site);
@@ -3254,7 +3283,7 @@ button:focus-visible { outline: none; }
     } else if (look && look.state === "ready" && Array.isArray(look.choices) && look.choices.length) {
       // The site's filter (#1735): its chips, and only the qualities it keeps.
       const m = menuLines(look);
-      fillFilters(m.kept);
+      fillFilters(m.kept, look);
       rows.append(topRow(m.top, { choice: m.choice }));
       let n = 0;
       for (const { kind, words, shown } of m.sections) {
@@ -3310,8 +3339,10 @@ button:focus-visible { outline: none; }
     ].filter(Boolean);
   }
 
-  // The menu's chips (filterGroups), as buttons; then the video's subtitles, as they were.
-  function fillFilters(f) {
+  // The menu's chips (filterGroups), as buttons; then the video's subtitles (`look`, the video's
+  // look-up: its `subtitles` and the app's `default_sub`), as they were. `look` is passed in:
+  // the page's own `look()` (the pointer's scan) is another thing, and has no subtitles.
+  function fillFilters(f, look) {
     const made = filterGroups(f).map(({ dim, label, named, chips }) => {
       const g = document.createElement("div");
       g.className = "fg";
@@ -3332,14 +3363,19 @@ button:focus-visible { outline: none; }
       return g;
     });
     // The video's subtitles: one chip each, and "None"; the pick goes with the quality chosen.
-    const subs = look && Array.isArray(look.subtitles) ? look.subtitles : [];
+    // Only from an app that says `subs_only` (0.6.1 on, #2731): an older one's host turns
+    // "None" into Options' subtitles, so with it the menu stays as it was, without chips.
+    const subs = look && look.subs_only === true && Array.isArray(look.subtitles) ? look.subtitles : [];
     if (subs.length) {
       const g = document.createElement("div");
       g.className = "fg";
       g.setAttribute("role", "group");
+      g.className = "fg subs";
       g.setAttribute("aria-label", t("video_subs"));
       g.append(span("fl", t("video_subs")));
-      const active = subPick !== undefined ? subPick : typeof look.defaultSub === "string" ? look.defaultSub : "";
+      // The app's preselection (snake_case, as it sends every field): what it saves when no chip
+      // is clicked, so the chip shown checked is what a quality's click takes.
+      const active = subPick !== undefined ? subPick : typeof look.default_sub === "string" ? look.default_sub : "";
       const addSub = (code, label, automatic = false) => {
         const b = document.createElement("button");
         b.type = "button";
@@ -3529,6 +3565,7 @@ button:focus-visible { outline: none; }
     if (act === "window") return download(null, true);
     // #1662: the app's window with Part ticked, From where the video is now.
     if (act === "part") return download(null, true, partFrom(mediaOf(video)));
+    if (act === "subs") return download({ subsOnly: true, token: (lookOf(video ? describeNow(video) : null) || {}).token || "" });
     if (act === "fullscreen") {
       hideFullscreen = !hideFullscreen;
       syncFullscreenItem();
