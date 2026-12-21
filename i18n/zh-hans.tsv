@@ -14168,7 +14168,6 @@ menubar	&Downloads	下载(&D)
 menubar	&File	文件(&F)
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Help	帮助(&H)
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Tasks	任务(&T)
@@ -14250,3 +14249,5 @@ unit	{n} MB/sec	{n} MB/秒
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} Mbit/s	{n} Mbit/s
+menubar	&Updates	&Updates
+menubar	&About	&About

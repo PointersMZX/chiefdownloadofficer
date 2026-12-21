@@ -14581,7 +14581,6 @@ menubar	&Downloads	&بارگیری‌ها
 menubar	&File	&فایل
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Help	&راهنما
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Tasks	&وظایف
@@ -14659,3 +14658,5 @@ unit	{n} MB/sec	{n} مگابایت/ثانیه
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} Mbit/s	{n} مگابیت بر ثانیه
+menubar	&Updates	&Updates
+menubar	&About	&About

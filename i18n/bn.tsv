@@ -14045,7 +14045,6 @@ menubar	&Downloads	ডাউনলোড(&D)
 menubar	&File	ফাইল(&F)
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Help	সহায়তা(&H)
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Tasks	কাজ(&T)
@@ -14127,3 +14126,5 @@ unit	{n} MB/sec	{n} এমবি/সেকেন্ড
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} Mbit/s	{n} এমবিট/সে
+menubar	&Updates	&Updates
+menubar	&About	&About

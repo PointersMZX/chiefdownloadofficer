@@ -14625,7 +14625,6 @@ menubar	&File	&ഫയൽ
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menubar	&Help	&സഹായം
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -14720,3 +14719,5 @@ unit	{n} MB/sec	{n} MB/സെക്കൻഡ്
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} Mbit/s	{n} മെഗാബിറ്റ്/സെക്കൻഡ്
+menubar	&Updates	&Updates
+menubar	&About	&About

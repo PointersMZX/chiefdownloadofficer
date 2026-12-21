@@ -12822,7 +12822,6 @@ menubar	&Downloads	&Unduhan
 menubar	&File	&File
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Help	&Bantuan
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Tasks	&Tugas
@@ -12899,3 +12898,5 @@ unit	{n} MB/sec	{n} MB/dtk
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} Mbit/s	{n} Mbit/dtk
+menubar	&Updates	&Updates
+menubar	&About	&About

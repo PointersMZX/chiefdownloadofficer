@@ -14625,7 +14625,6 @@ menubar	&File	&ไฟล์
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menubar	&Help	&วิธีใช้
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -14720,3 +14719,5 @@ unit	{n} MB/sec	{n} MB/วินาที
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} Mbit/s	{n} เมกะบิต/วินาที
+menubar	&Updates	&Updates
+menubar	&About	&About

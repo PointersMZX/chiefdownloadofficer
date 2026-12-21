@@ -15835,40 +15835,12 @@ impl App {
                 // would make taller than the screen (langpick.rs).
                 I("&Language...", Cmd::ChooseLanguage, true, false),
             ],
-            // IDM's Help menu, ours (D-020): pages of the user guide (docs/); "Video downloads" stands
-            // where IDM has "Grabber Help"; "Report a problem" where "Contact IDM Support";
-            // Keyboard shortcuts added; no Tip of the Day.
-            _ => vec![
-                I("H&elp contents", Cmd::HelpPage("README.md"), true, false),
-                I(
-                    "&Tutorials",
-                    Cmd::HelpPage("README.md#tutorials"),
-                    true,
-                    false,
-                ),
-                I(
-                    "&Scheduler and queues",
-                    Cmd::HelpPage("queues-and-scheduler.md"),
-                    true,
-                    false,
-                ),
-                I("&Video downloads", Cmd::HelpPage("video.md"), true, false),
-                I("&Keyboard shortcuts", Cmd::Shortcuts, true, false),
-                Sep,
-                I(
-                    "Chief Download Officer &Home Page",
-                    Cmd::HelpPage(""),
-                    true,
-                    false,
-                ),
-                I("&Report a problem", Cmd::ReportProblem, true, false),
-                Sep,
-                I("Check for &updates...", Cmd::CheckUpdates, true, false),
-                Sep,
-                I("Stat&istics...", Cmd::Statistics, true, false),
-                I("&About Chief Download Officer", Cmd::About, true, false),
-                I("Tell a &friend", Cmd::TellFriend, true, false),
-            ],
+            // CDO's bar (user decision 2026-11-29, kept through the 0.6.x line): the upstream Help
+            // menu is gone; its two standing items stand to the right of View, each a menu of one
+            // (check the running copy's update; the About window).
+            4 => vec![I("Check for &updates...", Cmd::CheckUpdates, true, false)],
+            5 => vec![I("&About Chief Download Officer", Cmd::About, true, false)],
+            i => panic!("menu {i}"),
         };
         // View → Theme (CDO's, #45), after Always dark; then Draw with (#89, #206), where wgpu is
         // built (Windows, Linux, macOS: renderer.rs).
