@@ -9594,7 +9594,7 @@
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	Danh sách tải xuống bị hỏng. Bản sao trước đó đang mở; bản bị hỏng được giữ lại với tên {file}.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #, machine
-	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	Trình quản lý tải xuống mà bạn đã biết, được xây dựng lại để nhanh hơn. Miễn phí và mã nguồn mở theo GNU GPL, phiên bản 3 trở lên. Video được tìm thấy bởi yt-dlp; torrent chạy trên librqbit.
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 #, machine

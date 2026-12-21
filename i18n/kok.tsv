@@ -9600,7 +9600,7 @@
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	डाउनलोड वळेरी बिघडिल्ली. पयलींची एक प्रत उगडी आसा; बिघडिल्ली प्रत {file} म्हणून दवरता.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #, machine
-	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	तुमकां पयलींच खबर आशिल्लो डावनलोड वेवस्थापक, चड वेगान तयार करपाक परतून बांदला. GNU GPL, आवृत्ती 3 वा उपरांतच्या खाला फुकट आनी उगडो स्त्रोत. yt-dlp वरवीं व्हिडिओ मेळटात; librqbit चेर टॉरेंट चलता.
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 #, machine

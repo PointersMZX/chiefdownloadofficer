@@ -572,8 +572,6 @@ enum Cmd {
     /// Downloads → Statistics..., Help → Statistics... (#2434).
     Statistics,
     TellFriend,
-    /// Help → Support CDO: the creator's GitHub Sponsors page in the browser.
-    Support,
     Exit,
     Stop,
     Remove,
@@ -14380,7 +14378,6 @@ impl App {
                 ));
             }
             Cmd::About => self.about = Some(crate::help::About),
-            Cmd::Support => crate::help::support(),
             // The phone: Android's share sheet with the message.
             #[cfg(target_os = "android")]
             Cmd::TellFriend if phone::active(ctx) => {
@@ -15871,8 +15868,6 @@ impl App {
                 I("Stat&istics...", Cmd::Statistics, true, false),
                 I("&About Chief Download Officer", Cmd::About, true, false),
                 I("Tell a &friend", Cmd::TellFriend, true, false),
-                // CDO's, not IDM's: the creator's GitHub Sponsors page, asked for only.
-                I("Support &CDO", Cmd::Support, true, false),
             ],
         };
         // View → Theme (CDO's, #45), after Always dark; then Draw with (#89, #206), where wgpu is

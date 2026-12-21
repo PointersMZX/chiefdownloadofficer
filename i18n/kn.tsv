@@ -9600,7 +9600,7 @@
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	ಡೌನ್‌ಲೋಡ್ ಪಟ್ಟಿ ಹಾಳಾಗಿದೆ. ಹಿಂದಿನ ಪ್ರತಿ ತೆರೆದಿದೆ; ಹಾಳಾದ ಪ್ರತಿಯನ್ನು {file} ಎಂದು ಉಳಿಸಲಾಗಿದೆ.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #, machine
-	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	ನಿಮಗೆ ಈಗಾಗಲೇ ಪರಿಚಿತವಾಗಿರುವ ಡೌನ್‌ಲೋಡ್ ಮ್ಯಾನೇಜರ್ ಅನ್ನು ಹೆಚ್ಚು ವೇಗವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವಂತೆ ಮರುನಿರ್ಮಿಸಲಾಗಿದೆ. GNU GPL, ಆವೃತ್ತಿ 3 ಅಥವಾ ನಂತರದ ಅಡಿಯಲ್ಲಿ ಉಚಿತ ಮತ್ತು ಮುಕ್ತ ಮೂಲ. ವೀಡಿಯೊಗಳನ್ನು yt-dlp ಮೂಲಕ ಪತ್ತೆಹಚ್ಚಲಾಗುತ್ತದೆ; ಟೊರೆಂಟ್‌ಗಳು librqbit ನಲ್ಲಿ ರನ್ ಆಗುತ್ತವೆ.
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 #, machine

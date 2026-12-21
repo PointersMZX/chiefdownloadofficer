@@ -9292,7 +9292,7 @@
 #, machine
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	ডাউনলোড তালিকাটি ক্ষতিগ্রস্ত হয়েছে। একটি আগের কপি খোলা রয়েছে; ক্ষতিগ্রস্ত তালিকাটি {file} নামে রাখা হয়েছে।
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	আপনি ইতোমধ্যে যে ডাউনলোড ম্যানেজারটি জানেন, সেটি দ্রুত করার জন্য পুনর্গঠিত হয়েছে। GNU GPL, সংস্করণ 3 বা তার পরে বিনামূল্যে এবং ওপেন সোর্স। ভিডিওগুলো yt-dlp দ্বারা পাওয়া যায়; টরেন্টগুলো librqbit-এ চলে।
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 #, machine

@@ -9600,7 +9600,7 @@
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	I tūkinotia te rārangi tikiake. Kua whakatuwheratia tētahi tārua o mua; ka pupuritia te mea i tūkinotia hei {file}.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #, machine
-	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	Ko te kaiwhakahaere tikiake e mōhio ana koe, i hanga anō kia tere ake. He kore utu, he puna tuwhera i raro i te GNU GPL, putanga 3, muri iho rānei. Ka kitea ngā ataata e yt-dlp; ka rere ngā awa i runga i te librqbit.
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 #, machine

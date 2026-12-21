@@ -13,9 +13,6 @@ use crate::winui::{self, ButtonKind, r};
 
 /// The repository: problem reports, releases, source, licences.
 pub const REPO: &str = "https://github.com/PointersMZX/chiefdownloadofficer";
-/// The creator's GitHub Sponsors page: Help → Support CDO, About's last line. The website, the
-/// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
-pub const SPONSORS: &str = "https://github.com/sponsors/anefzaoui";
 pub(crate) const LATEST: &str =
     "https://api.github.com/repos/PointersMZX/chiefdownloadofficer/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
@@ -116,15 +113,6 @@ pub fn open_privacy() {
 pub fn open_page(doc: &str) {
     if !crate::offscreen() {
         crate::launch::open(page_url(doc, crate::i18n::code()));
-    }
-}
-
-/// Help → Support CDO and About's link: the Sponsors page in the browser. Asked for only: CDO
-/// never brings it up by itself, and never in an off-screen test run (CDO_OFFSCREEN), whose
-/// clicks come from scripts, not from a person at the browser.
-pub fn support() {
-    if !crate::offscreen() {
-        crate::launch::open(SPONSORS);
     }
 }
 
@@ -1062,7 +1050,7 @@ impl About {
                     "about-version",
                 );
                 let about = crate::i18n::t(
-                    "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.",
+                    "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.",
                 );
                 let lines =
                     winui::paragraph(&p, o.x + 80.0, o.y + 72.0, about, ink, o.x + 404.0, 13.0);
@@ -1122,18 +1110,6 @@ impl About {
                 let home = place("Home page");
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
-                }
-                // Its own row under them: the creator's Sponsors page (Help → Support CDO).
-                y += 22.0;
-                if winui::link(
-                    ui,
-                    &p,
-                    o.x + 80.0,
-                    y,
-                    "Support CDO on GitHub Sponsors",
-                    "support",
-                ) {
-                    support();
                 }
                 // The last row ends above OK (at 204 when it fits as planned).
                 crate::dialogs::grow_px(ui.ctx(), "about", y + 12.0 - (o.y + 194.0));

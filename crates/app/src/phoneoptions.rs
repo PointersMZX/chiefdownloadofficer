@@ -1683,7 +1683,7 @@ impl App {
         note(
             ui,
             crate::i18n::t(
-                "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.",
+                "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.",
             ),
             false,
         );

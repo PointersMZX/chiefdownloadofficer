@@ -9598,7 +9598,7 @@
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	Hämtningslistan var skadad. En tidigare kopia är öppen; den skadade behålls som {file}.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #, machine
-	The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit.	Nedladdningshanteraren du redan känner till, ombyggd för att vara snabbare. Gratis och öppen källkod under GNU GPL, version 3 eller senare. Videor hittas av yt-dlp; torrenthämtningar hanteras av librqbit.
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 #, machine
