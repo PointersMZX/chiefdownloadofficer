@@ -453,20 +453,16 @@ pub fn clear_replaced(dir: &Path) {
 
 /// The files an CDO package puts in the program's folder itself: the Windows zips'
 /// (tools/installer/build.ps1).
-const OWN_FILES: [&str; 13] = [
+const OWN_FILES: [&str; 9] = [
     "chiefdownloadofficer.exe",
     "chiefdownloadofficer-nmhost.exe",
     "chiefdownloadofficer-cli.exe",
     "chiefdownloadofficer-mcp.exe",
-    "LICENSE.txt",
-    "ATTRIBUTION.txt",
     "chiefdownloadofficer",
     "chiefdownloadofficer-nmhost",
     "chiefdownloadofficer-cli",
     "chiefdownloadofficer-mcp",
     "cdo-firefox.xpi",
-    "LICENSE",
-    "ATTRIBUTION.md",
 ];
 /// The folders only an CDO package writes there: the browser add-on's.
 const OWN_FOLDERS: [&str; 2] = ["extension", "extension-chromium"];
@@ -1098,7 +1094,7 @@ Connection: close
         assert!(
             ps1.contains("foreach ($exe in $programs) { Copy-Item (Join-Path $bin $exe) $stage }")
         );
-        for name in ["LICENSE.txt", "ATTRIBUTION.txt", r"extension\chromium"] {
+        for name in [r"extension\chromium"] {
             assert!(
                 ps1.contains(&format!(r#"(Join-Path $stage "{name}")"#)),
                 "{name}"

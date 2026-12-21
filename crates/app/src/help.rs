@@ -975,7 +975,7 @@ fn link_texts(line: &str) -> String {
 
 /// CDO's maintainer and his GitHub profile: About's credit line on Android. A name: never
 /// translated.
-pub(crate) const AUTHOR: (&str, &str) = ("Pointers", "https://github.com/anefzaoui");
+pub(crate) const AUTHOR: (&str, &str) = ("Pointers", "https://github.com/PointersMZX");
 
 /// A template's text and its `{name}` placeholders, in its order: `("Made by ", None)`,
 /// `("author", Some(..))`... (a translation may put them the other way round).
@@ -1107,8 +1107,8 @@ impl About {
                     }
                     below += 6.0 + 13.0;
                 }
-                // The links in a row, 18 px apart; one that would pass the paragraph's right
-                // edge (a long translation) starts the next row.
+                // The one link: the home page (CDO shows no source, contributor, licence or
+                // privacy links here).
                 let (mut x, mut y) = (o.x + 80.0, below + 14.0);
                 let mut place = |label: &str| {
                     let w = winui::text_width(&p, crate::i18n::t(label));
@@ -1119,39 +1119,9 @@ impl About {
                     x += w + 18.0;
                     at
                 };
-                let (home, source, people, credits, privacy) = (
-                    place("Home page"),
-                    place("Source code"),
-                    place("Contributors"),
-                    place("Licenses and credits"),
-                    // i18n: About's link: the website's privacy policy (what CDO sends and keeps)
-                    place("Privacy policy"),
-                );
+                let home = place("Home page");
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
-                }
-                if winui::link(ui, &p, source.0, source.1, "Source code", "source") {
-                    crate::launch::open(REPO);
-                }
-                // Who sent the pull requests, opened the issues and joined the conversations: the
-                // website builds the list from GitHub at every build, so it is never stale.
-                if winui::link(ui, &p, people.0, people.1, "Contributors", "contributors")
-                    && !crate::offscreen()
-                {
-                    crate::launch::open(contributors_page(crate::i18n::code()));
-                }
-                if winui::link(
-                    ui,
-                    &p,
-                    credits.0,
-                    credits.1,
-                    "Licenses and credits",
-                    "credits",
-                ) {
-                    crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
-                }
-                if winui::link(ui, &p, privacy.0, privacy.1, "Privacy policy", "privacy") {
-                    open_privacy();
                 }
                 // Its own row under them: the creator's Sponsors page (Help → Support CDO).
                 y += 22.0;

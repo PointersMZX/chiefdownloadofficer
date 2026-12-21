@@ -463,7 +463,7 @@ working, not a copy of anyone's software.
 - **No one else's code or assets.** It contains no code, binaries, artwork, icons, sounds or
   text from Internet Download Manager, nor code from any other download manager. The app icon
   was made for CDO with ChatGPT (OpenAI's image generation); the other icons come from openly
-  licensed sets ([ATTRIBUTION.md](ATTRIBUTION.md)).
+  licensed sets.
 - **Nothing taken apart.** No IDM file was ever disassembled, decompiled, debugged, patched or
   inspected below its user interface, and its licensing, trial and registration were never
   touched or bypassed.
@@ -653,4 +653,4 @@ Built on [egui](https://github.com/emilk/egui) through
 [flag-icons](https://github.com/lipis/flag-icons) (MIT); pictures drawn with
 [rough.js](https://roughjs.com/) (MIT) in [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand)
 (SIL OFL) and [Vega-Lite](https://vega.github.io/vega-lite/) (BSD-3). Bundled icons and artwork
-keep their own licences, listed in [ATTRIBUTION.md](ATTRIBUTION.md).
+keep their own licences.

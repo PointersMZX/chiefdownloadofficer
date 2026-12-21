@@ -1739,10 +1739,6 @@ impl App {
         if kit::row(ui, id("source"), &r).clicked() {
             crate::launch::open(crate::help::REPO);
         }
-        let r = Row::new(crate::i18n::t("Licenses and credits")).icon(Ico::File);
-        if kit::row(ui, id("credits"), &r).clicked() {
-            crate::launch::open(format!("{}/blob/main/ATTRIBUTION.md", crate::help::REPO));
-        }
         let r = Row::new(crate::i18n::t("Privacy policy")).icon(Ico::Shield);
         if kit::row(ui, id("privacy"), &r).clicked() {
             crate::help::open_privacy();
