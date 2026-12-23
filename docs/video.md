@@ -389,7 +389,8 @@ The page's address and cookies go with every try, and the video's own download a
 
 ### How the list is tested
 
-The list only holds browsers proven to work on real videos. Every day a workflow in CDO's repository ([`user-agents.yml`](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/.github/workflows/user-agents.yml), run by [`tools/useragents/update.py`](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/tools/useragents/update.py)):
+The list only holds browsers proven to work on real videos. The proof comes from
+[`tools/useragents/update.py`](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/tools/useragents/update.py), run by CDO's maintainers when a list refresh is due:
 
 1. Takes today's Chrome and Firefox, for Windows and macOS, from the browsers' own release feeds, plus the ones the list holds now.
 2. Looks up six test videos as each of them: two on TikTok, two on YouTube and two on Instagram, famous videos that have been up for years, from the sites' own accounts where they have them ([`tools/useragents/videos.json`](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/tools/useragents/videos.json) says why each was chosen). A look-up reads the video's details the way CDO does, and never downloads it.
@@ -397,9 +398,9 @@ The list only holds browsers proven to work on real videos. Every day a workflow
 4. Looks each video up as yt-dlp itself first. When that fails too (the site turns away the test's data-centre computers, wants a sign-in, or the video is gone), the video says nothing about any browser that day. A browser is dropped only when it fails where yt-dlp itself worked. Each failure is tried once more after a pause, and look-ups are a few seconds apart, one environment at a time.
 5. Publishes a browser only if it passed every video, on every one of those environments. When a new release fails, the one before it stays. The file records, for each browser, the day it was tested and the environments and videos it passed.
 
-When fewer than two browsers pass, or two or more environments couldn't tell anything, the list stays as it was, and the workflow says so in a tracking issue (label `user-agents`). It says so too when a test video looks removed two days in a row, so that someone replaces it.
+When fewer than two browsers pass, or two or more environments couldn't tell anything, the list stays as it was. A maintainer notes that, and replaces a test video that looks removed two days in a row.
 
-A new list isn't published by the workflow itself: it pushes it to a `user-agents/<day>` branch and posts the day's results and a link in the tracking issue. A maintainer checks it and opens the pull request; the list on `main` changes only through that reviewed pull request. The file is rewritten only when the browsers that pass change, so on most days nothing is proposed.
+A new list changes the one on `main` only through a reviewed pull request: a maintainer runs the check, and when the browsers that pass change, they update [`data/user-agents.json`](https://github.com/PointersMZX/chiefdownloadofficer/blob/main/data/user-agents.json) and say so. On most days nothing changes.
 
 To replace a test video: pick a public video that has been up for years, check that yt-dlp finds it (`python tools/useragents/update.py probe --env check --yt-dlp <yt-dlp> --js-runtime node --videos-only`), change its entry in `videos.json` (its site, id, address, why it was chosen and the day it was checked), keep two per site in the same order, and say why in the pull request.
 
