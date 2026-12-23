@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The newest Rust nightly, against the Windows 7 build's pin (tools/win7/toolchain.txt), for the
-weekly Windows 7 toolchain workflow (.github/workflows/win7-toolchain.yml).
+"""The newest Rust nightly, against the Windows 7 build's pin (tools/win7/toolchain.txt), for
+moving that pin: the maintainers run it when a newer nightly is to be tried (docs/windows-7.md).
 
 The newest nightly is the date in Rust's nightly channel manifest
 (static.rust-lang.org/dist/channel-rust-nightly.toml), which rustup installs as nightly-<date>.

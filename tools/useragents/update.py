@@ -32,8 +32,8 @@ with (#2559). Only User-Agents proven to work on real videos are published.
         --expect windows,macos,linux,android --state state.json --report report.md --alert alert.md
 
 The file is data only, read by CDO (crates/tools/src/agents.rs, which checks every entry again
-and ignores the fields it doesn't know), newest first. The daily workflow
-.github/workflows/user-agents.yml runs all three and opens a pull request when it changed.
+and ignores the fields it doesn't know), newest first. CDO's maintainers run the three steps
+when a list refresh is due and move the file by a reviewed pull request (docs/video.md).
 """
 
 import argparse
