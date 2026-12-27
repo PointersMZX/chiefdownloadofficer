@@ -46,9 +46,11 @@ ChiefDownloadOfficer/
 
 ## 获取
 
-- 发布产物在 [GitHub Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases)（当前 0.9.0-beta.2，Beta 测试版）：
+- 发布产物在 [GitHub Releases](https://github.com/PointersMZX/chiefdownloadofficer/releases)（当前 1.0.0，正式版）：
   - Windows 10/11 x64 安装目录（zip）
   - Windows 7 SP1 x64 安装目录（zip）
+  - Linux：x86-64 与 ARM64 的 AppImage、tar.gz、.deb、.rpm
+  - macOS：Apple Silicon 与 Intel 的 dmg
   - Android：universal 与 arm64-v8a / armeabi-v7a / x86_64 共 4 个 APK
   - 浏览器扩展：Chromium 系 zip（手动安装）与 Firefox xpi
   - SHA256SUMS 校验文件

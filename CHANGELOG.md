@@ -16,8 +16,8 @@ Chief Download Officer 1.0.0: the 0.6.x lines rebranded as CDO, Windows 7 SP1 an
 ### Added
 
 - **Linux and macOS builds**: CDO now ships Linux packages for x86-64 and ARM64 (AppImage, tar.gz,
-  .deb, .rpm) and macOS disk images for Apple Silicon and Intel, beside the Windows builds (x64,
-  ARM64 and 32-bit, plus Windows 7 SP1's) and the Android app.
+  .deb, .rpm) and macOS disk images for Apple Silicon and Intel, beside the Windows builds (x64
+  and Windows 7 SP1 x64) and the Android app.
 - **Windows 7 x64 and Android builds**: the Windows 7 edition runs on Windows 7 SP1 (its own
   toolchain, built from Rust's Windows 7 targets), and the Android app is CDO's own engine with
   the phone's layout, the browser that hands every download to it, and the same list on both.
