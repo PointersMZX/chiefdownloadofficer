@@ -50,7 +50,7 @@ mkdir -p "$stage"
 # One tree in the usual Linux layout; every package is made from it.
 tree="$stage/tree"
 mkdir -p "$tree/usr/bin" "$tree/usr/share/applications" \
-  "$tree/usr/share/icons/hicolor/256x256/apps" "$tree/usr/share/chiefdownloadofficer" \
+  "$tree/usr/share/icons/hicolor/256x256/apps" "$tree/usr/share/chiefdownloadofficer"
 for p in "${programs[@]}"; do install -m 755 "$bin/$p" "$tree/usr/bin/$p"; done
 # Crash reports: the release's symbols from the programs' debug info (the -symbols zip), then the
 # programs without it or their symbol table (#25; the build id that matches them to the symbols,
