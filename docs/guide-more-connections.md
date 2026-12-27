@@ -40,7 +40,7 @@ Rows marked **(auto)** are limits CDO learned by itself from servers that refuse
 
 ## Next steps
 
-- [How CDO uses connections →](connections-and-speed.md#how-mdm-uses-connections)
+- [How CDO uses connections →](connections-and-speed.md#how-cdo-uses-connections)
 - [Why is CDO faster than a browser? →](https://chiefdownloadofficer.com/faq/why-faster.html)
 - [How do I use a proxy or my VPN with CDO? →](guide-use-proxy.md)
 - [All how-to guides →](how-to.md)

@@ -9,6 +9,63 @@ These changes come in the next version.
 
 Until the release, each one is a file of its own in [changes/](changes/) ([how to add one](CONTRIBUTING.md#changelog-entries)); `python tools/release/changelog.py show` prints this changelog with them here.
 
+## [1.0.0] - 2026-12-27
+
+Chief Download Officer 1.0.0: the 0.6.x lines rebranded as CDO, Windows 7 SP1 and Android builds, Linux and macOS builds beside them, and CDO's own About window, menu bar and README.
+
+### Added
+
+- **Linux and macOS builds**: CDO now ships Linux packages for x86-64 and ARM64 (AppImage, tar.gz,
+  .deb, .rpm) and macOS disk images for Apple Silicon and Intel, beside the Windows builds (x64,
+  ARM64 and 32-bit, plus Windows 7 SP1's) and the Android app.
+- **Windows 7 x64 and Android builds**: the Windows 7 edition runs on Windows 7 SP1 (its own
+  toolchain, built from Rust's Windows 7 targets), and the Android app is CDO's own engine with
+  the phone's layout, the browser that hands every download to it, and the same list on both.
+
+### Changed
+
+- The About window shows only the home page link and its description introduces CDO
+  itself without the open-source framing, as decided for 0.9.0-beta; the GitHub
+  Sponsors row and the "Support CDO" menu item are gone with the sponsor page they
+  pointed to, which was the upstream author's, not CDO's, and the phone's about page
+  drops its licenses and credits row (CDO releases carry no attribution file for it
+  to point to).
+- The menu bar is back to CDO's own: the upstream Help menu, which the 0.6.x line brought
+  back, is gone again; its two standing items stand to the right of View, each a menu of
+  one, so the bar reads Tasks, File, Downloads, View, Updates and About, with Updates
+  checking the running copy for an update and About opening the about window.
+- **CDO 0.9.0-beta.1 takes upstream Mister Download Manager 0.6.0 as its base**: the whole app, its
+  engine and its browser extension are now the 0.6.0 line (released 2026-12-14), rebranded as
+  Chief Download Officer. Everything 0.6.0 added comes with it: torrent file priorities, share
+  limits and editable trackers; mirrors for a download (each checked to be the very same file);
+  site rules for a User-Agent, headers, connections and proxy; a preview pane; statistics; mini
+  mode; sending a download to a phone or another computer; previewing a video while it downloads;
+  recording and keeping a live stream; whole folders in Link grabber (FTP, web server, Google
+  Drive, Hugging Face, GitHub releases); HLS and DASH pieces several at once; aria2-compatible
+  RPC; and the Windows 7 build's helpers.
+- **CDO 0.9.0-beta.2 takes upstream Mister Download Manager 0.6.1 as its base**: the app, its
+  engine and its browser extension are now the 0.6.1 line (released 2026-12-20), rebranded as
+  Chief Download Officer. 0.6.1 fixes the most harmful bugs reported since 0.6.0 (a freeze when
+  Download complete opened, videos behind a bot check failing, a download list lost after going
+  back to an older version, finished torrents re-downloading deleted files, No proxy not
+  connecting directly, and the Android app not starting on Android 8 and 9), adds Subtitles only
+  in one click, more help answers, MCP `download_video` and the Edge add-on, and gives the APKs a
+  v1 signature beside v2 and v3.
+
+### Fixed
+
+- **Security fixes that 0.6.0 brings, and 0.5.2's line lacked**: the IP blocklist no longer drops
+  entries whose description holds colons or hyphens (a P2P line like
+  `Bogon: RFC 1918: Private:10.0.0.0-10.255.255.255`), nor every part of a multi-part `.gz`
+  list, so the peers it bans are banned; deleted downloads' files go to the Recycle Bin instead
+  of being destroyed (and a file the bin can't take is kept); a mirror is used only once its
+  bytes are proven to be the download's own; a URL a page hands over can't make CDO fetch
+  something on your own network unless the page itself is local; pairing a device for **Send to**
+  proves both ends' certificates with SPAKE2, so the code never crosses the network; a file name
+  cut short never becomes empty or a Windows device name; and aria2 RPC asks for its token with
+  a constant-time compare and a delay per wrong guess, answers this computer only unless you
+  allow more, and never lets a web page or a browser extension choose a folder of its own.
+
 ## [0.6.1] - 2026-12-20
 
 Fixes the most harmful bugs reported since 0.6.0: a freeze when Download complete opened, videos behind a site's bot check failing, a download list lost after going back to an older version, finished torrents downloading their deleted files again, No proxy not connecting directly, and the Android app not starting on Android 8 and 9. It also adds Subtitles only in one click, from Download video and from the browser's video button.
@@ -291,7 +348,7 @@ Fixes the most harmful bugs reported since 0.6.0: a freeze when Download complet
 - **Windows 7: yt-dlp for video pages, with QuickJS for YouTube** ([#2657](https://github.com/anefzaoui/misterdownloadmanager/issues/2657)): yt-dlp's own Windows builds no longer start on Windows 7, so MDM's Windows 7 build now downloads a yt-dlp built for Windows 7 from yt-dlp's own source ([mdm-win7-helpers](https://github.com/anefzaoui/mdm-win7-helpers), not made or supported by the yt-dlp project), with QuickJS, the JavaScript runtime YouTube's videos need, beside it. MDM checks each file against its own signed list before it runs, as it does its ffmpeg, and keeps them up to date from that list. The first start's **Video helpers** step, **Helpers...** and **Download video from a page** offer it there as on Windows 10 and 11; **Use another program...** still takes a yt-dlp of your own. Its C runtimes are inside it, so it doesn't need Windows' Universal C Runtime (KB2999226); it needs Microsoft's update KB3063858, which MDM now installs (below; [Windows 7](docs/windows-7.md)).
 - **Windows 7: MDM installs the Windows update yt-dlp needs** ([#2657](https://github.com/anefzaoui/misterdownloadmanager/issues/2657)): the yt-dlp built for Windows 7 can't start on a Windows 7 SP1 that lacks Microsoft's update KB3063858 (or the SHA-2 update KB4474419). There, the first start's **Video helpers**, **Helpers...** and **Download video from a page** now say so and offer **Install the Windows update**: after a confirmation, MDM downloads Microsoft's own package for your Windows from Microsoft, checks it against the SHA-256 built into MDM, and opens Windows' own installer, which asks for administrator rights. MDM says how it ended (installed, restart needed, the prompt answered No, or why it failed) and then installs yt-dlp, which works after the restart ([Windows 7](docs/windows-7.md)).
 - **Finished downloads whose file is gone are greyed out, and Delete Missing takes them off the list** ([#2574](https://github.com/anefzaoui/misterdownloadmanager/issues/2574)): a finished download whose file was moved or deleted shows dimmed in the list, in the theme's secondary text colour, with "File is missing" in its tip and for screen readers. A file only counts as missing when its folder is still there, so a download on an unplugged drive or an offline network share never does, nor one MDM knows was moved away. MDM looks only at the rows in view, away from the window, and again when you come back to the window; it never keeps checking in the background. **Delete Missing** (in **Downloads**, the list's right-click menu, the toolbar next to **Delete Completed**, and the phone's ⋮ menu) always asks first, saying how many entries will go, with **No** as the default; on **Yes** it looks once more and removes only the entries whose file is still gone. It removes list entries only, never a file. Thanks to [@perfhelf](https://github.com/perfhelf)!
-- **The Windows setup checks that MDM can run** ([#2544](https://github.com/anefzaoui/misterdownloadmanager/issues/2544)): as its last step it starts MDM's new check (`misterdownloadmanager --self-check`, no window, nothing of your data read). MDM itself also checks at every start, on every system, without slowing its window. When it can't write where it wants to (its helpers' folder, a download's folder, a portable copy's read-only `data` folder), it doesn't stop with an error: it uses the first of a few usually writable places that a test write proves (your user's application folders, the temporary folder; for a download, `Downloads\Mister Download Manager`, then `Documents`), remembers it, goes back once the original can be written again, and says calmly where things went. A download's notice offers **Use this folder from now on** and **Change...**. Only when every place fails does a window say why, with **Check again**, **Open folder** and **Help** ([Troubleshooting](docs/troubleshooting.md#helpers-folder)). If a Microsoft component MDM needs is missing (the Visual C++ Redistributable, the cause of "unable to start correctly (0xc000007b)" in [#785](https://github.com/anefzaoui/misterdownloadmanager/issues/785) and [#2525](https://github.com/anefzaoui/misterdownloadmanager/issues/2525)), it says so in plain words and offers to download Microsoft's own installer for your PC's processor, checks that the file is signed by Microsoft, runs it, waits for it and checks again, until all is well or you choose **Continue anyway**. If MDM finds no way to draw its windows, the setup explains that the graphics driver is missing or too old and what to do. Silent installs and updates run the check too and only write its result to the setup's log. `--self-check` prints one line for programs and ends with a code per missing thing ([Command line](docs/command-line.md#check-that-mdm-can-run-here)).
+- **The Windows setup checks that MDM can run** ([#2544](https://github.com/anefzaoui/misterdownloadmanager/issues/2544)): as its last step it starts MDM's new check (`misterdownloadmanager --self-check`, no window, nothing of your data read). MDM itself also checks at every start, on every system, without slowing its window. When it can't write where it wants to (its helpers' folder, a download's folder, a portable copy's read-only `data` folder), it doesn't stop with an error: it uses the first of a few usually writable places that a test write proves (your user's application folders, the temporary folder; for a download, `Downloads\Mister Download Manager`, then `Documents`), remembers it, goes back once the original can be written again, and says calmly where things went. A download's notice offers **Use this folder from now on** and **Change...**. Only when every place fails does a window say why, with **Check again**, **Open folder** and **Help** ([Troubleshooting](docs/troubleshooting.md#helpers-folder)). If a Microsoft component MDM needs is missing (the Visual C++ Redistributable, the cause of "unable to start correctly (0xc000007b)" in [#785](https://github.com/anefzaoui/misterdownloadmanager/issues/785) and [#2525](https://github.com/anefzaoui/misterdownloadmanager/issues/2525)), it says so in plain words and offers to download Microsoft's own installer for your PC's processor, checks that the file is signed by Microsoft, runs it, waits for it and checks again, until all is well or you choose **Continue anyway**. If MDM finds no way to draw its windows, the setup explains that the graphics driver is missing or too old and what to do. Silent installs and updates run the check too and only write its result to the setup's log. `--self-check` prints one line for programs and ends with a code per missing thing ([Command line](docs/command-line.md#check-that-cdo-can-run-here)).
 - **The website describes what 0.6 brings**: seven new feature pages (Send to, Site rules, Preview while downloading, Folders, Drive, GitHub and ZIPs, Mirrors, Live streams and parts of videos, the video button), the existing feature pages, the questions and answers and the text for AI assistants updated for version 0.6.0, each new thing marked as coming with it.
 - **The website shows 0.6 at work**: the home page's seven blocks of what MDM does for you, each with a short silent clip or a picture of MDM doing it (a still picture when the visitor asks for less motion, and the clips pause out of view); a [What's new in 0.6](https://misterdownloadmanager.com/whats-new-0-6.html) page grouped the same way, with a search; MDM's own windows on the feature pages, in light and dark.
 - **Video look-ups try another browser identity when a site refuses one** ([#2559](https://github.com/anefzaoui/misterdownloadmanager/issues/2559)): when a site answers a video look-up in a way another browser can fix (a refused or unexpected page, TikTok's "Video not available, status code 0"), MDM asks again as each of today's Chrome and Firefox, newest first, then as yt-dlp itself, within the look-up's usual time, and remembers the one that worked for that site (forgotten when it stops working). Sign-ins, private, removed and region-locked videos are never retried. The list comes with MDM and, at most once a day and only when a video is looked up, is fetched from MDM's repository (`data/user-agents.json`) without cookies. That list holds only browsers proven on real videos: every day, today's Chrome and Firefox are tested on two TikTok, two YouTube and two Instagram videos with each yt-dlp MDM runs (Windows', macOS', Linux's and the Android app's), metadata only, and only the ones that pass everywhere are published; a video the site won't show even to yt-dlp itself that day doesn't count against any browser, and with fewer than two passing the list stays as it was; every entry is checked, and MDM keeps the list it has when it can't. From the browser add-on, your browser's own identity is still tried first. See [Which browser a look-up asks as](docs/video.md#user-agent).
@@ -2010,7 +2067,7 @@ This release tightens what MDM accepts from torrents.
   clock's ticks and a one-time allocation have brought some back, then every 10 minutes while MDM
   stays there. After the language list (which needs a font for every script) closes, those fonts
   are let go: about 70 MB less than before. On Linux the heap's free memory goes back to the
-  system the same way. [MDM uses a lot of memory](docs/troubleshooting.md#mdm-uses-a-lot-of-memory)
+  system the same way. [MDM uses a lot of memory](docs/troubleshooting.md#cdo-uses-a-lot-of-memory)
   explains Task Manager's figures.
 
 ##### Reports, translations and help

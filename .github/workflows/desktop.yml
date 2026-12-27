@@ -1,0 +1,124 @@
+# Builds the Linux and macOS downloads on GitHub's runners (the Windows and Android builds are
+# made on the maintainer's computer): Linux for x86-64 and ARM64 (tools/installer/build-linux.sh:
+# AppImage, tar.gz, .deb, .rpm) and macOS (tools/installer/build-macos.sh: a .dmg for Apple
+# Silicon, one for Intel). Each build's programs are tried on the machine that built them first
+# (tools/installer/smoke.py): the processor they are for, and a download.
+# - Run by hand (Actions -> Desktop Build -> Run workflow) it only builds and keeps them as
+#   artifacts: nothing is published.
+name: Desktop Build (Linux / macOS)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    # The oldest supported Ubuntu: the programs run on its glibc (2.35) and newer. x86-64 and
+    # ARM64, each on a runner of its own.
+    name: linux-${{ matrix.arch }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-22.04
+          - arch: arm64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: desktop-${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: desktop-${{ runner.os }}-${{ runner.arch }}-cargo-
+
+      - name: Libraries and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev rpm python3-pil zsync \
+            cmake libclang-dev
+
+      # The extension is packed with PowerShell (tools/extension/pack.ps1): on a runner without
+      # it (ARM's), PowerShell's own build for the machine, checked against its release's list.
+      - name: PowerShell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if command -v pwsh >/dev/null; then exit 0; fi
+          v=7.4.6
+          case "$(uname -m)" in aarch64) a=arm64 ;; *) a=x64 ;; esac
+          file="powershell-$v-linux-$a.tar.gz"
+          python3 tools/installer/fetch_release.py PowerShell/PowerShell "v$v" "$file" "$RUNNER_TEMP/$file"
+          python3 tools/installer/fetch_release.py PowerShell/PowerShell "v$v" hashes.sha256 "$RUNNER_TEMP/hashes.sha256"
+          want=$(tr -d '\r' < "$RUNNER_TEMP/hashes.sha256" | awk -v f="$file" '{n=$2; sub(/^\*/, "", n)} n == f {print tolower($1)}')
+          got=$(sha256sum "$RUNNER_TEMP/$file" | cut -d' ' -f1)
+          [ -n "$want" ] && [ "$want" = "$got" ] || { echo "$file: checksum $got, the list says ${want:-nothing}" >&2; exit 1; }
+          sudo mkdir -p /opt/microsoft/powershell/7
+          sudo tar -xzf "$RUNNER_TEMP/$file" -C /opt/microsoft/powershell/7
+          sudo chmod +x /opt/microsoft/powershell/7/pwsh
+          sudo ln -sf /opt/microsoft/powershell/7/pwsh /usr/local/bin/pwsh
+          pwsh -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+
+      - name: AppImage, tar.gz, .deb, .rpm
+        env:
+          GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
+        run: bash tools/installer/build-linux.sh
+
+      # The programs on the machine that built them: for this processor, and a download works.
+      - name: Smoke test
+        run: python3 tools/installer/smoke.py target/release ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-${{ matrix.arch }}
+          path: target/dist/*
+          if-no-files-found: error
+
+  macos:
+    name: macos
+    timeout-minutes: 90
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: desktop-${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: desktop-${{ runner.os }}-cargo-
+
+      - name: Apple Silicon and Intel .dmg
+        env:
+          GH_TOKEN: ${{ github.token }} # downloads the build's helpers signed in (fetch_release.py)
+        run: bash tools/installer/build-macos.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos
+          path: target/dist/*
+          if-no-files-found: error

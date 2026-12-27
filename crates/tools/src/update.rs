@@ -1017,7 +1017,6 @@ Connection: close
         let target = root.path();
         let stay = [
             ("chiefdownloadofficer.exe", "new"),
-            ("LICENSE.txt", "new"),
             ("extension/chromium/background.js", "new"),
             // Nothing replaced these, so no update set them aside.
             ("chiefdownloadofficer-cli.exe.old", "mine"),
@@ -1029,7 +1028,6 @@ Connection: close
             target,
             &[
                 ("chiefdownloadofficer.exe.old", "old"),
-                ("LICENSE.txt.old", "old"),
                 ("extension/chromium/background.js.old", "old"),
             ],
         );
@@ -1094,12 +1092,11 @@ Connection: close
         assert!(
             ps1.contains("foreach ($exe in $programs) { Copy-Item (Join-Path $bin $exe) $stage }")
         );
-        for name in [r"extension\chromium"] {
-            assert!(
-                ps1.contains(&format!(r#"(Join-Path $stage "{name}")"#)),
-                "{name}"
-            );
-        }
+        let name = r"extension\chromium";
+        assert!(
+            ps1.contains(&format!(r#"(Join-Path $stage "{name}")"#)),
+            "{name}"
+        );
     }
 
     #[test]

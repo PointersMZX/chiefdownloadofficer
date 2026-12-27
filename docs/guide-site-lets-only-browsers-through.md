@@ -25,5 +25,5 @@ A different message: the link led to the site's own page, such as a countdown, a
 
 - [A download says Error: every reason →](troubleshooting.md#a-download-says-error)
 - [Keys to force or prevent capture →](browser-integration.md#keys-to-force-or-prevent-capture)
-- [Why doesn't CDO catch my downloads? →](guide-mdm-not-catching-downloads.md)
+- [Why doesn't CDO catch my downloads? →](guide-cdo-not-catching-downloads.md)
 - [All how-to guides →](how-to.md)

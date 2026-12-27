@@ -7463,10 +7463,9 @@ const MP4 = (() => {
     for (const firefox of [false, true]) assert.equal(ctx.installNote({ installType: type }, firefox), null, `${type}, firefox ${firefox}`);
   }
   assert.equal(ctx.installNote(null, false), null, "no answer: nothing");
-  // The links are the ones the README and the website use.
-  const readme = readText("../../README.md");
+  // The links are the website's: the README is CDO's own, and its add-on comes from the release's
+  // files, not from a store.
   const site = readText("../website/build.py");
-  assert.ok(readme.includes(AMO) && readme.includes(CWS), "the README's store links");
   assert.ok(site.includes(`AMO = "${AMO}"`) && site.includes(`CWS = "${CWS}"`), "the website's store links");
 
   // popup.js' showInstall against a fake popup: what its line shows for each browser and answer.

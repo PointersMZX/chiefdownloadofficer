@@ -10,7 +10,7 @@ Short answers to the questions people ask about Chief Download Officer, each wit
 - [How do I hide the Download video button over videos?](guide-hide-video-button.md) Everywhere, on one site, or smaller.
 - [How do I start downloads without the Download File Info window?](guide-skip-download-windows.md) Also: the progress window and the Download complete window.
 - [Why does a download start before I click Start Download?](guide-skip-download-windows.md#starts-before-start) Also: [two windows open when a download starts](guide-skip-download-windows.md#two-windows), [the progress window won't minimize to the taskbar](guide-skip-download-windows.md#progress-on-taskbar), [one Download complete window for a playlist or a batch](guide-skip-download-windows.md#download-complete).
-- [Why doesn't CDO catch my downloads?](guide-mdm-not-catching-downloads.md) The checks, in order.
+- [Why doesn't CDO catch my downloads?](guide-cdo-not-catching-downloads.md) The checks, in order.
 - [What does "this site lets only browsers through; Alt+click the link" mean?](guide-site-lets-only-browsers-through.md)
 - [Tutorial: catch downloads from your browser](guide-catch-browser-downloads.md)
 
