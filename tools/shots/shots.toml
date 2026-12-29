@@ -1529,7 +1529,7 @@ caption = "1 untick to make X quit CDO, 2 untick to minimize to the taskbar inst
 
 [[shot]]
 id = "howto-notcatching-general"
-page = "guide-mdm-not-catching-downloads.md"
+page = "guide-cdo-not-catching-downloads.md"
 under = "Check these, in order"
 take = "options:general"
 ring = ["Use advanced browser integration", "List:Capture downloads from the following browsers:"]

@@ -216,7 +216,7 @@ The AppImage can also be updated by AppImage tools (AppImageLauncher, Gear Lever
 
 **Help → About Chief Download Officer** shows the version you have.
 
-![About Chief Download Officer: its version and links](images/help/about-updates.webp)
+![About Chief Download Officer: its version, licence and links](images/help/about-updates.webp)
 *Help → About: the version you have.*
 
 ## Reporting a problem
