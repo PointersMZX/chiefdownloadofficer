@@ -1,7 +1,7 @@
 # Releasing
 
-How CDO's version is set, and what a release changes. [GOVERNANCE.md](GOVERNANCE.md) says who
-releases; [android/RELEASING.md](android/RELEASING.md) has the Android app's own steps.
+How CDO's version is set, and what a release changes. [android/RELEASING.md](android/RELEASING.md)
+has the Android app's own steps.
 
 ## One version, in one place
 

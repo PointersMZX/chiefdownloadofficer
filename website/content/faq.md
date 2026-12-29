@@ -7,7 +7,7 @@ level-two headings. Answers link to the full help page. Built by tools/website/b
 
 ### Is Chief Download Officer really free? {#is-it-free}
 
-Yes, completely. Chief Download Officer (CDO) is free and open-source software under the GNU General Public License, version 3. There is no trial period, no paid edition, no registration key, no nag screen and no ads, and there never will be. You may use it at home or at work, copy it and give it to others.
+Yes, completely. Chief Download Officer (CDO) is free. There is no trial period, no paid edition, no registration key, no nag screen and no ads, and there never will be. You may use it at home or at work, copy it and give it to others.
 
 ### Is it a copy or a crack of Internet Download Manager? {#is-it-idm}
 
@@ -15,7 +15,7 @@ No. CDO is an independent program written from scratch in Rust, with no connecti
 
 ### How is CDO different from IDM? {#cdo-vs-idm}
 
-The layout is familiar on purpose: the toolbar, the categories, the download list, the progress window with every connection, queues and the scheduler. The differences: CDO is free and open source, downloads BitTorrent and magnet links in the same list, finished faster in [our benchmark](/benchmark.html), speaks 87 languages and has builds for Linux and macOS. IDM is the more mature product, refined over many years. See the full [comparison](/idm-alternative.html).
+The layout is familiar on purpose: the toolbar, the categories, the download list, the progress window with every connection, queues and the scheduler. The differences: CDO is free, downloads BitTorrent and magnet links in the same list, finished faster in [our benchmark](/benchmark.html), speaks 87 languages and has builds for Linux and macOS. IDM is the more mature product, refined over many years. See the full [comparison](/idm-alternative.html).
 
 ### Why does CDO show a larger memory figure than IDM? {#memory-vs-idm}
 
@@ -29,11 +29,11 @@ CDO contains no adware, spyware, bundled offers or tracking. Its whole source co
 
 ### My antivirus flags CDO. Is it a virus? {#antivirus}
 
-No, if it came from [this site](/download.html) or [GitHub Releases]({{REPO}}/releases). Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as `Malware.AI`, `Gen:`, `ML` or `Heur` mean such a guess. What they flag most is a new download few people have run yet, without a publisher's signature; CDO's installer isn't code-signed yet. To be sure your copy is ours, compare its SHA-256 checksum with the release's `SHA256SUMS.txt`. CDO is open source and every release is built in public, by GitHub Actions, so anyone can read and rebuild it. Then report the file to your antivirus as a false positive, and [tell us on GitHub]({{REPO}}/issues) so we can report it too. The commands and the antivirus makers' report pages: [My antivirus flags CDO](/help/troubleshooting.html#antivirus).
+No, if it came from [this site](/download.html) or [GitHub Releases]({{REPO}}/releases). Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as `Malware.AI`, `Gen:`, `ML` or `Heur` mean such a guess. What they flag most is a new download few people have run yet, without a publisher's signature; CDO's installer isn't code-signed yet. To be sure your copy is ours, compare its SHA-256 checksum with the release's `SHA256SUMS.txt`. Every release is built from the public source on GitHub, by GitHub Actions, so anyone can read and rebuild it. Then report the file to your antivirus as a false positive, and [tell us on GitHub]({{REPO}}/issues) so we can report it too. The commands and the antivirus makers' report pages: [My antivirus flags CDO](/help/troubleshooting.html#antivirus).
 
 ### Does CDO collect my data? {#privacy}
 
-No. CDO has no accounts, no analytics and no telemetry. It connects to the servers you download from and, each time it starts and once a day while it runs, asks GitHub whether a newer version exists (you can turn that off in Help → Check for updates). The browser extension talks only to CDO on your own computer. The details are in the [privacy policy](/privacy.html).
+No. CDO has no accounts, no analytics and no telemetry. It connects to the servers you download from and, each time it starts and once a day while it runs, asks GitHub whether a newer version exists (you can turn that off in Help → Check for updates). The browser extension talks only to CDO on your own computer.
 
 ### Who makes Chief Download Officer? {#who-makes-it}
 
@@ -142,7 +142,7 @@ Yes. When a video has subtitles, the **Subtitles** list in the video window offe
 
 ### Can it download from Netflix or other paid streaming services? {#drm}
 
-No. CDO doesn't break copy protection (DRM), by design. Videos that are protected stay protected. See also [what CDO is made for](/intended-use.html).
+No. CDO doesn't break copy protection (DRM), by design. Videos that are protected stay protected.
 
 ### Does it download torrents? {#torrents}
 
@@ -182,4 +182,4 @@ Yes. CDO comes with an MCP server, `chiefdownloadofficer-mcp`: add it to Claude 
 
 ### How do I report a bug or ask for a feature? {#report-bug}
 
-Use **Help → Report a problem** in CDO: it opens the bug report form on GitHub with your version, system and language filled in. Or [open the form]({{REPO}}/issues/new?template=bug.yml) yourself. Security problems go privately through the [security page](/security.html).
+Use **Help → Report a problem** in CDO: it opens the bug report form on GitHub with your version, system and language filled in. Or [open the form]({{REPO}}/issues/new?template=bug.yml) yourself. Security problems go privately through GitHub's [Report a vulnerability]({{REPO}}/security/advisories/new) form.

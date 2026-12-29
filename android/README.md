@@ -39,8 +39,8 @@ Everything else is the same: files, torrents, queues, the Scheduler, the phone l
   one for yourself: `gradle wrapper --gradle-version 8.14.3 --gradle-distribution-sha256-sum bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531`
   (git ignores it)
 - Nothing else: 7-Zip is built from its source with the NDK, Python and QuickJS come from
-  Maven Central at build time, and the Play edition's yt-dlp from its GitHub release (see
-  [third_party/README.md](third_party/README.md)); ffmpeg is CDO's own (below)
+  Maven Central at build time, and the Play edition's yt-dlp from its GitHub release; ffmpeg is
+  CDO's own (below)
 - CDO's own ffmpeg ([tools/ffmpeg](../tools/ffmpeg/build.sh), the Windows recipe built with the
   NDK): on Linux and macOS the build makes it itself the first time (with `nasm`, `meson`,
   `ninja`, `pkg-config`, `perl` and `zip`; some 20 minutes per ABI, then kept in
@@ -53,7 +53,7 @@ Everything else is the same: files, torrents, queues, the Scheduler, the phone l
   with them) and Git for Windows (its `sh` runs 7-Zip's makefile)
 
 `node tools/android/preflight.mjs` checks all of this and says what is missing; `--fix`
-downloads Gradle 8.14.3 (checked against the SHA-256 above) into `~/.gradle/mdm` and, on Linux
+downloads Gradle 8.14.3 (checked against the SHA-256 above) into `~/.gradle/cdo` and, on Linux
 and macOS, installs the NDK with `sdkmanager` (on Windows it says the `sdkmanager` command to
 type: it runs no batch file).
 

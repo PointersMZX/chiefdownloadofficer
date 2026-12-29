@@ -1,17 +1,17 @@
 # Chief Download Officer (CDO) — agent guide
 
 Chief Download Officer (CDO) is a download manager for Windows in Rust (egui + storytold
-craft-libs), laid out the way Internet Download Manager users expect. Start by reading
+craft-libs), laid out the way users of classic download managers expect. Start by reading
 [README.md](README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Rules
 
-1. **Clean room.** CDO contains no code, binaries, artwork, icons, sounds or text from
-   Internet Download Manager or any other download manager. Never disassemble, decompile,
-   debug-attach or patch any IDM file, and never bypass its licensing or trial. Behaviour is
-   learned only from public documentation, screenshots and black-box use of a licensed copy.
+1. **Clean room.** CDO contains no code, binaries, artwork, icons, sounds or text from any
+   other download manager. Never disassemble, decompile, debug-attach or patch another download
+   manager's files, and never bypass its licensing or trial. Behaviour is learned only from
+   public documentation, screenshots and black-box use of a licensed copy.
    One exception, the maintainer's: the website's comparison page may show the other download
-   managers' own logos (never IDM's), small, to identify them, with a notice that they belong to
+   managers' own logos, small, to identify them, with a notice that they belong to
    their owners and their sources in `website/assets/alts/SOURCES.txt`.
 2. Every user-visible text goes through `crate::i18n`; run `python tools/i18n/extract.py`
    after adding one.
@@ -31,13 +31,8 @@ craft-libs), laid out the way Internet Download Manager users expect. Start by r
    window and state, before and after, light and dark, a long language (de) and right to left (ar);
    phone width for the website. The images live on the `pr-shots` branch (`<pr>/<name>.png`, never
    merged) and are embedded from `raw.githubusercontent.com/PointersMZX/chiefdownloadofficer/pr-shots/`.
-   Neutral test folders in shots, no IDM artwork. A change with nothing to see shows its proof
+   Neutral test folders in shots, no other app's artwork. A change with nothing to see shows its proof
    (tables, logs) instead and says so.
-7. AI work follows the [AI Rulebook](https://github.com/anefzaoui/ai-rulebook): its Work Rules and Principles always, and the row
-   in `agents/roles` for the job (`feature-builder`, `bug-fixer`, `translator`, ...); the PR says which
-   row it followed (`Rulebook: <row>`). Always read it fresh from its source, never a stale copy;
-   a better rule, a saving or a new trap goes back to it as a pull request. AGENTS.md has the details.
-
 ## Commands
 
 - `cargo build` / `cargo test` / `cargo clippy --all-targets` / `cargo fmt --all` — workspace.

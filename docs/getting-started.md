@@ -222,7 +222,8 @@ From top to bottom:
   - **File** — the selected download: **Stop Download**, **Remove**, **Download Now**, **Redownload**.
   - **Downloads** — **Pause All**, **Stop All**, **Delete All Completed**, **Delete Missing**, **Find**, the **Scheduler**, queues, the **Speed Limiter** and **Options**.
   - **View** — show or hide the categories, **Mini mode** ([a small window of the running downloads](#mini-mode)), sort the list (**Arrange files**), **Dark Mode support**, **Always dark**, **Theme**, **Interface size** (every window larger, 100 % to 200 %; **Ctrl +**, **Ctrl −** and **Ctrl 0** too), **Font** (the interface's own font file and text size, apart from **Interface size**), **Text** (Windows: smooth or classic letters), **Draw with** (OpenGL, or Direct3D on Windows, Vulkan on Linux, Metal on macOS; **Software** on Windows and Linux, for a graphics driver that draws CDO wrongly) and **Language**.
-  - **Help** — help pages and tutorials (on the website, in your language when it has it), **Keyboard shortcuts**, **Report a problem**, **Check for updates**, **About**, **Tell a friend** and **Support CDO** (its creator's GitHub Sponsors page: optional, nothing in CDO changes).
+  - **Updates** — **Check for updates...** asks GitHub for a newer version.
+  - **About** — **About Chief Download Officer** opens the About window: the version you have, the home page and a short description of CDO.
 - **Toolbar.** **Add URL**, **Add Torrent**, **Resume**, **Stop**, **Stop All**, **Delete**, **Delete Completed**, **Delete Missing**, **Options**, **Scheduler**, **Start Queue**, **Stop Queue**. The small arrow next to **Add Torrent**, **Start Queue** and **Stop Queue** opens more choices.
 - **Categories** (left). Choose what the list shows: **All Downloads**, **Unfinished**, **Finished** and **Queues**, each with its categories. Drag the gap between the pane and the list to make it wider.
 - **Download list** (right). One row per download. See [The download list](download-list.md).
@@ -334,16 +335,10 @@ The tray icon's panel (a click on the icon) and mini mode list the same rows. Th
 
 On Linux in a native Wayland session the compositor decides where windows go, so mini mode opens where the compositor puts it rather than where you left it (its size is remembered). Mini mode isn't part of the Android app.
 
-## The Help menu {#help-menu}
+## The Updates and About menus {#help-menu}
 
-- **Help contents** opens these help pages on the website, in CDO's language when the website has it; **Tutorials**, **Scheduler and queues** and **Video downloads** open those pages.
-- **Keyboard shortcuts** lists every key the main window answers ([Keyboard shortcuts](keyboard-shortcuts.md)).
-- **Chief Download Officer Home Page** opens the website.
-- **Report a problem** opens a new issue on GitHub with your version, system and how CDO was installed filled in.
-- **Check for updates...** checks now; **Check for updates at every start** is in that window ([Updates](troubleshooting.md#updates)).
-- **Statistics...** shows what CDO has downloaded for you ([Statistics](download-list.md#statistics)).
-- **About Chief Download Officer** shows the version you have.
-- **Tell a friend** gives you a few lines about CDO to send to someone; **Support CDO** opens its maker's GitHub Sponsors page.
+- **Updates → Check for updates...** checks now; **Check for updates at every start** is in that window ([Updates](troubleshooting.md#updates)).
+- **About → About Chief Download Officer** opens the About window: the version you have, the home page and a short description of CDO.
 
 ## Where CDO keeps its data
 

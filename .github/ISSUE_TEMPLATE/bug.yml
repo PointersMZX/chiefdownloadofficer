@@ -10,7 +10,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time. **Help → Report a problem** in CDO opens this form with your version and system already filled in.
-        A security problem? Please don't report it here: see the [security page](https://chiefdownloadofficer.com/security.html).
+        A security problem? Please don't report it here: use GitHub's [Report a vulnerability](https://github.com/PointersMZX/chiefdownloadofficer/security/advisories/new) form.
   - type: input
     id: os
     attributes:

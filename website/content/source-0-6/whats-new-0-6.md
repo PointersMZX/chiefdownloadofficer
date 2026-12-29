@@ -675,7 +675,7 @@ Kbit/s, Mbit/s and Gbit/s instead of KB/sec and MB/sec, everywhere a speed shows
 
 ## Free, open, no catch {#free-open}
 
-No ads, no account, no trial. Open source, in 87 languages.
+No ads, no account, no trial. In 87 languages.
 
 ### 87 languages {#f86}
 
@@ -689,11 +689,11 @@ No ads, no account, no trial, no sign-up.
 
 *Already in CDO* · Windows, macOS, Linux, Android · [Questions and answers](/faq/#is-it-free)
 
-### Open source (GPL-3.0) {#f88}
+### Open code {#f88}
 
-The code is public, and downloads can be checked against the release's signed checksums.
+The source is public, and downloads can be checked against the release's signed checksums.
 
-*Already in CDO* · Windows, macOS, Linux, Android · [Licence](/license.html)
+*Already in CDO* · Windows, macOS, Linux, Android · [Source code](https://github.com/PointersMZX/chiefdownloadofficer)
 
 ### Measured, not claimed {#f89}
 
@@ -706,12 +706,6 @@ A public, repeatable benchmark against IDM 6.42 for seven scenarios.
 About links to a page thanking everyone who sent a pull request, reported a problem or joined a conversation.
 
 *Coming in 0.6* · Windows, macOS, Linux · [Download manager news](/news.html)
-
-### A privacy policy link in the app {#f91}
-
-Help > About and the phone's Settings link to the website's policy in your language.
-
-*Coming in 0.6* · Windows, macOS, Linux, Android · [Privacy policy](/privacy.html)
 
 ### Help for the common stops {#f95}
 

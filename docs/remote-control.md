@@ -174,7 +174,7 @@ What keeps the remote control safe, in short:
   device's certificate is pinned when paired, and only local network addresses (and this
   computer's) are paired with or sent to, never through a proxy.
 
-Found a problem? Please report it privately, as [SECURITY.md](../SECURITY.md) says.
+Found a problem? Please report it privately on GitHub (**Security → Report a vulnerability**).
 
 ## For developers: the Send to device protocol
 

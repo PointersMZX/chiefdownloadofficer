@@ -315,9 +315,7 @@ Made something others would like? Open a
 
 - the `.toml` file, and its folder of icons if it has one;
 - screenshots of the main window in its light and its dark side;
-- a `SOURCES.txt` beside any icons, saying who drew them and under which licence. Icons must be
-  your own or under a licence that lets CDO share them (GPL-3.0), never copied from another
-  program.
+- icons that are your own, never copied from another program.
 
 Not sure yet? Show it in the
 [discussions](https://github.com/PointersMZX/chiefdownloadofficer/discussions) first.

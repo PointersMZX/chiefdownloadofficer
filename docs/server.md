@@ -60,7 +60,7 @@ you built the image yourself.)
 
 ## Pair your phone
 
-`docker logs mdm` shows the address to open and, while no device is paired, a pairing code with a
+`docker logs cdo` shows the address to open and, while no device is paired, a pairing code with a
 QR code:
 
 ```text

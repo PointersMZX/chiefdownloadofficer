@@ -21,7 +21,7 @@ The site's [robots.txt](/robots.txt) lets every crawler in, and says so for AI i
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 ```
 
-Search engines may index it, AI tools may use it to answer questions, and it may be used to train AI models. Chief Download Officer is free, open-source software (GPL-3.0); its site is here to be found and understood.
+Search engines may index it, AI tools may use it to answer questions, and it may be used to train AI models. Chief Download Officer is free; its site is here to be found and understood.
 
 ## APIs
 
@@ -42,4 +42,4 @@ The home and download pages show two kinds of ratings, never mixed:
 - **The browser stores' own**: the rating, the number of ratings and the users that the [Firefox add-ons store](https://addons.mozilla.org/firefox/addon/mister-download-manager/) and the [Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp) show for CDO's extension, read again at every build of the site, with the day they were read. They stay as page text only.
 - **This site's**: visitors rate CDO from one to five stars, can change their rating by picking again, or remove it. Beside the stars: the average, the number of ratings and how many gave each number of stars. Only these go into the page's structured data for search engines.
 
-One rating per visitor, and no free text. A rating is checked by Cloudflare Turnstile (a person, not a script), and a visitor can rate or remove at most eight times in ten minutes. The ratings service keeps the stars and a salted hash of the visitor's IP address, so the same visitor changes their rating instead of adding one; it never keeps the address itself. The [privacy policy](/privacy.html#this-website) says the same.
+One rating per visitor, and no free text. A rating is checked by Cloudflare Turnstile (a person, not a script), and a visitor can rate or remove at most eight times in ten minutes. The ratings service keeps the stars and a salted hash of the visitor's IP address, so the same visitor changes their rating instead of adding one; it never keeps the address itself.

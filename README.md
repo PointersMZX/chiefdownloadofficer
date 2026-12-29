@@ -68,6 +68,4 @@ ChiefDownloadOfficer/
 
 ## 版权
 
-首席下载官基于 Mister Download Manager 制作。
-
 Copyright © 2026 ChiefDownloadOfficer All Rights Reserved

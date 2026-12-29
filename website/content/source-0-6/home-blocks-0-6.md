@@ -88,7 +88,7 @@ Clip (6 s): paste a public GitHub release address, Link grabber lists every file
 No ads, no account, no trial. The code is public. CDO speaks 87 languages.
 
 - Free, no catch [existing]: no ads, no account, no trial, no sign-up. (/faq/#is-it-free)
-- Open source [existing]: the code is public (GPL-3.0), and downloads can be checked against the release's checksums. (/license.html)
+- Open code [existing]: the source is public, and downloads can be checked against the release's checksums. (/download.html#check-your-download)
 - 87 languages: with Sinhala new, and right to left for Arabic, Hebrew, Persian, Urdu and Uyghur. (/features/languages.html)
 - Measured, not claimed [existing]: a public, repeatable benchmark with the data. (/benchmark.html)
 

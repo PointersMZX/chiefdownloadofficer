@@ -72,9 +72,8 @@ they are. **Not now** keeps the Windows 7 copy, and it isn't asked again.
   only way the Windows 7 build draws, so there is nothing to choose.
 - **Video pages:** yt-dlp's own Windows builds no longer start on Windows 7 (since its 2024.11.04
   version), so CDO downloads a yt-dlp **built for Windows 7** instead: built from yt-dlp's own
-  source, with a Python patched to run on Windows 7, by CDO's maintainer
-  ([cdo-win7-helpers](https://github.com/anefzaoui/cdo-win7-helpers); not made or supported by the
-  yt-dlp project). Those builds aren't signed by yt-dlp's key, so CDO takes them only as its own
+  source, with a Python patched to run on Windows 7, by CDO's maintainer (not made or supported
+  by the yt-dlp project). Those builds aren't signed by yt-dlp's key, so CDO takes them only as its own
   signed list names them, as it does its ffmpeg: each file's SHA-256 is in the list, which carries
   CDO's release key's signature, and a list older than one CDO has already used is refused. The
   first start's **Video helpers** step, **Helpers...** and **Download video from a page** offer it
@@ -87,8 +86,8 @@ they are. **Not now** keeps the Windows 7 copy, and it isn't asked again.
   tells yt-dlp to use it (`--js-runtimes quickjs:<its path>`). **Helpers...** shows it as CDO's own
   JavaScript runtime; **Use another program...** on that row takes another one.
 - **ffmpeg:** it comes with the Windows 7 installer and zips, 64-bit and 32-bit, and CDO puts it in
-  place at its first start, as on Windows 10 and 11: [cdo-ffmpeg](https://github.com/anefzaoui/cdo-ffmpeg),
-  a small LGPL ffmpeg built from FFmpeg's release source by CDO's maintainer. It uses only what a
+  place at its first start, as on Windows 10 and 11: a small LGPL ffmpeg built from FFmpeg's
+  release source by CDO's maintainer. It uses only what a
   bare Windows 7 SP1 has (Windows' own `msvcrt.dll`, no Universal C Runtime), so it needs no update, and its HTTPS asks
   Windows 7 for TLS 1.2, which Windows 7 leaves off for programs that don't. Windows 7's yt-dlp
   doesn't need the Universal C Runtime either: its C runtimes are inside it, so with KB3063858
@@ -170,9 +169,7 @@ targets. So `imports.py check` also fails on a program that holds the name `Proc
 system or subsystem version above 6.1).
 
 windows-rs links a few COM functions from Windows 8's `combase.dll`. windows-link (the crate that
-names each function's DLL) comes from a fork,
-[anefzaoui/windows-link](https://github.com/anefzaoui/windows-link) (branch `cdo-win7`), patched
-into the workspace and pinned by commit: it links them from `ole32.dll` instead, on these targets
+names each function's DLL) comes from a fork (branch `cdo-win7`), patched into the workspace and pinned by commit: it links them from `ole32.dll` instead, on these targets
 only. A patch can't be limited to one target, so the fork's crate is compiled into every build
 (where it does what windows-link does), and CI checks that the pinned commit holds the published
 crate with that one change and nothing else (`tools/win7/check_windows_link.py`). A patch reaches

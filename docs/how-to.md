@@ -74,7 +74,7 @@ Short answers to the questions people ask about Chief Download Officer, each wit
 
 - [How do I stop CDO from starting with Windows?](guide-start-with-windows.md)
 - [Why doesn't CDO close when I click X?](guide-close-or-keep-running.md) Also: the tray, and minimizing to the taskbar.
-- [How do I update CDO to the newest version?](guide-update-mdm.md) Also: which version you have.
+- [How do I update CDO to the newest version?](guide-update-cdo.md) Also: which version you have.
 - [How do I change CDO's language, or turn on dark mode?](guide-change-language.md) Also: the theme and the size.
 - [Tutorial: download a file](guide-first-download.md)
 - [CDO's window is black, blank, flickers or freezes](troubleshooting.md#the-window-freezes-or-draws-wrongly): draw it another way, with **View → Draw with**.

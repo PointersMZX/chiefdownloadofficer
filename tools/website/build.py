@@ -62,9 +62,6 @@ AMO = "https://addons.mozilla.org/firefox/addon/mister-download-manager/"
 # The extension's listing in the Chrome Web Store (crates/ipc/src/extension.rs STORE_ID), for
 # Chrome, Edge, Brave, Opera and Vivaldi: {{CWS}} in pages; <!--@stores--> is both buttons.
 CWS = "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"
-# The creator's GitHub Sponsors page: the header, the footer and the home page's Support CDO
-# (the app's Help menu and About, the extension's popup and .github/FUNDING.yml point there too).
-SPONSORS = "https://github.com/sponsors/anefzaoui"
 # Our own star ratings (website/ratings/: a Cloudflare Worker, set up as its README.md says): the
 # Worker's address and the site's Turnstile key, both public. Empty until the Worker is deployed:
 # the site then shows no rating widget and gives no rating in its structured data.
@@ -266,7 +263,7 @@ PAGES: list[tuple[str, str]] = []
 SOURCES: dict[str, list[str]] = {}
 
 
-DATED = ["docs", "website", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE", "i18n/languages.tsv"]
+DATED = ["docs", "website", "CHANGELOG.md", "CONTRIBUTING.md", "i18n/languages.tsv"]
 
 
 @functools.cache
@@ -313,7 +310,7 @@ def lastmods() -> dict[str, str]:
 DOCS_MD: list[tuple[str, str, str, str]] = []
 FAQ_MD: list[tuple[str, str, str]] = []
 
-# The visit counter (privacy.md says what it records). Statcounter's own code, as given.
+# The visit counter. Statcounter's own code, as given.
 STATCOUNTER = """<!-- Default Statcounter code for Chief Download Officer
 https://chiefdownloadofficer.com/ -->
 <script type="text/javascript">
@@ -1201,7 +1198,6 @@ def header(section: str = "") -> str:
           <svg class="for-light-i" aria-hidden="true"><use href="#i-moon"/></svg><svg class="for-dark-i" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
         <a class="icon-btn top-gh" href="{REPO}" aria-label="Chief Download Officer on GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a class="icon-btn top-sponsor" href="{SPONSORS}" aria-label="Sponsor the creator on GitHub" title="Sponsor"><svg aria-hidden="true"><use href="#i-heart"/></svg></a>
         <a class="btn btn-go top-dl" href="/download.html">Download</a>
         <details class="menu">
           <summary class="icon-btn" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
@@ -1211,7 +1207,6 @@ def header(section: str = "") -> str:
             <a href="/languages.html">Languages</a>
             <a href="/contributing.html">Contribute</a>
             <a href="{REPO}">GitHub</a>
-            <a href="{SPONSORS}">Sponsor</a>
           </nav>
         </details>
       </div>
@@ -1227,7 +1222,7 @@ def header(section: str = "") -> str:
 HEADER_FIT = """<script>
     (function () {
       var top = document.currentScript.previousElementSibling, row = top.firstElementChild;
-      var steps = ['fit-sponsor', 'fit-tight', 'fit-menu', 'fit-flag'];
+      var steps = ['fit-tight', 'fit-menu', 'fit-flag'];
       // Its pieces, end to end, against the row's content box (overflow into the padding counts).
       function over() {
         var s = getComputedStyle(row), lo = Infinity, hi = -Infinity;
@@ -1256,9 +1251,8 @@ def footer() -> str:
       <div class="foot-cols">
         <div class="foot-brand">
           <a class="brand" href="/"><img src="/assets/logo-64.png" width="34" height="34" alt=""><span>{NAME}</span></a>
-          <p class="foot-tag">The download manager you already know, rebuilt to be faster. Free, open source and written from scratch in Rust.</p>
+          <p class="foot-tag">Chief Download Officer: a download manager for the web, FTP and BitTorrent, written in Rust.</p>
           <a class="text-link foot-star" href="{REPO}"><svg aria-hidden="true"><use href="#i-star"/></svg> Star it on GitHub</a>
-          <a class="text-link foot-star" href="{SPONSORS}"><svg aria-hidden="true"><use href="#i-heart"/></svg> Sponsor the creator</a>
         </div>
         <div>
           <h2>Product</h2>
@@ -1301,22 +1295,10 @@ def footer() -> str:
             <li><a href="/agents.html">For AI tools and agents</a></li>
           </ul>
         </div>
-        <div>
-          <h2>Legal</h2>
-          <ul>
-            <li><a href="/privacy.html">Privacy</a></li>
-            <li><a href="/terms.html">Terms of use</a></li>
-            <li><a href="/license.html">License</a></li>
-            <li><a href="/security.html">Security</a></li>
-            <li><a href="/code-signing-policy.html">Code signing policy</a></li>
-          </ul>
-        </div>
       </div>
       <div class="foot-bottom">
-        <p>GPL-3.0 · built in the open on <a href="{REPO}">GitHub</a></p>
-        <p>© {year} Pointers and contributors</p>
+        <p>Copyright © {year} ChiefDownloadOfficer All Rights Reserved</p>
       </div>
-      <p class="legal">Not affiliated with Tonec Inc.; Internet Download Manager and IDM are trademarks of their owner, named here only to compare.</p>
     </div>
   </footer>
   {stats_code()}"""
@@ -1474,7 +1456,7 @@ SOFTWARE_LD = {
     "@type": "SoftwareApplication",
     "name": NAME,
     "alternateName": "CDO",
-    "description": "A free, open-source download manager laid out like Internet Download Manager (IDM), with torrents and video downloads built in.",
+    "description": "A free download manager with torrents and video downloads built in.",
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Download manager",
     # The systems the latest release has files for: Windows 7 and Android from the release that
@@ -1485,13 +1467,12 @@ SOFTWARE_LD = {
         + (["Android"] if apk_out() else [])),
     "softwareVersion": VERSION,
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "url": SITE + "/",
     "downloadUrl": SITE + "/download.html",
     "installUrl": FILES["setup"],
     "screenshot": SITE + "/assets/screens/main-light.webp",
     "image": SITE + "/assets/logo-640.png",
-    "author": {"@type": "Person", "name": "Pointers", "url": "https://github.com/anefzaoui"},
+    "author": {"@type": "Person", "name": "Pointers", "url": "https://github.com/PointersMZX"},
     "codeRepository": REPO,
     "featureList": [
         "Up to 128 connections per download with dynamic re-splitting",
@@ -1510,8 +1491,6 @@ SOFTWARE_LD = {
 # Repository files that have a page here: links to them stay on the site.
 ON_SITE = {
     "CONTRIBUTING.md": "/contributing.html",
-    "SECURITY.md": "/security.html",
-    "LICENSE": "/license.html",
     "CHANGELOG.md": "/news.html",
     "docs/bench/run5/REPORT.md": "/benchmark.html#report",
     "docs/bench": "/benchmark.html",
@@ -1826,7 +1805,7 @@ def build_help() -> None:
                        **({"datePublished": first, "dateModified": last} if last else {}),
                        "image": pics or [SITE + "/assets/social.png"],
                        "about": {"@type": "SoftwareApplication", "name": NAME},
-                       "author": {"@type": "Person", "name": "Pointers", "url": "https://github.com/anefzaoui"}})
+                       "author": {"@type": "Person", "name": "Pointers", "url": "https://github.com/PointersMZX"}})
             # A tutorial or how-to guide (docs/guide-*.md) is a HowTo too, and one whose title is
             # a question an FAQPage.
             ld += guide_ld(heading, desc, path, md(rest), first_para)
@@ -2189,7 +2168,7 @@ def figures_fields() -> str:
 #   href: where it is shown; fine: its fine print (HTML), with the day it was seen or reached;
 #   seal: the giver's own badge, light and dark, copied unchanged into website/assets/badges/
 #     (SOURCES.txt says from where) and served from this site, so showing it asks no other site for
-#     anything (the privacy page lists the only outside requests);
+#     anything;
 #   stamp: or, for a giver whose badge is a banner rather than a seal (Trendshift's), the rank as
 #     the site's own ink stamp (the rank, the list it was on), never the giver's artwork.
 SOURCEFORGE_PROJECT = "https://sourceforge.net/projects/mister-download-manager.mirror/"
@@ -2527,8 +2506,6 @@ def build_content_pages() -> None:
         meta = {k: v.replace("{{TODAY}}", f'<time datetime="{TODAY}" translate="no">{TODAY}</time>'
                              if k == "fine" else TODAY) for k, v in meta.items()}
         text = text.replace("{{TODAY}}", TODAY)
-        if "{{THIRD_PARTY}}" in text:
-            text = text.replace("{{THIRD_PARTY}}", third_party_table())
         path = f"/{f.stem}.html"
         trail = [("Home", "/"), (meta["title"], path)]
         body = f"""{page_head(esc(meta["title"]), meta.get("lede", ""), trail, meta.get("fine", ""))}
@@ -2538,17 +2515,6 @@ def build_content_pages() -> None:
     </div>"""
         write(path, f'{meta["title"]} — {NAME}', meta["description"], body,
               jsonld=[crumbs_ld(trail)], priority=meta.get("priority", "0.3"), src=[f"website/content/{f.name}"])
-
-
-def third_party_table() -> str:
-    rows = [l.split("\t") for l in (CONTENT / "third-party.tsv").read_text("utf-8").splitlines()
-            if l and not l.startswith("#")]
-    body = "".join(
-        f'<tr><td>{f"<a href={chr(34)}{esc(r[3])}{chr(34)}>{esc(r[0])}</a>" if len(r) > 3 and r[3] else esc(r[0])}</td>'
-        f"<td>{esc(r[1])}</td><td>{esc(r[2])}</td></tr>" for r in rows)
-    return (f'<div class="table-wrap"><table class="crates" translate="no"><thead><tr><th>Library</th><th>Version</th>'
-            f'<th>Licence</th></tr></thead><tbody>{body}</tbody></table></div>\n\n'
-            f'{len(rows)} libraries.')
 
 
 # ---- Hand-written pages: the home page, download, comparison, 404 --------------------------------
@@ -2660,7 +2626,7 @@ def fill(text: str) -> str:
     text = text.replace("<!--@crew-->", crew_pile()).replace("<!--@signed-->", signed_sheet())
     text = text.replace("<!--@fields-->", waybill_fields()).replace("<!--@barcode-->", barcode.svg(f"CDO {VERSION}"))
     return (text.replace("{{VERSION}}", VERSION).replace("{{REPO}}", REPO).replace("{{SITE}}", SITE)
-            .replace("{{SPONSORS}}", SPONSORS).replace("{{RELEASE_KEY}}", RELEASE_KEY).replace("{{SOURCEFORGE}}", SOURCEFORGE).replace("{{SOFTWARE_LD}}", json.dumps(software_ld, ensure_ascii=False, separators=(",", ":"))))
+            .replace("{{RELEASE_KEY}}", RELEASE_KEY).replace("{{SOURCEFORGE}}", SOURCEFORGE).replace("{{SOFTWARE_LD}}", json.dumps(software_ld, ensure_ascii=False, separators=(",", ":"))))
 
 
 def build_templated(name: str, path: str, section: str, priority: str) -> None:

@@ -7,8 +7,8 @@ contact_links:
     url: https://github.com/PointersMZX/chiefdownloadofficer/discussions/new?category=ideas
     about: Something CDO should do, or do differently. Ideas are talked over and voted on in Discussions.
   - name: Security problem
-    url: https://chiefdownloadofficer.com/security.html
-    about: Report it privately, not as an issue.
+    url: https://github.com/PointersMZX/chiefdownloadofficer/security/advisories/new
+    about: Report it privately through GitHub's vulnerability report form, not as an issue.
   - name: Help and questions
     url: https://chiefdownloadofficer.com/help/
     about: The user guide, tutorials and troubleshooting; the FAQ is at chiefdownloadofficer.com/faq/.

@@ -58,8 +58,8 @@ LANGS = [
 RTL = {"ar", "fa"}
 ENGLISH = ("en", "en", "en_US", "English", "English")
 
-# Pages that stay English only: the GPL's own text (only the English is the licence).
-ENGLISH_ONLY = {"/license.html"}
+# Pages that stay English only: none today.
+ENGLISH_ONLY: set[str] = set()
 
 # ---- Tokens ------------------------------------------------------------------------------------
 

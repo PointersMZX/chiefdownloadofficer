@@ -7,8 +7,6 @@ extend-exclude = [
   "website/vendor/",
   # People's own words, quoted as they wrote them.
   "website/content/quotes.tsv",
-  # Crate names and their licences, as published (flate2, writeable).
-  "website/content/third-party.tsv",
 ]
 
 [default]

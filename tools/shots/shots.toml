@@ -1556,7 +1556,7 @@ caption = "Retries when a download fails: how many times it starts again by itse
 
 [[shot]]
 id = "howto-update"
-page = "guide-update-mdm.md"
+page = "guide-update-cdo.md"
 under = "Steps"
 take = "updates"
 ring = ["Check for updates at every start"]

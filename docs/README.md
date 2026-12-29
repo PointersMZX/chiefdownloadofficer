@@ -107,7 +107,7 @@ These pages explain each part of the program. The tutorials walk through the thi
   - [Extract archives by themselves](guide-extract-archives.md) — ZIP, RAR, 7z, with their passwords.
   - [Send a download to your phone](guide-send-to-phone.md) — or control CDO from the phone's browser.
   - [Move CDO to a new computer](guide-move-to-new-computer.md) — the list and the settings, or the settings only.
-  - [Update CDO](guide-update-mdm.md) — Update now, and which version you have.
+  - [Update CDO](guide-update-cdo.md) — Update now, and which version you have.
   - [Language and dark mode](guide-change-language.md) — the language, dark mode, the theme and the size.
 
 ## Help
