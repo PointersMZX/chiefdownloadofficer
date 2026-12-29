@@ -225,7 +225,6 @@ INERT = [
     ".typos.toml",
     "Dockerfile",
     "docker/**",
-    "funding.json",
     "LICENSE",
     "tools/bench/**",
     "tools/dev/**",
