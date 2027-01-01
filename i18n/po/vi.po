@@ -1280,6 +1280,11 @@ msgstr "Thêm trình duyệt..."
 msgid "Add category"
 msgstr "Thêm danh mục"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "Thêm Chief Download Officer vào trình duyệt của bạn"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1309,11 +1314,6 @@ msgstr "Thêm liên kết"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "Thêm nhiều lượt tải xuống"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "Thêm Chief Download Officer vào trình duyệt của bạn"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1397,15 +1397,15 @@ msgstr "Thêm mà không cần hỏi (mọi tệp, vào thư mục Torrents)"
 msgid "Add them without starting them"
 msgstr "Thêm chúng mà không khởi động"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "Thêm vào danh sách"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "Thêm vào CDO"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "Thêm vào danh sách"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2551,6 +2551,227 @@ msgstr "Thuộc tính danh mục"
 msgid "Cayman Islands"
 msgstr "Quần đảo Cayman"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "Không thể truy cập CDO trên mạng ngay bây giờ: Tùy chọn → Điều khiển từ xa cho biết lý do."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "CDO không thể tìm thấy địa chỉ của máy chủ."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "CDO không thể lưu tệp vào thư mục chứa công cụ hỗ trợ ({folder}), vì vậy không thể tải xuống hoặc cập nhật yt-dlp, ffmpeg và các công cụ hỗ trợ khác tại đây, đồng thời video có thể không tải xuống được. Hãy kiểm tra xem tài khoản của bạn có quyền ghi vào thư mục này và ổ đĩa còn dung lượng trống không, sau đó chọn Kiểm tra lại."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "CDO không thể lưu vào {folder}, nên {name} đang được tải xuống {place} thay vào đó."
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "CDO không thể ghi vào thư mục công cụ hỗ trợ ({folder}), nên chương trình sẽ lưu yt-dlp, ffmpeg và các công cụ hỗ trợ khác trong {place}. Mọi thứ vẫn hoạt động như trước và CDO sẽ quay lại thư mục của mình khi có thể ghi vào đó lần nữa."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "CDO không thể ghi vào thư mục này ({error}). Hãy chọn một thư mục khác."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "CDO không thể tải xuống địa chỉ này."
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "CDO đã kiểm tra lại: vẫn chưa khắc phục được."
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "CDO không thể thêm nó."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "CDO không thể thực hiện nó."
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "CDO không thể kiểm tra các trình hỗ trợ kịp thời. Vui lòng thử lại sau giây lát."
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "CDO không tạo các tệp này. Khi bắt đầu torrent, các tệp có thể bị đổi kích thước và nội dung có thể bị thay thế, kể cả những tệp không được chọn nhưng có các phần dữ liệu dùng chung. Bạn có muốn dùng các tệp này cho torrent không?"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "CDO không trả lời. Kiểm tra xem nó có đang chạy và trên cùng một mạng không."
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "CDO không trả lời. Đang thử lại..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "CDO tự tải xuống các bản sao của những chương trình này, xác minh chúng bằng chữ ký của nhà phát hành và luôn cập nhật chúng."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "CDO không tìm thấy thư mục lưu dữ liệu của ứng dụng (trong thư mục người dùng của bạn), vì vậy không có nơi lưu yt-dlp, ffmpeg cùng các công cụ hỗ trợ khác và video sẽ không tải xuống được. Hãy kiểm tra xem thư mục người dùng của bạn có tồn tại và có quyền ghi không, sau đó chọn Kiểm tra lại."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "CDO không nhận được phản hồi từ máy chủ khi VPN {vpn} đang kết nối."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "CDO không nhận được phản hồi từ máy chủ và {program} có thể đang chặn kết nối."
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "CDO không có bản dành cho hệ thống này: cài đặt hoặc dùng chương trình khác"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "CDO không có bản sao cho hệ thống này: hãy cài đặt Node.js hoặc Deno, hoặc sử dụng chương trình khác"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "CDO không có thư mục dữ liệu"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "CDO không hiển thị mã nào bây giờ. Nhấp vào Ghép nối thiết bị ở đó trước."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "Trình duyệt của CDO chưa đăng nhập vào {site}. Hãy đăng nhập vào đó, sau đó chạm vào Đã đăng nhập, thử lại."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "Các kết nối của CDO đi qua proxy {proxy} được thiết lập trong Tùy chọn, nhưng máy chủ này không phản hồi."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "Các kết nối của CDO đi qua proxy hệ thống {proxy}, nhưng máy chủ này không phản hồi."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "Danh sách mặc định của CDO"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "Thư mục chứa công cụ hỗ trợ của CDO ({folder}) nằm trên ổ đĩa không cho phép chạy chương trình (được gắn với tùy chọn noexec), vì vậy yt-dlp, ffmpeg và các công cụ hỗ trợ khác của CDO không thể khởi động, đồng thời video sẽ không tải xuống được. Hãy gắn ổ đĩa mà không dùng noexec, hoặc khởi động CDO với thư mục dữ liệu trên một ổ đĩa khác (CDO_DATA_DIR), sau đó chọn Kiểm tra lại."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "Không thể đọc danh sách bản dựng ffmpeg đã kiểm tra của CDO ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "Không thể tải xuống danh sách bản dựng ffmpeg đã kiểm tra của CDO: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "Danh sách bản dựng ffmpeg được CDO kiểm tra không có bản dựng nào dành cho hệ điều hành và bộ xử lý của máy tính này"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "Danh sách bản dựng ffmpeg đã kiểm tra của CDO cũ hơn danh sách đã dùng, nên ffmpeg không được cài đặt"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "Danh sách bản dựng ffmpeg đã kiểm tra của CDO không được ký bằng khóa của CDO, nên ffmpeg không được cài đặt"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "Không thể đọc danh sách trình kết xuất phần mềm đã kiểm tra của CDO ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "Không thể tải xuống danh sách trình kết xuất phần mềm đã kiểm tra của CDO: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "Danh sách trình kết xuất phần mềm đã kiểm tra của CDO không có bản nào cho máy tính này"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "Danh sách trình kết xuất phần mềm đã kiểm tra của CDO cũ hơn bản đã dùng, nên không có gì được cài đặt"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "Danh sách trình kết xuất phần mềm đã kiểm tra của CDO không được ký bằng khóa của CDO, nên không có gì được cài đặt"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "Không thể đọc danh sách bản dựng yt-dlp đã xác minh của CDO ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "Không thể tải xuống danh sách bản dựng yt-dlp đã xác minh của CDO: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "Danh sách bản dựng yt-dlp đã xác minh của CDO không có bản nào cho máy tính này"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "Danh sách bản dựng yt-dlp đã xác minh của CDO cũ hơn danh sách đã dùng, nên yt-dlp chưa được cài đặt"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "Danh sách bản dựng yt-dlp đã xác minh của CDO không có chữ ký của khóa CDO, nên yt-dlp chưa được cài đặt"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "Của riêng CDO"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -2793,6 +3014,121 @@ msgstr "Đang kiểm tra…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "Cảnh báo tổng kiểm"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Chief Download Officer không thể mở cửa sổ: hệ thống này thiếu {libraries}."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer không thể mở cửa sổ: không có phương pháp vẽ cửa sổ nào hoạt động trên máy tính này. Hãy cài đặt hoặc cập nhật trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer không thể mở cửa sổ: trên Windows 7, ứng dụng cần trình điều khiển đồ họa hỗ trợ OpenGL 2.1 trở lên nhưng máy tính này không có.\n\nTrình kết xuất phần mềm của Mesa (llvmpipe) có thể vẽ cửa sổ thay thế. Tải xuống ngay ({size}, từ bản dựng của Mesa trên GitHub)? Chief Download Officer sau đó sẽ khởi động lại và vẽ bằng trình kết xuất này.\n\nHoặc chọn Không, cài đặt trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer không thể mở cửa sổ: trên Windows 7, ứng dụng chỉ dùng OpenGL để vẽ cửa sổ nhưng trình điều khiển đồ họa của máy tính này không hỗ trợ OpenGL 2.1 trở lên. Hãy cài đặt trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer không thể mở các cửa sổ: máy tính này không có trình điều khiển đồ họa tương thích để hiển thị, và trên Windows 32 bit, trình kết xuất phần mềm của chính Windows cũng không thể hiển thị chúng.\n\nTrình kết xuất phần mềm của Mesa (llvmpipe) có thể hiển thị mà không cần trình điều khiển. Tải xuống bây giờ ({size}, từ các bản dựng của Mesa trên GitHub)? Chief Download Officer sau đó sẽ khởi động lại và hiển thị bằng trình này.\n\nHoặc chọn Không, cài đặt trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Chief Download Officer đã đóng đột ngột"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "Chief Download Officer đã đóng bất ngờ lần trước. Gửi báo cáo giúp khắc phục lỗi: nó mở biểu mẫu của GitHub, đã điền sẵn, và bạn gửi nó ở đó."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "Cấu hình Chief Download Officer"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "Báo cáo sự cố Chief Download Officer"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "Chief Download Officer gặp lỗi nội bộ"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Chief Download Officer đang tải xuống"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Chief Download Officer đang chạy hàng đợi \"{queue}\""
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Chief Download Officer hiển thị mọi cửa sổ bằng ngôn ngữ này. Bạn có thể thay đổi sau trong Xem → Ngôn ngữ."
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Chief Download Officer đã ngừng phản hồi"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Chief Download Officer đã ngừng phản hồi một lúc"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Chief Download Officer sẽ thoát sau {n} giây."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Chief Download Officer ghi mọi kết nối trực tiếp vào tệp cuối cùng\n(một tệp thưa bên cạnh), vì vậy không cần thư mục tạm thời và không\ncần bước ghép nối."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Chief Download Officer {version} đã có sẵn (phát hành ngày {date})."
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "Bản sao riêng của Chief Download Officer, phiên bản {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Cửa sổ X11 của Chief Download Officer cần {libraries}, nhưng hệ thống này không có các thư viện đó nên cửa sổ sẽ mở trên Wayland, nơi các menu có thể mở lệch khỏi tiêu đề của chúng."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3174,10 +3510,6 @@ msgstr "Tiếp tục dù sao?"
 msgid "Continue once"
 msgstr "Tiếp tục một lần"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "Người đóng góp"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3376,16 +3708,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "Tùy chỉnh hộp thoại \"Tiến độ tải xuống\""
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "Tùy chỉnh các phím để ngăn hoặc buộc tải xuống bằng CDO"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "Tùy chỉnh bảng điều khiển tải xuống CDO trong trình duyệt"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "Tùy chỉnh các mục menu CDO trong menu ngữ cảnh của trình duyệt"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "Tùy chỉnh các phím để ngăn hoặc buộc tải xuống bằng CDO"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6199,15 +6531,15 @@ msgstr "KB/s"
 msgid "KBytes/sec"
 msgstr "KB/giây"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "Lưu số liệu thống kê tải xuống"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "Tự động cập nhật các trình hỗ trợ của CDO"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "Lưu số liệu thống kê tải xuống"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6426,10 +6758,6 @@ msgstr "Liberia"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "Libya"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "Giấy phép và tín dụng"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -6833,227 +7161,6 @@ msgstr "Tháng 5"
 msgid "Mayotte"
 msgstr "Mayotte"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "Không thể truy cập CDO trên mạng ngay bây giờ: Tùy chọn → Điều khiển từ xa cho biết lý do."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "CDO không thể tìm thấy địa chỉ của máy chủ."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "CDO không thể lưu tệp vào thư mục chứa công cụ hỗ trợ ({folder}), vì vậy không thể tải xuống hoặc cập nhật yt-dlp, ffmpeg và các công cụ hỗ trợ khác tại đây, đồng thời video có thể không tải xuống được. Hãy kiểm tra xem tài khoản của bạn có quyền ghi vào thư mục này và ổ đĩa còn dung lượng trống không, sau đó chọn Kiểm tra lại."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "CDO không thể lưu vào {folder}, nên {name} đang được tải xuống {place} thay vào đó."
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "CDO không thể ghi vào thư mục công cụ hỗ trợ ({folder}), nên chương trình sẽ lưu yt-dlp, ffmpeg và các công cụ hỗ trợ khác trong {place}. Mọi thứ vẫn hoạt động như trước và CDO sẽ quay lại thư mục của mình khi có thể ghi vào đó lần nữa."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "CDO không thể ghi vào thư mục này ({error}). Hãy chọn một thư mục khác."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "CDO không thể tải xuống địa chỉ này."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "CDO đã kiểm tra lại: vẫn chưa khắc phục được."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "CDO không thể thêm nó."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "CDO không thể thực hiện nó."
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "CDO không thể kiểm tra các trình hỗ trợ kịp thời. Vui lòng thử lại sau giây lát."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "CDO không tạo các tệp này. Khi bắt đầu torrent, các tệp có thể bị đổi kích thước và nội dung có thể bị thay thế, kể cả những tệp không được chọn nhưng có các phần dữ liệu dùng chung. Bạn có muốn dùng các tệp này cho torrent không?"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "CDO không trả lời. Kiểm tra xem nó có đang chạy và trên cùng một mạng không."
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "CDO không trả lời. Đang thử lại..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "CDO tự tải xuống các bản sao của những chương trình này, xác minh chúng bằng chữ ký của nhà phát hành và luôn cập nhật chúng."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "CDO không tìm thấy thư mục lưu dữ liệu của ứng dụng (trong thư mục người dùng của bạn), vì vậy không có nơi lưu yt-dlp, ffmpeg cùng các công cụ hỗ trợ khác và video sẽ không tải xuống được. Hãy kiểm tra xem thư mục người dùng của bạn có tồn tại và có quyền ghi không, sau đó chọn Kiểm tra lại."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "CDO không nhận được phản hồi từ máy chủ khi VPN {vpn} đang kết nối."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "CDO không nhận được phản hồi từ máy chủ và {program} có thể đang chặn kết nối."
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "CDO không có bản dành cho hệ thống này: cài đặt hoặc dùng chương trình khác"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "CDO không có bản sao cho hệ thống này: hãy cài đặt Node.js hoặc Deno, hoặc sử dụng chương trình khác"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "CDO không có thư mục dữ liệu"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "CDO không hiển thị mã nào bây giờ. Nhấp vào Ghép nối thiết bị ở đó trước."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "Trình duyệt của CDO chưa đăng nhập vào {site}. Hãy đăng nhập vào đó, sau đó chạm vào Đã đăng nhập, thử lại."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "Các kết nối của CDO đi qua proxy {proxy} được thiết lập trong Tùy chọn, nhưng máy chủ này không phản hồi."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "Các kết nối của CDO đi qua proxy hệ thống {proxy}, nhưng máy chủ này không phản hồi."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "Danh sách mặc định của CDO"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "Thư mục chứa công cụ hỗ trợ của CDO ({folder}) nằm trên ổ đĩa không cho phép chạy chương trình (được gắn với tùy chọn noexec), vì vậy yt-dlp, ffmpeg và các công cụ hỗ trợ khác của CDO không thể khởi động, đồng thời video sẽ không tải xuống được. Hãy gắn ổ đĩa mà không dùng noexec, hoặc khởi động CDO với thư mục dữ liệu trên một ổ đĩa khác (CDO_DATA_DIR), sau đó chọn Kiểm tra lại."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "Không thể đọc danh sách bản dựng ffmpeg đã kiểm tra của CDO ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "Không thể tải xuống danh sách bản dựng ffmpeg đã kiểm tra của CDO: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "Danh sách bản dựng ffmpeg được CDO kiểm tra không có bản dựng nào dành cho hệ điều hành và bộ xử lý của máy tính này"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "Danh sách bản dựng ffmpeg đã kiểm tra của CDO cũ hơn danh sách đã dùng, nên ffmpeg không được cài đặt"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "Danh sách bản dựng ffmpeg đã kiểm tra của CDO không được ký bằng khóa của CDO, nên ffmpeg không được cài đặt"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "Không thể đọc danh sách trình kết xuất phần mềm đã kiểm tra của CDO ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "Không thể tải xuống danh sách trình kết xuất phần mềm đã kiểm tra của CDO: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "Danh sách trình kết xuất phần mềm đã kiểm tra của CDO không có bản nào cho máy tính này"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "Danh sách trình kết xuất phần mềm đã kiểm tra của CDO cũ hơn bản đã dùng, nên không có gì được cài đặt"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "Danh sách trình kết xuất phần mềm đã kiểm tra của CDO không được ký bằng khóa của CDO, nên không có gì được cài đặt"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "Không thể đọc danh sách bản dựng yt-dlp đã xác minh của CDO ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "Không thể tải xuống danh sách bản dựng yt-dlp đã xác minh của CDO: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "Danh sách bản dựng yt-dlp đã xác minh của CDO không có bản nào cho máy tính này"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "Danh sách bản dựng yt-dlp đã xác minh của CDO cũ hơn danh sách đã dùng, nên yt-dlp chưa được cài đặt"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "Danh sách bản dựng yt-dlp đã xác minh của CDO không có chữ ký của khóa CDO, nên yt-dlp chưa được cài đặt"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "Của riêng CDO"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7160,117 +7267,6 @@ msgstr "Máy chủ nhân bản, các địa chỉ khác của cùng tệp này, 
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "Thiếu"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Chief Download Officer không thể mở cửa sổ: hệ thống này thiếu {libraries}."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer không thể mở cửa sổ: không có phương pháp vẽ cửa sổ nào hoạt động trên máy tính này. Hãy cài đặt hoặc cập nhật trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer không thể mở cửa sổ: trên Windows 7, ứng dụng cần trình điều khiển đồ họa hỗ trợ OpenGL 2.1 trở lên nhưng máy tính này không có.\n\nTrình kết xuất phần mềm của Mesa (llvmpipe) có thể vẽ cửa sổ thay thế. Tải xuống ngay ({size}, từ bản dựng của Mesa trên GitHub)? Chief Download Officer sau đó sẽ khởi động lại và vẽ bằng trình kết xuất này.\n\nHoặc chọn Không, cài đặt trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer không thể mở cửa sổ: trên Windows 7, ứng dụng chỉ dùng OpenGL để vẽ cửa sổ nhưng trình điều khiển đồ họa của máy tính này không hỗ trợ OpenGL 2.1 trở lên. Hãy cài đặt trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer không thể mở các cửa sổ: máy tính này không có trình điều khiển đồ họa tương thích để hiển thị, và trên Windows 32 bit, trình kết xuất phần mềm của chính Windows cũng không thể hiển thị chúng.\n\nTrình kết xuất phần mềm của Mesa (llvmpipe) có thể hiển thị mà không cần trình điều khiển. Tải xuống bây giờ ({size}, từ các bản dựng của Mesa trên GitHub)? Chief Download Officer sau đó sẽ khởi động lại và hiển thị bằng trình này.\n\nHoặc chọn Không, cài đặt trình điều khiển cạc đồ họa (từ nhà sản xuất hoặc Windows Update), rồi khởi động lại Chief Download Officer.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Chief Download Officer đã đóng đột ngột"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "Chief Download Officer đã đóng bất ngờ lần trước. Gửi báo cáo giúp khắc phục lỗi: nó mở biểu mẫu của GitHub, đã điền sẵn, và bạn gửi nó ở đó."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "Cấu hình Chief Download Officer"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "Báo cáo sự cố Chief Download Officer"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "Chief Download Officer gặp lỗi nội bộ"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Chief Download Officer đang tải xuống"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Chief Download Officer đang chạy hàng đợi \"{queue}\""
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Chief Download Officer hiển thị mọi cửa sổ bằng ngôn ngữ này. Bạn có thể thay đổi sau trong Xem → Ngôn ngữ."
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Chief Download Officer đã ngừng phản hồi"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Chief Download Officer đã ngừng phản hồi một lúc"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Chief Download Officer sẽ thoát sau {n} giây."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Chief Download Officer ghi mọi kết nối trực tiếp vào tệp cuối cùng\n(một tệp thưa bên cạnh), vì vậy không cần thư mục tạm thời và không\ncần bước ghép nối."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Chief Download Officer {version} đã có sẵn (phát hành ngày {date})."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "Bản sao riêng của Chief Download Officer, phiên bản {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Cửa sổ X11 của Chief Download Officer cần {libraries}, nhưng hệ thống này không có các thư viện đó nên cửa sổ sẽ mở trên Wayland, nơi các menu có thể mở lệch khỏi tiêu đề của chúng."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -8691,6 +8687,11 @@ msgstr "Mở AVG → Menu → Settings → Basic Protection → Enhanced Firewal
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "Mở Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Duyệt đến {program}, chọn Permission Allow, Direction Outbound, rồi chọn Save."
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "Mở Chief Download Officer"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -8748,11 +8749,6 @@ msgstr "Mở liên kết magnet và tệp .torrent bằng Chief Download Officer
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "Mở McAfee → Firewall → Settings → Internet Connections for Programs, rồi cấp quyền truy cập đầy đủ cho Chief Download Officer (hoặc Add {program})."
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "Mở Chief Download Officer"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9301,7 +9297,7 @@ msgstr "Độ ưu tiên"
 msgid "Priority of {file}: {priority}"
 msgstr "Độ ưu tiên của {file}: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "Chính sách quyền riêng tư"
 
@@ -10498,15 +10494,15 @@ msgstr "Dấu vân tay SHA-256"
 msgid "Share"
 msgstr "Chia sẻ"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "Chia sẻ liên kết đến đó"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "Chia sẻ liên kết đến Chief Download Officer từ bất kỳ ứng dụng nào, hoặc sao chép rồi nhấn Thêm liên kết."
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "Chia sẻ liên kết đến đó"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11089,7 +11085,7 @@ msgstr "Cài đặt âm thanh"
 msgid "Sounds"
 msgstr "Âm thanh"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "Mã nguồn"
 
@@ -11587,10 +11583,6 @@ msgstr "Tóm tắt"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "Chủ Nhật"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "Hỗ trợ CDO trên GitHub Sponsors"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12148,10 +12140,6 @@ msgstr "Danh sách tải xuống bị hỏng và không thể đọc bản sao t
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "Danh sách tải xuống bị hỏng. Bản sao trước đó đang mở; bản bị hỏng được giữ lại với tên {file}."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "Trình quản lý tải xuống mà bạn đã biết, được xây dựng lại để nhanh hơn. Miễn phí và mã nguồn mở theo GNU GPL, phiên bản 3 trở lên. Video được tìm thấy bởi yt-dlp; torrent chạy trên librqbit."
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -13955,15 +13943,15 @@ msgstr "Không xác định"
 msgid "unknown"
 msgstr "không xác định"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "Cho đến khi thành công"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "Cho đến khi CDO khởi động lại"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "Cho đến khi thành công"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14125,14 +14113,6 @@ msgstr "Dùng thông tin xác thực"
 msgid "Use automatic configuration script"
 msgstr "Sử dụng tập lệnh cấu hình tự động"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "Dùng các tệp torrent hiện có"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "Sử dụng FTP ở chế độ PASV"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14145,6 +14125,14 @@ msgstr "Sử dụng bản sao của CDO"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "Sử dụng bản sao của CDO cho {name}"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "Dùng các tệp torrent hiện có"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "Sử dụng FTP ở chế độ PASV"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -14695,6 +14683,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "Khi {name} dừng chia sẻ sau khi hoàn tất:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "Đích đến của các kết nối CDO"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "Nơi lưu các bản tải xuống"
@@ -14703,11 +14696,6 @@ msgstr "Nơi lưu các bản tải xuống"
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "Nguồn tải"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "Đích đến của các kết nối CDO"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -14724,15 +14712,15 @@ msgstr "Trình duyệt có thông tin đăng nhập mà yt-dlp sử dụng"
 msgid "Which sites may send links to CDO"
 msgstr "Các trang web có thể gửi liên kết đến CDO"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "Tại sao quá trình tải xuống dừng lại?"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "Lý do CDO không thể kết nối"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "Tại sao quá trình tải xuống dừng lại?"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16204,10 +16192,95 @@ msgid "Cancel"
 msgstr "Hủy"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "CDO không phản hồi"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "Kiểm tra xem ứng dụng có đang chạy không và trình duyệt này có chấp nhận chứng chỉ của ứng dụng không (Cài đặt → Gửi tải xuống đến → Mở)."
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Chief Download Officer không phản hồi kịp thời. Thử lại."
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Chief Download Officer chưa khởi động kịp"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Chief Download Officer không chấp nhận bản sao tiện ích mở rộng này"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Chief Download Officer đang bận với các video khác"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Chief Download Officer đang bận. Đang thử lại..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Chief Download Officer chưa được cài đặt hoặc chưa khởi động"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Chief Download Officer chưa được cài đặt hoặc tích hợp trình duyệt chưa được thiết lập"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Chief Download Officer không chạy"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Chief Download Officer không chạy."
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "Chief Download Officer cần yt-dlp cho video này"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Chief Download Officer sau đó tải xuống thông qua cùng một proxy với trình duyệt này. Trình duyệt sẽ hỏi bạn một lần để cho phép; tắt tùy chọn này sẽ thu hồi quyền đó."
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Chief Download Officer sau đó tải xuống qua cùng một proxy với trình duyệt này. Khi tắt tùy chọn này, tiện ích sẽ không đọc proxy của trình duyệt."
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -16660,95 +16733,10 @@ msgid "Looking up took too long"
 msgstr "Việc tìm kiếm mất quá nhiều thời gian"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "CDO không phản hồi"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "Nội dung đa phương tiện trên trang này"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Chief Download Officer không phản hồi kịp thời. Thử lại."
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Chief Download Officer chưa khởi động kịp"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Chief Download Officer không chấp nhận bản sao tiện ích mở rộng này"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Chief Download Officer đang bận với các video khác"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Chief Download Officer đang bận. Đang thử lại..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Chief Download Officer chưa được cài đặt hoặc chưa khởi động"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Chief Download Officer chưa được cài đặt hoặc tích hợp trình duyệt chưa được thiết lập"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Chief Download Officer không chạy"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Chief Download Officer không chạy."
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "Chief Download Officer cần yt-dlp cho video này"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Chief Download Officer sau đó tải xuống thông qua cùng một proxy với trình duyệt này. Trình duyệt sẽ hỏi bạn một lần để cho phép; tắt tùy chọn này sẽ thu hồi quyền đó."
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Chief Download Officer sau đó tải xuống qua cùng một proxy với trình duyệt này. Khi tắt tùy chọn này, tiện ích sẽ không đọc proxy của trình duyệt."
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -16861,6 +16849,12 @@ msgid "Open"
 msgstr "Mở"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "Mở Chief Download Officer"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -16877,12 +16871,6 @@ msgstr "Mở địa chỉ của nó một lần và chấp nhận chứng chỉ 
 msgctxt "extension"
 msgid "Open its page"
 msgstr "Mở trang của nó"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "Mở Chief Download Officer"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17087,16 +17075,16 @@ msgid "Sending to {server}"
 msgstr "Đang gửi đến {server}"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "Đã gửi đến Trình lấy liên kết: đánh dấu những hình ảnh cần tải xuống ở đó."
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "Đã gửi đến Chief Download Officer"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "Đã gửi đến Trình lấy liên kết: đánh dấu những hình ảnh cần tải xuống ở đó."
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17175,16 +17163,16 @@ msgid "Smallest width, in pixels"
 msgstr "Chiều rộng nhỏ nhất, tính bằng pixel"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "Hãy khởi động để xem các bản tải xuống của bạn tại đây."
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "Khởi động Chief Download Officer"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "Hãy khởi động để xem các bản tải xuống của bạn tại đây."
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -17770,12 +17758,6 @@ msgstr "Kích thước &giao diện"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "Phím tắt &bàn phím"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -17815,12 +17797,6 @@ msgid "&Remove"
 msgstr "&Gỡ khỏi danh sách"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "&Báo cáo sự cố"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17841,12 +17817,6 @@ msgstr "K&hôi phục"
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "Nguồn cấp dữ liệu &RSS..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "&Bộ lập lịch và hàng đợi"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -17887,12 +17857,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "&Biểu tượng khay"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "&Hướng dẫn"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17907,12 +17871,6 @@ msgstr "&Hoàn tác"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "Tải xuống ch&ưa hoàn tất..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "Tải xuống &video"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18309,12 +18267,6 @@ msgid "From &text file..."
 msgstr "Từ tệp &văn bản..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "Nội dung &trợ giúp"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "Ẩn mục tiêu thả"
@@ -18398,12 +18350,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "Thu &nhỏ"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "Trang chủ Chief Download Officer (&H)"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -18730,23 +18676,11 @@ msgid "Stop Download"
 msgstr "Dừng tải xuống"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "Hỗ trợ &CDO"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&Văn bản"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "Giới thiệu cho bạn &bè"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -18850,6 +18784,12 @@ msgstr "Vulkan sử dụng trình kết xuất phần mềm"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "Tả&i xuống"
 
@@ -18862,14 +18802,14 @@ msgstr "Tệ&p"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "T&rợ giúp"
+msgid "&Tasks"
+msgstr "&Tác vụ"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&Tác vụ"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

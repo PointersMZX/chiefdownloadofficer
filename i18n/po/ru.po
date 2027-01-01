@@ -1450,6 +1450,11 @@ msgstr "Добавить браузер..."
 msgid "Add category"
 msgstr "Добавить категорию"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "Добавить Chief Download Officer в браузер"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1479,11 +1484,6 @@ msgstr "Добавить ссылку"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "Добавить много загрузок"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "Добавить Chief Download Officer в браузер"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1567,15 +1567,15 @@ msgstr "Добавлять без подтверждения (все файлы,
 msgid "Add them without starting them"
 msgstr "Добавить без запуска"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "Добавить в список"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "Добавить в CDO"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "Добавить в список"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2721,6 +2721,227 @@ msgstr "Свойства категории"
 msgid "Cayman Islands"
 msgstr "Каймановы острова"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "CDO сейчас недоступен в сети: причина указана в разделе «Параметры» → «Удалённый доступ»."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "CDO не удаётся найти адреса серверов."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "CDO не удаётся сохранять файлы в папке вспомогательных компонентов ({folder}), поэтому невозможно загрузить или обновить yt-dlp, ffmpeg и другие модули, и видео могут не скачиваться. Убедитесь, что у вашей учётной записи есть права на запись в эту папку и на диске достаточно места, затем нажмите «Проверить снова»."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "CDO не может сохранить файл в {folder}, поэтому {name} загружается в {place}."
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "CDO не может выполнять запись в папку вспомогательных модулей ({folder}), поэтому сохраняет yt-dlp, ffmpeg и другие компоненты в {place}. Всё работает как обычно, и CDO вернётся к своей папке, как только запись туда снова станет доступна."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "CDO не удаётся выполнить запись в эту папку ({error}). Выберите другую папку."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "CDO не может загрузить этот адрес."
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "CDO выполнил повторную проверку: проблема не устранена."
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "CDO не удалось добавить его."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "CDO не удалось это сделать."
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "CDO не успел проверить вспомогательные программы. Повторите попытку позже."
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "CDO не создавал эти файлы. Запуск торрента может изменить их размер и перезаписать содержимое, включая неотмеченные файлы, имеющие общие фрагменты. Использовать эти файлы для данного торрента?"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "CDO не отвечает. Убедитесь, что он запущен и находится в той же сети."
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "CDO не отвечает. Повторная попытка..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "CDO загружает свои копии этих программ, проверенные по подписям издателей, и поддерживает их в актуальном состоянии."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "CDO не удалось найти папку для своих данных (папку данных приложений текущего пользователя), поэтому yt-dlp, ffmpeg и другие модули некуда сохранить, и видео не будут скачиваться. Убедитесь, что папка пользователя существует и доступна для записи, затем нажмите «Проверить снова»."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "CDO не получает ответов от серверов при подключённом VPN {vpn}."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "CDO не получает ответов от серверов; возможно, доступ блокируется программой {program}."
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "Для этой системы нет готовой сборки CDO: установите программу вручную или укажите другую"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "Для этой системы нет готовой сборки CDO: установите Node.js или Deno либо укажите другую программу"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "У CDO нет папки данных"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "CDO сейчас не отображает код. Сначала нажмите «Сопрячь устройство» в программе."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "Браузер CDO еще не вошел на сайт {site}. Войдите там, затем нажмите «Вошел, повторить попытку»."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "Соединения CDO идут через прокси-сервер {proxy}, указанный в параметрах, но он не отвечает."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "Соединения CDO идут через системный прокси-сервер {proxy}, но он не отвечает."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "Список CDO по умолчанию"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "Папка вспомогательных компонентов CDO ({folder}) находится на диске, где запрещён запуск программ (смонтирован с параметром noexec). Из-за этого yt-dlp, ffmpeg и другие модули не могут запуститься, и видео не будут скачиваться. Смонтируйте диск без noexec или запустите CDO, указав папку данных на другом диске (CDO_DATA_DIR), затем нажмите «Проверить снова»."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "Не удалось прочитать список проверенных сборок ffmpeg CDO ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "Не удалось загрузить список проверенных сборок ffmpeg CDO: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "В списке проверенных сборок ffmpeg CDO нет подходящих для этого компьютера"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "Список проверенных сборок ffmpeg CDO старше уже используемого, поэтому ffmpeg не был установлен"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "Список проверенных сборок ffmpeg CDO не подписан ключом CDO, поэтому ffmpeg не был установлен"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "Не удалось прочитать список проверенных программных средств рендеринга CDO ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "Не удалось загрузить список проверенных программных средств рендеринга CDO: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "В списке проверенных программных средств рендеринга CDO нет подходящих для этого компьютера"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "Список проверенных программных средств рендеринга CDO старше уже используемого, поэтому ничего не установлено"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "Список проверенных программных средств рендеринга CDO не подписан ключом CDO, поэтому ничего не установлено"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "Не удалось прочитать список проверенных сборок yt-dlp для CDO ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "Не удалось загрузить список проверенных сборок yt-dlp для CDO: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "В списке проверенных сборок yt-dlp для CDO нет сборок для этого компьютера"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "Список проверенных сборок yt-dlp для CDO старше уже использованного, поэтому yt-dlp не установлен"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "Список проверенных сборок yt-dlp не подписан ключом CDO, поэтому yt-dlp не установлен"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "Собственный CDO"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -2963,6 +3184,121 @@ msgstr "Проверка…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "Предупреждение о контрольной сумме"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Chief Download Officer не может открыть окно: в этой системе отсутствуют библиотеки {libraries}."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer не удаётся открыть свои окна: на этом компьютере не сработал ни один из способов их отрисовки. Установите или обновите драйвер видеокарты (с сайта производителя или через Центр обновления Windows), затем снова запустите Chief Download Officer.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer не удаётся открыть свои окна: в Windows 7 требуется видеодрайвер с поддержкой OpenGL 2.1 или новее, а на этом компьютере он отсутствует.\n\nПрограммный отрисовщик Mesa (llvmpipe) может отрисовывать окна без него. Загрузить его сейчас ({size}, из сборок Mesa на GitHub)? После этого Chief Download Officer перезапустится и будет использовать его.\n\nИли нажмите «Нет», установите драйвер видеокарты (с сайта производителя или через Центр обновления Windows) и снова запустите Chief Download Officer.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer не удаётся открыть свои окна: в Windows 7 поддерживается только OpenGL, а на этом компьютере нет видеодрайвера с OpenGL 2.1 или новее. Установите драйвер видеокарты (с сайта производителя или через Центр обновления Windows), затем снова запустите Chief Download Officer.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer не удаётся открыть свои окна: на этом компьютере нет видеодрайвера, с помощью которого их можно отобразить, а в 32-разрядной Windows собственный программный отрисовщик Windows также не может этого сделать.\n\nПрограммный отрисовщик Mesa (llvmpipe) может работать без него. Скачать его сейчас ({size}, из сборок Mesa на GitHub)? После этого Chief Download Officer перезапустится и будет использовать его.\n\nИли нажмите «Нет», установите драйвер видеокарты (от изготовителя или через Центр обновления Windows) и запустите Chief Download Officer снова.\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Chief Download Officer неожиданно закрылся"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "Приложение Chief Download Officer неожиданно закрылось в прошлый раз. Отправка отчета помогает исправить это: открывается заполненная форма GitHub, и вы отправляете ее туда."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "Параметры Chief Download Officer"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "Отчёт о сбое Chief Download Officer"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "В Chief Download Officer произошла внутренняя ошибка"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Chief Download Officer выполняет загрузку"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Chief Download Officer выполняет очередь «{queue}»"
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Chief Download Officer отображает в нём все окна. Позже его можно изменить в меню «Вид» → «Язык»."
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Chief Download Officer перестал отвечать"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Chief Download Officer перестал отвечать на некоторое время"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Chief Download Officer завершит работу через {n} с."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Chief Download Officer записывает данные каждого потока напрямую в конечный\nфайл (используя разреженный файл-заготовку рядом с ним), поэтому временная папка и\nэтап сборки не требуются."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Доступна версия Chief Download Officer {version} (выпущена {date})."
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "Собственная копия Chief Download Officer, версия {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Окну Chief Download Officer для X11 требуются библиотеки {libraries}, которых нет в этой системе. Оно будет открыто в Wayland, где меню могут отображаться не рядом с заголовками."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3344,10 +3680,6 @@ msgstr "Всё равно продолжить?"
 msgid "Continue once"
 msgstr "Продолжить один раз"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "Участники"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3546,16 +3878,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "Настроить диалоговое окно «Ход загрузки»"
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "Настроить клавиши для запрета или принудительного перехвата загрузки в CDO"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "Настроить панели загрузки CDO в браузерах"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "Настроить пункты меню CDO в контекстном меню браузеров"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "Настроить клавиши для запрета или принудительного перехвата загрузки в CDO"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6369,15 +6701,15 @@ msgstr "КБ/с"
 msgid "KBytes/sec"
 msgstr "КБ/с"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "Вести статистику загрузок"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "Автоматически обновлять вспомогательные программы CDO"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "Вести статистику загрузок"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6596,10 +6928,6 @@ msgstr "Либерия"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "Ливия"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "Лицензии и авторские права"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -7003,227 +7331,6 @@ msgstr "Май"
 msgid "Mayotte"
 msgstr "Майотта"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "CDO сейчас недоступен в сети: причина указана в разделе «Параметры» → «Удалённый доступ»."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "CDO не удаётся найти адреса серверов."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "CDO не удаётся сохранять файлы в папке вспомогательных компонентов ({folder}), поэтому невозможно загрузить или обновить yt-dlp, ffmpeg и другие модули, и видео могут не скачиваться. Убедитесь, что у вашей учётной записи есть права на запись в эту папку и на диске достаточно места, затем нажмите «Проверить снова»."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "CDO не может сохранить файл в {folder}, поэтому {name} загружается в {place}."
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "CDO не может выполнять запись в папку вспомогательных модулей ({folder}), поэтому сохраняет yt-dlp, ffmpeg и другие компоненты в {place}. Всё работает как обычно, и CDO вернётся к своей папке, как только запись туда снова станет доступна."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "CDO не удаётся выполнить запись в эту папку ({error}). Выберите другую папку."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "CDO не может загрузить этот адрес."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "CDO выполнил повторную проверку: проблема не устранена."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "CDO не удалось добавить его."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "CDO не удалось это сделать."
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "CDO не успел проверить вспомогательные программы. Повторите попытку позже."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "CDO не создавал эти файлы. Запуск торрента может изменить их размер и перезаписать содержимое, включая неотмеченные файлы, имеющие общие фрагменты. Использовать эти файлы для данного торрента?"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "CDO не отвечает. Убедитесь, что он запущен и находится в той же сети."
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "CDO не отвечает. Повторная попытка..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "CDO загружает свои копии этих программ, проверенные по подписям издателей, и поддерживает их в актуальном состоянии."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "CDO не удалось найти папку для своих данных (папку данных приложений текущего пользователя), поэтому yt-dlp, ffmpeg и другие модули некуда сохранить, и видео не будут скачиваться. Убедитесь, что папка пользователя существует и доступна для записи, затем нажмите «Проверить снова»."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "CDO не получает ответов от серверов при подключённом VPN {vpn}."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "CDO не получает ответов от серверов; возможно, доступ блокируется программой {program}."
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "Для этой системы нет готовой сборки CDO: установите программу вручную или укажите другую"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "Для этой системы нет готовой сборки CDO: установите Node.js или Deno либо укажите другую программу"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "У CDO нет папки данных"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "CDO сейчас не отображает код. Сначала нажмите «Сопрячь устройство» в программе."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "Браузер CDO еще не вошел на сайт {site}. Войдите там, затем нажмите «Вошел, повторить попытку»."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "Соединения CDO идут через прокси-сервер {proxy}, указанный в параметрах, но он не отвечает."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "Соединения CDO идут через системный прокси-сервер {proxy}, но он не отвечает."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "Список CDO по умолчанию"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "Папка вспомогательных компонентов CDO ({folder}) находится на диске, где запрещён запуск программ (смонтирован с параметром noexec). Из-за этого yt-dlp, ffmpeg и другие модули не могут запуститься, и видео не будут скачиваться. Смонтируйте диск без noexec или запустите CDO, указав папку данных на другом диске (CDO_DATA_DIR), затем нажмите «Проверить снова»."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "Не удалось прочитать список проверенных сборок ffmpeg CDO ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "Не удалось загрузить список проверенных сборок ffmpeg CDO: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "В списке проверенных сборок ffmpeg CDO нет подходящих для этого компьютера"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "Список проверенных сборок ffmpeg CDO старше уже используемого, поэтому ffmpeg не был установлен"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "Список проверенных сборок ffmpeg CDO не подписан ключом CDO, поэтому ffmpeg не был установлен"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "Не удалось прочитать список проверенных программных средств рендеринга CDO ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "Не удалось загрузить список проверенных программных средств рендеринга CDO: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "В списке проверенных программных средств рендеринга CDO нет подходящих для этого компьютера"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "Список проверенных программных средств рендеринга CDO старше уже используемого, поэтому ничего не установлено"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "Список проверенных программных средств рендеринга CDO не подписан ключом CDO, поэтому ничего не установлено"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "Не удалось прочитать список проверенных сборок yt-dlp для CDO ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "Не удалось загрузить список проверенных сборок yt-dlp для CDO: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "В списке проверенных сборок yt-dlp для CDO нет сборок для этого компьютера"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "Список проверенных сборок yt-dlp для CDO старше уже использованного, поэтому yt-dlp не установлен"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "Список проверенных сборок yt-dlp не подписан ключом CDO, поэтому yt-dlp не установлен"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "Собственный CDO"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7330,117 +7437,6 @@ msgstr "Зеркала — другие адреса этого же файла,
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "Отсутствует"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Chief Download Officer не может открыть окно: в этой системе отсутствуют библиотеки {libraries}."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer не удаётся открыть свои окна: на этом компьютере не сработал ни один из способов их отрисовки. Установите или обновите драйвер видеокарты (с сайта производителя или через Центр обновления Windows), затем снова запустите Chief Download Officer.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer не удаётся открыть свои окна: в Windows 7 требуется видеодрайвер с поддержкой OpenGL 2.1 или новее, а на этом компьютере он отсутствует.\n\nПрограммный отрисовщик Mesa (llvmpipe) может отрисовывать окна без него. Загрузить его сейчас ({size}, из сборок Mesa на GitHub)? После этого Chief Download Officer перезапустится и будет использовать его.\n\nИли нажмите «Нет», установите драйвер видеокарты (с сайта производителя или через Центр обновления Windows) и снова запустите Chief Download Officer.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer не удаётся открыть свои окна: в Windows 7 поддерживается только OpenGL, а на этом компьютере нет видеодрайвера с OpenGL 2.1 или новее. Установите драйвер видеокарты (с сайта производителя или через Центр обновления Windows), затем снова запустите Chief Download Officer.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer не удаётся открыть свои окна: на этом компьютере нет видеодрайвера, с помощью которого их можно отобразить, а в 32-разрядной Windows собственный программный отрисовщик Windows также не может этого сделать.\n\nПрограммный отрисовщик Mesa (llvmpipe) может работать без него. Скачать его сейчас ({size}, из сборок Mesa на GitHub)? После этого Chief Download Officer перезапустится и будет использовать его.\n\nИли нажмите «Нет», установите драйвер видеокарты (от изготовителя или через Центр обновления Windows) и запустите Chief Download Officer снова.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Chief Download Officer неожиданно закрылся"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "Приложение Chief Download Officer неожиданно закрылось в прошлый раз. Отправка отчета помогает исправить это: открывается заполненная форма GitHub, и вы отправляете ее туда."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "Параметры Chief Download Officer"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "Отчёт о сбое Chief Download Officer"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "В Chief Download Officer произошла внутренняя ошибка"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Chief Download Officer выполняет загрузку"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Chief Download Officer выполняет очередь «{queue}»"
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Chief Download Officer отображает в нём все окна. Позже его можно изменить в меню «Вид» → «Язык»."
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Chief Download Officer перестал отвечать"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Chief Download Officer перестал отвечать на некоторое время"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Chief Download Officer завершит работу через {n} с."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Chief Download Officer записывает данные каждого потока напрямую в конечный\nфайл (используя разреженный файл-заготовку рядом с ним), поэтому временная папка и\nэтап сборки не требуются."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Доступна версия Chief Download Officer {version} (выпущена {date})."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "Собственная копия Chief Download Officer, версия {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Окну Chief Download Officer для X11 требуются библиотеки {libraries}, которых нет в этой системе. Оно будет открыто в Wayland, где меню могут отображаться не рядом с заголовками."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -8861,6 +8857,11 @@ msgstr "Откройте AVG → «Меню» → «Настройки» → «�
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "Откройте Bitdefender → «Защита» → «Брандмауэр» → «Настройки» → «Правила» → «Добавить правило»: укажите путь к {program}, для параметра «Разрешение» выберите «Разрешить», для направления — «Исходящий», затем нажмите «Сохранить»."
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "Открыть Chief Download Officer"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -8918,11 +8919,6 @@ msgstr "Открывать magnet-ссылки и .torrent-файлы с пом�
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "Откройте McAfee → «Брандмауэр» → «Параметры» → «Интернет-соединения для программ» и предоставьте Chief Download Officer полный доступ (или нажмите «Добавить» и укажите {program})."
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "Открыть Chief Download Officer"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9471,7 +9467,7 @@ msgstr "Приоритет"
 msgid "Priority of {file}: {priority}"
 msgstr "Приоритет файла {file}: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "Политика конфиденциальности"
 
@@ -10668,15 +10664,15 @@ msgstr "Отпечаток SHA-256"
 msgid "Share"
 msgstr "Поделиться"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "Поделиться ссылкой"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "Поделитесь ссылкой на Chief Download Officer из любого приложения или скопируйте её и нажмите «Добавить ссылку»."
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "Поделиться ссылкой"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11259,7 +11255,7 @@ msgstr "Настройки звука"
 msgid "Sounds"
 msgstr "Звуки"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "Исходный код"
 
@@ -11757,10 +11753,6 @@ msgstr "Сводка"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "Воскресенье"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "Поддержать CDO на GitHub Sponsors"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12318,10 +12310,6 @@ msgstr "Список загрузок повреждён, и не удалось
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "Список загрузок повреждён. Открыта предыдущая копия; повреждённый файл сохранён как {file}."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "Менеджер загрузок, который вы уже знаете, перестроенный для большей скорости. Бесплатный и с открытым исходным кодом по лицензии GNU GPL, версия 3 или новее. Видео находятся с помощью yt-dlp; торренты работают на librqbit."
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -14125,15 +14113,15 @@ msgstr "Неизвестно"
 msgid "unknown"
 msgstr "неизвестно"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "Пока не сработает"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "До перезапуска CDO"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "Пока не сработает"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14295,14 +14283,6 @@ msgstr "Использовать авторизацию"
 msgid "Use automatic configuration script"
 msgstr "Использовать сценарий автоматической настройки"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "Использовать существующие файлы торрента"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "Использовать FTP в пассивном режиме"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14315,6 +14295,14 @@ msgstr "Использовать собственную копию CDO"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "Использовать собственную копию {name} CDO"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "Использовать существующие файлы торрента"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "Использовать FTP в пассивном режиме"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -14865,6 +14853,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "Когда завершённый {name} прекратит раздаваться:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "Куда направляются подключения CDO"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "Папка для сохранения загрузок"
@@ -14873,11 +14866,6 @@ msgstr "Папка для сохранения загрузок"
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "Источники"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "Куда направляются подключения CDO"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -14894,15 +14882,15 @@ msgstr "Из какого браузера yt-dlp берёт учётные да
 msgid "Which sites may send links to CDO"
 msgstr "Каким сайтам разрешено отправлять ссылки в CDO"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "Почему загрузка остановилась?"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "Почему CDO не может подключиться"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "Почему загрузка остановилась?"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16374,10 +16362,95 @@ msgid "Cancel"
 msgstr "Отмена"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "CDO не отвечает"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "Убедитесь, что он запущен и что этот браузер принимает его сертификат («Параметры» → «Отправлять загрузки в» → «Открыть его»)."
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Chief Download Officer не ответил вовремя. Повторите попытку."
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Chief Download Officer не запустился вовремя"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Chief Download Officer не принимает эту копию расширения"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Chief Download Officer занят другими видео"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Chief Download Officer занят. Повторная попытка..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Chief Download Officer не установлен или не запустился"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Chief Download Officer не установлен или его интеграция с браузером не настроена"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Chief Download Officer не запущен"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Chief Download Officer не запущен."
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "Для этого видео Chief Download Officer нужен yt-dlp"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Chief Download Officer загружает файлы через тот же прокси-сервер, что и этот браузер. Браузер один раз запросит у вас разрешение; отключение этой функции отменяет это разрешение."
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Chief Download Officer будет загружать файлы через тот же прокси-сервер, что и этот браузер. Если этот параметр отключен, расширение не будет считывать прокси-сервер браузера."
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -16830,95 +16903,10 @@ msgid "Looking up took too long"
 msgstr "Поиск занял слишком много времени"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "CDO не отвечает"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "Медиа на этой странице"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Chief Download Officer не ответил вовремя. Повторите попытку."
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Chief Download Officer не запустился вовремя"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Chief Download Officer не принимает эту копию расширения"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Chief Download Officer занят другими видео"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Chief Download Officer занят. Повторная попытка..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Chief Download Officer не установлен или не запустился"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Chief Download Officer не установлен или его интеграция с браузером не настроена"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Chief Download Officer не запущен"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Chief Download Officer не запущен."
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "Для этого видео Chief Download Officer нужен yt-dlp"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Chief Download Officer загружает файлы через тот же прокси-сервер, что и этот браузер. Браузер один раз запросит у вас разрешение; отключение этой функции отменяет это разрешение."
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Chief Download Officer будет загружать файлы через тот же прокси-сервер, что и этот браузер. Если этот параметр отключен, расширение не будет считывать прокси-сервер браузера."
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -17031,6 +17019,12 @@ msgid "Open"
 msgstr "Открыть"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "Открыть Chief Download Officer"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -17047,12 +17041,6 @@ msgstr "Откройте его адрес один раз и примите е�
 msgctxt "extension"
 msgid "Open its page"
 msgstr "Открыть его страницу"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "Открыть Chief Download Officer"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17257,16 +17245,16 @@ msgid "Sending to {server}"
 msgstr "Отправка на {server}"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "Отправлено в Перехват ссылок: отметьте нужные для загрузки."
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "Отправлено в Chief Download Officer"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "Отправлено в Перехват ссылок: отметьте нужные для загрузки."
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17345,16 +17333,16 @@ msgid "Smallest width, in pixels"
 msgstr "Минимальная ширина в пикселях"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "Запустите, чтобы увидеть здесь свои загрузки."
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "Запустить Chief Download Officer"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "Запустите, чтобы увидеть здесь свои загрузки."
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -17940,12 +17928,6 @@ msgstr "Масштаб &интерфейса"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "&Сочетания клавиш"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -17985,12 +17967,6 @@ msgid "&Remove"
 msgstr "&Удалить"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "&Сообщить о проблеме"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -18011,12 +17987,6 @@ msgstr "&Восстановить"
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "Ленты &RSS..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "&Планировщик и очереди"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -18057,12 +18027,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "&Значок в области уведомлений"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "&Руководства"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -18077,12 +18041,6 @@ msgstr "&Отменить"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "&Незавершённая загрузка..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "&Загрузка видео"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18479,12 +18437,6 @@ msgid "From &text file..."
 msgstr "Из &текстового файла..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "&Содержание справки"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "Скрыть плавающий значок"
@@ -18568,12 +18520,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "С&вернуть"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "&Домашняя страница Chief Download Officer"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -18900,23 +18846,11 @@ msgid "Stop Download"
 msgstr "Остановить загрузку"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "Поддержать &CDO"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&Текст"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "Рассказать &другу"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -19020,6 +18954,12 @@ msgstr "Vulkan рисует с помощью программного моду�
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "З&агрузки"
 
@@ -19032,14 +18972,14 @@ msgstr "&Файл"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "&Справка"
+msgid "&Tasks"
+msgstr "&Задачи"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&Задачи"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

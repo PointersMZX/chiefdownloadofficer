@@ -1287,6 +1287,11 @@ msgstr "เพิ่มเบราว์เซอร์..."
 msgid "Add category"
 msgstr "เพิ่มประเภท"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "เพิ่ม Chief Download Officer ไปยังเบราว์เซอร์ของคุณ"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1316,11 +1321,6 @@ msgstr "เพิ่มลิงก์"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "เพิ่มการดาวน์โหลดจำนวนมาก"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "เพิ่ม Chief Download Officer ไปยังเบราว์เซอร์ของคุณ"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1404,15 +1404,15 @@ msgstr "เพิ่มโดยไม่ต้องถาม (ทุกไฟ�
 msgid "Add them without starting them"
 msgstr "เพิ่มโดยไม่เริ่ม"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "เพิ่มลงในรายการ"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "เพิ่มไปยัง CDO"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "เพิ่มลงในรายการ"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2558,6 +2558,227 @@ msgstr "คุณสมบัติของหมวดหมู่"
 msgid "Cayman Islands"
 msgstr "หมู่เกาะเคย์แมน"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "ไม่สามารถเข้าถึง CDO บนเครือข่ายได้ในขณะนี้: ตัวเลือก → ระยะไกล บอกเหตุผล"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "CDO ไม่พบที่อยู่ IP ของเซิร์ฟเวอร์"
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "CDO ไม่สามารถบันทึกไฟล์ในโฟลเดอร์โปรแกรมช่วยเหลือ ({folder}) ได้ จึงไม่สามารถดาวน์โหลดหรืออัปเดต yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ ที่นั่น และอาจดาวน์โหลดวิดีโอไม่ได้ ตรวจสอบว่าผู้ใช้ของคุณมีสิทธิ์เขียนที่นั่นและไดรฟ์มีพื้นที่ว่าง จากนั้นเลือก ตรวจสอบอีกครั้ง"
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "CDO ไม่สามารถบันทึกลงใน {folder} ได้ จึงดาวน์โหลด {name} ไปยัง {place} แทน"
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "CDO ไม่สามารถเขียนลงในโฟลเดอร์โปรแกรมช่วยเหลือ ({folder}) ได้ จึงเก็บ yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ ไว้ใน {place} แทน ทุกอย่างยังคงทำงานได้ตามปกติ และ CDO จะกลับไปใช้โฟลเดอร์เดิมเมื่อสามารถเขียนข้อมูลได้อีกครั้ง"
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "CDO ไม่สามารถเขียนลงในโฟลเดอร์นี้ได้ ({error}) โปรดเลือกโฟลเดอร์อื่น"
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "CDO ไม่สามารถดาวน์โหลดที่อยู่นี้ได้"
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "CDO ตรวจสอบอีกครั้งแล้ว: ยังคงพบปัญหาเดิม"
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "CDO ไม่สามารถเพิ่มได้"
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "CDO ไม่สามารถทำได้"
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "CDO ไม่สามารถตรวจสอบตัวช่วยได้ทันเวลา โปรดลองอีกครั้งในภายหลัง"
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "CDO ไม่ได้สร้างไฟล์เหล่านี้ การเริ่มทอร์เรนต์สามารถปรับขนาดและแทนที่เนื้อหาของไฟล์เหล่านี้ได้ รวมถึงไฟล์ที่ไม่ได้เลือกซึ่งใช้ชิ้นส่วนร่วมกัน ต้องการใช้ไฟล์เหล่านี้สำหรับทอร์เรนต์นี้หรือไม่"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "CDO ไม่ตอบสนอง ตรวจสอบว่ากำลังทำงานอยู่และอยู่ในเครือข่ายเดียวกัน"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "CDO ไม่ตอบสนอง กำลังลองอีกครั้ง..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "CDO ดาวน์โหลดสำเนาโปรแกรมเหล่านี้เอง ตรวจสอบกับลายเซ็นของผู้เผยแพร่ และอัปเดตให้เป็นปัจจุบันอยู่เสมอ"
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "CDO ไม่พบโฟลเดอร์สำหรับข้อมูลของแอปพลิเคชัน (ข้อมูลแอปพลิเคชันในโฟลเดอร์ผู้ใช้ของคุณ) จึงไม่มีที่เก็บ yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ และจะไม่สามารถดาวน์โหลดวิดีโอได้ ตรวจสอบว่ามีโฟลเดอร์ผู้ใช้อยู่และสามารถเขียนได้ จากนั้นเลือก ตรวจสอบอีกครั้ง"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "CDO ไม่ได้รับการตอบกลับจากเซิร์ฟเวอร์ในขณะที่เชื่อมต่อกับ VPN {vpn}"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "CDO ไม่ได้รับการตอบกลับจากเซิร์ฟเวอร์ และ {program} อาจกำลังบล็อกการเชื่อมต่อ"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "CDO ไม่มีสำเนาสำหรับระบบนี้: ติดตั้ง หรือใช้โปรแกรมอื่น"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "CDO ไม่มีสำเนาสำหรับระบบนี้: ติดตั้ง Node.js หรือ Deno หรือใช้โปรแกรมอื่น"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "CDO ไม่มีโฟลเดอร์ข้อมูล"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "CDO ไม่แสดงรหัสในขณะนี้ คลิก จับคู่อุปกรณ์ ที่นั่นก่อน"
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "เบราว์เซอร์ของ CDO ยังไม่ได้ลงชื่อเข้าใช้ {site} ลงชื่อเข้าใช้ที่นั่น แล้วแตะ ลงชื่อเข้าใช้แล้ว ลองอีกครั้ง"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "การเชื่อมต่อของ CDO ทำงานผ่านพร็อกซี {proxy} ที่ตั้งไว้ใน ตัวเลือก ซึ่งไม่มีการตอบกลับ"
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "การเชื่อมต่อของ CDO ทำงานผ่านพร็อกซีของระบบ {proxy} ซึ่งไม่มีการตอบกลับ"
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "รายการเริ่มต้นของ CDO"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "โฟลเดอร์โปรแกรมช่วยเหลือของ CDO ({folder}) อยู่บนไดรฟ์ที่ไม่อนุญาตให้รันโปรแกรม (เมานต์แบบ noexec) yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ ของ CDO จึงไม่สามารถเริ่มทำงานได้ และจะไม่สามารถดาวน์โหลดวิดีโอได้ เมานต์ไดรฟ์โดยไม่มี noexec หรือเริ่มทำงาน CDO ด้วยโฟลเดอร์ข้อมูลบนไดรฟ์อื่น (CDO_DATA_DIR) จากนั้นเลือก ตรวจสอบอีกครั้ง"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "ไม่สามารถอ่านรายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วได้ ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "ไม่สามารถดาวน์โหลดรายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วได้: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "รายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วไม่มีบิลด์สำหรับคอมพิวเตอร์เครื่องนี้"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "รายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วเก่ากว่าที่เคยใช้ไปแล้ว จึงไม่ได้ติดตั้ง ffmpeg"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "รายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วไม่ได้ลงชื่อโดยคีย์ของ CDO จึงไม่ได้ติดตั้ง ffmpeg"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "ไม่สามารถอ่านรายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ได้ ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "ไม่สามารถดาวน์โหลดรายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ได้: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "รายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ไม่มีบิลด์สำหรับคอมพิวเตอร์เครื่องนี้"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "รายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO เก่ากว่าที่เคยใช้ไปแล้ว จึงไม่มีการติดตั้ง"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "รายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ไม่ได้ลงชื่อด้วยคีย์ของ CDO จึงไม่มีการติดตั้ง"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "ไม่สามารถอ่านรายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ได้ ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "ไม่สามารถดาวน์โหลดรายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ได้: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "รายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ไม่มีบิลด์สำหรับคอมพิวเตอร์เครื่องนี้"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "รายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO เก่ากว่ารายการที่เคยใช้ จึงไม่ได้ติดตั้ง yt-dlp"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "รายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ไม่ได้ลงลายเซ็นด้วยคีย์ของ CDO จึงไม่ได้ติดตั้ง yt-dlp"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "ของ CDO เอง"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -2800,6 +3021,121 @@ msgstr "กำลังตรวจสอบ…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "คำเตือนผลรวมตรวจสอบ"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: ระบบนี้ไม่มี {libraries}"
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: วิธีแสดงผลทั้งหมดใช้ไม่ได้บนคอมพิวเตอร์เครื่องนี้ ติดตั้งหรืออัปเดตไดรเวอร์การ์ดแสดงผล (จากผู้ผลิตหรือ Windows Update) จากนั้นเริ่ม Chief Download Officer อีกครั้ง\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: บน Windows 7 จำเป็นต้องมีไดรเวอร์กราฟิกที่รองรับ OpenGL 2.1 ขึ้นไป แต่คอมพิวเตอร์เครื่องนี้ไม่มี\n\nตัวแสดงผลด้วยซอฟต์แวร์ของ Mesa (llvmpipe) สามารถแสดงผลแทนได้ ดาวน์โหลดเลยหรือไม่ ({size} จากบิลด์ของ Mesa บน GitHub)? จากนั้น Chief Download Officer จะเริ่มใหม่และแสดงผลด้วยตัวนี้\n\nหรือเลือก ไม่ แล้วติดตั้งไดรเวอร์ของการ์ดแสดงผลของคุณ (จากผู้ผลิตหรือ Windows Update) จากนั้นเริ่ม Chief Download Officer ใหม่อีกครั้ง\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: บน Windows 7 จำเป็นต้องมีไดรเวอร์กราฟิกที่รองรับ OpenGL 2.1 ขึ้นไป แต่คอมพิวเตอร์เครื่องนี้ไม่มี ติดตั้งไดรเวอร์ของการ์ดแสดงผลของคุณ (จากผู้ผลิตหรือ Windows Update) จากนั้นเริ่ม Chief Download Officer ใหม่อีกครั้ง\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: คอมพิวเตอร์นี้ไม่มีโปรแกรมควบคุมกราฟิกที่สามารถใช้วาดหน้าต่างได้ และบน Windows แบบ 32 บิต ตัวเรนเดอร์ของซอฟต์แวร์ของ Windows เองก็ไม่สามารถวาดได้เช่นกัน\n\nตัวเรนเดอร์ของซอฟต์แวร์ของ Mesa (llvmpipe) สามารถวาดได้โดยไม่ต้องมีโปรแกรมควบคุม ดาวน์โหลดเดี๋ยวนี้หรือไม่ ({size} จากบิลด์ของ Mesa บน GitHub) จากนั้น Chief Download Officer จะเริ่มทำงานใหม่และวาดด้วยตัวเรนเดอร์ดังกล่าว\n\nหรือเลือก ไม่ ติดตั้งโปรแกรมควบคุมของการ์ดแสดงผลของคุณ (จากผู้ผลิตหรือ Windows Update) และเริ่ม Chief Download Officer ใหม่อีกครั้ง\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Chief Download Officer ปิดโดยไม่คาดคิด"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "Chief Download Officer ปิดโดยไม่คาดคิดครั้งล่าสุด การส่งรายงานช่วยแก้ไขได้: จะเปิดฟอร์มของ GitHub ที่กรอกข้อมูลไว้แล้ว และคุณส่งไปที่นั่น"
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "การกำหนดค่า Chief Download Officer"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "รายงานข้อขัดข้องของ Chief Download Officer"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "Chief Download Officer พบข้อผิดพลาดภายใน"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Chief Download Officer กำลังดาวน์โหลด"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Chief Download Officer กำลังเรียกใช้คิว “{queue}”"
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Chief Download Officer จะแสดงทุกหน้าต่างในภาษานี้ หากต้องการเปลี่ยนภาษาในภายหลัง ให้ไปที่ มุมมอง → ภาษา"
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Chief Download Officer หยุดตอบสนอง"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Chief Download Officer หยุดตอบสนองชั่วขณะ"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Chief Download Officer จะปิดในอีก {n} วินาที"
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Chief Download Officer เขียนการเชื่อมต่อทุกครั้งลงในไฟล์สุดท้าย\nโดยตรง (ไฟล์ส่วนที่กระจัดกระจายอยู่ข้างๆ) ดังนั้นจึงไม่จำเป็นต้องมีไดเรกทอรีชั่วคราวและ\nขั้นตอนการประกอบ"
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Chief Download Officer {version} พร้อมใช้งานแล้ว (เผยแพร่เมื่อ {date})"
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "สำเนาของ Chief Download Officer เอง เวอร์ชัน {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "หน้าต่าง X11 ของ Chief Download Officer ต้องการ {libraries} ซึ่งระบบนี้ไม่มี: จึงเปิดบน Wayland แทน ซึ่งเมนูอาจเปิดห่างจากชื่อ"
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3181,10 +3517,6 @@ msgstr "ดำเนินการต่อหรือไม่"
 msgid "Continue once"
 msgstr "ดำเนินการต่อครั้งเดียว"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "ผู้สนับสนุน"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3383,16 +3715,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "กำหนดค่ากล่องโต้ตอบ \"ความคืบหน้าการดาวน์โหลด\""
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "กำหนดค่าปุ่มเพื่อป้องกันหรือบังคับการดาวน์โหลดด้วย CDO"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "กำหนดค่าแผงดาวน์โหลด CDO ในเบราว์เซอร์"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "กำหนดค่ารายการเมนู CDO ในเมนูบริบทของเบราว์เซอร์"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "กำหนดค่าปุ่มเพื่อป้องกันหรือบังคับการดาวน์โหลดด้วย CDO"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6206,15 +6538,15 @@ msgstr "KB/s"
 msgid "KBytes/sec"
 msgstr "กิโลไบต์/วินาที"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "เก็บสถิติการดาวน์โหลด"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "อัปเดตตัวช่วยของ CDO โดยอัตโนมัติ"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "เก็บสถิติการดาวน์โหลด"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6433,10 +6765,6 @@ msgstr "ไลบีเรีย"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "ลิเบีย"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "ใบอนุญาตและเครดิต"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -6840,227 +7168,6 @@ msgstr "พฤษภาคม"
 msgid "Mayotte"
 msgstr "มายอต"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "ไม่สามารถเข้าถึง CDO บนเครือข่ายได้ในขณะนี้: ตัวเลือก → ระยะไกล บอกเหตุผล"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "CDO ไม่พบที่อยู่ IP ของเซิร์ฟเวอร์"
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "CDO ไม่สามารถบันทึกไฟล์ในโฟลเดอร์โปรแกรมช่วยเหลือ ({folder}) ได้ จึงไม่สามารถดาวน์โหลดหรืออัปเดต yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ ที่นั่น และอาจดาวน์โหลดวิดีโอไม่ได้ ตรวจสอบว่าผู้ใช้ของคุณมีสิทธิ์เขียนที่นั่นและไดรฟ์มีพื้นที่ว่าง จากนั้นเลือก ตรวจสอบอีกครั้ง"
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "CDO ไม่สามารถบันทึกลงใน {folder} ได้ จึงดาวน์โหลด {name} ไปยัง {place} แทน"
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "CDO ไม่สามารถเขียนลงในโฟลเดอร์โปรแกรมช่วยเหลือ ({folder}) ได้ จึงเก็บ yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ ไว้ใน {place} แทน ทุกอย่างยังคงทำงานได้ตามปกติ และ CDO จะกลับไปใช้โฟลเดอร์เดิมเมื่อสามารถเขียนข้อมูลได้อีกครั้ง"
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "CDO ไม่สามารถเขียนลงในโฟลเดอร์นี้ได้ ({error}) โปรดเลือกโฟลเดอร์อื่น"
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "CDO ไม่สามารถดาวน์โหลดที่อยู่นี้ได้"
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "CDO ตรวจสอบอีกครั้งแล้ว: ยังคงพบปัญหาเดิม"
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "CDO ไม่สามารถเพิ่มได้"
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "CDO ไม่สามารถทำได้"
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "CDO ไม่สามารถตรวจสอบตัวช่วยได้ทันเวลา โปรดลองอีกครั้งในภายหลัง"
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "CDO ไม่ได้สร้างไฟล์เหล่านี้ การเริ่มทอร์เรนต์สามารถปรับขนาดและแทนที่เนื้อหาของไฟล์เหล่านี้ได้ รวมถึงไฟล์ที่ไม่ได้เลือกซึ่งใช้ชิ้นส่วนร่วมกัน ต้องการใช้ไฟล์เหล่านี้สำหรับทอร์เรนต์นี้หรือไม่"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "CDO ไม่ตอบสนอง ตรวจสอบว่ากำลังทำงานอยู่และอยู่ในเครือข่ายเดียวกัน"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "CDO ไม่ตอบสนอง กำลังลองอีกครั้ง..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "CDO ดาวน์โหลดสำเนาโปรแกรมเหล่านี้เอง ตรวจสอบกับลายเซ็นของผู้เผยแพร่ และอัปเดตให้เป็นปัจจุบันอยู่เสมอ"
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "CDO ไม่พบโฟลเดอร์สำหรับข้อมูลของแอปพลิเคชัน (ข้อมูลแอปพลิเคชันในโฟลเดอร์ผู้ใช้ของคุณ) จึงไม่มีที่เก็บ yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ และจะไม่สามารถดาวน์โหลดวิดีโอได้ ตรวจสอบว่ามีโฟลเดอร์ผู้ใช้อยู่และสามารถเขียนได้ จากนั้นเลือก ตรวจสอบอีกครั้ง"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "CDO ไม่ได้รับการตอบกลับจากเซิร์ฟเวอร์ในขณะที่เชื่อมต่อกับ VPN {vpn}"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "CDO ไม่ได้รับการตอบกลับจากเซิร์ฟเวอร์ และ {program} อาจกำลังบล็อกการเชื่อมต่อ"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "CDO ไม่มีสำเนาสำหรับระบบนี้: ติดตั้ง หรือใช้โปรแกรมอื่น"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "CDO ไม่มีสำเนาสำหรับระบบนี้: ติดตั้ง Node.js หรือ Deno หรือใช้โปรแกรมอื่น"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "CDO ไม่มีโฟลเดอร์ข้อมูล"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "CDO ไม่แสดงรหัสในขณะนี้ คลิก จับคู่อุปกรณ์ ที่นั่นก่อน"
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "เบราว์เซอร์ของ CDO ยังไม่ได้ลงชื่อเข้าใช้ {site} ลงชื่อเข้าใช้ที่นั่น แล้วแตะ ลงชื่อเข้าใช้แล้ว ลองอีกครั้ง"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "การเชื่อมต่อของ CDO ทำงานผ่านพร็อกซี {proxy} ที่ตั้งไว้ใน ตัวเลือก ซึ่งไม่มีการตอบกลับ"
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "การเชื่อมต่อของ CDO ทำงานผ่านพร็อกซีของระบบ {proxy} ซึ่งไม่มีการตอบกลับ"
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "รายการเริ่มต้นของ CDO"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "โฟลเดอร์โปรแกรมช่วยเหลือของ CDO ({folder}) อยู่บนไดรฟ์ที่ไม่อนุญาตให้รันโปรแกรม (เมานต์แบบ noexec) yt-dlp, ffmpeg และโปรแกรมช่วยเหลืออื่น ๆ ของ CDO จึงไม่สามารถเริ่มทำงานได้ และจะไม่สามารถดาวน์โหลดวิดีโอได้ เมานต์ไดรฟ์โดยไม่มี noexec หรือเริ่มทำงาน CDO ด้วยโฟลเดอร์ข้อมูลบนไดรฟ์อื่น (CDO_DATA_DIR) จากนั้นเลือก ตรวจสอบอีกครั้ง"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "ไม่สามารถอ่านรายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วได้ ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "ไม่สามารถดาวน์โหลดรายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วได้: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "รายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วไม่มีบิลด์สำหรับคอมพิวเตอร์เครื่องนี้"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "รายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วเก่ากว่าที่เคยใช้ไปแล้ว จึงไม่ได้ติดตั้ง ffmpeg"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "รายการบิลด์ ffmpeg ที่ CDO ตรวจสอบแล้วไม่ได้ลงชื่อโดยคีย์ของ CDO จึงไม่ได้ติดตั้ง ffmpeg"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "ไม่สามารถอ่านรายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ได้ ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "ไม่สามารถดาวน์โหลดรายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ได้: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "รายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ไม่มีบิลด์สำหรับคอมพิวเตอร์เครื่องนี้"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "รายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO เก่ากว่าที่เคยใช้ไปแล้ว จึงไม่มีการติดตั้ง"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "รายการตัวแสดงผลซอฟต์แวร์ที่ตรวจสอบแล้วของ CDO ไม่ได้ลงชื่อด้วยคีย์ของ CDO จึงไม่มีการติดตั้ง"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "ไม่สามารถอ่านรายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ได้ ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "ไม่สามารถดาวน์โหลดรายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ได้: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "รายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ไม่มีบิลด์สำหรับคอมพิวเตอร์เครื่องนี้"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "รายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO เก่ากว่ารายการที่เคยใช้ จึงไม่ได้ติดตั้ง yt-dlp"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "รายการบิลด์ yt-dlp ที่ตรวจสอบแล้วของ CDO ไม่ได้ลงลายเซ็นด้วยคีย์ของ CDO จึงไม่ได้ติดตั้ง yt-dlp"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "ของ CDO เอง"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7167,117 +7274,6 @@ msgstr "มิร์เรอร์ ที่อยู่อื่นของ�
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "ที่ขาดหายไป"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: ระบบนี้ไม่มี {libraries}"
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: วิธีแสดงผลทั้งหมดใช้ไม่ได้บนคอมพิวเตอร์เครื่องนี้ ติดตั้งหรืออัปเดตไดรเวอร์การ์ดแสดงผล (จากผู้ผลิตหรือ Windows Update) จากนั้นเริ่ม Chief Download Officer อีกครั้ง\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: บน Windows 7 จำเป็นต้องมีไดรเวอร์กราฟิกที่รองรับ OpenGL 2.1 ขึ้นไป แต่คอมพิวเตอร์เครื่องนี้ไม่มี\n\nตัวแสดงผลด้วยซอฟต์แวร์ของ Mesa (llvmpipe) สามารถแสดงผลแทนได้ ดาวน์โหลดเลยหรือไม่ ({size} จากบิลด์ของ Mesa บน GitHub)? จากนั้น Chief Download Officer จะเริ่มใหม่และแสดงผลด้วยตัวนี้\n\nหรือเลือก ไม่ แล้วติดตั้งไดรเวอร์ของการ์ดแสดงผลของคุณ (จากผู้ผลิตหรือ Windows Update) จากนั้นเริ่ม Chief Download Officer ใหม่อีกครั้ง\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: บน Windows 7 จำเป็นต้องมีไดรเวอร์กราฟิกที่รองรับ OpenGL 2.1 ขึ้นไป แต่คอมพิวเตอร์เครื่องนี้ไม่มี ติดตั้งไดรเวอร์ของการ์ดแสดงผลของคุณ (จากผู้ผลิตหรือ Windows Update) จากนั้นเริ่ม Chief Download Officer ใหม่อีกครั้ง\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer ไม่สามารถเปิดหน้าต่างได้: คอมพิวเตอร์นี้ไม่มีโปรแกรมควบคุมกราฟิกที่สามารถใช้วาดหน้าต่างได้ และบน Windows แบบ 32 บิต ตัวเรนเดอร์ของซอฟต์แวร์ของ Windows เองก็ไม่สามารถวาดได้เช่นกัน\n\nตัวเรนเดอร์ของซอฟต์แวร์ของ Mesa (llvmpipe) สามารถวาดได้โดยไม่ต้องมีโปรแกรมควบคุม ดาวน์โหลดเดี๋ยวนี้หรือไม่ ({size} จากบิลด์ของ Mesa บน GitHub) จากนั้น Chief Download Officer จะเริ่มทำงานใหม่และวาดด้วยตัวเรนเดอร์ดังกล่าว\n\nหรือเลือก ไม่ ติดตั้งโปรแกรมควบคุมของการ์ดแสดงผลของคุณ (จากผู้ผลิตหรือ Windows Update) และเริ่ม Chief Download Officer ใหม่อีกครั้ง\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Chief Download Officer ปิดโดยไม่คาดคิด"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "Chief Download Officer ปิดโดยไม่คาดคิดครั้งล่าสุด การส่งรายงานช่วยแก้ไขได้: จะเปิดฟอร์มของ GitHub ที่กรอกข้อมูลไว้แล้ว และคุณส่งไปที่นั่น"
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "การกำหนดค่า Chief Download Officer"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "รายงานข้อขัดข้องของ Chief Download Officer"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "Chief Download Officer พบข้อผิดพลาดภายใน"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Chief Download Officer กำลังดาวน์โหลด"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Chief Download Officer กำลังเรียกใช้คิว “{queue}”"
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Chief Download Officer จะแสดงทุกหน้าต่างในภาษานี้ หากต้องการเปลี่ยนภาษาในภายหลัง ให้ไปที่ มุมมอง → ภาษา"
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Chief Download Officer หยุดตอบสนอง"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Chief Download Officer หยุดตอบสนองชั่วขณะ"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Chief Download Officer จะปิดในอีก {n} วินาที"
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Chief Download Officer เขียนการเชื่อมต่อทุกครั้งลงในไฟล์สุดท้าย\nโดยตรง (ไฟล์ส่วนที่กระจัดกระจายอยู่ข้างๆ) ดังนั้นจึงไม่จำเป็นต้องมีไดเรกทอรีชั่วคราวและ\nขั้นตอนการประกอบ"
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Chief Download Officer {version} พร้อมใช้งานแล้ว (เผยแพร่เมื่อ {date})"
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "สำเนาของ Chief Download Officer เอง เวอร์ชัน {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "หน้าต่าง X11 ของ Chief Download Officer ต้องการ {libraries} ซึ่งระบบนี้ไม่มี: จึงเปิดบน Wayland แทน ซึ่งเมนูอาจเปิดห่างจากชื่อ"
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -8698,6 +8694,11 @@ msgstr "เปิด AVG → Menu → Settings → Basic Protection → Enhanced
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "เปิด Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse ไปที่ {program}, Permission Allow, ทิศทาง Outbound แล้วเลือก Save"
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "เปิด Chief Download Officer"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -8755,11 +8756,6 @@ msgstr "เปิดลิงก์แม่เหล็กและไฟล์
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "เปิด McAfee → Firewall → Settings → Internet Connections for Programs แล้วให้สิทธิ์การเข้าถึงแบบเต็มแก่ Chief Download Officer (หรือ Add {program})"
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "เปิด Chief Download Officer"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9308,7 +9304,7 @@ msgstr "ลำดับความสำคัญ"
 msgid "Priority of {file}: {priority}"
 msgstr "ลำดับความสำคัญของ {file}: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "นโยบายความเป็นส่วนตัว"
 
@@ -10505,15 +10501,15 @@ msgstr "ลายนิ้วมือ SHA-256"
 msgid "Share"
 msgstr "แชร์"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "แชร์ลิงก์มาให้แอปนี้"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "แชร์ลิงก์ไปยัง Chief Download Officer จากแอปใดก็ได้ หรือคัดลอกแล้วแตะ เพิ่มลิงก์"
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "แชร์ลิงก์มาให้แอปนี้"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11096,7 +11092,7 @@ msgstr "การตั้งค่าเสียง"
 msgid "Sounds"
 msgstr "เสียง"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "ซอร์สโค้ด"
 
@@ -11594,10 +11590,6 @@ msgstr "สรุป"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "วันอาทิตย์"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "สนับสนุน CDO บน GitHub Sponsors"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12155,10 +12147,6 @@ msgstr "รายการดาวน์โหลดเสียหายแล
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "รายการดาวน์โหลดเสียหาย เปิดสำเนาก่อนหน้าอยู่ โดยเก็บไฟล์ที่เสียหายไว้เป็น {file}"
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "ตัวจัดการการดาวน์โหลดที่คุณรู้จักอยู่แล้ว สร้างใหม่ให้เร็วขึ้น ฟรีและโอเพนซอร์สภายใต้ GNU GPL, เวอร์ชัน 3 หรือใหม่กว่า วิดีโอพบโดย yt-dlp; ทอร์เรนต์ทำงานบน librqbit"
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -13962,15 +13950,15 @@ msgstr "ไม่ทราบ"
 msgid "unknown"
 msgstr "ไม่ทราบ"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "จนกว่าจะสำเร็จ"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "จนกว่า CDO จะเริ่มทำงานใหม่"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "จนกว่าจะสำเร็จ"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14132,14 +14120,6 @@ msgstr "ใช้การอนุญาต"
 msgid "Use automatic configuration script"
 msgstr "ใช้สคริปต์การกำหนดค่าอัตโนมัติ"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "ใช้ไฟล์ทอร์เรนต์ที่มีอยู่"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "ใช้ FTP ในโหมด PASV"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14152,6 +14132,14 @@ msgstr "ใช้สำเนาของ CDO เอง"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "ใช้สำเนา {name} ของ CDO"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "ใช้ไฟล์ทอร์เรนต์ที่มีอยู่"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "ใช้ FTP ในโหมด PASV"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -14702,6 +14690,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "เมื่อ {name} หยุดแชร์หลังจากเสร็จสิ้นแล้ว:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "ปลายทางการเชื่อมต่อของ CDO"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "ตำแหน่งบันทึกไฟล์ดาวน์โหลด"
@@ -14710,11 +14703,6 @@ msgstr "ตำแหน่งบันทึกไฟล์ดาวน์โห
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "แหล่งที่มา"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "ปลายทางการเชื่อมต่อของ CDO"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -14731,15 +14719,15 @@ msgstr "เบราว์เซอร์ที่ yt-dlp ใช้ข้อม�
 msgid "Which sites may send links to CDO"
 msgstr "ไซต์ที่ได้รับอนุญาตให้ส่งลิงก์ไปยัง CDO"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "เหตุใดการดาวน์โหลดจึงหยุด"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "สาเหตุที่ CDO เชื่อมต่อไม่ได้"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "เหตุใดการดาวน์โหลดจึงหยุด"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16211,10 +16199,95 @@ msgid "Cancel"
 msgstr "ยกเลิก"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "CDO ไม่ตอบสนอง"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "ตรวจสอบว่าโปรแกรมกำลังทำงานอยู่ และเบราว์เซอร์นี้ยอมรับใบรับรอง (การตั้งค่า → ส่งการดาวน์โหลดไปที่ → เปิด)"
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Chief Download Officer ไม่ตอบกลับทันเวลา ลองอีกครั้ง"
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Chief Download Officer ไม่เริ่มทำงานทันเวลา"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Chief Download Officer ไม่ยอมรับส่วนขยายนี้"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Chief Download Officer กำลังยุ่งกับวิดีโออื่น"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Chief Download Officer ไม่ว่าง กำลังลองอีกครั้ง..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Chief Download Officer ไม่ได้ติดตั้งหรือไม่ได้เริ่มทำงาน"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Chief Download Officer ไม่ได้ติดตั้ง หรือไม่ได้ตั้งค่าการรวมเบราว์เซอร์"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Chief Download Officer ไม่ได้กำลังทำงาน"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Chief Download Officer ไม่ได้กำลังทำงาน"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "Chief Download Officer ต้องใช้ yt-dlp สำหรับวิดีโอนี้"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Chief Download Officer จะดาวน์โหลดผ่านพร็อกซีเดียวกับเบราว์เซอร์นี้ เบราว์เซอร์จะขออนุญาตคุณหนึ่งครั้ง การปิดตัวเลือกนี้จะยกเลิกการอนุญาตนั้น"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Chief Download Officer จะดาวน์โหลดผ่านพร็อกซีเดียวกับเบราว์เซอร์นี้ ขณะที่ปิดอยู่ ส่วนขยายจะไม่สามารถอ่านพร็อกซีของเบราว์เซอร์ได้"
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -16667,95 +16740,10 @@ msgid "Looking up took too long"
 msgstr "การค้นหาใช้เวลานานเกินไป"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "CDO ไม่ตอบสนอง"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "สื่อในหน้านี้"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Chief Download Officer ไม่ตอบกลับทันเวลา ลองอีกครั้ง"
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Chief Download Officer ไม่เริ่มทำงานทันเวลา"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Chief Download Officer ไม่ยอมรับส่วนขยายนี้"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Chief Download Officer กำลังยุ่งกับวิดีโออื่น"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Chief Download Officer ไม่ว่าง กำลังลองอีกครั้ง..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Chief Download Officer ไม่ได้ติดตั้งหรือไม่ได้เริ่มทำงาน"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Chief Download Officer ไม่ได้ติดตั้ง หรือไม่ได้ตั้งค่าการรวมเบราว์เซอร์"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Chief Download Officer ไม่ได้กำลังทำงาน"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Chief Download Officer ไม่ได้กำลังทำงาน"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "Chief Download Officer ต้องใช้ yt-dlp สำหรับวิดีโอนี้"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Chief Download Officer จะดาวน์โหลดผ่านพร็อกซีเดียวกับเบราว์เซอร์นี้ เบราว์เซอร์จะขออนุญาตคุณหนึ่งครั้ง การปิดตัวเลือกนี้จะยกเลิกการอนุญาตนั้น"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Chief Download Officer จะดาวน์โหลดผ่านพร็อกซีเดียวกับเบราว์เซอร์นี้ ขณะที่ปิดอยู่ ส่วนขยายจะไม่สามารถอ่านพร็อกซีของเบราว์เซอร์ได้"
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -16868,6 +16856,12 @@ msgid "Open"
 msgstr "เปิด"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "เปิด Chief Download Officer"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -16884,12 +16878,6 @@ msgstr "เปิดที่อยู่ของเครื่องหนึ
 msgctxt "extension"
 msgid "Open its page"
 msgstr "เปิดหน้า"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "เปิด Chief Download Officer"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17094,16 +17082,16 @@ msgid "Sending to {server}"
 msgstr "กำลังส่งไปยัง {server}"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "ส่งไปยังตัวดึงลิงก์แล้ว: เลือกรายการที่ต้องการดาวน์โหลดที่นั่น"
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "ส่งไปยัง Chief Download Officer"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "ส่งไปยังตัวดึงลิงก์แล้ว: เลือกรายการที่ต้องการดาวน์โหลดที่นั่น"
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17182,16 +17170,16 @@ msgid "Smallest width, in pixels"
 msgstr "ความกว้างน้อยที่สุด (พิกเซล)"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "เริ่มแอปเพื่อดูรายการดาวน์โหลดที่นี่"
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "เริ่ม Chief Download Officer"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "เริ่มแอปเพื่อดูรายการดาวน์โหลดที่นี่"
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -17777,12 +17765,6 @@ msgstr "ขนาด&ส่วนติดต่อ"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "&แป้นพิมพ์ลัด"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -17822,12 +17804,6 @@ msgid "&Remove"
 msgstr "&ลบ"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "&รายงานปัญหา"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17848,12 +17824,6 @@ msgstr "&คืนค่า"
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "ฟีด &RSS..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "&ตัวจัดกำหนดการและคิว"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -17894,12 +17864,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "&ไอคอนถาด"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "&บทช่วยสอน"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17914,12 +17878,6 @@ msgstr "&เลิกทำ"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "ดาวน์โหลดที่ยังไม่เ&สร็จ..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "&ดาวน์โหลดวิดีโอ"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18316,12 +18274,6 @@ msgid "From &text file..."
 msgstr "จากไฟล์&ข้อความ..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "เนื้อหา&วิธีใช้"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "ซ่อนเป้าหมายการวาง"
@@ -18405,12 +18357,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "ย่&อเล็กสุด"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "หน้าแรกของ Chief Download Officer(&H)"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -18737,23 +18683,11 @@ msgid "Stop Download"
 msgstr "หยุดดาวน์โหลด"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "สนับสนุน &CDO"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&ข้อความ"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "บอกเพื่อน(&F)"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -18857,6 +18791,12 @@ msgstr "Vulkan วาดด้วยตัวเรนเดอร์ซอฟ�
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "&ดาวน์โหลด"
 
@@ -18869,14 +18809,14 @@ msgstr "&ไฟล์"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "&วิธีใช้"
+msgid "&Tasks"
+msgstr "&งาน"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&งาน"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

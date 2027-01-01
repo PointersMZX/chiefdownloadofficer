@@ -1287,6 +1287,11 @@ msgstr "Wampunata yapay..."
 msgid "Add category"
 msgstr "Kategoriata yapay"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "Chief Download Officerta wamp'uqniykiman yapay"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1316,11 +1321,6 @@ msgstr "Tupaqta yapay"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "Achka uraykachiykunata yapay"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "Chief Download Officerta wamp'uqniykiman yapay"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1404,15 +1404,15 @@ msgstr "Mana tapukuspa yapay (tukuy khiputa, Torrents khipu churanaman)"
 msgid "Add them without starting them"
 msgstr "Manaraq qallarispa paykunata yapay"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "Sutisuyuman yapay"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "MDMman yapay"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "Sutisuyuman yapay"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2558,6 +2558,227 @@ msgstr "Sapsi imaynakuna"
 msgid "Cayman Islands"
 msgstr "Cayman Islands"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "CDO manam networkpi chayasqa kanchu kunan: Akllanakuna → Karumanta nisqa imarayku."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "CDO nisqaqa manam sirwiqkunapa tiyayninkunata tariyta atinchu."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "CDO yanapaqkunaq khipu churananpiqa ({folder}) manam khipukunata waqaychayta atinchu, chaymi chaypi yt-dlp, ffmpeg hinaspa huk yanapaqninkunata mana uraykachiyta nitaq musuqyachiyta atinchu, chayrayku videokunapas mana uraykakamunmanchu. Chaypi qillqayta atisqaykita hinaspa khipu allchanapi qasi kaq kasqanta qhaway, hinaspa «Waqmanta qhaway» nisqata akllay."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "CDO manam {folder} nisqapi waqaychayta atinchu, chaymi {name} nisqa {place} nisqaman uraykachikuchkan."
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "CDO manam yanapaqninkunapa khipu mayt'unpi ({folder}) qillqayta atinchu, chaymi yt-dlp, ffmpeg hinaspa huk yanapaqninkunata {place} nisqapi waqaychan. Tukuy ima ñawpaqta hinalla llamk'an, yapamanta qillqayta atispaqa CDO kikinpa khipu mayt'unmanmi kutipunqa."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "CDO nisqaqa manam kay waqaychanaman qillqayta atinchu ({error}). Huk waqaychanata akllay."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "CDO manam kay chiqanchayta uraykachiyta atinchu."
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "CDO musuqmanta qhawarqan: chayraq hinallam kachkan."
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "CDO manam yapayta atirqanchu."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "CDO manam ruwayta atirqanchu."
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "CDO yanapaqninkunata pachanpi mana qhawayta atirqanchu. Huk chhikatawan kaqmanta ruray."
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "CDO mana kay khipukunata kamariqchu. Torrentta qallarispaqa sayayninkunata hukman tikrayta atin, hinallataq imaynanpi kaqkunatapas hukman tikrayta atin, mana akllasqa khipukunatapas rakinakusqa kaptinku. ¿Kay torrentpaq chaykunata llamk'achiyta munankichu?"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "CDO manam kutichinchu. Qhawariy purichkasqanta hinallataq kikin networkpi kasqanta."
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "CDO manam kutichinchu. Kutichiyta munachkan..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "CDO kay programakunapa kikin kaqninmanta copia khipukunata uraykachin, qillqaqkunapa firmankunawan tupachispa, chaymanta musuqyachispa waqaychan."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "CDO willayninkunapaq khipu churanata (ruwaqpa khipu churananpi ruwana willaykunata) manam tarirqanchu, chayraykum yt-dlp, ffmpeg hinaspa huk yanapaqninkunata waqaychananpaq mana maypas kanchu, videokunapas manam uraykakamunqachu. Ruwaqpa khipu churanan chaypi kasqanta hinaspa qillqay atiy kasqanta qhaway, hinaspa «Waqmanta qhaway» nisqata akllay."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "VPN {vpn} t'inkisqa kachkaptinqa sirwiqkuna manam CDO nisqaman kutichinkuchu."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "Sirwiqkuna manam CDO nisqaman kutichinkuchu, ichapas {program} hark'achkan."
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "CDO mana kay sistimapaq huk copiayuqchu: churay, utqa huk programata llamk'achiy"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "MDMqa kay sistemapaq mana khipuyuqchu: Node.js icha Deno nisqata churay, icha huk programata llamk'achiy"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "MDMpa willay khipuchanan mana kanchu"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "CDO manam chiqanchayta rikuchinchu kunan. Ñawpaqta chaypi Ruranata chiqanchayta ñit'iy."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "MDMpa mask'aqninpi {site}pi manaraq yaykusqachu. Chaypi yaykuy, chaymanta «Yaykusqa, huk kutitañataq» nisqa ñit'iy."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "CDO nisqapa t'inkinkunaqa Akllanakunapi churasqa {proxy} proxy nisqanta rin, chaytaq manam kutichinchu."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "CDO nisqapa t'inkinkunaqa llika llikachapa {proxy} proxy nisqanta rin, chaytaq manam kutichinchu."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "MDMpa ñawpaqmanta akllasqa lista"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "CDO yanapaqkunaq khipu churanan ({folder})qa wakichi purichiyta mana saqiq allchanapim kachkan (noexec nisqawan churamusqa), chaymi yt-dlp, ffmpeg hinaspa CDO huk yanapaqninkuna mana qallariyta atinkuchu, videokunapas mana uraykakamunqachu. Allchanataqa noexec nisqata qichuspa churamuy, utaq CDO willay khipu churananwan huk allchanapi qallariychiy (CDO_DATA_DIR), chaymantataq «Waqmanta qhaway» nisqata akllay."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanta mana ñawinchayta atirqanchu ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanta mana uraykachiyta atirqanchu: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanpiqa manam kanchu kay computadorapaq"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanqa ñawpaq llamk'achisqa listamanta aswan machu, chayrayku ffmpeg mana churakurqanchu"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanqa manam MDMpa kikin llavempi firmasqachu, chayrayku ffmpeg mana churakurqanchu"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "MDMpa qhawasqa software rendererkunaq listanta mana ñawinchayta atikunchu ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "MDMpa qhawasqa software rendererkunaq listanta mana uraykachiyta atikunchu: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "MDMpa qhawasqa software rendererkunaq listanpi kay computadoraqpaq mana kanchu"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "MDMpa qhawasqa software rendererkunaq listan ñawpaqtaña llamk'achisqa listamanta aswan machu kachkan, chayrayku mana imapas churakunchu"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "MDMpa qhawasqa software rendererkunaq listan mana MDMpa firmayuqchu, chayrayku mana imapas churakunchu"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "CDO-pa qhawasqa yt-dlp ruwasqakunapa sutisuyunta manam ñawiriyta atikunchu ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "CDO-pa qhawasqa yt-dlp ruwasqankunapa sutisuyuntaqa manam uraykachiyta atikurqanchu: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "CDO-pa qhawasqa yt-dlp ruwasqankunapa sutisuyunpiqa manam kay antañiqiqpaq kanchu"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "CDO-pa qhawasqa yt-dlp ruwasqakunapa sutisuyunqa ñawpaq llamk'achisqamanta aswan mawk'am, chaymi yt-dlp mana hap'ichisqachu karqan"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "CDO-pa qhawasqa yt-dlp ruwasqakunapa sutisuyunqa manam CDO-pa kikin llavenwan silq'usqachu, chaymi yt-dlp mana hap'ichisqachu karqan"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "MDMpa kikin"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -2800,6 +3021,121 @@ msgstr "Qhawachkan…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "Checksumta qhawariyta willay"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Chief Download Officer mana ventanan kichayta atinchu: kay sistimapi {libraries} illan."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer manam wintanankunata kichayta atinchu: kay antañiqiqpi manam mayqin siq'iyninpas llamk'arqanchu. Siq'iq tarhitapa tumpachiqninta churay utaq musuqyachiy (ruwaqmanta utaq Windows Update nisqamanta), chaymanta Chief Download Officer nisqata kaqmanta qallariy.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer manam wintanankunata kichayta atinchu: Windows 7 nisqapi OpenGL 2.1 utaq aswan musuq siq'iq tumpachiqta munan, kay antañiqiqpitaq mana kanchu.\n\nMesa nisqapa software siq'iqnin (llvmpipe) mana chaywan siq'iyta atinmanmi. ¿Kunan uraykachiy ({size}, GitHub nisqapi Mesa ruwasqakunamanta)? Chief Download Officer nisqaqa kaqmanta qallarispa paywan siq'inqa.\n\nUtaq Mana nisqata akllay, siq'iq tarhitapa tumpachiqninta churay (ruwaqmanta utaq Windows Update nisqamanta), hinaspa Chief Download Officer nisqata kaqmanta qallariy.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer manam wintanankunata kichayta atinchu: Windows 7 nisqapi OpenGL 2.1 utaq aswan musuq siq'iq tumpachiqta munan, kay antañiqiqpitaq mana kanchu. Siq'iq tarhitapa tumpachiqninta churay (ruwaqmanta utaq Windows Update nisqamanta), chaymanta Chief Download Officer nisqata kaqmanta qallariy.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer manam wintanankunata kichariyta atinchu: kay antañiqiqpi manam kanchu siq'iq llikachaq khipu (graphics driver), 32-bit Windows nisqapipas Windows-pa kikin software renderer nisqan manallataqmi siq'iyta atinchu.\n\nMesa-pa software renderer (llvmpipe) nisqanqa chay mana kaptinpas siq'iyta atinmi. ¿Kunan uraykachiyta munankichu ({size}, Mesa-pa rurasqankunamanta GitHub nisqapi)? Chaymantaqa Chief Download Officer kaqmanta qallarispa chaywan siq'inqa.\n\nIcha «Manam» akllay, siq'i tarhitaykipa llikachaq khipunta churay (ruraqninmanta icha Windows Update nisqamanta), chaymantataq Chief Download Officer-ta kaqmanta qallariychiy.\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Chief Download Officer mana suyasqallamanta wichq'akuran"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "Chief Download Officer mana suyasqachu tukurqan ñawpaq kutipi. Willayta kachayqa allichayta yanapan: GitHubpa formulario ninta kicharin, hunt'asqa, chaymanta chayman kachanki."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "Chief Download Officer Allichay"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "Chief Download Officer sasachakuy willakuy"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "Chief Download Officer huk ukhu pantayta tariran"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Chief Download Officer uraykachichkan"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Chief Download Officer \"{queue}\" siq'ita purichishan"
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Chief Download Officer tukuy ventanakunata chaypi rikuchin. Qhawana → Simi qhipaman hukmanchanqa."
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Chief Download Officer manaña kutichinñachu"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Chief Download Officer pisita manaña kutichinñachu"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Chief Download Officer {n} sikundupi lluqsinqa."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Chief Download Officer sapa t'inkinakuyta chiqap willañiqiman qillqan\n(huk pisi willañiqi chaypa manyanpi), chayrayku mana pisichay\nkaru willañiqiwan nitaq huñunakuywanpas pisichay kanchu."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Chief Download Officer {version} kachkan (lluqsisqa {date})."
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "Chief Download Officerpa kikin churaynin, {version} laya"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Chief Download Officerpa X11 ventananpaq {libraries} kachun, chaytaq kay sistimapi illan: Waylandpi kichakunqa, chaypiqa menunkuna sutinkunamanta karupi kichakuyta atinqaku."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3181,10 +3517,6 @@ msgstr "¿Imayna kaptinpas qatiy?"
 msgid "Continue once"
 msgstr "Huk kutilla qatiy"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "Yanapaqkuna"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3383,16 +3715,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "\"Uraykachiy puriy\" rimanakuyta allichay"
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "MDMwan uraykachiyta hark'anapaq utaq atipanapaq llaveskunata allichay"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "Wampunakunapi CDO Uraykachiy panelkunata allichay"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "CDO imayna kachkan chayta wakichiy, mask'aqkunap kachkay qillqanapi"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "MDMwan uraykachiyta hark'anapaq utaq atipanapaq llaveskunata allichay"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6206,15 +6538,15 @@ msgstr "KB/s"
 msgid "KBytes/sec"
 msgstr "KBytes/seg"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "Uraykachiymanta yupaykunata waqaychay"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "MDMpa yanapaqninkunata kikinmanta musuqyachiy"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "Uraykachiymanta yupaykunata waqaychay"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6433,10 +6765,6 @@ msgstr "Liberia"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "Libia"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "Licenciakuna chaymanta creditokuna"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -6840,227 +7168,6 @@ msgstr "Aymuray killa"
 msgid "Mayotte"
 msgstr "Mayotte"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "CDO manam networkpi chayasqa kanchu kunan: Akllanakuna → Karumanta nisqa imarayku."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "CDO nisqaqa manam sirwiqkunapa tiyayninkunata tariyta atinchu."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "CDO yanapaqkunaq khipu churananpiqa ({folder}) manam khipukunata waqaychayta atinchu, chaymi chaypi yt-dlp, ffmpeg hinaspa huk yanapaqninkunata mana uraykachiyta nitaq musuqyachiyta atinchu, chayrayku videokunapas mana uraykakamunmanchu. Chaypi qillqayta atisqaykita hinaspa khipu allchanapi qasi kaq kasqanta qhaway, hinaspa «Waqmanta qhaway» nisqata akllay."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "CDO manam {folder} nisqapi waqaychayta atinchu, chaymi {name} nisqa {place} nisqaman uraykachikuchkan."
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "CDO manam yanapaqninkunapa khipu mayt'unpi ({folder}) qillqayta atinchu, chaymi yt-dlp, ffmpeg hinaspa huk yanapaqninkunata {place} nisqapi waqaychan. Tukuy ima ñawpaqta hinalla llamk'an, yapamanta qillqayta atispaqa CDO kikinpa khipu mayt'unmanmi kutipunqa."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "CDO nisqaqa manam kay waqaychanaman qillqayta atinchu ({error}). Huk waqaychanata akllay."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "CDO manam kay chiqanchayta uraykachiyta atinchu."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "CDO musuqmanta qhawarqan: chayraq hinallam kachkan."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "CDO manam yapayta atirqanchu."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "CDO manam ruwayta atirqanchu."
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "CDO yanapaqninkunata pachanpi mana qhawayta atirqanchu. Huk chhikatawan kaqmanta ruray."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "CDO mana kay khipukunata kamariqchu. Torrentta qallarispaqa sayayninkunata hukman tikrayta atin, hinallataq imaynanpi kaqkunatapas hukman tikrayta atin, mana akllasqa khipukunatapas rakinakusqa kaptinku. ¿Kay torrentpaq chaykunata llamk'achiyta munankichu?"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "CDO manam kutichinchu. Qhawariy purichkasqanta hinallataq kikin networkpi kasqanta."
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "CDO manam kutichinchu. Kutichiyta munachkan..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "CDO kay programakunapa kikin kaqninmanta copia khipukunata uraykachin, qillqaqkunapa firmankunawan tupachispa, chaymanta musuqyachispa waqaychan."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "CDO willayninkunapaq khipu churanata (ruwaqpa khipu churananpi ruwana willaykunata) manam tarirqanchu, chayraykum yt-dlp, ffmpeg hinaspa huk yanapaqninkunata waqaychananpaq mana maypas kanchu, videokunapas manam uraykakamunqachu. Ruwaqpa khipu churanan chaypi kasqanta hinaspa qillqay atiy kasqanta qhaway, hinaspa «Waqmanta qhaway» nisqata akllay."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "VPN {vpn} t'inkisqa kachkaptinqa sirwiqkuna manam CDO nisqaman kutichinkuchu."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "Sirwiqkuna manam CDO nisqaman kutichinkuchu, ichapas {program} hark'achkan."
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "CDO mana kay sistimapaq huk copiayuqchu: churay, utqa huk programata llamk'achiy"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "MDMqa kay sistemapaq mana khipuyuqchu: Node.js icha Deno nisqata churay, icha huk programata llamk'achiy"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "MDMpa willay khipuchanan mana kanchu"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "CDO manam chiqanchayta rikuchinchu kunan. Ñawpaqta chaypi Ruranata chiqanchayta ñit'iy."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "MDMpa mask'aqninpi {site}pi manaraq yaykusqachu. Chaypi yaykuy, chaymanta «Yaykusqa, huk kutitañataq» nisqa ñit'iy."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "CDO nisqapa t'inkinkunaqa Akllanakunapi churasqa {proxy} proxy nisqanta rin, chaytaq manam kutichinchu."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "CDO nisqapa t'inkinkunaqa llika llikachapa {proxy} proxy nisqanta rin, chaytaq manam kutichinchu."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "MDMpa ñawpaqmanta akllasqa lista"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "CDO yanapaqkunaq khipu churanan ({folder})qa wakichi purichiyta mana saqiq allchanapim kachkan (noexec nisqawan churamusqa), chaymi yt-dlp, ffmpeg hinaspa CDO huk yanapaqninkuna mana qallariyta atinkuchu, videokunapas mana uraykakamunqachu. Allchanataqa noexec nisqata qichuspa churamuy, utaq CDO willay khipu churananwan huk allchanapi qallariychiy (CDO_DATA_DIR), chaymantataq «Waqmanta qhaway» nisqata akllay."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanta mana ñawinchayta atirqanchu ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanta mana uraykachiyta atirqanchu: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanpiqa manam kanchu kay computadorapaq"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanqa ñawpaq llamk'achisqa listamanta aswan machu, chayrayku ffmpeg mana churakurqanchu"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "MDMpa qhawasqa ffmpeg ruwaykuna listanqa manam MDMpa kikin llavempi firmasqachu, chayrayku ffmpeg mana churakurqanchu"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "MDMpa qhawasqa software rendererkunaq listanta mana ñawinchayta atikunchu ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "MDMpa qhawasqa software rendererkunaq listanta mana uraykachiyta atikunchu: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "MDMpa qhawasqa software rendererkunaq listanpi kay computadoraqpaq mana kanchu"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "MDMpa qhawasqa software rendererkunaq listan ñawpaqtaña llamk'achisqa listamanta aswan machu kachkan, chayrayku mana imapas churakunchu"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "MDMpa qhawasqa software rendererkunaq listan mana MDMpa firmayuqchu, chayrayku mana imapas churakunchu"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "CDO-pa qhawasqa yt-dlp ruwasqakunapa sutisuyunta manam ñawiriyta atikunchu ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "CDO-pa qhawasqa yt-dlp ruwasqankunapa sutisuyuntaqa manam uraykachiyta atikurqanchu: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "CDO-pa qhawasqa yt-dlp ruwasqankunapa sutisuyunpiqa manam kay antañiqiqpaq kanchu"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "CDO-pa qhawasqa yt-dlp ruwasqakunapa sutisuyunqa ñawpaq llamk'achisqamanta aswan mawk'am, chaymi yt-dlp mana hap'ichisqachu karqan"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "CDO-pa qhawasqa yt-dlp ruwasqakunapa sutisuyunqa manam CDO-pa kikin llavenwan silq'usqachu, chaymi yt-dlp mana hap'ichisqachu karqan"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "MDMpa kikin"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7167,117 +7274,6 @@ msgstr "Kikinpurakuna, kikin khipupa wak tiyayninkuna, sapa siq'ipi huk:"
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "Pisi"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Chief Download Officer mana ventanan kichayta atinchu: kay sistimapi {libraries} illan."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer manam wintanankunata kichayta atinchu: kay antañiqiqpi manam mayqin siq'iyninpas llamk'arqanchu. Siq'iq tarhitapa tumpachiqninta churay utaq musuqyachiy (ruwaqmanta utaq Windows Update nisqamanta), chaymanta Chief Download Officer nisqata kaqmanta qallariy.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer manam wintanankunata kichayta atinchu: Windows 7 nisqapi OpenGL 2.1 utaq aswan musuq siq'iq tumpachiqta munan, kay antañiqiqpitaq mana kanchu.\n\nMesa nisqapa software siq'iqnin (llvmpipe) mana chaywan siq'iyta atinmanmi. ¿Kunan uraykachiy ({size}, GitHub nisqapi Mesa ruwasqakunamanta)? Chief Download Officer nisqaqa kaqmanta qallarispa paywan siq'inqa.\n\nUtaq Mana nisqata akllay, siq'iq tarhitapa tumpachiqninta churay (ruwaqmanta utaq Windows Update nisqamanta), hinaspa Chief Download Officer nisqata kaqmanta qallariy.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer manam wintanankunata kichayta atinchu: Windows 7 nisqapi OpenGL 2.1 utaq aswan musuq siq'iq tumpachiqta munan, kay antañiqiqpitaq mana kanchu. Siq'iq tarhitapa tumpachiqninta churay (ruwaqmanta utaq Windows Update nisqamanta), chaymanta Chief Download Officer nisqata kaqmanta qallariy.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer manam wintanankunata kichariyta atinchu: kay antañiqiqpi manam kanchu siq'iq llikachaq khipu (graphics driver), 32-bit Windows nisqapipas Windows-pa kikin software renderer nisqan manallataqmi siq'iyta atinchu.\n\nMesa-pa software renderer (llvmpipe) nisqanqa chay mana kaptinpas siq'iyta atinmi. ¿Kunan uraykachiyta munankichu ({size}, Mesa-pa rurasqankunamanta GitHub nisqapi)? Chaymantaqa Chief Download Officer kaqmanta qallarispa chaywan siq'inqa.\n\nIcha «Manam» akllay, siq'i tarhitaykipa llikachaq khipunta churay (ruraqninmanta icha Windows Update nisqamanta), chaymantataq Chief Download Officer-ta kaqmanta qallariychiy.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Chief Download Officer mana suyasqallamanta wichq'akuran"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "Chief Download Officer mana suyasqachu tukurqan ñawpaq kutipi. Willayta kachayqa allichayta yanapan: GitHubpa formulario ninta kicharin, hunt'asqa, chaymanta chayman kachanki."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "Chief Download Officer Allichay"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "Chief Download Officer sasachakuy willakuy"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "Chief Download Officer huk ukhu pantayta tariran"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Chief Download Officer uraykachichkan"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Chief Download Officer \"{queue}\" siq'ita purichishan"
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Chief Download Officer tukuy ventanakunata chaypi rikuchin. Qhawana → Simi qhipaman hukmanchanqa."
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Chief Download Officer manaña kutichinñachu"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Chief Download Officer pisita manaña kutichinñachu"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Chief Download Officer {n} sikundupi lluqsinqa."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Chief Download Officer sapa t'inkinakuyta chiqap willañiqiman qillqan\n(huk pisi willañiqi chaypa manyanpi), chayrayku mana pisichay\nkaru willañiqiwan nitaq huñunakuywanpas pisichay kanchu."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Chief Download Officer {version} kachkan (lluqsisqa {date})."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "Chief Download Officerpa kikin churaynin, {version} laya"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Chief Download Officerpa X11 ventananpaq {libraries} kachun, chaytaq kay sistimapi illan: Waylandpi kichakunqa, chaypiqa menunkuna sutinkunamanta karupi kichakuyta atinqaku."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -8698,6 +8694,11 @@ msgstr "AVG → Menu → Settings → Basic Protection → Enhanced Firewall →
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "Bitdefender → Protection → Firewall → Settings → Rules → Add rule nisqata kichay: {program} maskhay, Allow nisqaman churay, Outbound nisqaman churay, chaymanta Save nisqata ñit'iy."
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "Chief Download Officerta kichay"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -8755,11 +8756,6 @@ msgstr "Magnet t'inkikunata hinaspa .torrent willaykunata Chief Download Officer
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "McAfee → Firewall → Settings → Internet Connections for Programs nisqata kichay, hinaspa Chief Download Officer nisqaman hunt'asqa yaykuna saqiyta quy (utaq {program} Add nisqawan yapay)."
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "Chief Download Officerta kichay"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9308,7 +9304,7 @@ msgstr "Ñawpaqchasqa"
 msgid "Priority of {file}: {priority}"
 msgstr "{file}-pa ñawpaqchasqan: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "Willay pakasqa kaynin"
 
@@ -10505,15 +10501,15 @@ msgstr "SHA-256 llukllu"
 msgid "Share"
 msgstr "Rakiy"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "T'inkita rakiy"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "Mayqin appmantapas Chief Download Officerman huk t'inkita rakiy, utaq kopyaspa T'inkita yapayta ñit'iy."
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "T'inkita rakiy"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11096,7 +11092,7 @@ msgstr "Ch'aqwa allichaykuna"
 msgid "Sounds"
 msgstr "Ch'aqwakuna"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "Pukyu qillqa"
 
@@ -11594,10 +11590,6 @@ msgstr "Pisichay"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "Inti"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "CDO-ta yanapay GitHub Sponsors nisqapi"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12155,10 +12147,6 @@ msgstr "Uraykachiykunapa kitiqinmi waqllipurqan, manataqmi ima ñawpaq kaq qillq
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "Uraykachiykunapa kitiqinmi waqllipurqan. Ñawpaq kaq qillqasqam kichasqa kachkan; waqllisqa kaqqa {file} hinam waqaychasqa."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "Ñawpaqtaña riqsisqayki ura k'uchu kamachiq, aswan utqaylla kananpaq musuqmanta ruwasqa. Mana qullqiyuq chaymanta kicha qillqa GNU GPL, 3 kaq version utaq aswan qhipa. Videokunaqa yt-dlpwan tarisqa kanku; torrentkunaqa librqbitpi purinku."
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -13962,15 +13950,15 @@ msgstr "Mana riqsisqa"
 msgid "unknown"
 msgstr "mana riqsisqa"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "Llamk'anankama"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "CDO musuqmanta qallariykama"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "Llamk'anankama"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14132,14 +14120,6 @@ msgstr "Kamachiyta llamk'achiy"
 msgid "Use automatic configuration script"
 msgstr "Kikinmanta wakichiy qillqata llamk'achiy"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "Kachkaq torrent khipukunata llamk'achiy"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "PASV modopi FTPta llamk'achiy"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14152,6 +14132,14 @@ msgstr "MDMpa kikin churayninta llamk'achiy"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "{name}pa MDMpa kikin kaqninta llamk'achiy"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "Kachkaq torrent khipukunata llamk'achiy"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "PASV modopi FTPta llamk'achiy"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -14702,6 +14690,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "{name} tukukuspa manaña rakinakusqa kaptin:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "Mayman CDO-pa t'inkinkuna rin"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "Maypi uraykachisqakuna waqaychakun"
@@ -14710,11 +14703,6 @@ msgstr "Maypi uraykachisqakuna waqaychakun"
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "Maymanta"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "Mayman CDO-pa t'inkinkuna rin"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -14731,15 +14719,15 @@ msgstr "Mayqan wamp'uqpa yaykuyninkunata yt-dlp llamk'achin"
 msgid "Which sites may send links to CDO"
 msgstr "Mayqan situkuna t'inkikunata CDO-man apachiyta atinku"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "¿Imarayku huk uraykachiy sayarqan?"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "Imarayku CDO mana t'inkiyta atinchu"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "¿Imarayku huk uraykachiy sayarqan?"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16211,10 +16199,95 @@ msgid "Cancel"
 msgstr "Sayachiy"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "CDO mana kutichirqanchu"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "Qhawariy purichkasqanta, chaymanta kay wamp'uq kachayninta chaskisqanta (Kamachikuna → Uraykachiykunata kachay → Kichariy)."
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Chief Download Officer manam pachapi kutichirqanchu. Huk kutita ruway."
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Chief Download Officer manam pachapi qallarirqanchu"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Chief Download Officer manam kay k'askachisqata chaskinchu"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Chief Download Officerqa huk videokunawan llamk'achkan"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Chief Download Officer llamk'achkan. Kutichiyta munachkan..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Chief Download Officer manam churasqachu kachkan icha manam qallarirqanchu"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Chief Download Officer manam churasqachu kachkan, icha wamp'uqwan t'inkisqan manam ruwasqachu kachkan"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Chief Download Officer manam purichkanchu"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Chief Download Officer manam purichkanchu."
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "Chief Download Officer kay videopaq yt-dlp nisqata necesitan"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Chief Download Officer chaymanta kay wamp'uqpa kikin proxywanmi uraykachin. Wamp'uq huk kutillatam saqiyta mañakun; kayta wañuchispaqa chayta kutichinmi."
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Chief Download Officer chaymanta kay wamp'uqpa kaqlla proxywan uraykachin. Kay mana kachkaspaqa, extensión mana wamp'uqpa proxyninta ñawinchanchu."
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -16667,95 +16740,10 @@ msgid "Looking up took too long"
 msgstr "Qhawariyqa ancha unaytañam churarqan"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "CDO mana kutichirqanchu"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "Kay p'anqapi willakuykuna"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Chief Download Officer manam pachapi kutichirqanchu. Huk kutita ruway."
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Chief Download Officer manam pachapi qallarirqanchu"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Chief Download Officer manam kay k'askachisqata chaskinchu"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Chief Download Officerqa huk videokunawan llamk'achkan"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Chief Download Officer llamk'achkan. Kutichiyta munachkan..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Chief Download Officer manam churasqachu kachkan icha manam qallarirqanchu"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Chief Download Officer manam churasqachu kachkan, icha wamp'uqwan t'inkisqan manam ruwasqachu kachkan"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Chief Download Officer manam purichkanchu"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Chief Download Officer manam purichkanchu."
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "Chief Download Officer kay videopaq yt-dlp nisqata necesitan"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Chief Download Officer chaymanta kay wamp'uqpa kikin proxywanmi uraykachin. Wamp'uq huk kutillatam saqiyta mañakun; kayta wañuchispaqa chayta kutichinmi."
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Chief Download Officer chaymanta kay wamp'uqpa kaqlla proxywan uraykachin. Kay mana kachkaspaqa, extensión mana wamp'uqpa proxyninta ñawinchanchu."
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -16868,6 +16856,12 @@ msgid "Open"
 msgstr "Kichariy"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "Chief Download Officerta kichay"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -16884,12 +16878,6 @@ msgstr "Huk kutita chaypa tiyananta kichay hinaspa chaypa chawpinchayninata chas
 msgctxt "extension"
 msgid "Open its page"
 msgstr "Pachanpa qillqanta kichariy"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "Chief Download Officerta kichay"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17094,16 +17082,16 @@ msgid "Sending to {server}"
 msgstr "{server}man kachachkan"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "Link grabber nisqaman kachasqa: chaypi uraykachinapaq akllay."
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "Chief Download Officer nisqaman kachasqa"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "Link grabber nisqaman kachasqa: chaypi uraykachinapaq akllay."
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17182,16 +17170,16 @@ msgid "Smallest width, in pixels"
 msgstr "Aswan aslla anchon, pixelkunapi"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "Kaypi uraykachinakunaykita rikunaykipaq qallariy."
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "Chief Download Officer qallariy"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "Kaypi uraykachinakunaykita rikunaykipaq qallariy."
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -17777,12 +17765,6 @@ msgstr "Interfazpa &sayaynin"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "&Teclado kuraqchaykuna"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -17822,12 +17804,6 @@ msgid "&Remove"
 msgstr "&Qichuy"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "Huk sasachakuyta &willay"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17848,12 +17824,6 @@ msgstr "&Kutipachiy"
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "&RSS kawsaykuna..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "&Kawsachiykuna chaymanta siq'ikuna"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -17894,12 +17864,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "&Bandeja rikch'a"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "&Yachachiykuna"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17914,12 +17878,6 @@ msgstr "&Kutichiy"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "&Mana tukusqa uraykachiy..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "&Video uraykachiykuna"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18316,12 +18274,6 @@ msgid "From &text file..."
 msgstr "&Qillqa khipumanta..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "&Yanapay imayna kasqan"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "Uraykachina churanata pakay"
@@ -18405,12 +18357,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "Huch'uy&yachiy"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "Chief Download Officer &Qallariy P'anqa"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -18737,23 +18683,11 @@ msgid "Stop Download"
 msgstr "Uraykachiyta sayachiy"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "&CDO-ta yanapay"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&Qillqa"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "Huk &masiman willay"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -18857,6 +18791,12 @@ msgstr "Vulkanqa software rendererwan siq'in"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "&Uraykachinakuna"
 
@@ -18869,14 +18809,14 @@ msgstr "&Willka"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "&Yanapa"
+msgid "&Tasks"
+msgstr "&Ruraykuna"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&Ruraykuna"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

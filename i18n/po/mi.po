@@ -1287,6 +1287,11 @@ msgstr "Tāpiri pūtirotiro..."
 msgid "Add category"
 msgstr "Tāpiri kāwai"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "Tāpiri Chief Download Officer ki tō pūtirotiro"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1316,11 +1321,6 @@ msgstr "Tāpiri hononga"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "Tāpiri tikiake maha"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "Tāpiri Chief Download Officer ki tō pūtirotiro"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1404,15 +1404,15 @@ msgstr "Tāpirihia me te kore pātai (ngā kōnae katoa, ki te kōpaki Torrents)
 msgid "Add them without starting them"
 msgstr "Tāpirihia aua mea me te kore e tīmata i aua mea"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "Tāpiri ki te rārangi"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "Tāpiri ki CDO"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "Tāpiri ki te rārangi"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2558,6 +2558,227 @@ msgstr "Ngā āhuatanga kāwai"
 msgid "Cayman Islands"
 msgstr "Ngā Moutere Keimana"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "Kāore e taea te tae atu ki te CDO i te whatunga ināianei: E kī ana ngā Kōwhiringa → Mamao he aha."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "Kāore e kitea e CDO ngā wāhitau tūmau."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "Kāore e taea e CDO te tiaki kōnae i roto i tana kōpaki āwhina ({folder}), nō reira kāore e taea te tikiake, te whakahōu rānei i a yt-dlp, ffmpeg me ērā atu kaiāwhina i reira, ā, tērā pea e kore ngā ataata e tikiake. Tirohia mēnā e āhei ana tō kaiwhakamahi ki te tuhi ki reira, ā, he wāhi wātea tō te puku, kātahi ka kōwhiri i te Tirotiro anō."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "Kāore e taea e CDO te tiaki ki {folder}, nō reira kei te tikiakehia a {name} ki {place}."
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "Kāore e taea e CDO te tuhi ki tōna kōpaki kaiāwhina ({folder}), nō reira ka puritia a yt-dlp, ffmpeg me āna kaiāwhina kē ki {place}. Ka mahi ngā mea katoa pērā i mua, ā, ka hoki anō a CDO ki tōna ake kōpaki ina taea anō te tuhi ki reira."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "Kāore e taea e CDO te tuhi ki tēnei kōpaki ({error}). Kōwhiria tētahi atu kōpaki."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "Kāore e taea e CDO te tiki i tēnei wāhitau."
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "I tirotiro anō a CDO: he pērā tonu."
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "Kāore i taea e CDO te tāpiri."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "Kāore i taea e CDO te mahi."
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "Kāore i taea e CDO te tirotiro wawe i āna kaiāwhina. Me ngana anō ā kō tata atu."
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "Kāore a CDO i waihanga i ēnei kōnae. Mā te tīmatanga o te torohū ka taea te whakatika i te rahi me te whakakapi i ō rātou ihirangi, tae atu ki ngā kōnae kāore i tohua e tiri wāhanga ana. Me whakamahi mō tēnei torohū?"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "Kāore a CDO e whakautu. Tirohia kei te rere, kei te whatunga kotahi hoki."
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "Kāore a CDO e whakautu. Kei te ngana anō..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "Ka tikiake a CDO i ōna ake kape o ēnei hōtaka, kua tirohia ki ngā waitohu a ō rātou kaiwhakaputa, ā, ka whakahōu tonu i a rātou."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "Kāore a CDO i kite kōpaki mō āna raraunga (ngā raraunga tono a tō kōpaki kaiwhakamahi), nō reira kāore he wāhi hei pupuri i a yt-dlp, ffmpeg me ērā atu kaiāwhina, ā, e kore ngā ataata e tikiake. Tirohia mēnā kei reira tō kōpaki kaiwhakamahi, ā, e taea ana te tuhi ki reira, kātahi ka kōwhiri i te Tirotiro anō."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "Kāore he whakautu a ngā tūmau ki a CDO i te wā e tūhono ana te VPN {vpn}."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "Kāore he whakautu a ngā tūmau ki a CDO, ā, tērā pea kei te āraia a CDO e {program}."
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "Kāore he kape a CDO mō tēnei pūnaha: whakauruhia, whakamahia rānei tētahi atu hōtaka"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "Kāore he kape a CDO mō tēnei pūnaha: tāutahia a Node.js, a Deno rānei, whakamahia rānei tētahi atu hōtaka"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "Kāore he kōpaki raraunga a CDO"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "Kāore a CDO e whakaatu waehere ināianei. Pāwhiritia te Takirua pūrere ki reira i te tuatahi."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "Kāore anō te pūtirotiro a CDO kia takiuru ki {site}. Takiuru ki reira, kātahi ka pāwhiri Takiuru, ngana anō."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "E haere ana ngā hononga a CDO mā te takawaenga {proxy} i whakaritea i ngā Kōwhiringa, engari kāore tērā e whakautu ana."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "E haere ana ngā hononga a CDO mā te takawaenga pūnaha {proxy}, engari kāore tērā e whakautu ana."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "Rārangi taunoa a CDO"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "Kei tētahi puku kāore e whakaae kia rere he hōtaka (kua maunga me noexec) te kōpaki āwhina a CDO ({folder}), nō reira kāore e taea e yt-dlp, ffmpeg me ērā atu kaiāwhina a CDO te tīmata, ā, e kore ngā ataata e tikiake. Maungatia te puku kāore he noexec, tīmata rānei i a CDO me tana kōpaki raraunga ki tētahi atu puku (CDO_DATA_DIR), kātahi ka kōwhiri i te Tirotiro anō."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "Kāore e taea te pānui i te rārangi a CDO o ngā hanga ffmpeg kua tirohia ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "Kāore i taea te tikiake i te rārangi a CDO o ngā hanga ffmpeg kua tirohia: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "Kāore he hanga a te rārangi a CDO o ngā hanga ffmpeg kua tirohia mō tēnei rorohiko"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "He tawhito rawa te rārangi a CDO o ngā hanga ffmpeg kua tirohia i tētahi i whakamahia kētia, nō reira kāore i tāutaia te ffmpeg"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "Kāore te rārangi a CDO o ngā hanga ffmpeg kua tirohia i haina e te kī a CDO, nō reira kāore i tāutaia te ffmpeg"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "Kāore e taea te pānui i te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "Kāore i taea te tikiake i te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "Kāore he kaiwhakaahua pūmanawa i te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia mō tēnei rorohiko"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "He tawhito ake te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia i tētahi kua whakamahia kē, nō reira kāore he mea i tāuta"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "Kāore te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia i hainatia e te kī a CDO, nō reira kāore he mea i tāuta"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "Kāore e taea te pānui te rārangi putanga yt-dlp kua tirohia e CDO ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "Kāore i taea te tikiake te rārangi putanga yt-dlp kua tirohia e CDO: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "Kāore he putanga mō tēnei rorohiko i te rārangi putanga yt-dlp kua tirohia e CDO"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "He tawhito ake te rārangi putanga yt-dlp kua tirohia e CDO i tētahi kua whakamahia kē, nō reira kāore i tāutatia a yt-dlp"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "Kāore i hainatia te rārangi putanga yt-dlp kua tirohia e CDO ki te kī a CDO, nō reira kāore i tāutatia a yt-dlp"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "Nā CDO ake"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -2800,6 +3021,121 @@ msgstr "Kei te tirotiro…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "Whakatūpato tatau-whakamana"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i tōna matapihi: kei te ngaro i tēnei pūnaha ngā {libraries}."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i ōna matapihi: kāore tētahi o āna tikanga tuhi matapihi i mahi i tēnei rorohiko. Tāutahia, whakahoutia rānei te atekōkiri kāri whakairoiro (mai i tōna kaihanga, i a Windows Update rānei), kātahi ka whakaara anō i a Chief Download Officer.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i ōna matapihi: i Windows 7 e hiahia ana ia ki tētahi atekōkiri whakairoiro me te OpenGL 2.1, tētahi rānei o muri mai, engari kāore kau he mea pērā i tēnei rorohiko.\n\nKa taea e te pūwhakatau pūmanawa a Mesa (llvmpipe) te tuhi ngā matapihi me te kore atekōkiri. Me tikiake ināianei ({size}, mai i ngā hanganga a Mesa i GitHub)? Whai muri i tērā, ka whakaara anō a Chief Download Officer ka tuhi ai mā taua pūmanawa.\n\nKāti rānei, kōwhiria Kāo, tāutahia te atekōkiri kāri whakairoiro (mai i tōna kaihanga, i a Windows Update rānei), ka whakaara anō ai i a Chief Download Officer.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i ōna matapihi: i Windows 7 ko OpenGL anake tāna tikanga, engari kāore he OpenGL 2.1, he putanga o muri mai rānei tō te atekōkiri whakairoiro o tēnei rorohiko. Tāutahia te atekōkiri kāri whakairoiro (mai i tōna kaihanga, i a Windows Update rānei), kātahi ka whakaara anō i a Chief Download Officer.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Kāore e taea e Chief Download Officer ōna matapihi te whakatuwhera: kāore ō tēnei rorohiko atekōkiri whakairoiro hei tā i aua matapihi, ā, i Windows 32-bit, kāore hoki e taea e te pūtā pūmanawa o Windows tonu te tā.\n\nKa taea e te pūtā pūmanawa o Mesa (llvmpipe) te tā ahakoa kāore he atekōkiri. Me tikiake ināianei ({size}, mai i ngā hanganga a Mesa i GitHub)? Kātahi ka tīmata anō a Chief Download Officer ka tā ai mā taua pūtā.\n\nMe kōwhiri rānei Kāo, whakauru i te atekōkiri o tō kāri whakairoiro (mai i tōna kaihanga, i Windows Update rānei), ka tīmata anō ai i a Chief Download Officer.\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Kua kati ohorere a Chief Download Officer"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "I kati ohorere a Chief Download Officer i te wā whakamutunga. Mā te tuku i te pūrongo ka āwhina i te whakatika: ka whakatuwhera i te puka a GitHub, kua whakakīia, ā, ka tukuna e koe ki reira."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "Whirihoranga Chief Download Officer"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "Pūrongo tukinga Chief Download Officer"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "Kua pāngia a Chief Download Officer e tētahi hapa ā-roto"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Kei te tikiake a Chief Download Officer"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Kei te whakahaere a Chief Download Officer i te rārangi \"{queue}\""
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Ka whakaatu a Chief Download Officer i ōna matapihi katoa ki taua reo. Ka taea te huri ā muri ake mā te Tirohanga → Reo."
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Kua kore a Chief Download Officer e whakautu"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Kua kore a Chief Download Officer e whakautu mō tētahi wā"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Ka puta a Chief Download Officer ā ngā hēkona e {n}."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Ka tuhia e Chief Download Officer ngā hononga katoa ki te kōnae whakamutunga\n(he kōnae wāhanga pūkohu kei tōna taha), nō reira kāore he whaiaronga rangitahi, he\ntakahanga whakahiato rānei e hiahiatia."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Kei te wātea a Chief Download Officer {version} (i tukuna i te {date})."
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "Tārua ake a Chief Download Officer, putanga {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "E hiahia ana te matapihi X11 o Chief Download Officer ki ngā {libraries}, kei te ngaro i tēnei pūnaha: ka tuwhera ki Wayland kē, ka tuwhera pea ōna tahua ki tawhiti atu i ōna taitara."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3181,10 +3517,6 @@ msgstr "Me haere tonu ahakoa?"
 msgid "Continue once"
 msgstr "Haere tonu kotahi"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "Ngā Kaituku"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3383,16 +3715,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "Whakaritea te pouaka kōrero \"Tikiake e haere ana\""
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "Whakaritea ngā kī hei ārai, hei akiaki rānei i te tikiake mā te CDO"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "Whakaritea ngā paewhiri Tikiake CDO i ngā pūtirotiro"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "Whakaritea ngā tūemi tahua CDO i te tahua horopaki o ngā pūtirotiro"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "Whakaritea ngā kī hei ārai, hei akiaki rānei i te tikiake mā te CDO"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6206,15 +6538,15 @@ msgstr "KB/s"
 msgid "KBytes/sec"
 msgstr "KBytes/hek"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "Pupuri tatauranga tikiake"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "Kia mau tonu ngā kaiāwhina a CDO ki te whakahou aunoa"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "Pupuri tatauranga tikiake"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6433,10 +6765,6 @@ msgstr "Liberia"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "Ripia"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "Raihana me ngā nama"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -6840,227 +7168,6 @@ msgstr "Haratua"
 msgid "Mayotte"
 msgstr "Mayotte"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "Kāore e taea te tae atu ki te CDO i te whatunga ināianei: E kī ana ngā Kōwhiringa → Mamao he aha."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "Kāore e kitea e CDO ngā wāhitau tūmau."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "Kāore e taea e CDO te tiaki kōnae i roto i tana kōpaki āwhina ({folder}), nō reira kāore e taea te tikiake, te whakahōu rānei i a yt-dlp, ffmpeg me ērā atu kaiāwhina i reira, ā, tērā pea e kore ngā ataata e tikiake. Tirohia mēnā e āhei ana tō kaiwhakamahi ki te tuhi ki reira, ā, he wāhi wātea tō te puku, kātahi ka kōwhiri i te Tirotiro anō."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "Kāore e taea e CDO te tiaki ki {folder}, nō reira kei te tikiakehia a {name} ki {place}."
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "Kāore e taea e CDO te tuhi ki tōna kōpaki kaiāwhina ({folder}), nō reira ka puritia a yt-dlp, ffmpeg me āna kaiāwhina kē ki {place}. Ka mahi ngā mea katoa pērā i mua, ā, ka hoki anō a CDO ki tōna ake kōpaki ina taea anō te tuhi ki reira."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "Kāore e taea e CDO te tuhi ki tēnei kōpaki ({error}). Kōwhiria tētahi atu kōpaki."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "Kāore e taea e CDO te tiki i tēnei wāhitau."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "I tirotiro anō a CDO: he pērā tonu."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "Kāore i taea e CDO te tāpiri."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "Kāore i taea e CDO te mahi."
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "Kāore i taea e CDO te tirotiro wawe i āna kaiāwhina. Me ngana anō ā kō tata atu."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "Kāore a CDO i waihanga i ēnei kōnae. Mā te tīmatanga o te torohū ka taea te whakatika i te rahi me te whakakapi i ō rātou ihirangi, tae atu ki ngā kōnae kāore i tohua e tiri wāhanga ana. Me whakamahi mō tēnei torohū?"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "Kāore a CDO e whakautu. Tirohia kei te rere, kei te whatunga kotahi hoki."
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "Kāore a CDO e whakautu. Kei te ngana anō..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "Ka tikiake a CDO i ōna ake kape o ēnei hōtaka, kua tirohia ki ngā waitohu a ō rātou kaiwhakaputa, ā, ka whakahōu tonu i a rātou."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "Kāore a CDO i kite kōpaki mō āna raraunga (ngā raraunga tono a tō kōpaki kaiwhakamahi), nō reira kāore he wāhi hei pupuri i a yt-dlp, ffmpeg me ērā atu kaiāwhina, ā, e kore ngā ataata e tikiake. Tirohia mēnā kei reira tō kōpaki kaiwhakamahi, ā, e taea ana te tuhi ki reira, kātahi ka kōwhiri i te Tirotiro anō."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "Kāore he whakautu a ngā tūmau ki a CDO i te wā e tūhono ana te VPN {vpn}."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "Kāore he whakautu a ngā tūmau ki a CDO, ā, tērā pea kei te āraia a CDO e {program}."
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "Kāore he kape a CDO mō tēnei pūnaha: whakauruhia, whakamahia rānei tētahi atu hōtaka"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "Kāore he kape a CDO mō tēnei pūnaha: tāutahia a Node.js, a Deno rānei, whakamahia rānei tētahi atu hōtaka"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "Kāore he kōpaki raraunga a CDO"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "Kāore a CDO e whakaatu waehere ināianei. Pāwhiritia te Takirua pūrere ki reira i te tuatahi."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "Kāore anō te pūtirotiro a CDO kia takiuru ki {site}. Takiuru ki reira, kātahi ka pāwhiri Takiuru, ngana anō."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "E haere ana ngā hononga a CDO mā te takawaenga {proxy} i whakaritea i ngā Kōwhiringa, engari kāore tērā e whakautu ana."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "E haere ana ngā hononga a CDO mā te takawaenga pūnaha {proxy}, engari kāore tērā e whakautu ana."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "Rārangi taunoa a CDO"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "Kei tētahi puku kāore e whakaae kia rere he hōtaka (kua maunga me noexec) te kōpaki āwhina a CDO ({folder}), nō reira kāore e taea e yt-dlp, ffmpeg me ērā atu kaiāwhina a CDO te tīmata, ā, e kore ngā ataata e tikiake. Maungatia te puku kāore he noexec, tīmata rānei i a CDO me tana kōpaki raraunga ki tētahi atu puku (CDO_DATA_DIR), kātahi ka kōwhiri i te Tirotiro anō."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "Kāore e taea te pānui i te rārangi a CDO o ngā hanga ffmpeg kua tirohia ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "Kāore i taea te tikiake i te rārangi a CDO o ngā hanga ffmpeg kua tirohia: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "Kāore he hanga a te rārangi a CDO o ngā hanga ffmpeg kua tirohia mō tēnei rorohiko"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "He tawhito rawa te rārangi a CDO o ngā hanga ffmpeg kua tirohia i tētahi i whakamahia kētia, nō reira kāore i tāutaia te ffmpeg"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "Kāore te rārangi a CDO o ngā hanga ffmpeg kua tirohia i haina e te kī a CDO, nō reira kāore i tāutaia te ffmpeg"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "Kāore e taea te pānui i te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "Kāore i taea te tikiake i te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "Kāore he kaiwhakaahua pūmanawa i te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia mō tēnei rorohiko"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "He tawhito ake te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia i tētahi kua whakamahia kē, nō reira kāore he mea i tāuta"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "Kāore te rārangi a CDO o ngā kaiwhakaahua pūmanawa kua tirohia i hainatia e te kī a CDO, nō reira kāore he mea i tāuta"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "Kāore e taea te pānui te rārangi putanga yt-dlp kua tirohia e CDO ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "Kāore i taea te tikiake te rārangi putanga yt-dlp kua tirohia e CDO: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "Kāore he putanga mō tēnei rorohiko i te rārangi putanga yt-dlp kua tirohia e CDO"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "He tawhito ake te rārangi putanga yt-dlp kua tirohia e CDO i tētahi kua whakamahia kē, nō reira kāore i tāutatia a yt-dlp"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "Kāore i hainatia te rārangi putanga yt-dlp kua tirohia e CDO ki te kī a CDO, nō reira kāore i tāutatia a yt-dlp"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "Nā CDO ake"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7167,117 +7274,6 @@ msgstr "Ngā whakaata, ētahi atu wāhitau o taua kōnae tonu, kia kotahi mō ia
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "Ngaro"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i tōna matapihi: kei te ngaro i tēnei pūnaha ngā {libraries}."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i ōna matapihi: kāore tētahi o āna tikanga tuhi matapihi i mahi i tēnei rorohiko. Tāutahia, whakahoutia rānei te atekōkiri kāri whakairoiro (mai i tōna kaihanga, i a Windows Update rānei), kātahi ka whakaara anō i a Chief Download Officer.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i ōna matapihi: i Windows 7 e hiahia ana ia ki tētahi atekōkiri whakairoiro me te OpenGL 2.1, tētahi rānei o muri mai, engari kāore kau he mea pērā i tēnei rorohiko.\n\nKa taea e te pūwhakatau pūmanawa a Mesa (llvmpipe) te tuhi ngā matapihi me te kore atekōkiri. Me tikiake ināianei ({size}, mai i ngā hanganga a Mesa i GitHub)? Whai muri i tērā, ka whakaara anō a Chief Download Officer ka tuhi ai mā taua pūmanawa.\n\nKāti rānei, kōwhiria Kāo, tāutahia te atekōkiri kāri whakairoiro (mai i tōna kaihanga, i a Windows Update rānei), ka whakaara anō ai i a Chief Download Officer.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Kāore e taea e Chief Download Officer te whakatuwhera i ōna matapihi: i Windows 7 ko OpenGL anake tāna tikanga, engari kāore he OpenGL 2.1, he putanga o muri mai rānei tō te atekōkiri whakairoiro o tēnei rorohiko. Tāutahia te atekōkiri kāri whakairoiro (mai i tōna kaihanga, i a Windows Update rānei), kātahi ka whakaara anō i a Chief Download Officer.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Kāore e taea e Chief Download Officer ōna matapihi te whakatuwhera: kāore ō tēnei rorohiko atekōkiri whakairoiro hei tā i aua matapihi, ā, i Windows 32-bit, kāore hoki e taea e te pūtā pūmanawa o Windows tonu te tā.\n\nKa taea e te pūtā pūmanawa o Mesa (llvmpipe) te tā ahakoa kāore he atekōkiri. Me tikiake ināianei ({size}, mai i ngā hanganga a Mesa i GitHub)? Kātahi ka tīmata anō a Chief Download Officer ka tā ai mā taua pūtā.\n\nMe kōwhiri rānei Kāo, whakauru i te atekōkiri o tō kāri whakairoiro (mai i tōna kaihanga, i Windows Update rānei), ka tīmata anō ai i a Chief Download Officer.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Kua kati ohorere a Chief Download Officer"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "I kati ohorere a Chief Download Officer i te wā whakamutunga. Mā te tuku i te pūrongo ka āwhina i te whakatika: ka whakatuwhera i te puka a GitHub, kua whakakīia, ā, ka tukuna e koe ki reira."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "Whirihoranga Chief Download Officer"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "Pūrongo tukinga Chief Download Officer"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "Kua pāngia a Chief Download Officer e tētahi hapa ā-roto"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Kei te tikiake a Chief Download Officer"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Kei te whakahaere a Chief Download Officer i te rārangi \"{queue}\""
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Ka whakaatu a Chief Download Officer i ōna matapihi katoa ki taua reo. Ka taea te huri ā muri ake mā te Tirohanga → Reo."
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Kua kore a Chief Download Officer e whakautu"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Kua kore a Chief Download Officer e whakautu mō tētahi wā"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Ka puta a Chief Download Officer ā ngā hēkona e {n}."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Ka tuhia e Chief Download Officer ngā hononga katoa ki te kōnae whakamutunga\n(he kōnae wāhanga pūkohu kei tōna taha), nō reira kāore he whaiaronga rangitahi, he\ntakahanga whakahiato rānei e hiahiatia."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Kei te wātea a Chief Download Officer {version} (i tukuna i te {date})."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "Tārua ake a Chief Download Officer, putanga {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "E hiahia ana te matapihi X11 o Chief Download Officer ki ngā {libraries}, kei te ngaro i tēnei pūnaha: ka tuwhera ki Wayland kē, ka tuwhera pea ōna tahua ki tawhiti atu i ōna taitara."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -8698,6 +8694,11 @@ msgstr "Whakatuwheratia a AVG → Menu → Settings → Basic Protection → Enh
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "Whakatuwheratia a Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Tirotiro ki a {program}, Whakaaetanga Allow, ahunga Outbound, kātahi ka Tiaki."
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "Whakatuwheratia a Chief Download Officer"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -8755,11 +8756,6 @@ msgstr "Whakatuwheratia ngā hononga autō me ngā kōnae .torrent ki a Chief Do
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "Whakatuwheratia a McAfee → Firewall → Settings → Internet Connections for Programs, ka hoatu ai i te āhei katoa ki a Chief Download Officer (tāpirihia rānei a {program} mā te Add)."
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "Whakatuwheratia a Chief Download Officer"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9308,7 +9304,7 @@ msgstr "Mātāmua"
 msgid "Priority of {file}: {priority}"
 msgstr "Mātāmua o {file}: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "Kaupapahere tūmataitinga"
 
@@ -10505,15 +10501,15 @@ msgstr "Tapumati SHA-256"
 msgid "Share"
 msgstr "Tirihia"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "Tirihia he hononga ki reira"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "Tirihia he hononga ki a Chief Download Officer mai i tētahi taupānga, tāruatia rānei ka pato Tāpiri hononga."
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "Tirihia he hononga ki reira"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11096,7 +11092,7 @@ msgstr "Ngā tautuhinga oro"
 msgid "Sounds"
 msgstr "Ngā Oro"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "Waehere pūtake"
 
@@ -11594,10 +11590,6 @@ msgstr "Whakarāpopoto"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "Rātapu"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "Tautoko i a CDO i ngā Kaitautoko GitHub"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12155,10 +12147,6 @@ msgstr "Kua hāmate te rārangi tikiake, ā, kāore i taea te pānui i tētahi t
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "I tūkinotia te rārangi tikiake. Kua whakatuwheratia tētahi tārua o mua; ka pupuritia te mea i tūkinotia hei {file}."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "Ko te kaiwhakahaere tikiake e mōhio ana koe, i hanga anō kia tere ake. He kore utu, he puna tuwhera i raro i te GNU GPL, putanga 3, muri iho rānei. Ka kitea ngā ataata e yt-dlp; ka rere ngā awa i runga i te librqbit."
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -13962,15 +13950,15 @@ msgstr "Kāore i te mōhiotia"
 msgid "unknown"
 msgstr "kāore i te mōhiotia"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "Kia mahi rā anō"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "Kia tīmata anō a CDO"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "Kia mahi rā anō"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14132,14 +14120,6 @@ msgstr "Whakamahi whakamana"
 msgid "Use automatic configuration script"
 msgstr "Whakamahia te hōtuhi whirihoranga aunoa"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "Whakamahia ngā kōnae torohū o nāianei"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "Whakamahi FTP i te aratau PASV"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14152,6 +14132,14 @@ msgstr "Whakamahia te tārua ake a CDO"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "Whakamahia te kape ake a CDO o {name}"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "Whakamahia ngā kōnae torohū o nāianei"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "Whakamahi FTP i te aratau PASV"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -14702,6 +14690,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "Ina mutu te tohatoha i te {name} ina oti ana:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "Te wāhi ka hono atu a CDO"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "Te wāhi ka tiakina ngā tikiake"
@@ -14710,11 +14703,6 @@ msgstr "Te wāhi ka tiakina ngā tikiake"
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "Nō hea mai"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "Te wāhi ka hono atu a CDO"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -14731,15 +14719,15 @@ msgstr "Ko tēhea takiurunga pūtirotiro ka whakamahia e yt-dlp"
 msgid "Which sites may send links to CDO"
 msgstr "Ko ēhea pae ka āhei ki te tuku hononga ki CDO"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "He aha i mutu ai te tikiake?"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "He aha i kore ai e taea e CDO te hono"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "He aha i mutu ai te tikiake?"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16211,10 +16199,95 @@ msgid "Cancel"
 msgstr "Whakakore"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "Kāore a CDO i whakautu"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "Tirohia kei te rere, ā, kei te whakaae tēnei pūtirotiro ki tana tiwhikete (Tautuhinga → Tukuna ngā tikiake ki → Whakatuwheratia)."
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Kāore a Chief Download Officer i whakautu i te wā tika. Whakamātau anō."
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Kāore a Chief Download Officer i tīmata i te wā tika"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Kāore a Chief Download Officer e whakaae ki tēnei tārua o te toronga"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Kei te pukumahi a Chief Download Officer ki ētahi atu ataata"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Kei te pukumahi a Chief Download Officer. Kei te ngana anō..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Kāore a Chief Download Officer i whakaurua, kāore rānei i tīmata"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Kāore a Chief Download Officer i whakaurua, kāore rānei i whakatūria tōna whakauru pūtirotiro"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Kāore a Chief Download Officer i te rere"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Kāore a Chief Download Officer i te rere."
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "Me yt-dlp a Chief Download Officer mō tēnei ataata"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Ka tikiake a Chief Download Officer mā te takawaenga anō e whakamahia ana e tēnei pūtirotiro. Ka pātai te pūtirotiro ki a koe kia kotahi anake te wā kia whakaae; mā te whakaweto i tēnei ka whakahoki anō i tērā."
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Ka tikiake a Chief Download Officer mā te takawaenga anō o tēnei pūtirotiro. I te wā e weto ana tēnei, kāore te toronga e pānui i te takawaenga o te pūtirotiro."
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -16667,95 +16740,10 @@ msgid "Looking up took too long"
 msgstr "He roa rawa te rapu"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "Kāore a CDO i whakautu"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "Pāpāho i tēnei whārangi"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Kāore a Chief Download Officer i whakautu i te wā tika. Whakamātau anō."
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Kāore a Chief Download Officer i tīmata i te wā tika"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Kāore a Chief Download Officer e whakaae ki tēnei tārua o te toronga"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Kei te pukumahi a Chief Download Officer ki ētahi atu ataata"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Kei te pukumahi a Chief Download Officer. Kei te ngana anō..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Kāore a Chief Download Officer i whakaurua, kāore rānei i tīmata"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Kāore a Chief Download Officer i whakaurua, kāore rānei i whakatūria tōna whakauru pūtirotiro"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Kāore a Chief Download Officer i te rere"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Kāore a Chief Download Officer i te rere."
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "Me yt-dlp a Chief Download Officer mō tēnei ataata"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Ka tikiake a Chief Download Officer mā te takawaenga anō e whakamahia ana e tēnei pūtirotiro. Ka pātai te pūtirotiro ki a koe kia kotahi anake te wā kia whakaae; mā te whakaweto i tēnei ka whakahoki anō i tērā."
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Ka tikiake a Chief Download Officer mā te takawaenga anō o tēnei pūtirotiro. I te wā e weto ana tēnei, kāore te toronga e pānui i te takawaenga o te pūtirotiro."
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -16868,6 +16856,12 @@ msgid "Open"
 msgstr "Whakatuwhera"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "Whakatuwhera Chief Download Officer"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -16884,12 +16878,6 @@ msgstr "Whakatuwheratia tōna wāhitau kotahi ka whakaae ki tōna tiwhikete, kā
 msgctxt "extension"
 msgid "Open its page"
 msgstr "Whakatuwhera i tōna whārangi"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "Whakatuwhera Chief Download Officer"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17094,16 +17082,16 @@ msgid "Sending to {server}"
 msgstr "Kei te tuku ki {server}"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "Kua tukuna ki te kaihopu hononga: tohua ngā mea hei tikiake ki reira."
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "Kua tukuna ki Chief Download Officer"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "Kua tukuna ki te kaihopu hononga: tohua ngā mea hei tikiake ki reira."
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17182,16 +17170,16 @@ msgid "Smallest width, in pixels"
 msgstr "Te whānui iti rawa, i roto i ngā pika"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "Tīmatahia kia kite i ō tikiake i konei."
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "Tīmatahia Chief Download Officer"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "Tīmatahia kia kite i ō tikiake i konei."
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -17777,12 +17765,6 @@ msgstr "Rahi &atanga"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "Ngā pokatata &papapātuhi"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -17822,12 +17804,6 @@ msgid "&Remove"
 msgstr "&Tango"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "&Pūrongo raru"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17848,12 +17824,6 @@ msgstr "&Whakahokia"
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "Ngā whāngai &RSS..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "&Kairātaka me ngā rārangi"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -17894,12 +17864,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "Ata &pāpāho"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "&Akoranga"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17914,12 +17878,6 @@ msgstr "&Wetekina"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "Tikiake kāore anō kia &oti..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "Ngā tikiake &ataata"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18316,12 +18274,6 @@ msgid "From &text file..."
 msgstr "Mai i te kōnae &kuputuhi..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "Ngā &ihirangi āwhina"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "Huna i te ūnga maturuturu"
@@ -18405,12 +18357,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "Whakait&i"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "Chief Download Officer &Whārangi Kāinga"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -18737,23 +18683,11 @@ msgid "Stop Download"
 msgstr "Kati te Tītaha"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "Tautoko &CDO"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&Kuputuhi"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "Kōrero ki tētahi &hoa"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -18857,6 +18791,12 @@ msgstr "Ka tuhi a Vulkan mā te pūwhakaahua pūmanawa"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "&Tikiake"
 
@@ -18869,14 +18809,14 @@ msgstr "&Kōnae"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "Ā&whina"
+msgid "&Tasks"
+msgstr "&Ngā Mahi"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&Ngā Mahi"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

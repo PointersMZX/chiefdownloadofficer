@@ -701,6 +701,9 @@
 	Add browser...	Add browser...
 #. text in categories.rs; text in a dialog box; text in phonesettings.rs
 	Add category	Add category
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+	Add Chief Download Officer to your browser	Add Chief Download Officer to your browser
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 	Add downloads with Download later, then in Queues open the queue and set its start time.	Add downloads with Download later, then in Queues open the queue and set its start time.
@@ -719,9 +722,6 @@
 #. text in playlistdlg.rs; text in videophone.rs
 #. title of the question asked before a playlist adds many downloads
 	Add many downloads	Add many downloads
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-	Add Chief Download Officer to your browser	Add Chief Download Officer to your browser
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
 	Add new download	Add new download
@@ -770,12 +770,12 @@
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: add the torrents to the list without starting them
 	Add them without starting them	Add them without starting them
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-	Add to list	Add to list
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 	Add to CDO	Add to CDO
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	Add to list
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
 #. Link grabber button: add the ticked links to the download queue without starting them (IDM's OK)
@@ -1466,6 +1466,141 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Cayman Islands	Cayman Islands
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+	CDO can't be reached on the network now: Options → Remote says why.	CDO can't be reached on the network now: Options → Remote says why.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+	CDO can't find servers' addresses.	CDO can't find servers' addresses.
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+	CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again.	CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again.
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+	CDO can't save into {folder}, so {name} is downloading to {place} instead.	CDO can't save into {folder}, so {name} is downloading to {place} instead.
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+	CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again.	CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again.
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	CDO can't write to this folder ({error}). Choose another folder.	CDO can't write to this folder ({error}). Choose another folder.
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+	CDO cannot download this address.	CDO cannot download this address.
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+	CDO checked again: it is still so.	CDO checked again: it is still so.
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+	CDO could not add it.	CDO could not add it.
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+	CDO could not do it.	CDO could not do it.
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+	CDO couldn't check its helpers in time. Try again in a moment.	CDO couldn't check its helpers in time. Try again in a moment.
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+	CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+	CDO does not answer. Check that it is running and on the same network.	CDO does not answer. Check that it is running and on the same network.
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+	CDO does not answer. Trying again...	CDO does not answer. Trying again...
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+	CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date.	CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date.
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+	CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again.	CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+	CDO gets no answer from servers while the VPN {vpn} is connected.	CDO gets no answer from servers while the VPN {vpn} is connected.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+	CDO gets no answer from servers, and {program} may be blocking it.	CDO gets no answer from servers, and {program} may be blocking it.
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+	CDO has no copy for this system: install it, or use another program	CDO has no copy for this system: install it, or use another program
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+	CDO has no copy for this system: install Node.js or Deno, or use another program	CDO has no copy for this system: install Node.js or Deno, or use another program
+#. text in softgl.rs
+	CDO has no data folder	CDO has no data folder
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+	CDO shows no code now. Click Pair a device there first.	CDO shows no code now. Click Pair a device there first.
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+	CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again.	CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+	CDO's connections go through the proxy {proxy} set in Options, which doesn't answer.	CDO's connections go through the proxy {proxy} set in Options, which doesn't answer.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+	CDO's connections go through the system's proxy {proxy}, which doesn't answer.	CDO's connections go through the system's proxy {proxy}, which doesn't answer.
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+	CDO's default list	CDO's default list
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+	CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again.	CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again.
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+	CDO's list of checked ffmpeg builds can't be read ({detail})	CDO's list of checked ffmpeg builds can't be read ({detail})
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	CDO's list of checked ffmpeg builds could not be downloaded: {error}	CDO's list of checked ffmpeg builds could not be downloaded: {error}
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+	CDO's list of checked ffmpeg builds has none for this computer	CDO's list of checked ffmpeg builds has none for this computer
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+	CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+	CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed	CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+	CDO's list of checked software renderers can't be read ({detail})	CDO's list of checked software renderers can't be read ({detail})
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	CDO's list of checked software renderers could not be downloaded: {error}	CDO's list of checked software renderers could not be downloaded: {error}
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+	CDO's list of checked software renderers has none for this computer	CDO's list of checked software renderers has none for this computer
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+	CDO's list of checked software renderers is older than one already used, so nothing was installed	CDO's list of checked software renderers is older than one already used, so nothing was installed
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+	CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed	CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+	CDO's list of checked yt-dlp builds can't be read ({detail})	CDO's list of checked yt-dlp builds can't be read ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	CDO's list of checked yt-dlp builds could not be downloaded: {error}	CDO's list of checked yt-dlp builds could not be downloaded: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+	CDO's list of checked yt-dlp builds has none for this computer	CDO's list of checked yt-dlp builds has none for this computer
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+	CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+	CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed	CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+	CDO's own	CDO's own
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Central African Republic	Central African Republic
@@ -1617,6 +1752,77 @@
 #. text in the download list (sizes, speeds, status)
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 	Checksum warning	Checksum warning
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+	Chief Download Officer	Chief Download Officer
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+	Chief Download Officer can't open its window: this system lacks {libraries}.	Chief Download Officer can't open its window: this system lacks {libraries}.
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+	Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+	Chief Download Officer closed unexpectedly	Chief Download Officer closed unexpectedly
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+	Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there.	Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there.
+#. text in the Options window
+#. window title: the Options window
+	Chief Download Officer Configuration	Chief Download Officer Configuration
+#. text in crashui.rs
+	Chief Download Officer crash report	Chief Download Officer crash report
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+	Chief Download Officer hit an internal error	Chief Download Officer hit an internal error
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+	Chief Download Officer is downloading	Chief Download Officer is downloading
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+	Chief Download Officer is running the queue "{queue}"	Chief Download Officer is running the queue "{queue}"
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+	Chief Download Officer shows every window in it. View → Language changes it later.	Chief Download Officer shows every window in it. View → Language changes it later.
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+	Chief Download Officer stopped responding	Chief Download Officer stopped responding
+#. text in crashui.rs
+	Chief Download Officer stopped responding for a while	Chief Download Officer stopped responding for a while
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+	Chief Download Officer will exit in {n} seconds.	Chief Download Officer will exit in {n} seconds.
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+	Chief Download Officer {version} is available (released {date}).	Chief Download Officer {version} is available (released {date}).
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+	Chief Download Officer's own copy, version {version}	Chief Download Officer's own copy, version {version}
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Chile	Chile
@@ -1847,8 +2053,6 @@
 	Continue anyway?	Continue anyway?
 #. button in a dialog box
 	Continue once	Continue once
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Contributors	Contributors
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 	contributors	contributors
@@ -1969,11 +2173,11 @@
 #. text in the Options window
 	Customize "Download progress" dialog	Customize "Download progress" dialog
 #. text in the Options window
-	Customize keys to prevent or force downloading with CDO	Customize keys to prevent or force downloading with CDO
-#. text in the Options window
 	Customize CDO Download panels in browsers	Customize CDO Download panels in browsers
 #. text in the Options window
 	Customize CDO menu items in context menu of browsers	Customize CDO menu items in context menu of browsers
+#. text in the Options window
+	Customize keys to prevent or force downloading with CDO	Customize keys to prevent or force downloading with CDO
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
 	Cut	Cut
@@ -3650,12 +3854,12 @@
 	KB/s	KB/s
 #. text in a dialog box; text in a download's progress window; text in the Add torrent window
 	KBytes/sec	KBytes/sec
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-	Keep download statistics	Keep download statistics
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 	Keep CDO's helpers up to date automatically	Keep CDO's helpers up to date automatically
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	Keep download statistics
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
 	Keep private-window downloads in the list	Keep private-window downloads in the list
@@ -3786,8 +3990,6 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Libya	Libya
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-	Licenses and credits	Licenses and credits
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Liechtenstein	Liechtenstein
@@ -4030,141 +4232,6 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Mayotte	Mayotte
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-	CDO can't be reached on the network now: Options → Remote says why.	CDO can't be reached on the network now: Options → Remote says why.
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-	CDO can't find servers' addresses.	CDO can't find servers' addresses.
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-	CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again.	CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again.
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-	CDO can't save into {folder}, so {name} is downloading to {place} instead.	CDO can't save into {folder}, so {name} is downloading to {place} instead.
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-	CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again.	CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again.
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-	CDO can't write to this folder ({error}). Choose another folder.	CDO can't write to this folder ({error}). Choose another folder.
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-	CDO cannot download this address.	CDO cannot download this address.
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-	CDO checked again: it is still so.	CDO checked again: it is still so.
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-	CDO could not add it.	CDO could not add it.
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-	CDO could not do it.	CDO could not do it.
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-	CDO couldn't check its helpers in time. Try again in a moment.	CDO couldn't check its helpers in time. Try again in a moment.
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-	CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?	CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-	CDO does not answer. Check that it is running and on the same network.	CDO does not answer. Check that it is running and on the same network.
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-	CDO does not answer. Trying again...	CDO does not answer. Trying again...
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-	CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date.	CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date.
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-	CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again.	CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again.
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-	CDO gets no answer from servers while the VPN {vpn} is connected.	CDO gets no answer from servers while the VPN {vpn} is connected.
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-	CDO gets no answer from servers, and {program} may be blocking it.	CDO gets no answer from servers, and {program} may be blocking it.
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-	CDO has no copy for this system: install it, or use another program	CDO has no copy for this system: install it, or use another program
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-	CDO has no copy for this system: install Node.js or Deno, or use another program	CDO has no copy for this system: install Node.js or Deno, or use another program
-#. text in softgl.rs
-	CDO has no data folder	CDO has no data folder
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-	CDO shows no code now. Click Pair a device there first.	CDO shows no code now. Click Pair a device there first.
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-	CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again.	CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again.
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-	CDO's connections go through the proxy {proxy} set in Options, which doesn't answer.	CDO's connections go through the proxy {proxy} set in Options, which doesn't answer.
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-	CDO's connections go through the system's proxy {proxy}, which doesn't answer.	CDO's connections go through the system's proxy {proxy}, which doesn't answer.
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-	CDO's default list	CDO's default list
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-	CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again.	CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again.
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-	CDO's list of checked ffmpeg builds can't be read ({detail})	CDO's list of checked ffmpeg builds can't be read ({detail})
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-	CDO's list of checked ffmpeg builds could not be downloaded: {error}	CDO's list of checked ffmpeg builds could not be downloaded: {error}
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-	CDO's list of checked ffmpeg builds has none for this computer	CDO's list of checked ffmpeg builds has none for this computer
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-	CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed	CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-	CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed	CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-	CDO's list of checked software renderers can't be read ({detail})	CDO's list of checked software renderers can't be read ({detail})
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-	CDO's list of checked software renderers could not be downloaded: {error}	CDO's list of checked software renderers could not be downloaded: {error}
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-	CDO's list of checked software renderers has none for this computer	CDO's list of checked software renderers has none for this computer
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-	CDO's list of checked software renderers is older than one already used, so nothing was installed	CDO's list of checked software renderers is older than one already used, so nothing was installed
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-	CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed	CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-	CDO's list of checked yt-dlp builds can't be read ({detail})	CDO's list of checked yt-dlp builds can't be read ({detail})
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-	CDO's list of checked yt-dlp builds could not be downloaded: {error}	CDO's list of checked yt-dlp builds could not be downloaded: {error}
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-	CDO's list of checked yt-dlp builds has none for this computer	CDO's list of checked yt-dlp builds has none for this computer
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-	CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-	CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed	CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-	CDO's own	CDO's own
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 	Measured for 30 seconds the first time a torrent shares on each network.	Measured for 30 seconds the first time a torrent shares on each network.
@@ -4230,75 +4297,6 @@
 #. text in a download's progress window
 #. legend: pieces not downloaded yet
 	Missing	Missing
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-	Chief Download Officer	Chief Download Officer
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-	Chief Download Officer can't open its window: this system lacks {libraries}.	Chief Download Officer can't open its window: this system lacks {libraries}.
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-	Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-	Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}	Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-	Chief Download Officer closed unexpectedly	Chief Download Officer closed unexpectedly
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-	Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there.	Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there.
-#. text in the Options window
-#. window title: the Options window
-	Chief Download Officer Configuration	Chief Download Officer Configuration
-#. text in crashui.rs
-	Chief Download Officer crash report	Chief Download Officer crash report
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-	Chief Download Officer hit an internal error	Chief Download Officer hit an internal error
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-	Chief Download Officer is downloading	Chief Download Officer is downloading
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-	Chief Download Officer is running the queue "{queue}"	Chief Download Officer is running the queue "{queue}"
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-	Chief Download Officer shows every window in it. View → Language changes it later.	Chief Download Officer shows every window in it. View → Language changes it later.
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-	Chief Download Officer stopped responding	Chief Download Officer stopped responding
-#. text in crashui.rs
-	Chief Download Officer stopped responding for a while	Chief Download Officer stopped responding for a while
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-	Chief Download Officer will exit in {n} seconds.	Chief Download Officer will exit in {n} seconds.
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.	Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed.
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-	Chief Download Officer {version} is available (released {date}).	Chief Download Officer {version} is available (released {date}).
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-	Chief Download Officer's own copy, version {version}	Chief Download Officer's own copy, version {version}
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.	Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles.
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
 	Mixed	Mixed
@@ -5140,6 +5138,9 @@
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = CDO's program file
 	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+	Open Chief Download Officer	Open Chief Download Officer
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.
@@ -5176,9 +5177,6 @@
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program}).	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program}).
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-	Open Chief Download Officer	Open Chief Download Officer
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
 	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Chief Download Officer and set its access to Allow.	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Chief Download Officer and set its access to Allow.
@@ -5510,7 +5508,7 @@
 #. text in phonefiletree.rs
 #. the phone's torrent files: what a screen reader says for the button that sets a file's (or folder's) download priority; {file} is the file's or folder's name, {priority} its priority now
 	Priority of {file}: {priority}	Priority of {file}: {priority}
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 	Privacy policy	Privacy policy
 #. text in phonebrowser.rs
 #. the phone's browser: the tab switcher's heading for the private tabs
@@ -6237,12 +6235,12 @@
 #. the phone's browser's menu: share the page's address
 #. the phone's selection bar: send the file to another app
 	Share	Share
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-	Share a link to it	Share a link to it
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 	Share a link to Chief Download Officer from any app, or copy it and tap Add link.	Share a link to Chief Download Officer from any app, or copy it and tap Add link.
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+	Share a link to it	Share a link to it
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
 #. Share limits window title (a torrent's own limits for sharing it once finished)
@@ -6590,7 +6588,7 @@
 #. the kind of file the Open dialog lists (sound files)
 #. tab title: sound settings
 	Sounds	Sounds
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 	Source code	Source code
 #. text in a download's Properties window
 #. the phone's Properties: the web page the file was found on
@@ -6891,8 +6889,6 @@
 	Summary	Summary
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 	Sunday	Sunday
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-	Support CDO on GitHub Sponsors	Support CDO on GitHub Sponsors
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Suriname	Suriname
@@ -7224,8 +7220,6 @@
 	The download list was damaged and no earlier copy could be read. CDO starts with an empty list; the damaged one is kept as {file}.	The download list was damaged and no earlier copy could be read. CDO starts with an empty list; the damaged one is kept as {file}.
 #. text in store.rs
 	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.	Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
 	the downloaded ffmpeg isn't the build CDO's list of checked builds names, so it wasn't installed	the downloaded ffmpeg isn't the build CDO's list of checked builds names, so it wasn't installed
@@ -8304,12 +8298,12 @@
 #. where a download's server is: not known (no address seen)
 #. where a download's server is: an address the location table doesn't place
 	unknown	unknown
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-	Until it works	Until it works
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 	Until CDO restarts	Until CDO restarts
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+	Until it works	Until it works
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
 	Until then, share a link from any browser to Chief Download Officer, or copy it and tap Add link.	Until then, share a link from any browser to Chief Download Officer, or copy it and tap Add link.
@@ -8408,10 +8402,6 @@
 	Use authorization	Use authorization
 #. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 	Use automatic configuration script	Use automatic configuration script
-#. text in torrent downloads
-	Use existing torrent files	Use existing torrent files
-#. checkbox in the Options window; text in settingsnames.rs
-	Use FTP in PASV mode	Use FTP in PASV mode
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -8421,6 +8411,10 @@
 #. Helpers: the "Use CDO's own copy" button's name for a screen reader; {name} = the helper (Node.js)
 #. {name} = a file name (keep the braces as they are)
 	Use CDO's own copy of {name}	Use CDO's own copy of {name}
+#. text in torrent downloads
+	Use existing torrent files	Use existing torrent files
+#. checkbox in the Options window; text in settingsnames.rs
+	Use FTP in PASV mode	Use FTP in PASV mode
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 	Use my yt-dlp config file	Use my yt-dlp config file
@@ -8752,14 +8746,14 @@
 #. {name} = a file name (keep the braces as they are)
 	When {name} stops being shared once finished:	When {name} stops being shared once finished:
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+	Where CDO's connections go	Where CDO's connections go
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 	Where downloads are saved	Where downloads are saved
 #. text in statswin.rs
 #. Statistics window: the tab with data by category, by kind of download and by site
 	Where from	Where from
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-	Where CDO's connections go	Where CDO's connections go
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
 	Whether CDO asks before a download starts	Whether CDO asks before a download starts
@@ -8769,12 +8763,12 @@
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (Click'n'Load and the sites allowed to use it)
 	Which sites may send links to CDO	Which sites may send links to CDO
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-	Why did a download stop?	Why did a download stop?
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 	Why CDO can't connect	Why CDO can't connect
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+	Why did a download stop?	Why did a download stop?
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
 	Wi-Fi	Wi-Fi
@@ -9664,8 +9658,51 @@ extension	Can't tell which video this is: open its own page and try there	Can't 
 #. button of a question in the toolbar button's popup: don't do it
 extension	Cancel	Cancel
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+extension	CDO didn't answer	CDO didn't answer
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+extension	Chief Download Officer	Chief Download Officer
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+extension	Chief Download Officer didn't answer in time. Try again.	Chief Download Officer didn't answer in time. Try again.
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+extension	Chief Download Officer didn't start in time	Chief Download Officer didn't start in time
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+extension	Chief Download Officer doesn't accept this copy of the extension	Chief Download Officer doesn't accept this copy of the extension
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+extension	Chief Download Officer is busy with other videos	Chief Download Officer is busy with other videos
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+extension	Chief Download Officer is busy. Trying again...	Chief Download Officer is busy. Trying again...
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+extension	Chief Download Officer isn't installed or didn't start	Chief Download Officer isn't installed or didn't start
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+extension	Chief Download Officer isn't installed, or its browser integration isn't set up	Chief Download Officer isn't installed, or its browser integration isn't set up
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+extension	Chief Download Officer isn't running	Chief Download Officer isn't running
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+extension	Chief Download Officer isn't running.	Chief Download Officer isn't running.
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+extension	Chief Download Officer needs yt-dlp for this video	Chief Download Officer needs yt-dlp for this video
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+extension	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+extension	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
 extension	Clear	Clear
@@ -9898,51 +9935,8 @@ extension	Looking up the qualities…	Looking up the qualities…
 #. in the menu under the download button over a video: the app took more than a minute to find the video's qualities, so the menu stopped waiting
 extension	Looking up took too long	Looking up took too long
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-extension	CDO didn't answer	CDO didn't answer
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 extension	Media on this page	Media on this page
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-extension	Chief Download Officer	Chief Download Officer
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-extension	Chief Download Officer didn't answer in time. Try again.	Chief Download Officer didn't answer in time. Try again.
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-extension	Chief Download Officer didn't start in time	Chief Download Officer didn't start in time
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-extension	Chief Download Officer doesn't accept this copy of the extension	Chief Download Officer doesn't accept this copy of the extension
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-extension	Chief Download Officer is busy with other videos	Chief Download Officer is busy with other videos
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-extension	Chief Download Officer is busy. Trying again...	Chief Download Officer is busy. Trying again...
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-extension	Chief Download Officer isn't installed or didn't start	Chief Download Officer isn't installed or didn't start
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-extension	Chief Download Officer isn't installed, or its browser integration isn't set up	Chief Download Officer isn't installed, or its browser integration isn't set up
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-extension	Chief Download Officer isn't running	Chief Download Officer isn't running
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-extension	Chief Download Officer isn't running.	Chief Download Officer isn't running.
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-extension	Chief Download Officer needs yt-dlp for this video	Chief Download Officer needs yt-dlp for this video
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-extension	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.	Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back.
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-extension	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.	Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy.
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
 extension	More actions	More actions
@@ -10000,6 +9994,9 @@ extension	Off on this site	Off on this site
 #. command in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens the downloaded file; verb
 extension	Open	Open
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+extension	Open Chief Download Officer	Open Chief Download Officer
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 extension	Open it	Open it
 #. text in the browser extension
@@ -10008,9 +10005,6 @@ extension	Open its address once and accept its certificate, then enter a code fr
 #. text in the browser extension
 #. button at the foot of the Downloads tab in the toolbar button's popup when downloads go to another Chief Download Officer (a server): opens that server's own web page
 extension	Open its page	Open its page
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-extension	Open Chief Download Officer	Open Chief Download Officer
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
 extension	Open post	Open post
@@ -10115,11 +10109,11 @@ extension	Sending to CDO...	Sending to CDO...
 #. under the extension's name in the toolbar button's popup: downloads go to another Chief Download Officer, a server, at this address; short
 extension	Sending to {server}	Sending to {server}
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-extension	Sent to Link grabber: tick the ones to download there.	Sent to Link grabber: tick the ones to download there.
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 extension	Sent to Chief Download Officer	Sent to Chief Download Officer
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+extension	Sent to Link grabber: tick the ones to download there.	Sent to Link grabber: tick the ones to download there.
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
 extension	Server not reached	Server not reached
@@ -10161,11 +10155,11 @@ extension	Smallest size, in pixels	Smallest size, in pixels
 #. what a screen reader says for the box of the smallest width of the pictures to keep, in the This page tab of the toolbar button's popup
 extension	Smallest width, in pixels	Smallest width, in pixels
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-extension	Start it to see your downloads here.	Start it to see your downloads here.
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 extension	Start Chief Download Officer	Start Chief Download Officer
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+extension	Start it to see your downloads here.	Start it to see your downloads here.
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
@@ -10468,9 +10462,6 @@ menu	&Import	&Import
 menu	&Interface size	&Interface size
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&Keyboard shortcuts	&Keyboard shortcuts
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	&Language...	&Language...
 #. menu command in the main window
@@ -10492,9 +10483,6 @@ menu	&Pause All	&Pause All
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Remove	&Remove
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&Report a problem	&Report a problem
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Reset columns	&Reset columns
@@ -10507,9 +10495,6 @@ menu	&Restore	&Restore
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	&RSS feeds...	&RSS feeds...
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&Scheduler and queues	&Scheduler and queues
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -10531,9 +10516,6 @@ menu	&System font	&System font
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Tray icon	&Tray icon
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&Tutorials	&Tutorials
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Undo	&Undo
@@ -10543,9 +10525,6 @@ menu	&Undo	&Undo
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	&Unfinished download...	&Unfinished download...
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	&Video downloads	&Video downloads
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -10749,9 +10728,6 @@ menu	From &IDM export file...	From &IDM export file...
 #. the trailing ... means it opens a window: keep it
 menu	From &text file...	From &text file...
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	H&elp contents	H&elp contents
-#. menu command in the main window
 menu	Hide drop target	Hide drop target
 #. menu command in the main window
 #. View → Theme: black and white with strong edges, for low vision
@@ -10794,9 +10770,6 @@ menu	Metro	Metro
 #. the window menu (a right-click on the title bar)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Mi&nimize	Mi&nimize
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Chief Download Officer &Home Page	Chief Download Officer &Home Page
 #. menu command in the main window
 menu	Move/Rename (Ctrl-M)	Move/Rename (Ctrl-M)
 #. menu command in the main window
@@ -10963,15 +10936,9 @@ menu	Stop	Stop
 #. menu command in the main window
 menu	Stop Download	Stop Download
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Support &CDO	Support &CDO
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Te&xt	Te&xt
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menu	Tell a &friend	Tell a &friend
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
 menu	Test archive	Test archive
@@ -11025,15 +10992,19 @@ menu	Vulkan didn't start here: OpenGL draws	Vulkan didn't start here: OpenGL dra
 menu	Vulkan draws with a software renderer	Vulkan draws with a software renderer
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menubar	&About	&About
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Downloads	&Downloads
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&File	&File
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menubar	&Tasks	&Tasks
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-menubar	&Tasks	&Tasks
+menubar	&Updates	&Updates
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&View	&View
@@ -11100,5 +11071,3 @@ unit	{n} MB/sec	{n} MB/sec
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} Mbit/s	{n} Mbit/s
-menubar	&Updates	&Updates
-menubar	&About	&About

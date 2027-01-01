@@ -1372,6 +1372,11 @@ msgstr "ब्राउझर जोडचें..."
 msgid "Add category"
 msgstr "वर्गवारी जोडचें"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "तुमच्या ब्राउजराक Chief Download Officer जोडात"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1401,11 +1406,6 @@ msgstr "लिंक जोडात"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "अनेक डाउनलोड जोडात"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "तुमच्या ब्राउजराक Chief Download Officer जोडात"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1489,15 +1489,15 @@ msgstr "विचारिनासतना जोडात (दर एक फ�
 msgid "Add them without starting them"
 msgstr "ते सुरू करिनासतना जोडात"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "सुचीत जोडात"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "CDO कडेन जोडात"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "सुचीत जोडात"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2643,6 +2643,227 @@ msgstr "श्रेणी गुणधर्म"
 msgid "Cayman Islands"
 msgstr "केमन जुंवो"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "CDO आतां नेटवर्काचेर पावपाक शकना: विकल्पां → रिमोट सांगता कित्याक."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "CDO क सर्व्हरांचे पत्ते मेळनात."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "CDO कडेन हेल्पर्स फोल्डरांत ({folder}) फायली साठोवपाक जायनात, देखून थंय yt-dlp, ffmpeg आनी हेर हेल्पर्स डाउनलोड वा अपडेट करूंक मेळनात, आनी व्हिडिओ डाउनलोड जावचे नात. तुमकां थंय बरौपाची अनुमती आसा आनी ड्राइव्हार सुवात आसा काय ना तें तपासात, मागीर परतून तपासात पर्याय निवडात."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "CDO {folder} हातूंत साठोवंक शकना, देखून {name} {place} हातूंत डाउनलोड जाता."
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "CDO आपल्या मदतनीस फोल्डरांत ({folder}) बरवंक शकना, देखून yt-dlp, ffmpeg आनी हेर मदतनीस साधनां {place} हातूंत दवरता. सगळें पयलींसारखेंच काम करता, आनी थंय परतून बरवंक मेळटकच CDO परत आपल्या फोल्डरांत वता."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "CDO ह्या फोल्डरांत लिहूंक शकना ({error}). दुसरें फोल्डर निवडात."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "CDO हो पतो डाउनलोड करूंक शकना."
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "CDO न परतून तपासलें: परिस्थिती अजूनय तशीच आसा."
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "CDO तें जोडपाक शकलें ना."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "CDO तें करूंक शकलें ना."
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "CDO कडेन आपल्या मदतनीसांची वेळार तपासणी करूंक जाली ना. मात्शा वेळान परतून यत्न करात."
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "CDO न ह्यो फायली तयार करूंक नात. टॉरेंट चालू केल्यार तांचो आकार बदलूंक शकता आनी तांचो मजकूर बदलूंक शकता, जातूंत टिक करूंक नाशिल्ल्यो फायली आसतात त्योय. ह्या टॉरेंटा खातीर त्यो वापरच्यो?"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "CDO जाप दिना. तें चालू आसा आनी एकाच नेटवर्काचेर आसा काय ना तें पळयात."
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "CDO जाप दिना. परत प्रयत्न करता..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "CDO ह्या प्रोग्रामांच्यो स्वताच्या प्रती डाउनलोड करता, तांच्या प्रकाशकांच्या स्वाक्षऱ्यांकडेन तपासता, आनी तांकां अद्ययावीत दवरता."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "CDO क आपल्या डेटा खातीर फोल्डर मेळ्ळें ना (तुमच्या युझर फोल्डरांतलो ॲप्लिकेशन डेटा), देखून yt-dlp, ffmpeg आनी हेर हेल्पर्स दवरपाक सुवात ना, आनी व्हिडिओ डाउनलोड जावचे नात. तुमचें युझर फोल्डर थंय आसा आनी तातूंत बरौंक मेळटा काय ना तें तपासात, मागीर परतून तपासात पर्याय निवडात."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "VPN {vpn} जोडिल्लें आसताना CDO क सर्व्हरांकडल्यान जाप मेळना."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "CDO क सर्व्हरांकडल्यान जाप मेळना, आनी {program} ताका आडयता आसूंये."
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "CDO क ह्या सिस्टमा खातीर प्रत ना: तें इन्स्टॉल करात, वा दुसरें प्रोग्राम वापरात"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "ह्या सिस्टमा खातीर CDO कडेन प्रत ना: Node.js वा Deno स्थापीत करात, वा हेर प्रोग्राम वापरात"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "CDO क डेटा फोल्डर ना"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "CDO आतां कोड दाखयना. पयलीं थंय एक साधन जोडात क्लिक करात."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "CDO चो ब्राउझर अजून {site} कडेन लॉग इन जावंक ना. थंय लॉग इन करात, मागीर लॉग इन केलें, परत प्रयत्न करात टॅप करात."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "CDO च्यो जोडण्यो पर्यायांत सेट केल्ल्या {proxy} प्रॉक्सी वरवीं वतात, जी जाप दिना."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "CDO च्यो जोडण्यो सिस्टीमाच्या {proxy} प्रॉक्सी वरवीं वतात, जी जाप दिना."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "CDO ची मूलभूत वळेरी"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "CDO चें हेल्पर्सांचें फोल्डर ({folder}) प्रोग्राम्स चालू करूंक न दिवपी ड्राइव्हार आसा (noexec माऊंट केल्लें), देखून yt-dlp, ffmpeg आनी CDO चे हेर हेल्पर्स सुरू जावंक शकनात, आनी व्हिडिओ डाउनलोड जावचे नात. ड्राइव्ह noexec शिवाय माऊंट करात, वा CDO डेटा फोल्डर दुसऱ्या ड्राइव्हार दवरून CDO सुरू करात (CDO_DATA_DIR), मागीर परतून तपासात पर्याय निवडात."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "CDO ची तपासिल्ली ffmpeg बिल्डांची वळेरी वाचपाक मेळना ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "CDO ची तपासिल्ली ffmpeg बिल्डांची वळेरी डाउनलोड करपाक मेळ्ळी ना: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "CDO च्या तपासिल्ली ffmpeg बिल्डांच्या वळेरींत ह्या संगणकाखातीर एकूय बिल्ड ना"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "CDO ची तपासिल्ली ffmpeg बिल्डांची वळेरी आधीच वापरिल्ल्या वळेरीपेक्षा पोरणी आसा, देखून ffmpeg इन्स्टॉल केलें ना"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "CDO च्या तपासिल्ली ffmpeg बिल्डांच्या वळेरीचेर CDO ची स्वताची सही ना, देखून ffmpeg इन्स्टॉल केलें ना"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी वाचूंक मेळना ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी डाउनलोड करूंक मेळ्ळी ना: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "CDO च्या तपासणी केल्ल्या सॉफ्टवेअर रेंडररांच्या वळेरेंत ह्या संगणका खातीर कांयच ना"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी पयलींच वापरिल्ल्या वळेरी परस पोरणी आसा, देखून कांयच इन्स्टॉल जालें ना"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी CDO च्या किल्लीवर सही केल्ली ना, देखून कांयच इन्स्टॉल जालें ना"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी वाचपाक शकना ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी डाउनलोड करूंक शकली ना: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरींत ह्या संगणकाखातीर कसलेंच बिल्ड ना"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी आदीं वापरिल्ल्या वळेरीपरस जुनी आसा, देखून yt-dlp प्रतिष्ठापीत जालें ना"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी CDO च्या किल्लीन स्वाक्षरी केल्ली ना, देखून yt-dlp प्रतिष्ठापीत जालें ना"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "CDO चें स्वताचें"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -2885,6 +3106,121 @@ msgstr "तपासणी चालू आसा…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "चेकसम धोको"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Chief Download Officer आपली विंडो उगडपाक शकना: ह्या सिस्टमांत {libraries} उपलब्ध नात."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer चीं विन्डोज उकडपाक शकनात: तीं दाखोवपाची खंयचीच पद्धत ह्या कॉम्प्युटराचेर चलूंक ना. तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर (ताच्या निर्मात्याकडल्यान वा Windows Update वरवीं) इन्स्टॉल वा अपडेट करात, मागीर Chief Download Officer परत सुरू करात.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer चीं विन्डोज उकडपाक शकनात: Windows 7 चेर OpenGL 2.1 वा फुडलो ग्राफिक्स ड्रायव्हर जाय, आनी ह्या कॉम्प्युटराचेर तो ना.\n\nMesa चो सॉफ्टवेअर रेंडरर (llvmpipe) ताच्या बगर दाखोवंक शकता. तो आतां डाउनलोड करचो ({size}, GitHub चेर Mesa च्या बिल्डसांतल्यान)? मागीर Chief Download Officer परत सुरू जावन ताच्या सांगातान दाखयतलो.\n\nवा ‘नाका’ निवडात्, तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर इन्स्टॉल करात (ताच्या निर्मात्याकडल्यान वा Windows Update वरवीं), आनी Chief Download Officer परत सुरू करात.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer चीं विन्डोज उकडपाक शकनात: Windows 7 चेर ताचे खातीर फकत OpenGL आसा, आनी ह्या कॉम्प्युटराच्या ग्राफिक्स ड्रायव्हरांत OpenGL 2.1 वा फुडलो ना. तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर इन्स्टॉल करात (ताच्या निर्मात्याकडल्यान वा Windows Update वरवीं), मागीर Chief Download Officer परत सुरू करात.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Chief Download Officer आपल्यो विन्डोज उगडूंक शकना: ह्या कॉम्प्युटराक कसलोच ग्राफिक्स ड्रायव्हर ना जाचेर तें चित्रीत करूंक शकता, आनी 32-bit Windows चेर, Windows चो स्वताचो सॉफ्टवेअर रेंडररय तें चित्रीत करूंक शकना.\n\nMesa चो सॉफ्टवेअर रेंडरर (llvmpipe) ड्रायव्हरा बगर तें चित्रीत करूंक शकता. तो आतांच डाउनलोड करचो ({size}, GitHub चेर Mesa च्या बिल्ड्सांतल्यान)? उपरांत Chief Download Officer परतून सुरू जातलें आनी ताचेवरवीं चित्रीत करतलें.\n\nवा 'ना' निवडून, तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर (ताच्या निर्मात्याकडल्यान वा Windows Update कडल्यान) इन्स्टॉल करात, आनी Chief Download Officer परतून सुरू करात.\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Chief Download Officer अनपेक्षितपणान बंद जालें"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "गेले खेपे Chief Download Officer अनपेक्षितपणान बंद जालें. अहवाल धाडल्यार तें दुरुस्त करपाक मदत जाता: तें GitHub चें फॉर्म उगडटा, भरिल्लें आसता, आनी तुमी तें थंय धाडटात."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "Chief Download Officer संरूपण"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "Chief Download Officer क्रॅश अहवाल"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "Chief Download Officer कडेन अंतर्गत त्रुटी जाली"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Chief Download Officer डाउनलोड करता"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Chief Download Officer \"{queue}\" रांग चालयता"
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Chief Download Officer दरेक विंडो हे भाशेंत दाखयता. उपरांत पळयात → भास बदलता."
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Chief Download Officer प्रतिसाद दिवप बंद जालें"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Chief Download Officer थोड्या वेळा खातीर प्रतिसाद दिवप बंद जालें"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Chief Download Officer {n} सेकंदांनी बंद जातलें."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Chief Download Officer दर एक जोडणी सिदो निमाण्या फायलींत बरयता\n(ताच्या लागसार एक विरळ भाग फायल), देखून खंयचीच तात्पुरती डिरेक्टरी आनी खंयचीच\nएकठांय करपाची पावंडो गरजेची ना."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Chief Download Officer {version} उपलब्ध आसा ({date} रिलीज जालें)."
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "Chief Download Officer ची स्वताची प्रत, आवृत्ती {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Chief Download Officer च्या X11 विंडोखातीर {libraries} जाय, जीं ह्या सिस्टीमांत नात: हाका लागून ती Wayland चेर उगडटा, जंय तिचे मेनू शीर्षकांपासून पयस उगडूंक शकतात."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3266,10 +3602,6 @@ msgstr "तशेंच चालू दवरचें?"
 msgid "Continue once"
 msgstr "एक फावट चालू दवरात"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "योगदान दिवपी"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3468,16 +3800,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "\"डाउनलोड प्रगती\" संवाद सानुकूल करा"
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "CDO कडल्यान डाउनलोड करपाक आडमेळीं घालपाक वा सक्ती करपाक किल्ली सानुकूल करा"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "ब्राउजरां मदले CDO डाउनलोड पॅनल सानुकूल करा"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "ब्राउजरां च्या संदर्भ मेनूंतले CDO मेनू आयटम सानुकूल करा"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "CDO कडल्यान डाउनलोड करपाक आडमेळीं घालपाक वा सक्ती करपाक किल्ली सानुकूल करा"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6291,15 +6623,15 @@ msgstr "KB/s"
 msgid "KBytes/sec"
 msgstr "केबी/सेकंद"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "डाउनलोड सांख्यिकी दवरात"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "CDO चे मदतनीस आपोआप अपडेटेड दवरात"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "डाउनलोड सांख्यिकी दवरात"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6518,10 +6850,6 @@ msgstr "लायबेरिया"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "लिबिया"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "परवाने आनी श्रेय"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -6925,227 +7253,6 @@ msgstr "मे"
 msgid "Mayotte"
 msgstr "मायोत"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "CDO आतां नेटवर्काचेर पावपाक शकना: विकल्पां → रिमोट सांगता कित्याक."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "CDO क सर्व्हरांचे पत्ते मेळनात."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "CDO कडेन हेल्पर्स फोल्डरांत ({folder}) फायली साठोवपाक जायनात, देखून थंय yt-dlp, ffmpeg आनी हेर हेल्पर्स डाउनलोड वा अपडेट करूंक मेळनात, आनी व्हिडिओ डाउनलोड जावचे नात. तुमकां थंय बरौपाची अनुमती आसा आनी ड्राइव्हार सुवात आसा काय ना तें तपासात, मागीर परतून तपासात पर्याय निवडात."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "CDO {folder} हातूंत साठोवंक शकना, देखून {name} {place} हातूंत डाउनलोड जाता."
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "CDO आपल्या मदतनीस फोल्डरांत ({folder}) बरवंक शकना, देखून yt-dlp, ffmpeg आनी हेर मदतनीस साधनां {place} हातूंत दवरता. सगळें पयलींसारखेंच काम करता, आनी थंय परतून बरवंक मेळटकच CDO परत आपल्या फोल्डरांत वता."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "CDO ह्या फोल्डरांत लिहूंक शकना ({error}). दुसरें फोल्डर निवडात."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "CDO हो पतो डाउनलोड करूंक शकना."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "CDO न परतून तपासलें: परिस्थिती अजूनय तशीच आसा."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "CDO तें जोडपाक शकलें ना."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "CDO तें करूंक शकलें ना."
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "CDO कडेन आपल्या मदतनीसांची वेळार तपासणी करूंक जाली ना. मात्शा वेळान परतून यत्न करात."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "CDO न ह्यो फायली तयार करूंक नात. टॉरेंट चालू केल्यार तांचो आकार बदलूंक शकता आनी तांचो मजकूर बदलूंक शकता, जातूंत टिक करूंक नाशिल्ल्यो फायली आसतात त्योय. ह्या टॉरेंटा खातीर त्यो वापरच्यो?"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "CDO जाप दिना. तें चालू आसा आनी एकाच नेटवर्काचेर आसा काय ना तें पळयात."
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "CDO जाप दिना. परत प्रयत्न करता..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "CDO ह्या प्रोग्रामांच्यो स्वताच्या प्रती डाउनलोड करता, तांच्या प्रकाशकांच्या स्वाक्षऱ्यांकडेन तपासता, आनी तांकां अद्ययावीत दवरता."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "CDO क आपल्या डेटा खातीर फोल्डर मेळ्ळें ना (तुमच्या युझर फोल्डरांतलो ॲप्लिकेशन डेटा), देखून yt-dlp, ffmpeg आनी हेर हेल्पर्स दवरपाक सुवात ना, आनी व्हिडिओ डाउनलोड जावचे नात. तुमचें युझर फोल्डर थंय आसा आनी तातूंत बरौंक मेळटा काय ना तें तपासात, मागीर परतून तपासात पर्याय निवडात."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "VPN {vpn} जोडिल्लें आसताना CDO क सर्व्हरांकडल्यान जाप मेळना."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "CDO क सर्व्हरांकडल्यान जाप मेळना, आनी {program} ताका आडयता आसूंये."
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "CDO क ह्या सिस्टमा खातीर प्रत ना: तें इन्स्टॉल करात, वा दुसरें प्रोग्राम वापरात"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "ह्या सिस्टमा खातीर CDO कडेन प्रत ना: Node.js वा Deno स्थापीत करात, वा हेर प्रोग्राम वापरात"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "CDO क डेटा फोल्डर ना"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "CDO आतां कोड दाखयना. पयलीं थंय एक साधन जोडात क्लिक करात."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "CDO चो ब्राउझर अजून {site} कडेन लॉग इन जावंक ना. थंय लॉग इन करात, मागीर लॉग इन केलें, परत प्रयत्न करात टॅप करात."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "CDO च्यो जोडण्यो पर्यायांत सेट केल्ल्या {proxy} प्रॉक्सी वरवीं वतात, जी जाप दिना."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "CDO च्यो जोडण्यो सिस्टीमाच्या {proxy} प्रॉक्सी वरवीं वतात, जी जाप दिना."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "CDO ची मूलभूत वळेरी"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "CDO चें हेल्पर्सांचें फोल्डर ({folder}) प्रोग्राम्स चालू करूंक न दिवपी ड्राइव्हार आसा (noexec माऊंट केल्लें), देखून yt-dlp, ffmpeg आनी CDO चे हेर हेल्पर्स सुरू जावंक शकनात, आनी व्हिडिओ डाउनलोड जावचे नात. ड्राइव्ह noexec शिवाय माऊंट करात, वा CDO डेटा फोल्डर दुसऱ्या ड्राइव्हार दवरून CDO सुरू करात (CDO_DATA_DIR), मागीर परतून तपासात पर्याय निवडात."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "CDO ची तपासिल्ली ffmpeg बिल्डांची वळेरी वाचपाक मेळना ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "CDO ची तपासिल्ली ffmpeg बिल्डांची वळेरी डाउनलोड करपाक मेळ्ळी ना: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "CDO च्या तपासिल्ली ffmpeg बिल्डांच्या वळेरींत ह्या संगणकाखातीर एकूय बिल्ड ना"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "CDO ची तपासिल्ली ffmpeg बिल्डांची वळेरी आधीच वापरिल्ल्या वळेरीपेक्षा पोरणी आसा, देखून ffmpeg इन्स्टॉल केलें ना"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "CDO च्या तपासिल्ली ffmpeg बिल्डांच्या वळेरीचेर CDO ची स्वताची सही ना, देखून ffmpeg इन्स्टॉल केलें ना"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी वाचूंक मेळना ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी डाउनलोड करूंक मेळ्ळी ना: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "CDO च्या तपासणी केल्ल्या सॉफ्टवेअर रेंडररांच्या वळेरेंत ह्या संगणका खातीर कांयच ना"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी पयलींच वापरिल्ल्या वळेरी परस पोरणी आसा, देखून कांयच इन्स्टॉल जालें ना"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "CDO ची तपासणी केल्ल्या सॉफ्टवेअर रेंडररांची वळेरी CDO च्या किल्लीवर सही केल्ली ना, देखून कांयच इन्स्टॉल जालें ना"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी वाचपाक शकना ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी डाउनलोड करूंक शकली ना: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरींत ह्या संगणकाखातीर कसलेंच बिल्ड ना"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी आदीं वापरिल्ल्या वळेरीपरस जुनी आसा, देखून yt-dlp प्रतिष्ठापीत जालें ना"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "CDO ची तपासिल्ल्या yt-dlp बिल्डांची वळेरी CDO च्या किल्लीन स्वाक्षरी केल्ली ना, देखून yt-dlp प्रतिष्ठापीत जालें ना"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "CDO चें स्वताचें"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7252,117 +7359,6 @@ msgstr "मिरर, त्याच फायलीचे हेर पत्�
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "उणे"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Chief Download Officer आपली विंडो उगडपाक शकना: ह्या सिस्टमांत {libraries} उपलब्ध नात."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer चीं विन्डोज उकडपाक शकनात: तीं दाखोवपाची खंयचीच पद्धत ह्या कॉम्प्युटराचेर चलूंक ना. तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर (ताच्या निर्मात्याकडल्यान वा Windows Update वरवीं) इन्स्टॉल वा अपडेट करात, मागीर Chief Download Officer परत सुरू करात.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer चीं विन्डोज उकडपाक शकनात: Windows 7 चेर OpenGL 2.1 वा फुडलो ग्राफिक्स ड्रायव्हर जाय, आनी ह्या कॉम्प्युटराचेर तो ना.\n\nMesa चो सॉफ्टवेअर रेंडरर (llvmpipe) ताच्या बगर दाखोवंक शकता. तो आतां डाउनलोड करचो ({size}, GitHub चेर Mesa च्या बिल्डसांतल्यान)? मागीर Chief Download Officer परत सुरू जावन ताच्या सांगातान दाखयतलो.\n\nवा ‘नाका’ निवडात्, तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर इन्स्टॉल करात (ताच्या निर्मात्याकडल्यान वा Windows Update वरवीं), आनी Chief Download Officer परत सुरू करात.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer चीं विन्डोज उकडपाक शकनात: Windows 7 चेर ताचे खातीर फकत OpenGL आसा, आनी ह्या कॉम्प्युटराच्या ग्राफिक्स ड्रायव्हरांत OpenGL 2.1 वा फुडलो ना. तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर इन्स्टॉल करात (ताच्या निर्मात्याकडल्यान वा Windows Update वरवीं), मागीर Chief Download Officer परत सुरू करात.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Chief Download Officer आपल्यो विन्डोज उगडूंक शकना: ह्या कॉम्प्युटराक कसलोच ग्राफिक्स ड्रायव्हर ना जाचेर तें चित्रीत करूंक शकता, आनी 32-bit Windows चेर, Windows चो स्वताचो सॉफ्टवेअर रेंडररय तें चित्रीत करूंक शकना.\n\nMesa चो सॉफ्टवेअर रेंडरर (llvmpipe) ड्रायव्हरा बगर तें चित्रीत करूंक शकता. तो आतांच डाउनलोड करचो ({size}, GitHub चेर Mesa च्या बिल्ड्सांतल्यान)? उपरांत Chief Download Officer परतून सुरू जातलें आनी ताचेवरवीं चित्रीत करतलें.\n\nवा 'ना' निवडून, तुमच्या ग्राफिक्स कार्डाचो ड्रायव्हर (ताच्या निर्मात्याकडल्यान वा Windows Update कडल्यान) इन्स्टॉल करात, आनी Chief Download Officer परतून सुरू करात.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Chief Download Officer अनपेक्षितपणान बंद जालें"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "गेले खेपे Chief Download Officer अनपेक्षितपणान बंद जालें. अहवाल धाडल्यार तें दुरुस्त करपाक मदत जाता: तें GitHub चें फॉर्म उगडटा, भरिल्लें आसता, आनी तुमी तें थंय धाडटात."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "Chief Download Officer संरूपण"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "Chief Download Officer क्रॅश अहवाल"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "Chief Download Officer कडेन अंतर्गत त्रुटी जाली"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Chief Download Officer डाउनलोड करता"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Chief Download Officer \"{queue}\" रांग चालयता"
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Chief Download Officer दरेक विंडो हे भाशेंत दाखयता. उपरांत पळयात → भास बदलता."
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Chief Download Officer प्रतिसाद दिवप बंद जालें"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Chief Download Officer थोड्या वेळा खातीर प्रतिसाद दिवप बंद जालें"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Chief Download Officer {n} सेकंदांनी बंद जातलें."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Chief Download Officer दर एक जोडणी सिदो निमाण्या फायलींत बरयता\n(ताच्या लागसार एक विरळ भाग फायल), देखून खंयचीच तात्पुरती डिरेक्टरी आनी खंयचीच\nएकठांय करपाची पावंडो गरजेची ना."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Chief Download Officer {version} उपलब्ध आसा ({date} रिलीज जालें)."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "Chief Download Officer ची स्वताची प्रत, आवृत्ती {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Chief Download Officer च्या X11 विंडोखातीर {libraries} जाय, जीं ह्या सिस्टीमांत नात: हाका लागून ती Wayland चेर उगडटा, जंय तिचे मेनू शीर्षकांपासून पयस उगडूंक शकतात."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -8783,6 +8779,11 @@ msgstr "AVG उकडात → Menu → Settings → Basic Protection → Enhan
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "Bitdefender उकडात → Protection → Firewall → Settings → Rules → Add rule: Browse करून {program} क वचात, Permission Allow, direction Outbound, मागीर Save करात."
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "Chief Download Officer उगडात"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -8840,11 +8841,6 @@ msgstr "Chief Download Officer वापरून मॅग्नेट दु�
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "McAfee उकडात → Firewall → Settings → Internet Connections for Programs, आनी Chief Download Officer क पुराय प्रवेश दिवात (वा Add {program})."
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "Chief Download Officer उगडात"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9393,7 +9389,7 @@ msgstr "प्राधान्य"
 msgid "Priority of {file}: {priority}"
 msgstr "{file} चो प्राधान्यक्रम: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "गोपनीयता धोरण"
 
@@ -10590,15 +10586,15 @@ msgstr "SHA-256 फिंगरप्रिंट"
 msgid "Share"
 msgstr "शेअर करात"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "ताची लिंक शेअर करात"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "खंयच्याय ॲपांतल्यान Chief Download Officer कडेन लिंक शेअर करात, वा ती कॉपी करून लिंक जोडात टॅप करात."
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "ताची लिंक शेअर करात"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11181,7 +11177,7 @@ msgstr "आवाज मांडावळ"
 msgid "Sounds"
 msgstr "आवाज"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "मूळ कोड"
 
@@ -11679,10 +11675,6 @@ msgstr "सारांश"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "आयतार"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "GitHub Sponsors वर CDO क पाठिंबा दिवात"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12240,10 +12232,6 @@ msgstr "डाउनलोड वळेरी बिघडिल्ली आन
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "डाउनलोड वळेरी बिघडिल्ली. पयलींची एक प्रत उगडी आसा; बिघडिल्ली प्रत {file} म्हणून दवरता."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "तुमकां पयलींच खबर आशिल्लो डावनलोड वेवस्थापक, चड वेगान तयार करपाक परतून बांदला. GNU GPL, आवृत्ती 3 वा उपरांतच्या खाला फुकट आनी उगडो स्त्रोत. yt-dlp वरवीं व्हिडिओ मेळटात; librqbit चेर टॉरेंट चलता."
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -14047,15 +14035,15 @@ msgstr "अज्ञात"
 msgid "unknown"
 msgstr "अज्ञात"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "काम जाय मेरेन"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "CDO परत सुरू जायसर"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "काम जाय मेरेन"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14217,14 +14205,6 @@ msgstr "अधिकृतता वापर"
 msgid "Use automatic configuration script"
 msgstr "स्वयंचलित कॉन्फिगरेशन स्क्रिप्ट वापर"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "सद्याच्यो टॉरेंट फायली वापरात"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "PASV मोडात FTP वापर"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14237,6 +14217,14 @@ msgstr "CDO ची स्वतःची प्रत वापरात"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "CDO ची {name} ची स्वताची प्रत वापरात"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "सद्याच्यो टॉरेंट फायली वापरात"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "PASV मोडात FTP वापर"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -14787,6 +14775,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "{name} पुराय जाल्याउपरांत शेअर करप केन्ना बंद करचें:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "CDO चीं कनेक्शनां खंय वतात"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "डाउनलोड खंय सांबाळटात"
@@ -14795,11 +14788,6 @@ msgstr "डाउनलोड खंय सांबाळटात"
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "खंयच्यान"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "CDO चीं कनेक्शनां खंय वतात"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -14816,15 +14804,15 @@ msgstr "yt-dlp खंयच्या ब्राउझराचें साइ
 msgid "Which sites may send links to CDO"
 msgstr "खंयच्यो सायटी CDO क दुवे धाडूंक शकतात"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "डाउनलोड कित्याक थांबलो?"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "CDO कनेक्ट कित्याक जावंक शकना"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "डाउनलोड कित्याक थांबलो?"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16296,10 +16284,95 @@ msgid "Cancel"
 msgstr "रद्द करात"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "CDO न जाप दिली ना"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "तें चालू आसा आनी ह्या ब्राउझरान ताचें प्रमाणपत्र मान्य केलां काय ना तें तपासात (सेटिंग्ज → डाउनलोड पाठयात → तें उगडात)."
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Chief Download Officer वेळार जाप दिवंक शकलें ना. परत प्रयत्न करात."
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Chief Download Officer वेळार सुरू जालें ना"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Chief Download Officer विस्ताराची ही प्रत स्वीकारना"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Chief Download Officer हेर व्हिडिओंकडेन व्यस्त आसा"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Chief Download Officer व्यस्त आसा. परतून यत्न करतात..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Chief Download Officer स्थापीत केल्लें ना वा सुरू जालें ना"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Chief Download Officer स्थापीत केल्लें ना, वा ताचें ब्रावझर एकीकरण सेट केल्लें ना"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Chief Download Officer चालू ना"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Chief Download Officer चालू ना."
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "ह्या व्हिडिओखातीर Chief Download Officer क yt-dlp जाय"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Chief Download Officer ह्या ब्राउझराच्याच प्रॉक्सी वरवीं डाउनलोड करता. ब्राउझर तुका एकदां परवानगी दिवपाक सांगता; हें बंद केल्यार ती परवानगी रद्द जाता."
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Chief Download Officer ह्या ब्राउझराच्या प्रॉक्सी वरवीं डाउनलोड करता. हें बंद आसतना, एक्स्टेंशन ब्राउझराची प्रॉक्सी वाचपी ना."
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -16752,95 +16825,10 @@ msgid "Looking up took too long"
 msgstr "सोदपाक खूब वेळ लागलो"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "CDO न जाप दिली ना"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "ह्या पानांवरील माध्यमो"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Chief Download Officer वेळार जाप दिवंक शकलें ना. परत प्रयत्न करात."
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Chief Download Officer वेळार सुरू जालें ना"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Chief Download Officer विस्ताराची ही प्रत स्वीकारना"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Chief Download Officer हेर व्हिडिओंकडेन व्यस्त आसा"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Chief Download Officer व्यस्त आसा. परतून यत्न करतात..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Chief Download Officer स्थापीत केल्लें ना वा सुरू जालें ना"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Chief Download Officer स्थापीत केल्लें ना, वा ताचें ब्रावझर एकीकरण सेट केल्लें ना"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Chief Download Officer चालू ना"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Chief Download Officer चालू ना."
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "ह्या व्हिडिओखातीर Chief Download Officer क yt-dlp जाय"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Chief Download Officer ह्या ब्राउझराच्याच प्रॉक्सी वरवीं डाउनलोड करता. ब्राउझर तुका एकदां परवानगी दिवपाक सांगता; हें बंद केल्यार ती परवानगी रद्द जाता."
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Chief Download Officer ह्या ब्राउझराच्या प्रॉक्सी वरवीं डाउनलोड करता. हें बंद आसतना, एक्स्टेंशन ब्राउझराची प्रॉक्सी वाचपी ना."
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -16953,6 +16941,12 @@ msgid "Open"
 msgstr "उगडात"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "Chief Download Officer उगडचें"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -16969,12 +16963,6 @@ msgstr "ताचो पत्तो एक फावट उगडून ता�
 msgctxt "extension"
 msgid "Open its page"
 msgstr "ताचें पान उगडात"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "Chief Download Officer उगडचें"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17179,16 +17167,16 @@ msgid "Sending to {server}"
 msgstr "{server} कडेन धाडटा"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "लिंक ग्रॅबराक धाडल्यो: थंय डाउनलोड करपाच्यो इमेजी निवडात."
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "Chief Download Officer कडेन धाडलें"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "लिंक ग्रॅबराक धाडल्यो: थंय डाउनलोड करपाच्यो इमेजी निवडात."
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17267,16 +17255,16 @@ msgid "Smallest width, in pixels"
 msgstr "पिक्सेलांत किमान रुंदाय"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "तुमचे डाउनलोड हांगा पळोवपाक तें सुरू करात."
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "Chief Download Officer सुरू करात"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "तुमचे डाउनलोड हांगा पळोवपाक तें सुरू करात."
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -17862,12 +17850,6 @@ msgstr "इंटरफेस आकार(&I)"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "किबोर्ड शॉर्टकट्स (&K)"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -17907,12 +17889,6 @@ msgid "&Remove"
 msgstr "काडून उडोवप (&R)"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "एक समस्या कळयात (&R)"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17933,12 +17909,6 @@ msgstr "&परतून पयलींच्या आकारांत ह�
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "&RSS फीड्स..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "शेड्युलर आनी रांको (&S)"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -17979,12 +17949,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "ट्रे आयकॉन (&T)"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "ट्यूटोरियल्स (&T)"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -17999,12 +17963,6 @@ msgstr "&पूर्ववत करात"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "&अपूर्ण डाउनलोड..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "व्हिडिओ डाउनलोड्स (&V)"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18401,12 +18359,6 @@ msgid "From &text file..."
 msgstr "&मजकूर फायलींतल्यान..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "&मदतीची सामग्री"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "ड्रॉप लक्ष्य लिपयात"
@@ -18490,12 +18442,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "&ल्हान करात"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "Chief Download Officer मुखपृष्ठ (&H)"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -18822,23 +18768,11 @@ msgid "Stop Download"
 msgstr "डाउनलोड थांबयात"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "&CDO क समर्थन करा"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&मजकूर"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "एका इश्टाक सांगात (&F)"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -18942,6 +18876,12 @@ msgstr "Vulkan सॉफ्टवेअर रेंडरर वापरून
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "&डाउनलोड"
 
@@ -18954,14 +18894,14 @@ msgstr "&फायल"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "&मदत"
+msgid "&Tasks"
+msgstr "&कार्यां"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&कार्यां"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

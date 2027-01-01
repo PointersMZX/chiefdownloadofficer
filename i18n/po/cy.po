@@ -1712,6 +1712,11 @@ msgstr "Ychwanegu porwr..."
 msgid "Add category"
 msgstr "Ychwanegu categori"
 
+#. window title in extension.rs
+#. title of the window that offers the browser extension
+msgid "Add Chief Download Officer to your browser"
+msgstr "Ychwanegu Chief Download Officer at eich porwr"
+
 #. text in phonesystem.rs
 #. the phone's Help page: the answer to "How do I download at night?"
 msgid "Add downloads with Download later, then in Queues open the queue and set its start time."
@@ -1741,11 +1746,6 @@ msgstr "Ychwanegu dolen"
 #. title of the question asked before a playlist adds many downloads
 msgid "Add many downloads"
 msgstr "Ychwanegu llawer o lawrlwythiadau"
-
-#. window title in extension.rs
-#. title of the window that offers the browser extension
-msgid "Add Chief Download Officer to your browser"
-msgstr "Ychwanegu Chief Download Officer at eich porwr"
 
 #. message or event log entry in the main window; text in the tray icon's menu
 #. link in the empty download list: opens Add URL
@@ -1829,15 +1829,15 @@ msgstr "Eu hychwanegu heb ofyn (pob ffeil, i'r ffolder Torrents)"
 msgid "Add them without starting them"
 msgstr "Ychwanegu heb eu cychwyn"
 
-#. text in the Batch download window
-#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
-msgid "Add to list"
-msgstr "Ychwanegu at y rhestr"
-
 #. text in phonebrowser.rs
 #. the phone's browser's menu: hand the page's address to CDO's Add link
 msgid "Add to CDO"
 msgstr "Ychwanegu at CDO"
+
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+msgid "Add to list"
+msgstr "Ychwanegu at y rhestr"
 
 #. message or event log entry in the main window; text in a dialog box; text in the Link grabber window; text in grabberphone.rs
 #. the phone's Download later sheet: add the downloads to the queue chosen
@@ -2983,6 +2983,227 @@ msgstr "Priodweddau categori"
 msgid "Cayman Islands"
 msgstr "Ynysoedd Cayman"
 
+#. text in the Options window
+#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
+msgid "CDO can't be reached on the network now: Options → Remote says why."
+msgstr "Ni ellir cyrraedd CDO ar y rhwydwaith nawr: mae Opsiynau → Anghysbell yn dweud pam."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+msgid "CDO can't find servers' addresses."
+msgstr "Ni all CDO ddod o hyd i gyfeiriadau gweinyddion."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
+msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
+msgstr "Ni all CDO gadw ffeiliau yn ffolder ei gynorthwywyr ({folder}), felly ni all lawrlwytho nac ddiweddaru yt-dlp, ffmpeg a'i raglenni cynorthwyol eraill yno, ac efallai na fydd fideos yn lawrlwytho. Gwiriwch fod gan eich defnyddiwr ganiatâd i ysgrifennu yno a bod lle rhydd ar y gyriant, yna dewiswch Gwirio eto."
+
+#. text in moved.rs
+#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
+#. {name} = a file name (keep the braces as they are)
+msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
+msgstr "Ni all CDO gadw i mewn i {folder}, felly mae {name} yn lawrlwytho i {place} yn lle hynny."
+
+#. text in moved.rs
+#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
+msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
+msgstr "Ni all CDO ysgrifennu i ffolder ei gynorthwywyr ({folder}), felly mae'n cadw yt-dlp, ffmpeg a'i gynorthwywyr eraill yn {place} yn lle hynny. Mae popeth yn gweithio fel o'r blaen, a bydd CDO yn dychwelyd i'w ffolder ei hun unwaith y gall ysgrifennu yno eto."
+
+#. text in the Add torrent window
+#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO can't write to this folder ({error}). Choose another folder."
+msgstr "Ni all CDO ysgrifennu i'r ffolder hon ({error}). Dewiswch ffolder arall."
+
+#. text in remote.rs
+#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
+msgid "CDO cannot download this address."
+msgstr "Ni all CDO lawrlwytho'r cyfeiriad hwn."
+
+#. text in startcheck.rs
+#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
+msgid "CDO checked again: it is still so."
+msgstr "Gwiriodd CDO eto: mae'r broblem yn parhau."
+
+#. text in remote.rs
+#. remote control page (on a phone): adding a download failed
+msgid "CDO could not add it."
+msgstr "Ni allai CDO ei ychwanegu."
+
+#. text in remote.rs
+#. remote control page (on a phone): an action failed
+msgid "CDO could not do it."
+msgstr "Ni allai CDO ei wneud."
+
+#. text in videolookup.rs
+#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
+msgid "CDO couldn't check its helpers in time. Try again in a moment."
+msgstr "Ni allai CDO wirio ei gynorthwywyr mewn pryd. Rhowch gynnig arall arni mewn eiliad."
+
+#. text in torrent downloads
+#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
+msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
+msgstr "Ni chreodd CDO y ffeiliau hyn. Gall cychwyn y cenllif newid eu maint a disodli eu cynnwys, gan gynnwys ffeiliau heb eu ticio sy'n rhannu darnau. Ydych chi am eu defnyddio ar gyfer y cenllif hwn?"
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached while pairing
+msgid "CDO does not answer. Check that it is running and on the same network."
+msgstr "Nid yw CDO yn ateb. Gwiriwch ei fod yn rhedeg ac ar yr un rhwydwaith."
+
+#. text in remote.rs
+#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
+#. the trailing ... means it is still going on: keep it
+msgid "CDO does not answer. Trying again..."
+msgstr "Nid yw CDO yn ateb. Yn ceisio eto..."
+
+#. text in helpersphone.rs
+#. the phone's Helpers: what the page is about
+msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
+msgstr "Mae CDO yn lawrlwytho ei gopïau ei hun o'r rhaglenni hyn, wedi'u gwirio yn erbyn llofnodion eu cyhoeddwyr, ac yn eu cadw'n gyfredol."
+
+#. text in startcheck.rs
+#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
+msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
+msgstr "Ni chanfu CDO ffolder ar gyfer ei ddata (data cymhwysiad ffolder eich defnyddiwr), felly nid oes unlle i gadw yt-dlp, ffmpeg a'i raglenni cynorthwyol eraill, ac ni fydd fideos yn lawrlwytho. Gwiriwch fod ffolder eich defnyddiwr yno a bod modd ysgrifennu iddi, yna dewiswch Gwirio eto."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
+msgstr "Nid yw CDO yn derbyn ateb gan weinyddion tra bod y VPN {vpn} wedi'i gysylltu."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
+msgid "CDO gets no answer from servers, and {program} may be blocking it."
+msgstr "Nid yw CDO yn derbyn ateb gan weinyddion, ac efallai bod {program} yn ei rwystro."
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
+msgid "CDO has no copy for this system: install it, or use another program"
+msgstr "Nid oes gan CDO gopi ar gyfer y system hon: gosodwch ef, neu defnyddiwch raglen arall"
+
+#. text in helpers.rs
+#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
+msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
+msgstr "Nid oes gan CDO gopi ar gyfer y system hon: gosodwch Node.js neu Deno, neu defnyddiwch raglen arall"
+
+#. text in softgl.rs
+msgid "CDO has no data folder"
+msgstr "Nid oes gan CDO ffolder data"
+
+#. text in remote.rs
+#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
+msgid "CDO shows no code now. Click Pair a device there first."
+msgstr "Nid yw CDO yn dangos cod nawr. Cliciwch Pâr dyfais yno yn gyntaf."
+
+#. text in videophone.rs
+#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
+msgstr "Nid yw porwr CDO wedi mewngofnodi i {site} eto. Mewngofnodwch yno, yna tapiwch “Wedi mewngofnodi, ceisiwch eto”."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
+msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
+msgstr "Mae cysylltiadau CDO yn mynd drwy'r dirprwy {proxy} a osodwyd yn Opsiynau, nad yw'n ateb."
+
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
+msgstr "Mae cysylltiadau CDO yn mynd drwy ddirprwy'r system {proxy}, nad yw'n ateb."
+
+#. text in settingsnames.rs
+#. Import settings: the public trackers' list CDO uses when none is typed
+msgid "CDO's default list"
+msgstr "Rhestr ddiofyn CDO"
+
+#. text in startcheck.rs
+#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
+msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
+msgstr "Mae ffolder cynorthwywyr CDO ({folder}) ar gyriant nad yw'n caniatáu rhedeg rhaglenni (wedi'i osod fel noexec), felly ni all yt-dlp, ffmpeg a chynorthwywyr eraill CDO gychwyn, ac ni fydd fideos yn lawrlwytho. Gosodwch y gyriant heb noexec, neu gychwynnwch CDO gyda'i ffolder ddata ar gyriant arall (CDO_DATA_DIR), yna dewiswch Gwirio eto."
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
+msgstr "Ni ellir darllen rhestr CDO o fersiynau ffmpeg wedi'u gwirio ({detail})"
+
+#. text in errors.rs
+#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
+msgstr "Ni ellid lawrlwytho rhestr CDO o fersiynau ffmpeg wedi'u gwirio: {error}"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked ffmpeg builds has none for this computer"
+msgstr "Nid oes gan restr CDO o fersiynau ffmpeg wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
+msgstr "Mae rhestr CDO o adeiladau ffmpeg a wiriwyd yn hŷn na'r rhestr a ddefnyddiwyd eisoes, felly ni osodwyd ffmpeg"
+
+#. text in errors.rs
+#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
+msgstr "Nid yw rhestr CDO o fersiynau ffmpeg wedi'u gwirio wedi'i llofnodi gan allwedd CDO, felly ni osodwyd ffmpeg"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked software renderers can't be read ({detail})"
+msgstr "Ni ellir darllen rhestr CDO o rendrwyr meddalwedd wedi'u gwirio ({detail})"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked software renderers could not be downloaded: {error}"
+msgstr "Ni ellid lawrlwytho rhestr CDO o rendrwyr meddalwedd wedi'u gwirio: {error}"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
+msgid "CDO's list of checked software renderers has none for this computer"
+msgstr "Nid oes gan restr CDO o rendrwyr meddalwedd wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
+msgstr "Mae rhestr CDO o rendrwyr meddalwedd wedi'u gwirio yn hŷn nag un a ddefnyddiwyd eisoes, felly ni osodwyd unrhyw beth"
+
+#. text in errors.rs
+#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
+msgstr "Nid yw rhestr CDO o rendrwyr meddalwedd wedi'u gwirio wedi'i llofnodi gan allwedd CDO, felly ni osodwyd unrhyw beth"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
+msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
+msgstr "Methu darllen rhestr CDO o fersiynau profedig yt-dlp ({detail})"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
+msgstr "Methu lawrlwytho rhestr CDO o fersiynau profedig yt-dlp: {error}"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
+msgid "CDO's list of checked yt-dlp builds has none for this computer"
+msgstr "Nid oes gan restr CDO o fersiynau profedig yt-dlp ddim ar gyfer y cyfrifiadur hwn"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
+msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
+msgstr "Mae rhestr CDO o fersiynau profedig yt-dlp yn hŷn nag un a ddefnyddiwyd eisoes, felly ni chafodd yt-dlp ei osod"
+
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
+msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
+msgstr "Nid yw rhestr CDO o fersiynau profedig yt-dlp wedi'i llofnodi ag allwedd CDO, felly ni chafodd yt-dlp ei osod"
+
+#. text in phoneoptions.rs
+#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
+msgid "CDO's own"
+msgstr "CDO ei hun"
+
 #. text in countries.rs
 #. a country's name (where a download's server is)
 msgid "Central African Republic"
@@ -3225,6 +3446,121 @@ msgstr "Wrthi'n gwirio…"
 #. a download's status: it finished, but the checksum its server announced didn't match its file (the file is kept). Short: the list's Status column is narrow
 msgid "Checksum warning"
 msgstr "Rhybudd checksum"
+
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
+msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
+msgstr "Ni all Chief Download Officer agor ei ffenestr: mae'r system hon yn brin o {libraries}."
+
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Ni all Chief Download Officer agor ei ffenestri: ni weithiodd yr un o'r ffyrdd y mae'n eu darlunio ar y cyfrifiadur hwn. Gosodwch neu ddiweddarwch yrrwr eich cerdyn graffeg (o'i wneuthurwr neu Windows Update), yna cychwynnwch Chief Download Officer eto.\n\n{details}"
+
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Ni all Chief Download Officer agor ei ffenestri: ar Windows 7 mae angen gyrrwr graffeg gydag OpenGL 2.1 neu ddiweddarach, ac nid oes gan y cyfrifiadur hwn un.\n\nGall rendrwr meddalwedd Mesa (llvmpipe) eu darlunio hebddo. Ydych chi am ei lawrlwytho nawr ({size}, o fersiynau Mesa ar GitHub)? Bydd Chief Download Officer wedyn yn cychwyn eto ac yn darlunio ag ef.\n\nNeu dewiswch Na, gosodwch yrrwr eich cerdyn graffeg (gan ei wneuthurwr neu drwy Windows Update), a chychwyn Chief Download Officer eto.\n\n{details}"
+
+#. text in lib.rs
+#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
+msgstr "Ni all Chief Download Officer agor ei ffenestri: ar Windows 7 mae arno angen gyrrwr graffeg gydag OpenGL 2.1 neu ddiweddarach, ac nid oes gan y cyfrifiadur hwn un. Gosodwch yrrwr eich cerdyn graffeg (o'i wneuthurwr neu Windows Update), yna cychwynnwch Chief Download Officer eto.\n\n{details}"
+
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
+msgstr "Ni all Chief Download Officer agor ei ffenestri: nid oes gan y cyfrifiadur hwn yrrwr graffeg y gall eu rendro ag ef, ac ar Windows 32-bit, ni all rendrwr meddalwedd Windows ei hun eu rendro chwaith.\n\nGall rendrwr meddalwedd Mesa (llvmpipe) eu rendro heb yrrwr graffeg. A ddylid ei lawrlwytho nawr ({size}, o adeiladau Mesa ar GitHub)? Bydd Chief Download Officer wedyn yn ailgychwyn ac yn eu rendro ag ef.\n\nNeu dewiswch Na, gosodwch yrrwr eich cerdyn graffeg (gan ei wneuthurwr neu drwy Windows Update), a dechreuwch Chief Download Officer eto.\n\n{details}"
+
+#. text in crashui.rs
+#. crash report window heading: CDO crashed and is gone
+msgid "Chief Download Officer closed unexpectedly"
+msgstr "Fe wnaeth Chief Download Officer gau'n annisgwyl"
+
+#. text in phonesystem.rs
+#. the phone's crash report: what happened last time
+msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
+msgstr "Caeodd Chief Download Officer yn annisgwyl y tro diwethaf. Mae anfon yr adroddiad yn helpu i'w drwsio: mae'n agor ffurflen GitHub wedi'i llenwi, ac rydych chi'n ei hanfon yno."
+
+#. text in the Options window
+#. window title: the Options window
+msgid "Chief Download Officer Configuration"
+msgstr "Ffurfweddiad Chief Download Officer"
+
+#. text in crashui.rs
+msgid "Chief Download Officer crash report"
+msgstr "Adroddiad damwain Chief Download Officer"
+
+#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. crash report window heading: an internal error, CDO still running
+msgid "Chief Download Officer hit an internal error"
+msgstr "Fe wnaeth Chief Download Officer daro gwall mewnol"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
+msgid "Chief Download Officer is downloading"
+msgstr "Mae Chief Download Officer yn lawrlwytho"
+
+#. text in wake.rs
+#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+msgid "Chief Download Officer is running the queue \"{queue}\""
+msgstr "Mae Chief Download Officer yn rhedeg y ciw \"{queue}\""
+
+#. text in setup.rs
+#. the first start's setup window, under "Choose a language"
+msgid "Chief Download Officer shows every window in it. View → Language changes it later."
+msgstr "Mae Chief Download Officer yn dangos pob ffenestr ynddo. Mae Gweld → Iaith yn ei newid yn ddiweddarach."
+
+#. text in crashui.rs
+#. crash report window heading: CDO's window doesn't answer (frozen)
+msgid "Chief Download Officer stopped responding"
+msgstr "Fe wnaeth Chief Download Officer roi'r gorau i ymateb"
+
+#. text in crashui.rs
+msgid "Chief Download Officer stopped responding for a while"
+msgstr "Fe wnaeth Chief Download Officer roi'r gorau i ymateb am ychydig"
+
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
+#. {n} = a number (keep the braces as they are)
+msgid "Chief Download Officer will exit in {n} seconds."
+msgstr "Bydd Chief Download Officer yn gadael ymhen {n} eiliad."
+
+#. text in the Options window
+#. \\n starts a new line: break lines where they fit the translation
+msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
+msgstr "Mae Chief Download Officer yn ysgrifennu pob cysylltiad yn syth i'r ffeil\nderfynol (ffeil rhan denau wrth ei hymyl), felly nid oes angen cyfeiriadur\ndros dro na cham cydosod."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer {version} is available (released {date})."
+msgstr "Mae Chief Download Officer {version} ar gael (rhyddhawyd {date})."
+
+#. text in helpers.rs
+#. Video helpers: {version} = the version of CDO's own copy
+#. {version} = a version number (keep the braces as they are)
+msgid "Chief Download Officer's own copy, version {version}"
+msgstr "Copi Chief Download Officer ei hun, fersiwn {version}"
+
+#. text in unix.rs
+#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
+msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
+msgstr "Mae ffenestr X11 Chief Download Officer angen {libraries}, sydd ar goll o'r system hon: mae'n agor ar Wayland yn lle hynny, lle gall ei ddewislenni agor i ffwrdd o'u teitlau."
+
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+msgid "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
+msgstr "Chief Download Officer: a download manager for the web, FTP and BitTorrent. Videos and playlists are found with yt-dlp; torrents run on librqbit."
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -3606,10 +3942,6 @@ msgstr "Ydych chi am barhau beth bynnag?"
 msgid "Continue once"
 msgstr "Parhau unwaith"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Contributors"
-msgstr "Cyfranwyr"
-
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: the link to the website's list of the people who contributed to CDO, in "{author} and {contributors}"
 msgid "contributors"
@@ -3808,16 +4140,16 @@ msgid "Customize \"Download progress\" dialog"
 msgstr "Addasu blwch deialog \"Cynnydd lawrlwytho\""
 
 #. text in the Options window
-msgid "Customize keys to prevent or force downloading with CDO"
-msgstr "Addasu allweddi i atal neu orfodi lawrlwytho gyda CDO"
-
-#. text in the Options window
 msgid "Customize CDO Download panels in browsers"
 msgstr "Addasu paneli Lawrlwytho CDO mewn porwyr"
 
 #. text in the Options window
 msgid "Customize CDO menu items in context menu of browsers"
 msgstr "Addasu eitemau dewislen CDO yn newislen cyd-destun porwyr"
+
+#. text in the Options window
+msgid "Customize keys to prevent or force downloading with CDO"
+msgstr "Addasu allweddi i atal neu orfodi lawrlwytho gyda CDO"
 
 #. text in videophone.rs
 #. the phone's Download video page, Only a part: how the part is cut (quick or exact)
@@ -6631,15 +6963,15 @@ msgstr "KB/s"
 msgid "KBytes/sec"
 msgstr "KB/eiliad"
 
-#. text in the Options window; text in settingsnames.rs
-#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
-msgid "Keep download statistics"
-msgstr "Cadw ystadegau lawrlwytho"
-
 #. text in helpers.rs
 #. Helpers: checkbox: CDO checks for and installs newer versions of its own yt-dlp, ffmpeg, gallery-dl and Node.js by itself
 msgid "Keep CDO's helpers up to date automatically"
 msgstr "Cadw cynorthwywyr CDO yn gyfredol yn awtomatig"
+
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: CDO keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+msgid "Keep download statistics"
+msgstr "Cadw ystadegau lawrlwytho"
 
 #. message or event log entry in the main window; text in the Options window; text in settingsnames.rs
 #. checkbox: downloads started from a browser's private (incognito) window are saved in CDO's download list like any other, so they are still there after CDO restarts
@@ -6858,10 +7190,6 @@ msgstr "Liberia"
 #. a country's name (where a download's server is)
 msgid "Libya"
 msgstr "Libya"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Licenses and credits"
-msgstr "Trwyddedau a chredydau"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -7265,227 +7593,6 @@ msgstr "Mai"
 msgid "Mayotte"
 msgstr "Mayotte"
 
-#. text in the Options window
-#. Options → Remote → Pair a device: the remote control isn't listening (no network, port taken): the Remote page says why
-msgid "CDO can't be reached on the network now: Options → Remote says why."
-msgstr "Ni ellir cyrraedd CDO ar y rhwydwaith nawr: mae Opsiynau → Anghysbell yn dweud pam."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
-msgid "CDO can't find servers' addresses."
-msgstr "Ni all CDO ddod o hyd i gyfeiriadau gweinyddion."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where CDO can't make or write its helpers' folder; {folder} = the folder's path
-msgid "CDO can't save files in its helpers' folder ({folder}), so it can't download or update yt-dlp, ffmpeg and its other helpers there, and videos may not download. Check that your user may write there and that its drive has free space, then choose Check again."
-msgstr "Ni all CDO gadw ffeiliau yn ffolder ei gynorthwywyr ({folder}), felly ni all lawrlwytho nac ddiweddaru yt-dlp, ffmpeg a'i raglenni cynorthwyol eraill yno, ac efallai na fydd fideos yn lawrlwytho. Gwiriwch fod gan eich defnyddiwr ganiatâd i ysgrifennu yno a bod lle rhydd ar y gyriant, yna dewiswch Gwirio eto."
-
-#. text in moved.rs
-#. a notice when a download's folder can't be written (no permission, a read-only drive): the download goes on in another folder; {name} = the file's name, {folder} and {place} = folders' paths
-#. {name} = a file name (keep the braces as they are)
-msgid "CDO can't save into {folder}, so {name} is downloading to {place} instead."
-msgstr "Ni all CDO gadw i mewn i {folder}, felly mae {name} yn lawrlwytho i {place} yn lle hynny."
-
-#. text in moved.rs
-#. a start's notice: CDO's helpers' folder can't be written, so its helper programs are kept in another folder; nothing is wrong otherwise; {folder} and {place} = folders' paths
-msgid "CDO can't write to its helpers' folder ({folder}), so it keeps yt-dlp, ffmpeg and its other helpers in {place} instead. Everything works as before, and CDO goes back to its own folder once it can write there again."
-msgstr "Ni all CDO ysgrifennu i ffolder ei gynorthwywyr ({folder}), felly mae'n cadw yt-dlp, ffmpeg a'i gynorthwywyr eraill yn {place} yn lle hynny. Mae popeth yn gweithio fel o'r blaen, a bydd CDO yn dychwelyd i'w ffolder ei hun unwaith y gall ysgrifennu yno eto."
-
-#. text in the Add torrent window
-#. Add torrent: the chosen folder can't be written (read-only, no permission); {error} is the system's reason
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO can't write to this folder ({error}). Choose another folder."
-msgstr "Ni all CDO ysgrifennu i'r ffolder hon ({error}). Dewiswch ffolder arall."
-
-#. text in remote.rs
-#. remote control page (on a phone): the address typed isn't one CDO downloads (not http, https, ftp or magnet)
-msgid "CDO cannot download this address."
-msgstr "Ni all CDO lawrlwytho'r cyfeiriad hwn."
-
-#. text in startcheck.rs
-#. added under the text of the window that says what CDO found missing at its start, when Check again found it still missing
-msgid "CDO checked again: it is still so."
-msgstr "Gwiriodd CDO eto: mae'r broblem yn parhau."
-
-#. text in remote.rs
-#. remote control page (on a phone): adding a download failed
-msgid "CDO could not add it."
-msgstr "Ni allai CDO ei ychwanegu."
-
-#. text in remote.rs
-#. remote control page (on a phone): an action failed
-msgid "CDO could not do it."
-msgstr "Ni allai CDO ei wneud."
-
-#. text in videolookup.rs
-#. the browser's video menu, when CDO had just started and couldn't find out in time whether yt-dlp is installed
-msgid "CDO couldn't check its helpers in time. Try again in a moment."
-msgstr "Ni allai CDO wirio ei gynorthwywyr mewn pryd. Rhowch gynnig arall arni mewn eiliad."
-
-#. text in torrent downloads
-#. question before starting/resuming a torrent that would modify files CDO did not create; Yes authorizes writes, No leaves files unchanged
-msgid "CDO didn't create these files. Starting the torrent can resize them and replace their contents, including unticked files that share pieces. Use them for this torrent?"
-msgstr "Ni chreodd CDO y ffeiliau hyn. Gall cychwyn y cenllif newid eu maint a disodli eu cynnwys, gan gynnwys ffeiliau heb eu ticio sy'n rhannu darnau. Ydych chi am eu defnyddio ar gyfer y cenllif hwn?"
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached while pairing
-msgid "CDO does not answer. Check that it is running and on the same network."
-msgstr "Nid yw CDO yn ateb. Gwiriwch ei fod yn rhedeg ac ar yr un rhwydwaith."
-
-#. text in remote.rs
-#. remote control page (on a phone): CDO can't be reached now; the page keeps trying by itself
-#. the trailing ... means it is still going on: keep it
-msgid "CDO does not answer. Trying again..."
-msgstr "Nid yw CDO yn ateb. Yn ceisio eto..."
-
-#. text in helpersphone.rs
-#. the phone's Helpers: what the page is about
-msgid "CDO downloads its own copies of these programs, checked against their publishers' signatures, and keeps them up to date."
-msgstr "Mae CDO yn lawrlwytho ei gopïau ei hun o'r rhaglenni hyn, wedi'u gwirio yn erbyn llofnodion eu cyhoeddwyr, ac yn eu cadw'n gyfredol."
-
-#. text in startcheck.rs
-#. the helpers' folder window, at a start where the system names no folder for CDO's data (the user's application data)
-msgid "CDO found no folder for its data (your user folder's application data), so it has nowhere to keep yt-dlp, ffmpeg and its other helpers, and videos won't download. Check that your user folder is there and can be written to, then choose Check again."
-msgstr "Ni chanfu CDO ffolder ar gyfer ei ddata (data cymhwysiad ffolder eich defnyddiwr), felly nid oes unlle i gadw yt-dlp, ffmpeg a'i raglenni cynorthwyol eraill, ac ni fydd fideos yn lawrlwytho. Gwiriwch fod ffolder eich defnyddiwr yno a bod modd ysgrifennu iddi, yna dewiswch Gwirio eto."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
-msgid "CDO gets no answer from servers while the VPN {vpn} is connected."
-msgstr "Nid yw CDO yn derbyn ateb gan weinyddion tra bod y VPN {vpn} wedi'i gysylltu."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): servers don't answer CDO, and {program} (a security program installed here) is the likely reason
-msgid "CDO gets no answer from servers, and {program} may be blocking it."
-msgstr "Nid yw CDO yn derbyn ateb gan weinyddion, ac efallai bod {program} yn ei rwystro."
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download this helper on this Windows (ffmpeg on 32-bit Windows); "Use another program" is the button below
-msgid "CDO has no copy for this system: install it, or use another program"
-msgstr "Nid oes gan CDO gopi ar gyfer y system hon: gosodwch ef, neu defnyddiwch raglen arall"
-
-#. text in helpers.rs
-#. Video helpers: CDO can't download Node.js on this system (an unusual processor); Node.js and Deno are program names; "Use another program" is the button below
-msgid "CDO has no copy for this system: install Node.js or Deno, or use another program"
-msgstr "Nid oes gan CDO gopi ar gyfer y system hon: gosodwch Node.js neu Deno, neu defnyddiwch raglen arall"
-
-#. text in softgl.rs
-msgid "CDO has no data folder"
-msgstr "Nid oes gan CDO ffolder data"
-
-#. text in remote.rs
-#. remote control page (on a phone): no pairing code is shown in CDO; "Pair a device" is CDO's button
-msgid "CDO shows no code now. Click Pair a device there first."
-msgstr "Nid yw CDO yn dangos cod nawr. Cliciwch Pâr dyfais yno yn gyntaf."
-
-#. text in videophone.rs
-#. the phone's Download video page: "Signed in, try again" found no sign-in for the site in CDO's browser; {site} the site
-#. {site} = a web site's name such as "example.com" (keep the braces as they are)
-msgid "CDO's browser isn't signed in to {site} yet. Sign in there, then tap Signed in, try again."
-msgstr "Nid yw porwr CDO wedi mewngofnodi i {site} eto. Mewngofnodwch yno, yna tapiwch “Wedi mewngofnodi, ceisiwch eto”."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the proxy set in CDO's Options (host:port)
-msgid "CDO's connections go through the proxy {proxy} set in Options, which doesn't answer."
-msgstr "Mae cysylltiadau CDO yn mynd drwy'r dirprwy {proxy} a osodwyd yn Opsiynau, nad yw'n ateb."
-
-#. text in netcheck.rs
-#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
-msgid "CDO's connections go through the system's proxy {proxy}, which doesn't answer."
-msgstr "Mae cysylltiadau CDO yn mynd drwy ddirprwy'r system {proxy}, nad yw'n ateb."
-
-#. text in settingsnames.rs
-#. Import settings: the public trackers' list CDO uses when none is typed
-msgid "CDO's default list"
-msgstr "Rhestr ddiofyn CDO"
-
-#. text in startcheck.rs
-#. the helpers' folder window (Linux, macOS), at a start where the folder is on a drive mounted "noexec" (keep the word): no program can run from it; {folder} = the folder's path; CDO_DATA_DIR = keep the name
-msgid "CDO's helpers' folder ({folder}) is on a drive that doesn't let programs run (mounted noexec), so yt-dlp, ffmpeg and CDO's other helpers can't start, and videos won't download. Mount the drive without noexec, or start CDO with its data folder on another drive (CDO_DATA_DIR), then choose Check again."
-msgstr "Mae ffolder cynorthwywyr CDO ({folder}) ar gyriant nad yw'n caniatáu rhedeg rhaglenni (wedi'i osod fel noexec), felly ni all yt-dlp, ffmpeg a chynorthwywyr eraill CDO gychwyn, ac ni fydd fideos yn lawrlwytho. Gosodwch y gyriant heb noexec, neu gychwynnwch CDO gyda'i ffolder ddata ar gyriant arall (CDO_DATA_DIR), yna dewiswch Gwirio eto."
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked ffmpeg builds can't be read ({detail})"
-msgstr "Ni ellir darllen rhestr CDO o fersiynau ffmpeg wedi'u gwirio ({detail})"
-
-#. text in errors.rs
-#. error installing ffmpeg: CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked ffmpeg builds could not be downloaded: {error}"
-msgstr "Ni ellid lawrlwytho rhestr CDO o fersiynau ffmpeg wedi'u gwirio: {error}"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked ffmpeg builds has none for this computer"
-msgstr "Nid oes gan restr CDO o fersiynau ffmpeg wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked ffmpeg builds is older than one already used, so ffmpeg wasn't installed"
-msgstr "Mae rhestr CDO o adeiladau ffmpeg a wiriwyd yn hŷn na'r rhestr a ddefnyddiwyd eisoes, felly ni osodwyd ffmpeg"
-
-#. text in errors.rs
-#. error installing ffmpeg: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked ffmpeg builds isn't signed by CDO's key, so ffmpeg wasn't installed"
-msgstr "Nid yw rhestr CDO o fersiynau ffmpeg wedi'u gwirio wedi'i llofnodi gan allwedd CDO, felly ni osodwyd ffmpeg"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked software renderers can't be read ({detail})"
-msgstr "Ni ellir darllen rhestr CDO o rendrwyr meddalwedd wedi'u gwirio ({detail})"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer (it draws CDO's windows where there is no graphics card): CDO installs only builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked software renderers could not be downloaded: {error}"
-msgstr "Ni ellid lawrlwytho rhestr CDO o rendrwyr meddalwedd wedi'u gwirio: {error}"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts has none for this computer's system and processor
-msgid "CDO's list of checked software renderers has none for this computer"
-msgstr "Nid oes gan restr CDO o rendrwyr meddalwedd wedi'u gwirio unrhyw rai ar gyfer system a phrosesydd y cyfrifiadur hwn"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked software renderers is older than one already used, so nothing was installed"
-msgstr "Mae rhestr CDO o rendrwyr meddalwedd wedi'u gwirio yn hŷn nag un a ddefnyddiwyd eisoes, felly ni osodwyd unrhyw beth"
-
-#. text in errors.rs
-#. error installing Mesa's software renderer: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked software renderers isn't signed by CDO's key, so nothing was installed"
-msgstr "Nid yw rhestr CDO o rendrwyr meddalwedd wedi'u gwirio wedi'i llofnodi gan allwedd CDO, felly ni osodwyd unrhyw beth"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts couldn't be read; {detail} = the technical detail, in English
-msgid "CDO's list of checked yt-dlp builds can't be read ({detail})"
-msgstr "Methu darllen rhestr CDO o fersiynau profedig yt-dlp ({detail})"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: CDO installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
-#. {error} = an error message (keep the braces as they are)
-msgid "CDO's list of checked yt-dlp builds could not be downloaded: {error}"
-msgstr "Methu lawrlwytho rhestr CDO o fersiynau profedig yt-dlp: {error}"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts has none for this computer's processor
-msgid "CDO's list of checked yt-dlp builds has none for this computer"
-msgstr "Nid oes gan restr CDO o fersiynau profedig yt-dlp ddim ar gyfer y cyfrifiadur hwn"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts is older than one this copy of CDO already used (it never goes back to an older list)
-msgid "CDO's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed"
-msgstr "Mae rhestr CDO o fersiynau profedig yt-dlp yn hŷn nag un a ddefnyddiwyd eisoes, felly ni chafodd yt-dlp ei osod"
-
-#. text in errors.rs
-#. error installing yt-dlp on Windows 7: the list of builds CDO accepts doesn't carry CDO's own signature
-msgid "CDO's list of checked yt-dlp builds isn't signed by CDO's key, so yt-dlp wasn't installed"
-msgstr "Nid yw rhestr CDO o fersiynau profedig yt-dlp wedi'i llofnodi ag allwedd CDO, felly ni chafodd yt-dlp ei osod"
-
-#. text in phoneoptions.rs
-#. the phone's Settings → Connection: no User-Agent of the user's own is set (CDO's own is sent)
-msgid "CDO's own"
-msgstr "CDO ei hun"
-
 #. text in the Add torrent window
 #. Torrent settings, under "Use at most half of my upload speed": nothing measured yet; CDO measures for 30 seconds the first time sharing starts on a network
 msgid "Measured for 30 seconds the first time a torrent shares on each network."
@@ -7592,117 +7699,6 @@ msgstr "Drychau, cyfeiriadau eraill at yr un ffeil, un i bob llinell:"
 #. legend: pieces not downloaded yet
 msgid "Missing"
 msgstr "Ar goll"
-
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
-msgid "Chief Download Officer can't open its window: this system lacks {libraries}."
-msgstr "Ni all Chief Download Officer agor ei ffenestr: mae'r system hon yn brin o {libraries}."
-
-#. text in lib.rs
-#. Windows 10 and 11: a message box when Chief Download Officer can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Ni all Chief Download Officer agor ei ffenestri: ni weithiodd yr un o'r ffyrdd y mae'n eu darlunio ar y cyfrifiadur hwn. Gosodwch neu ddiweddarwch yrrwr eich cerdyn graffeg (o'i wneuthurwr neu Windows Update), yna cychwynnwch Chief Download Officer eto.\n\n{details}"
-
-#. text in softgl.rs
-#. Windows 7: a system message box (Yes / No) when Chief Download Officer can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Ni all Chief Download Officer agor ei ffenestri: ar Windows 7 mae angen gyrrwr graffeg gydag OpenGL 2.1 neu ddiweddarach, ac nid oes gan y cyfrifiadur hwn un.\n\nGall rendrwr meddalwedd Mesa (llvmpipe) eu darlunio hebddo. Ydych chi am ei lawrlwytho nawr ({size}, o fersiynau Mesa ar GitHub)? Bydd Chief Download Officer wedyn yn cychwyn eto ac yn darlunio ag ef.\n\nNeu dewiswch Na, gosodwch yrrwr eich cerdyn graffeg (gan ei wneuthurwr neu drwy Windows Update), a chychwyn Chief Download Officer eto.\n\n{details}"
-
-#. text in lib.rs
-#. Windows 7: a message box when Chief Download Officer can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Chief Download Officer again.\n\n{details}"
-msgstr "Ni all Chief Download Officer agor ei ffenestri: ar Windows 7 mae arno angen gyrrwr graffeg gydag OpenGL 2.1 neu ddiweddarach, ac nid oes gan y cyfrifiadur hwn un. Gosodwch yrrwr eich cerdyn graffeg (o'i wneuthurwr neu Windows Update), yna cychwynnwch Chief Download Officer eto.\n\n{details}"
-
-#. text in softgl.rs
-#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Chief Download Officer can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Chief Download Officer then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Chief Download Officer again.\n\n{details}"
-msgstr "Ni all Chief Download Officer agor ei ffenestri: nid oes gan y cyfrifiadur hwn yrrwr graffeg y gall eu rendro ag ef, ac ar Windows 32-bit, ni all rendrwr meddalwedd Windows ei hun eu rendro chwaith.\n\nGall rendrwr meddalwedd Mesa (llvmpipe) eu rendro heb yrrwr graffeg. A ddylid ei lawrlwytho nawr ({size}, o adeiladau Mesa ar GitHub)? Bydd Chief Download Officer wedyn yn ailgychwyn ac yn eu rendro ag ef.\n\nNeu dewiswch Na, gosodwch yrrwr eich cerdyn graffeg (gan ei wneuthurwr neu drwy Windows Update), a dechreuwch Chief Download Officer eto.\n\n{details}"
-
-#. text in crashui.rs
-#. crash report window heading: CDO crashed and is gone
-msgid "Chief Download Officer closed unexpectedly"
-msgstr "Fe wnaeth Chief Download Officer gau'n annisgwyl"
-
-#. text in phonesystem.rs
-#. the phone's crash report: what happened last time
-msgid "Chief Download Officer closed unexpectedly last time. Sending the report helps fix it: it opens GitHub's form, filled in, and you send it there."
-msgstr "Caeodd Chief Download Officer yn annisgwyl y tro diwethaf. Mae anfon yr adroddiad yn helpu i'w drwsio: mae'n agor ffurflen GitHub wedi'i llenwi, ac rydych chi'n ei hanfon yno."
-
-#. text in the Options window
-#. window title: the Options window
-msgid "Chief Download Officer Configuration"
-msgstr "Ffurfweddiad Chief Download Officer"
-
-#. text in crashui.rs
-msgid "Chief Download Officer crash report"
-msgstr "Adroddiad damwain Chief Download Officer"
-
-#. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-#. crash report window heading: an internal error, CDO still running
-msgid "Chief Download Officer hit an internal error"
-msgstr "Fe wnaeth Chief Download Officer daro gwall mewnol"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake (Windows' power requests, Linux's inhibitors)
-msgid "Chief Download Officer is downloading"
-msgstr "Mae Chief Download Officer yn lawrlwytho"
-
-#. text in wake.rs
-#. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
-#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
-msgid "Chief Download Officer is running the queue \"{queue}\""
-msgstr "Mae Chief Download Officer yn rhedeg y ciw \"{queue}\""
-
-#. text in setup.rs
-#. the first start's setup window, under "Choose a language"
-msgid "Chief Download Officer shows every window in it. View → Language changes it later."
-msgstr "Mae Chief Download Officer yn dangos pob ffenestr ynddo. Mae Gweld → Iaith yn ei newid yn ddiweddarach."
-
-#. text in crashui.rs
-#. crash report window heading: CDO's window doesn't answer (frozen)
-msgid "Chief Download Officer stopped responding"
-msgstr "Fe wnaeth Chief Download Officer roi'r gorau i ymateb"
-
-#. text in crashui.rs
-msgid "Chief Download Officer stopped responding for a while"
-msgstr "Fe wnaeth Chief Download Officer roi'r gorau i ymateb am ychydig"
-
-#. text in a dialog box
-#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps CDO open
-#. {n} = a number (keep the braces as they are)
-msgid "Chief Download Officer will exit in {n} seconds."
-msgstr "Bydd Chief Download Officer yn gadael ymhen {n} eiliad."
-
-#. text in the Options window
-#. \\n starts a new line: break lines where they fit the translation
-msgid "Chief Download Officer writes every connection straight into the final\nfile (a sparse part file next to it), so no temporary directory and no\nassembling step are needed."
-msgstr "Mae Chief Download Officer yn ysgrifennu pob cysylltiad yn syth i'r ffeil\nderfynol (ffeil rhan denau wrth ei hymyl), felly nid oes angen cyfeiriadur\ndros dro na cham cydosod."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonesystem.rs
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer {version} is available (released {date})."
-msgstr "Mae Chief Download Officer {version} ar gael (rhyddhawyd {date})."
-
-#. text in helpers.rs
-#. Video helpers: {version} = the version of CDO's own copy
-#. {version} = a version number (keep the braces as they are)
-msgid "Chief Download Officer's own copy, version {version}"
-msgstr "Copi Chief Download Officer ei hun, fersiwn {version}"
-
-#. text in unix.rs
-#. Linux, at start, on the terminal: the libraries an X11 window needs aren't installed, so the window opens through Wayland instead, where menus can't be placed under what was clicked; {libraries} = their file names, left as they are
-msgid "Chief Download Officer's X11 window needs {libraries}, which this system lacks: it opens on Wayland instead, where its menus may open away from their titles."
-msgstr "Mae ffenestr X11 Chief Download Officer angen {libraries}, sydd ar goll o'r system hon: mae'n agor ar Wayland yn lle hynny, lle gall ei ddewislenni agor i ffwrdd o'u teitlau."
 
 #. text in phonefiletree.rs
 #. a torrent folder's download priority when its files have different ones
@@ -9123,6 +9119,11 @@ msgstr "Agorwch AVG → Menu → Settings → Basic Protection → Enhanced Fire
 msgid "Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save."
 msgstr "Agorwch Bitdefender → Protection → Firewall → Settings → Rules → Add rule: porwch i {program}, gosodwch Permission i Allow a direction i Outbound, yna dewiswch Save."
 
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
+msgid "Open Chief Download Officer"
+msgstr "Agor Chief Download Officer"
+
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = CDO's program file
 msgid "Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK."
@@ -9180,11 +9181,6 @@ msgstr "Agor dolenni magnet a ffeiliau .torrent gyda Chief Download Officer"
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = CDO's program file
 msgid "Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Chief Download Officer full access (or Add {program})."
 msgstr "Agorwch McAfee → Firewall → Settings → Internet Connections for Programs, a rhowch fynediad llawn i Chief Download Officer (neu dewiswch Add {program})."
-
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. the notification-area icon's panel (#1365): its button that opens the main window (also the tray menu's first item)
-msgid "Open Chief Download Officer"
-msgstr "Agor Chief Download Officer"
 
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
@@ -9733,7 +9729,7 @@ msgstr "Blaenoriaeth"
 msgid "Priority of {file}: {priority}"
 msgstr "Blaenoriaeth {file}: {priority}"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Privacy policy"
 msgstr "Polisi preifatrwydd"
 
@@ -10930,15 +10926,15 @@ msgstr "Ôl bys SHA-256"
 msgid "Share"
 msgstr "Rhannu"
 
-#. text in phonesystem.rs
-#. the phone's first start: a way to download
-msgid "Share a link to it"
-msgstr "Rhannu dolen iddo"
-
 #. text in phone.rs
 #. the phone's empty list, under "No downloads yet"
 msgid "Share a link to Chief Download Officer from any app, or copy it and tap Add link."
 msgstr "Rhannwch ddolen i Chief Download Officer o unrhyw ap, neu ei chopïo a thapio Ychwanegu dolen."
+
+#. text in phonesystem.rs
+#. the phone's first start: a way to download
+msgid "Share a link to it"
+msgstr "Rhannu dolen iddo"
 
 #. text in phonedl.rs; window title in sharelimits.rs; text in sharelimits.rs
 #. the phone's selection menu: the torrent's own share limits
@@ -11521,7 +11517,7 @@ msgstr "Gosodiadau sain"
 msgid "Sounds"
 msgstr "Synau"
 
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
+#. text in phoneoptions.rs
 msgid "Source code"
 msgstr "Cod ffynhonnell"
 
@@ -12019,10 +12015,6 @@ msgstr "Crynodeb"
 #. text in the Options window; text in phoneoptions.rs; text in the Scheduler window; text in settingsnames.rs
 msgid "Sunday"
 msgstr "Dydd Sul"
-
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
-msgid "Support CDO on GitHub Sponsors"
-msgstr "Cefnogi CDO ar Noddwyr GitHub"
 
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -12580,10 +12572,6 @@ msgstr "Cafodd y rhestr lawrlwytho ei difrodi ac ni ellid darllen unrhyw gopi cy
 #. text in store.rs
 msgid "The download list was damaged. An earlier copy is open; the damaged one is kept as {file}."
 msgstr "Cafodd y rhestr lawrlwytho ei difrodi. Mae copi cynharach ar agor; cedwir yr un a ddifrodwyd fel {file}."
-
-#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
-msgid "The download manager you already know, rebuilt to be faster. Free and open source under the GNU GPL, version 3 or later. Videos are found by yt-dlp; torrents run on librqbit."
-msgstr "Y rheolwr lawrlwytho rydych chi eisoes yn ei adnabod, wedi'i ailadeiladu i fod yn gyflymach. Am ddim a ffynhonnell agored o dan y GNU GPL, fersiwn 3 neu'n hwyrach. Mae fideos yn cael eu canfod gan yt-dlp; mae torrents yn rhedeg ar librqbit."
 
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds CDO accepts (its checksum differs), so it was thrown away
@@ -14387,15 +14375,15 @@ msgstr "Anhysbys"
 msgid "unknown"
 msgstr "anhysbys"
 
-#. text in phonesystem.rs
-#. the phone's queue page: a failed download is tried again with no limit
-msgid "Until it works"
-msgstr "Nes iddo weithio"
-
 #. text in finish.rs
 #. Snooze menu of the Download complete window: show no Download complete window until CDO is started again
 msgid "Until CDO restarts"
 msgstr "Nes bydd CDO yn ailgychwyn"
+
+#. text in phonesystem.rs
+#. the phone's queue page: a failed download is tried again with no limit
+msgid "Until it works"
+msgstr "Nes iddo weithio"
 
 #. text in phone.rs
 #. the phone's Browser page, under "The browser is coming soon"
@@ -14557,14 +14545,6 @@ msgstr "Defnyddio awdurdodiad"
 msgid "Use automatic configuration script"
 msgstr "Defnyddio sgript ffurfweddu awtomatig"
 
-#. text in torrent downloads
-msgid "Use existing torrent files"
-msgstr "Defnyddio ffeiliau cenllif presennol"
-
-#. checkbox in the Options window; text in settingsnames.rs
-msgid "Use FTP in PASV mode"
-msgstr "Defnyddio FTP yn y modd PASV"
-
 #. text in helpers.rs; text in the Download video window
 #. Video helpers: button: go back to the copy CDO downloads and checks itself
 #. button in Download video: install CDO's own yt-dlp instead of the system's copy
@@ -14577,6 +14557,14 @@ msgstr "Defnyddio copi CDO ei hun"
 #. {name} = a file name (keep the braces as they are)
 msgid "Use CDO's own copy of {name}"
 msgstr "Defnyddio copi CDO ei hun o {name}"
+
+#. text in torrent downloads
+msgid "Use existing torrent files"
+msgstr "Defnyddio ffeiliau cenllif presennol"
+
+#. checkbox in the Options window; text in settingsnames.rs
+msgid "Use FTP in PASV mode"
+msgstr "Defnyddio FTP yn y modd PASV"
 
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
@@ -15127,6 +15115,11 @@ msgid "When {name} stops being shared once finished:"
 msgstr "Pan fydd {name} yn peidio â chael ei rannu ar ôl gorffen:"
 
 #. text in settingsio.rs
+#. Import settings: what a changed setting does (the proxy, DNS, site rules)
+msgid "Where CDO's connections go"
+msgstr "I ble mae cysylltiadau CDO yn mynd"
+
+#. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 msgid "Where downloads are saved"
 msgstr "Lle caiff lawrlwythiadau eu cadw"
@@ -15135,11 +15128,6 @@ msgstr "Lle caiff lawrlwythiadau eu cadw"
 #. Statistics window: the tab with data by category, by kind of download and by site
 msgid "Where from"
 msgstr "Tarddiad"
-
-#. text in settingsio.rs
-#. Import settings: what a changed setting does (the proxy, DNS, site rules)
-msgid "Where CDO's connections go"
-msgstr "I ble mae cysylltiadau CDO yn mynd"
 
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the start download dialog)
@@ -15156,15 +15144,15 @@ msgstr "Mewngofnodiadau pa borwr y mae yt-dlp yn eu defnyddio"
 msgid "Which sites may send links to CDO"
 msgstr "Pa wefannau a gaiff anfon dolenni i CDO"
 
-#. text in phonesystem.rs
-#. the phone's Help page: a question
-msgid "Why did a download stop?"
-msgstr "Pam wnaeth lawrlwythiad stopio?"
-
 #. message or event log entry in the main window; text in netcheck.rs
 #. the window's title (#2545): why CDO can't connect to servers, and what to do
 msgid "Why CDO can't connect"
 msgstr "Pam na all CDO gysylltu"
+
+#. text in phonesystem.rs
+#. the phone's Help page: a question
+msgid "Why did a download stop?"
+msgstr "Pam wnaeth lawrlwythiad stopio?"
 
 #. text in phone.rs
 #. the phone's Home page: the phone is on a Wi-Fi network
@@ -16636,10 +16624,95 @@ msgid "Cancel"
 msgstr "Canslo"
 
 #. text in the browser extension
+#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
+msgctxt "extension"
+msgid "CDO didn't answer"
+msgstr "Ni ymatebodd CDO"
+
+#. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the other Chief Download Officer (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 msgctxt "extension"
 msgid "Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it)."
 msgstr "Gwiriwch ei fod yn rhedeg, a bod y porwr hwn yn derbyn ei dystysgrif (Gosodiadau → Anfon lawrlwythiadau i → Agor)."
+
+#. text in the browser extension
+#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer"
+msgstr "Chief Download Officer"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't answer in time. Try again."
+msgstr "Ni atebodd Chief Download Officer mewn pryd. Rhowch gynnig arall arni."
+
+#. text in the browser extension
+#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer didn't start in time"
+msgstr "Ni ddechreuodd Chief Download Officer mewn pryd"
+
+#. text in the browser extension
+#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer doesn't accept this copy of the extension"
+msgstr "Nid yw Chief Download Officer yn derbyn y copi hwn o'r estyniad"
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer is busy with other videos"
+msgstr "Mae Chief Download Officer yn brysur gyda fideos eraill"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
+#. the trailing ... means it is still going on: keep it
+msgctxt "extension"
+msgid "Chief Download Officer is busy. Trying again..."
+msgstr "Mae Chief Download Officer yn brysur. Wrthi'n ceisio eto..."
+
+#. text in the browser extension
+#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed or didn't start"
+msgstr "Nid yw Chief Download Officer wedi'i osod neu ni ddechreuodd"
+
+#. text in the browser extension
+#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
+msgstr "Nid yw Chief Download Officer wedi'i osod, neu nid yw ei integreiddiad porwr wedi'i sefydlu"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running"
+msgstr "Nid yw Chief Download Officer yn rhedeg"
+
+#. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer isn't running."
+msgstr "Nid yw Chief Download Officer yn rhedeg."
+
+#. text in the browser extension
+#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer needs yt-dlp for this video"
+msgstr "Mae angen yt-dlp ar Chief Download Officer ar gyfer y fideo hwn"
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
+msgstr "Yna mae Chief Download Officer yn lawrlwytho drwy'r un ddirprwy â'r porwr hwn. Mae'r porwr yn gofyn unwaith i chi ganiatáu hynny; mae diffodd hwn yn tynnu hynny'n ôl."
+
+#. text in the browser extension
+#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
+msgstr "Yna mae Chief Download Officer yn lawrlwytho drwy'r un ddirprwy â'r porwr hwn. Tra bod hyn i ffwrdd, nid yw'r estyniad yn darllen dirprwy'r porwr."
 
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): takes the finished downloads off the list; verb
@@ -17092,95 +17165,10 @@ msgid "Looking up took too long"
 msgstr "Cymerodd edrych i fyny'n rhy hir"
 
 #. text in the browser extension
-#. on the download button (red) over a video when the app isn't installed or didn't start; 'Get CDO' and 'Retry' buttons follow; CDO is the app's short name, keep it; short
-msgctxt "extension"
-msgid "CDO didn't answer"
-msgstr "Ni ymatebodd CDO"
-
-#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 msgctxt "extension"
 msgid "Media on this page"
 msgstr "Cyfryngau ar y dudalen hon"
-
-#. text in the browser extension
-#. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer"
-msgstr "Chief Download Officer"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't answer in time. Try again."
-msgstr "Ni atebodd Chief Download Officer mewn pryd. Rhowch gynnig arall arni."
-
-#. text in the browser extension
-#. status when the app was started for a download but didn't answer in time; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer didn't start in time"
-msgstr "Ni ddechreuodd Chief Download Officer mewn pryd"
-
-#. text in the browser extension
-#. status when the app refuses this copy of the extension (another copy is installed, or it came from another store); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer doesn't accept this copy of the extension"
-msgstr "Nid yw Chief Download Officer yn derbyn y copi hwn o'r estyniad"
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app is already looking up other videos and can't look this one up now; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer is busy with other videos"
-msgstr "Mae Chief Download Officer yn brysur gyda fideos eraill"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app didn't answer in time; keep the name Chief Download Officer as it is
-#. the trailing ... means it is still going on: keep it
-msgctxt "extension"
-msgid "Chief Download Officer is busy. Trying again..."
-msgstr "Mae Chief Download Officer yn brysur. Wrthi'n ceisio eto..."
-
-#. text in the browser extension
-#. shown briefly on the download button when the app could not be reached; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed or didn't start"
-msgstr "Nid yw Chief Download Officer wedi'i osod neu ni ddechreuodd"
-
-#. text in the browser extension
-#. status when the browser can't find the app's connection; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't installed, or its browser integration isn't set up"
-msgstr "Nid yw Chief Download Officer wedi'i osod, neu nid yw ei integreiddiad porwr wedi'i sefydlu"
-
-#. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running"
-msgstr "Nid yw Chief Download Officer yn rhedeg"
-
-#. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer isn't running."
-msgstr "Nid yw Chief Download Officer yn rhedeg."
-
-#. text in the browser extension
-#. in the menu under the download button over a video: the app needs the yt-dlp tool (a program's name, keep it as it is) to find this video's qualities, and it isn't installed; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer needs yt-dlp for this video"
-msgstr "Mae angen yt-dlp ar Chief Download Officer ar gyfer y fideo hwn"
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. The browser asks you once to allow it; turning this off takes that back."
-msgstr "Yna mae Chief Download Officer yn lawrlwytho drwy'r un ddirprwy â'r porwr hwn. Mae'r porwr yn gofyn unwaith i chi ganiatáu hynny; mae diffodd hwn yn tynnu hynny'n ôl."
-
-#. text in the browser extension
-#. tooltip of the switch Send downloads through this browser's proxy or VPN extension in Chrome, Edge and the other Chromium browsers (they ask for no permission at the switch); keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Chief Download Officer then downloads through the same proxy as this browser. While this is off, the extension doesn't read the browser's proxy."
-msgstr "Yna mae Chief Download Officer yn lawrlwytho drwy'r un ddirprwy â'r porwr hwn. Tra bod hyn i ffwrdd, nid yw'r estyniad yn darllen dirprwy'r porwr."
 
 #. text in the browser extension
 #. tooltip of the ⋯ button of a download in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): opens its menu
@@ -17293,6 +17281,12 @@ msgid "Open"
 msgstr "Agor"
 
 #. text in the browser extension
+#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
+msgctxt "extension"
+msgid "Open Chief Download Officer"
+msgstr "Agor Chief Download Officer"
+
+#. text in the browser extension
 #. button: open the other CDO's address in a tab (to accept its certificate once)
 msgctxt "extension"
 msgid "Open it"
@@ -17309,12 +17303,6 @@ msgstr "Agorwch ei gyfeiriad unwaith a derbyniwch ei dystysgrif, yna rhowch god 
 msgctxt "extension"
 msgid "Open its page"
 msgstr "Agor ei dudalen"
-
-#. text in the browser extension
-#. button in the toolbar button's popup; keep the name Chief Download Officer as it is
-msgctxt "extension"
-msgid "Open Chief Download Officer"
-msgstr "Agor Chief Download Officer"
 
 #. text in the browser extension
 #. button on the download button over a video in a feed: opens the post the video belongs to in a new tab; verb; very short
@@ -17519,16 +17507,16 @@ msgid "Sending to {server}"
 msgstr "Yn anfon i {server}"
 
 #. text in the browser extension
-#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
-msgctxt "extension"
-msgid "Sent to Link grabber: tick the ones to download there."
-msgstr "Wedi'i anfon i'r grabber cyswllt: ticiwch y rhai i'w lawrlwytho yno."
-
-#. text in the browser extension
 #. shown briefly on the download button after it was clicked; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Sent to Chief Download Officer"
 msgstr "Anfonwyd at Chief Download Officer"
+
+#. text in the browser extension
+#. shown in the This page tab of the toolbar button's popup after the pictures were sent to the app's Link grabber window
+msgctxt "extension"
+msgid "Sent to Link grabber: tick the ones to download there."
+msgstr "Wedi'i anfon i'r grabber cyswllt: ticiwch y rhai i'w lawrlwytho yno."
 
 #. text in the browser extension
 #. the toolbar button's status when the paired server does not answer
@@ -17607,16 +17595,16 @@ msgid "Smallest width, in pixels"
 msgstr "Lled lleiaf, mewn picseli"
 
 #. text in the browser extension
-#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
-msgctxt "extension"
-msgid "Start it to see your downloads here."
-msgstr "Dechreuwch ef i weld eich lawrlwythiadau yma."
-
-#. text in the browser extension
 #. button in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running; keep the name Chief Download Officer as it is
 msgctxt "extension"
 msgid "Start Chief Download Officer"
 msgstr "Dechrau Chief Download Officer"
+
+#. text in the browser extension
+#. in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when the app isn't running
+msgctxt "extension"
+msgid "Start it to see your downloads here."
+msgstr "Dechreuwch ef i weld eich lawrlwythiadau yma."
 
 #. text in the browser extension
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads) when it has just started and nothing has come yet
@@ -18202,12 +18190,6 @@ msgstr "Maint y &rhyngwyneb"
 
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Keyboard shortcuts"
-msgstr "Llwybrau &byr bysellfwrdd"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 msgctxt "menu"
 msgid "&Language..."
@@ -18247,12 +18229,6 @@ msgid "&Remove"
 msgstr "&Tynnu"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Report a problem"
-msgstr "&Adrodd am broblem"
-
-#. menu command in the main window
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -18273,12 +18249,6 @@ msgstr "&Adfer"
 msgctxt "menu"
 msgid "&RSS feeds..."
 msgstr "Porthiannau &RSS..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Scheduler and queues"
-msgstr "&Amserlennydd a chiwiau"
 
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
@@ -18319,12 +18289,6 @@ msgctxt "menu"
 msgid "&Tray icon"
 msgstr "Eicon &hambwrdd"
 
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Tutorials"
-msgstr "&Tiwtorialau"
-
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
@@ -18339,12 +18303,6 @@ msgstr "Dad&wneud"
 msgctxt "menu"
 msgid "&Unfinished download..."
 msgstr "Lawrlwythiad &anghyflawn..."
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "&Video downloads"
-msgstr "Lawrlwythiadau &fideo"
 
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
@@ -18741,12 +18699,6 @@ msgid "From &text file..."
 msgstr "O ffeil &destun..."
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "H&elp contents"
-msgstr "C&ynnwys cymorth"
-
-#. menu command in the main window
 msgctxt "menu"
 msgid "Hide drop target"
 msgstr "Cuddio targed gollwng"
@@ -18830,12 +18782,6 @@ msgstr "Metro"
 msgctxt "menu"
 msgid "Mi&nimize"
 msgstr "Llei&hau"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Chief Download Officer &Home Page"
-msgstr "Tudalen &Hafan Chief Download Officer"
 
 #. menu command in the main window
 msgctxt "menu"
@@ -19162,23 +19108,11 @@ msgid "Stop Download"
 msgstr "Stopio Lawrlwytho"
 
 #. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Support &CDO"
-msgstr "Cefnogi &CDO"
-
-#. menu command in the main window
 #. View menu: submenu choosing how the text is drawn (smooth or classic)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menu"
 msgid "Te&xt"
 msgstr "&Testun"
-
-#. menu command in the main window
-#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
-msgctxt "menu"
-msgid "Tell a &friend"
-msgstr "Dweud wrth &gyfaill"
 
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
@@ -19282,6 +19216,12 @@ msgstr "Mae Vulkan yn defnyddio rendrwr meddalwedd"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
+msgid "&About"
+msgstr "&About"
+
+#. menu bar title in the main window (menus, toolbar, Categories pane)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+msgctxt "menubar"
 msgid "&Downloads"
 msgstr "&Lawrlwythiadau"
 
@@ -19294,14 +19234,14 @@ msgstr "&Ffeil"
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Help"
-msgstr "&Cymorth"
+msgid "&Tasks"
+msgstr "&Tasgau"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 msgctxt "menubar"
-msgid "&Tasks"
-msgstr "&Tasgau"
+msgid "&Updates"
+msgstr "&Updates"
 
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
