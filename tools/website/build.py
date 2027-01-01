@@ -1245,7 +1245,6 @@ HEADER_FIT = """<script>
 
 
 def footer() -> str:
-    year = datetime.date.today().year
     return f"""<footer class="foot">
     <div class="wrap">
       <div class="foot-cols">
@@ -1297,7 +1296,7 @@ def footer() -> str:
         </div>
       </div>
       <div class="foot-bottom">
-        <p>Copyright © {year} ChiefDownloadOfficer All Rights Reserved</p>
+        <p>Copyright © 2026-2027 ChiefDownloadOfficer All Rights Reserved</p>
       </div>
     </div>
   </footer>
