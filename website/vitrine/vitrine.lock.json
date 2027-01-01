@@ -3,8 +3,8 @@
     "ref": "2457c6ea5e6c33359d583d1de03a4e91428829b4",
     "version": "1.0.0",
     "files": {
-      "vitrine-core.js": "a7105acf78112cde55a17d8e6b3be4c97a8125f8c266d8f8e019e0582ea56e8a",
-      "vitrine.js": "74eb6bf0b9958f07ecc8d9bd21493cb11883b57949abe8763fb13b1b306483e6",
+      "vitrine-core.js": "e6c3532640868debb3b424a2f4847b4d02ae6f40e73af7762c188d12387c9cf6",
+      "vitrine.js": "14a6d8253d7fc0bfdb00c6593fe9a885199f79f82bc3e9682a1c08876766b9e6",
       "vitrine.css": "d5bb9915e9adcf611e72d515716b3d517c8cf85e701b5f4e7fd4582a6d529bf7"
     }
   },
@@ -12,8 +12,8 @@
     "ref": "80fa60b9154a8bb2af767b59389bc0a118523a45",
     "version": "1.0.0",
     "files": {
-      "vitrine-core.js": "a7105acf78112cde55a17d8e6b3be4c97a8125f8c266d8f8e019e0582ea56e8a",
-      "vitrine-modal.js": "86febafa728b2f745e3e94ee08c89f4329457ea9885e1c001352ed7b90560523",
+      "vitrine-core.js": "e6c3532640868debb3b424a2f4847b4d02ae6f40e73af7762c188d12387c9cf6",
+      "vitrine-modal.js": "b8e1f0c72378035b16c6bea0de0bb5349f2fbae74a730dae250bdace1cc6ff07",
       "vitrine-modal.css": "b5ee9c2059a130f38ee393d0e3c9b9dacf4913f2fd8b755d057d0678f5935f5f"
     }
   }

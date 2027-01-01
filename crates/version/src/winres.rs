@@ -30,7 +30,7 @@ pub fn embed(icon: &str, description: &str) {
         .set("CompanyName", "Pointers")
         .set(
             "LegalCopyright",
-            "Copyright (C) 2026 Pointers. GPL-3.0-or-later.",
+            "Copyright (C) 2026-2027 Pointers. GPL-3.0-or-later.",
         );
     if let Err(e) = res.compile() {
         println!("cargo:warning=exe icon not embedded: {e}");
