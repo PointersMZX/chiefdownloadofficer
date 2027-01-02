@@ -27,7 +27,9 @@ the same unless the caller checks first (then it goes in the list with its note)
 - the name `ProcessPrng` or `bcryptprimitives` anywhere in a program (ASCII or UTF-16):
   BoringSSL and AWS-LC load Windows 8's ProcessPrng by name and end the program without it, so
   either name means one of them is built in its Windows 8 way (the browser-like connection, or
-  AWS-LC built without its Windows 7 setting, e.g. through its CMake fallback).
+  AWS-LC built without its Windows 7 setting, e.g. through its CMake fallback). The guide pages
+  the app embeds word for word (docs/zh-hans/*.md, crates/app/build.rs) are prose, not a call:
+  a name inside one of them is skipped.
 """
 
 import os
@@ -146,10 +148,37 @@ def load_list(path=LIST):
 # What a program for Windows 7 must not name: Windows 8's random number function, and its DLL.
 FORBIDDEN = ("ProcessPrng", "bcryptprimitives")
 
+# The guide pages the app embeds word for word (crates/app/build.rs, docs/zh-hans): a name in
+# one of them is prose (docs/zh-hans/windows-7.md explains this rule), not a call.
+GUIDE = os.path.normpath(os.path.join(HERE, "..", "..", "docs", "zh-hans"))
+
 
 def read_file(path):
     with open(path, "rb") as f:
         return f.read()
+
+
+def guide_pages(folder=GUIDE):
+    """The embedded guide pages' bytes, each whole (none when the folder isn't there)."""
+    pages = []
+    if os.path.isdir(folder):
+        for name in sorted(os.listdir(folder)):
+            if name.endswith(".md"):
+                with open(os.path.join(folder, name), "rb") as f:
+                    pages.append(f.read())
+    return pages
+
+
+def prose_spans(data, pages):
+    """[(start, end)] where `data` holds an embedded guide page whole: a page is one string
+    literal in the program, kept as written."""
+    spans = []
+    for page in pages:
+        at = data.find(page)
+        while at >= 0:
+            spans.append((at, at + len(page)))
+            at = data.find(page, at + 1)
+    return spans
 
 
 def header_versions(data):
@@ -164,7 +193,7 @@ def header_versions(data):
     return (os_major, os_minor), (sub_major, sub_minor)
 
 
-def file_problems(data):
+def file_problems(data, pages=None):
     """What a program's bytes say against Windows 7: [(what, why)]."""
     problems = []
     os_version, subsystem = header_versions(data)
@@ -172,9 +201,16 @@ def file_problems(data):
         if version > WIN7:
             problems.append((f"header's {what} {version[0]}.{version[1]}",
                              "above Windows 7's 6.1: Windows 7 refuses to start it"))
+    if pages is None:
+        pages = guide_pages()
+    spans = prose_spans(data, pages)
     for name in FORBIDDEN:
         for encoding in ("ascii", "utf-16-le"):
-            if name.encode(encoding) in data:
+            needle = name.encode(encoding)
+            at = data.find(needle)
+            while at >= 0 and any(a <= at < b for a, b in spans):
+                at = data.find(needle, at + 1)
+            if at >= 0:
                 problems.append((f"the name {name} ({encoding})",
                                  "Windows 8's random numbers loaded by name: BoringSSL or AWS-LC "
                                  "built its Windows 8 way, which ends the program on Windows 7"))
@@ -184,8 +220,9 @@ def file_problems(data):
 def check(paths, known):
     """The problems: [(program, dll!function or what, why)]."""
     problems = []
+    pages = guide_pages()
     for path in paths:
-        for what, why in file_problems(read_file(path)):
+        for what, why in file_problems(read_file(path), pages):
             problems.append((path, what, why))
         for dll, fn, delayed in read_imports(path):
             name = f"{dll}!{fn}" + (" (delay-loaded)" if delayed else "")

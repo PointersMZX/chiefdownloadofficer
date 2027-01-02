@@ -122,6 +122,20 @@ class TheCheck(unittest.TestCase):
         # Windows 7's own: RtlGenRandom (SystemFunction036), BCryptGenRandom.
         self.assertEqual(self.verdicts([], pe(extra=b"BCryptGenRandom\0SystemFunction036")), [])
 
+    def test_names_inside_an_embedded_guide_page_are_prose(self):
+        page = "指南：`ProcessPrng` 是 Windows 8 的随机数函数，`bcryptprimitives` 是它的 DLL。".encode()
+        # The page, embedded whole, passes; a name the program holds besides it doesn't.
+        self.assertEqual(imports.file_problems(pe(extra=page), [page]), [])
+        got = imports.file_problems(pe(extra=page + b"ProcessPrng"), [page])
+        self.assertEqual([what for what, _ in got], ["the name ProcessPrng (ascii)"])
+        # A page is skipped only as written: the names outside it are still the program's own.
+        got = imports.file_problems(pe(extra=page), [page[:-1] + b"x"])
+        self.assertEqual(len(got), 2)
+
+    def test_the_guide_pages_the_app_embeds_are_read(self):
+        pages = imports.guide_pages()
+        self.assertTrue(any(b"ProcessPrng" in page for page in pages))
+
 
 class TheDocsVersions(unittest.TestCase):
     def test_minimum_clients(self):

@@ -589,30 +589,35 @@ fn link_at(
     None
 }
 
+/// The page being laid out: its text size, look, width and name.
+struct Ctx<'a> {
+    size: f32,
+    look: &'a Look,
+    width: f32,
+    page: &'a str,
+}
+
 /// One paragraph (or list item, or quote) in `ui`; the link clicked in it.
 fn paragraph(
     ui: &mut Ui,
     spans: &[Span],
-    size: f32,
-    look: &Look,
-    width: f32,
+    c: &Ctx,
     lead: f32,
     marker: Option<&str>,
-    page: &str,
 ) -> Option<Action> {
-    let (job, links) = job(spans, size, look, false, width - lead);
+    let (job, links) = job(spans, c.size, c.look, false, c.width - lead);
     let g = ui.painter().layout_job(job);
     let h = g.size().y;
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(width, h), egui::Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(c.width, h), egui::Sense::click());
     if let Some(m) = marker {
-        let font = FontId::new(size, FontFamily::Name("tahoma".into()));
+        let font = FontId::new(c.size, FontFamily::Name("tahoma".into()));
         ui.painter()
-            .text(rect.min, egui::Align2::LEFT_TOP, m, font, look.muted);
+            .text(rect.min, egui::Align2::LEFT_TOP, m, font, c.look.muted);
     }
     let at = rect.min + egui::vec2(lead, 0.0);
-    ui.painter().galley(at, g.clone(), look.text);
+    ui.painter().galley(at, g.clone(), c.look.text);
     let inner = egui::Rect::from_min_size(at, g.size());
-    link_at(ui, &resp, inner, &g, &links, page)
+    link_at(ui, &resp, inner, &g, &links, c.page)
 }
 
 /// A heading's size from its level.
@@ -709,7 +714,7 @@ pub fn render(ui: &mut Ui, name: &str, anchor: Option<&str>, look: &Look) -> Opt
     let Some(md) = page(name) else {
         let (job, _) = job(
             &[Span {
-                text: format!("{name}"),
+                text: name.to_owned(),
                 ..Default::default()
             }],
             look.size,
@@ -725,6 +730,12 @@ pub fn render(ui: &mut Ui, name: &str, anchor: Option<&str>, look: &Look) -> Opt
     let blocks = blocks(md);
     let size = look.size;
     let width = ui.available_width();
+    let c = Ctx {
+        size,
+        look,
+        width,
+        page: name,
+    };
     let mut action = None;
     let mut pending_anchor = anchor.map(str::to_owned);
     for block in &blocks {
@@ -743,14 +754,14 @@ pub fn render(ui: &mut Ui, name: &str, anchor: Option<&str>, look: &Look) -> Opt
                 ui.add_space(if *level == 1 { 6.0 } else { 4.0 });
             }
             Block::Para(spans) => {
-                if let Some(a) = paragraph(ui, spans, size, look, width, 0.0, None, name) {
+                if let Some(a) = paragraph(ui, spans, &c, 0.0, None) {
                     action = Some(a);
                 }
                 ui.add_space(6.0);
             }
             Block::Bullet { depth, spans } => {
                 let lead = 12.0 + f32::from(*depth) * 14.0;
-                if let Some(a) = paragraph(ui, spans, size, look, width, lead, Some("•"), name) {
+                if let Some(a) = paragraph(ui, spans, &c, lead, Some("•")) {
                     action = Some(a);
                 }
                 ui.add_space(3.0);
@@ -761,7 +772,7 @@ pub fn render(ui: &mut Ui, name: &str, anchor: Option<&str>, look: &Look) -> Opt
                 spans,
             } => {
                 let lead = 12.0 + f32::from(*depth) * 14.0 + 8.0;
-                if let Some(a) = paragraph(ui, spans, size, look, width, lead, Some(label), name) {
+                if let Some(a) = paragraph(ui, spans, &c, lead, Some(label)) {
                     action = Some(a);
                 }
                 ui.add_space(3.0);
