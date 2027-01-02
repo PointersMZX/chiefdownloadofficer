@@ -9,12 +9,14 @@ These changes come in the next version.
 
 Until the release, each one is a file of its own in [changes/](changes/) ([how to add one](CONTRIBUTING.md#changelog-entries)); `python tools/release/changelog.py show` prints this changelog with them here.
 
-## [1.0.0] - 2026-12-27
+## [1.0.0] - 2027-01-02
 
-Chief Download Officer 1.0.0: the 0.6.x lines rebranded as CDO, Windows 7 SP1 and Android builds, Linux and macOS builds beside them, and CDO's own About window, menu bar and README.
+Chief Download Officer 1.0.0: the 0.6.x lines rebranded as CDO, Windows 7 SP1 and Android builds, Linux and macOS builds beside them, the user guide in the app, and CDO's own About window, menu bar and README.
 
 ### Added
 
+- **The user guide in the app**: About → User guide opens the Chinese user guide in a window of
+  its own; on a phone, the Help page opens its pages in the app.
 - **Linux and macOS builds**: CDO now ships Linux packages for x86-64 and ARM64 (AppImage, tar.gz,
   .deb, .rpm) and macOS disk images for Apple Silicon and Intel, beside the Windows builds (x64
   and Windows 7 SP1 x64) and the Android app.
