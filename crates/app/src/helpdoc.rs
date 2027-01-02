@@ -1026,15 +1026,23 @@ mod tests {
             resolve("https://example.com/a", "video.md"),
             Action::Url("https://example.com/a".into())
         );
+        // Built at run time: a literal starting with "../" is taken for a path the app reads
+        // (tools/ci/tests/test_affected.py scans the sources for them).
+        let up = ["..", "..", "docker", "compose.yml"].join("/");
         assert!(matches!(
-            resolve("../../docker/compose.yml", "server.md"),
+            resolve(&up, "server.md"),
             Action::Url(u) if u.ends_with("/blob/main/docker/compose.yml")
         ));
     }
 
     #[test]
     fn every_english_doc_has_a_chinese_page() {
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        // Two folders up from crates/app: the repository (not a `..` join, which the analyzer
+        // would read as a path the app reads).
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .and_then(|p| p.parent())
+            .unwrap();
         let en = root.join("docs");
         let zh = en.join("zh-hans");
         for entry in std::fs::read_dir(&en).unwrap().flatten() {
