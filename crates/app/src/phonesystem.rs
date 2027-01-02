@@ -24,6 +24,14 @@ pub(crate) enum SystemPage {
     /// The app closed by a crash last time: what happened, a box for what the person was doing,
     /// Send on GitHub (the browser, the form filled in; nothing is sent by itself) or Don't send.
     Crash(CrashPage),
+    /// A page of the user guide (helpdoc.rs), in the app.
+    Guide(GuidePage),
+}
+
+/// The guide's page a phone shows: its file in docs/zh-hans/ and the section to scroll to.
+pub(crate) struct GuidePage {
+    pub(crate) page: String,
+    pub(crate) anchor: Option<String>,
 }
 
 /// The crash report's page.
@@ -41,6 +49,7 @@ impl SystemPage {
             SystemPage::Help => "help".to_owned(),
             SystemPage::Updates(_) => "updates".to_owned(),
             SystemPage::Crash(_) => "crash".to_owned(),
+            SystemPage::Guide(g) => format!("guide-{}", g.page),
         }
     }
 
@@ -736,6 +745,7 @@ impl App {
             SystemPage::Help => self.phone_help(ui, full),
             SystemPage::Updates(u) => self.phone_updates(ui, full, u),
             SystemPage::Crash(c) => self.phone_crash(ui, full, c),
+            SystemPage::Guide(g) => self.phone_guide(ui, full, g),
         }
     }
 
@@ -1594,13 +1604,61 @@ impl App {
             }
         });
         if let Some(doc) = open {
-            let url = crate::help::page_url(doc, crate::i18n::code());
-            if !phone::open_browser(Some(url), phone::BrowserEntry::Push) {
-                crate::help::open_page(doc);
-            }
+            let (page, anchor) = crate::helpdoc::split_doc(doc);
+            self.phone_open(PhonePage::System(Box::new(SystemPage::Guide(GuidePage {
+                page,
+                anchor,
+            }))));
         }
         if report {
             crate::help::report_problem();
+        }
+        bar.nav
+    }
+
+    /// A page of the user guide (helpdoc.rs), in the app: the page's title in the bar, its text
+    /// scrolled under it, links opening the page they name (or the browser, for a page outside the
+    /// guide). True when it closes.
+    fn phone_guide(&mut self, ui: &mut Ui, full: egui::Rect, p: &mut GuidePage) -> bool {
+        // The pages are Chinese in every interface language: their script's fonts load while the
+        // page shows.
+        crate::theme::all_scripts(ui.ctx());
+        let title = crate::helpdoc::title_of(&p.page);
+        let look = crate::helpdoc::Look::phone();
+        let mut action = None;
+        let (_, bar) =
+            Self::system_frame(ui, full, &format!("guide-{}", p.page), &title, &[], |ui| {
+                let edge = 16.0;
+                let width = (ui.available_width() - 2.0 * edge).max(120.0);
+                ui.add_space(12.0);
+                let start = ui.cursor().min;
+                let rect = egui::Rect::from_min_size(
+                    egui::pos2(start.x + edge, start.y),
+                    egui::vec2(width, 0.0),
+                );
+                let mut child = ui.new_child(
+                    egui::UiBuilder::new()
+                        .max_rect(rect)
+                        .layout(egui::Layout::top_down(egui::Align::Min)),
+                );
+                child.set_max_width(width);
+                action = crate::helpdoc::render(&mut child, &p.page, p.anchor.as_deref(), &look);
+                let used = child.min_rect().height();
+                ui.allocate_space(egui::vec2(ui.available_width(), used));
+                ui.add_space(16.0);
+            });
+        if let Some(a) = action {
+            match a {
+                crate::helpdoc::Action::Page { page, anchor } => {
+                    p.page = page;
+                    p.anchor = anchor;
+                }
+                crate::helpdoc::Action::Url(url) => {
+                    if !crate::offscreen() {
+                        crate::launch::open(&url);
+                    }
+                }
+            }
         }
         bar.nav
     }

@@ -10612,6 +10612,8 @@ extension	{shown} of {total} selected	{shown} di {total} selezionate
 #. a running download's line in the Downloads tab of the toolbar button's popup (the list of Chief Download Officer's newest downloads): the time left, as a clock (minutes:seconds)
 #. {time} = a time of day (keep the braces as they are)
 extension	{time} left	{time} rimanenti
+#, machine
+guide	Back	Back
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)
 key	Alt+Enter	Alt+Invio

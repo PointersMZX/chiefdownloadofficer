@@ -1920,6 +1920,8 @@ pub struct App {
     cert_ask: Option<(u64, cdo_engine::CertInfo, String)>,
     /// Help menu windows.
     about: Option<crate::help::About>,
+    /// The user guide (helpdoc.rs), opened from About's User guide link.
+    guide: Option<crate::helpdoc::Guide>,
     updates: Option<crate::help::Updates>,
     shortcuts: Option<crate::help::Shortcuts>,
     tell_friend: Option<crate::help::TellFriend>,
@@ -3315,6 +3317,7 @@ impl App {
             list_view: view,
             add_url: None,
             about: None,
+            guide: None,
             updates: None,
             shortcuts: None,
             tell_friend: None,
@@ -14377,7 +14380,7 @@ impl App {
                     phonesettings::SettingsPage::new(phonesettings::Section::About),
                 ));
             }
-            Cmd::About => self.about = Some(crate::help::About),
+            Cmd::About => self.about = Some(crate::help::About::default()),
             // The phone: Android's share sheet with the message.
             #[cfg(target_os = "android")]
             Cmd::TellFriend if phone::active(ctx) => {
@@ -20614,10 +20617,21 @@ impl App {
         {
             self.netcheck_notice = None;
         }
-        if let Some(d) = &mut self.about
+        let mut open_guide = false;
+        if let Some(d) = &mut self.about {
+            let shown = d.show(ctx);
+            open_guide = std::mem::take(&mut d.guide);
+            if !matches!(shown, Outcome::Open) {
+                self.about = None;
+            }
+        }
+        if open_guide && self.guide.is_none() {
+            self.guide = Some(crate::helpdoc::Guide::new());
+        }
+        if let Some(d) = &mut self.guide
             && !matches!(d.show(ctx), Outcome::Open)
         {
-            self.about = None;
+            self.guide = None;
         }
         let mut weekly = self.settings.update_check;
         let mut close_for_update = false;

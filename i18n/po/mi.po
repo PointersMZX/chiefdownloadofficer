@@ -14216,7 +14216,7 @@ msgstr "Ka whakamahia e te rārangi o ngā tikiake me te Kaitautu."
 msgid "User"
 msgstr "Kaiwhakamahi"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "Aratohu kaiwhakamahi"
@@ -17474,6 +17474,11 @@ msgstr "{shown} o {total} kua tīpakohia"
 msgctxt "extension"
 msgid "{time} left"
 msgstr "{time} e toe ana"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "Back"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

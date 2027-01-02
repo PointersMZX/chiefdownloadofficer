@@ -14301,7 +14301,7 @@ msgstr "ᎠᏂᏔᎳᏕᎩ ᎤᎾᏓᏟᏌᏅᎢ ᎠᎴ ᎢᏳᏟᎶᏛ ᎢᏗ�
 msgid "User"
 msgstr "ᎬᏔᏅᎢ"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "ᏗᏓᎾᎷᎩ ᏗᏓᎾᎷᎩ"
@@ -17559,6 +17559,11 @@ msgstr "{shown} ᎾᏍᎩ {total} ᏚᎾᏑᏰᏛ"
 msgctxt "extension"
 msgid "{time} left"
 msgstr "{time} ᎢᏴᏛ ᏩᏍᎦᎸᏓ"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "Back"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

@@ -14216,7 +14216,7 @@ msgstr "供下载列表和计划任务使用。"
 msgid "User"
 msgstr "用户"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "用户指南"
@@ -17474,6 +17474,11 @@ msgstr "已选择 {total} 个中的 {shown} 个"
 msgctxt "extension"
 msgid "{time} left"
 msgstr "剩余 {time}"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "返回"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

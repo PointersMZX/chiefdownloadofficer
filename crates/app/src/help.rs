@@ -995,7 +995,11 @@ pub(crate) fn template_parts<'a>(template: &'a str, names: &[&str]) -> Vec<(&'a 
     out
 }
 
-pub struct About;
+#[derive(Default)]
+pub struct About {
+    /// The User guide link was clicked: the guide's window opens (app.rs).
+    pub guide: bool,
+}
 
 impl About {
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
@@ -1095,8 +1099,8 @@ impl About {
                     }
                     below += 6.0 + 13.0;
                 }
-                // The one link: the home page (CDO shows no source, contributor, licence or
-                // privacy links here).
+                // The links: the home page and the user guide (CDO shows no source, contributor,
+                // licence or privacy links here).
                 let (mut x, mut y) = (o.x + 80.0, below + 14.0);
                 let mut place = |label: &str| {
                     let w = winui::text_width(&p, crate::i18n::t(label));
@@ -1110,6 +1114,10 @@ impl About {
                 let home = place("Home page");
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
+                }
+                let guide = place("User guide");
+                if winui::link(ui, &p, guide.0, guide.1, "User guide", "guide") {
+                    self.guide = true;
                 }
                 // The last row ends above OK (at 204 when it fits as planned).
                 crate::dialogs::grow_px(ui.ctx(), "about", y + 12.0 - (o.y + 194.0));

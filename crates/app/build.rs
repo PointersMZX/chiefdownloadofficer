@@ -7,6 +7,7 @@
 // info.
 fn main() {
     catalogs();
+    helpdocs();
     commit();
     let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
     let windows = os == "windows";
@@ -206,6 +207,34 @@ fn languages(root: &std::path::Path) {
         ));
     }
     let out = std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("languages.rs");
+    std::fs::write(out, format!("&[\n{}\n]\n", rows.join("\n"))).unwrap();
+}
+
+/// The Chinese user guide (`docs/zh-hans/*.md`, one page per file) embedded as
+/// `OUT_DIR/helpdocs.rs`: `&[("README.md", include_str!(…)), …]`, every page in file-name order —
+/// the app's help window and the phone's guide page (helpdoc.rs) show these pages without a
+/// network connection.
+fn helpdocs() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/zh-hans");
+    println!("cargo:rerun-if-changed={}", dir.display());
+    let mut files: Vec<std::path::PathBuf> = std::fs::read_dir(&dir)
+        .unwrap_or_else(|e| panic!("docs/zh-hans: {e}"))
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.extension().is_some_and(|x| x == "md"))
+        .collect();
+    files.sort();
+    let mut rows = Vec::new();
+    for path in files {
+        println!("cargo:rerun-if-changed={}", path.display());
+        let name = path.file_name().unwrap().to_string_lossy().to_string();
+        rows.push(format!(
+            "    ({name:?}, include_str!({:?})),",
+            path.display().to_string()
+        ));
+    }
+    assert!(!rows.is_empty(), "docs/zh-hans has no .md pages");
+    let out = std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("helpdocs.rs");
     std::fs::write(out, format!("&[\n{}\n]\n", rows.join("\n"))).unwrap();
 }
 

@@ -14471,7 +14471,7 @@ msgstr "Air a chleachdadh le liosta nan luchdachadh a-nuas is an Clàradair."
 msgid "User"
 msgstr "Cleachdaiche"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "Stiùireadh an neach-cleachdaidh"
@@ -17729,6 +17729,11 @@ msgstr "{shown} de {total} air an taghadh"
 msgctxt "extension"
 msgid "{time} left"
 msgstr "{time} air fhàgail"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "Back"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

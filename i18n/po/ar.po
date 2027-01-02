@@ -14641,7 +14641,7 @@ msgstr "تستخدمها قائمة التنزيلات والمجدول."
 msgid "User"
 msgstr "المستخدم"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "دليل المستخدم"
@@ -17899,6 +17899,11 @@ msgstr "{shown} من {total} محدد"
 msgctxt "extension"
 msgid "{time} left"
 msgstr "تبقى {time}"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "Back"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

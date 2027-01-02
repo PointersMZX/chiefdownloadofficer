@@ -13687,6 +13687,8 @@ extension	{shown} of {total} selected	ከ{total} ውስጥ {shown} ተመርጠ�
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 extension	{time} left	{time} ቀርቷል
+#, machine
+guide	Back	Back
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)
 #, machine

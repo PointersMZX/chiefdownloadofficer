@@ -14216,7 +14216,7 @@ msgstr "ប្រើដោយបញ្ជីទាញយក និងកម្�
 msgid "User"
 msgstr "អ្នកប្រើប្រាស់"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "មគ្គុទ្ទេសក៍អ្នកប្រើប្រាស់"
@@ -17474,6 +17474,11 @@ msgstr "{shown} ក្នុងចំណោម {total} ដែលបានជ្�
 msgctxt "extension"
 msgid "{time} left"
 msgstr "នៅសល់ {time}"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "Back"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

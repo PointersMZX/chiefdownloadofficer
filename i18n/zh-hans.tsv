@@ -13267,6 +13267,8 @@ extension	{shown} of {total} selected	已选择 {total} 个中的 {shown} 个
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 extension	{time} left	剩余 {time}
+#, machine
+guide	Back	返回
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)
 key	Alt+Enter	Alt+Enter

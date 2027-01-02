@@ -14556,7 +14556,7 @@ msgstr "Úsáideann an liosta íoslódálacha agus an Sceidealóir é."
 msgid "User"
 msgstr "Úsáideoir"
 
-#. text in phonesystem.rs
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); window title in helpdoc.rs; text in phonesystem.rs
 #. the phone's Help page: the section of the user guide's pages
 msgid "User guide"
 msgstr "Treoir úsáideora"
@@ -17814,6 +17814,11 @@ msgstr "{shown} de {total} roghnaithe"
 msgctxt "extension"
 msgid "{time} left"
 msgstr "{time} fágtha"
+
+#. text in helpdoc.rs
+msgctxt "guide"
+msgid "Back"
+msgstr "Back"
 
 #. key name or combination in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. translate key names as the keyboard shows them (e.g. Strg for Ctrl)

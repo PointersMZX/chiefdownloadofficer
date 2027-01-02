@@ -43,6 +43,7 @@ mod gallerydlg;
 mod grabber;
 mod headless;
 mod help;
+mod helpdoc;
 mod helpers;
 mod helperstatus;
 mod hold;
